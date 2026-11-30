@@ -302,15 +302,6 @@
             min-width: 0; /* permite que o título encolha ao lado da badge */
         }
 
-        /* Cabeçalho do card do calendário */
-        .card-cal-header {
-            margin-bottom: 8px; /* espaço acima do section-divider */
-        }
-
-        .card-cal-header .section-title {
-            margin-bottom: 0;
-        }
-
         /* Dropdown — z-index alto para aparecer sobre qualquer container */
         .perfil-badge-dropdown {
             display: none;
@@ -1475,47 +1466,6 @@
             }
         }
 
-        .visualizacao-toggle {
-            display: flex;
-            gap: 3px;
-            background: #f3f4f6;
-            padding: 3px;
-            border-radius: 20px; /* pílula, igual ao btn-nav ghost */
-            position: relative; /* necessário para o viz-glider absoluto */
-        }
-
-        /* Glider deslizante do toggle de visualização — mesma mecânica do seg-glider */
-        .viz-glider {
-            position: absolute;
-            top: 3px;
-            bottom: 3px;
-            background: white;
-            border-radius: 18px;
-            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
-            transition: left 0.25s cubic-bezier(0.4, 0, 0.2, 1),
-                        width 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .visualizacao-toggle button {
-            padding: 5px 12px;
-            border: none;
-            background: transparent;
-            border-radius: 18px;
-            cursor: pointer;
-            font-size: 0.78rem;
-            font-weight: 500;
-            transition: color 0.2s;
-            color: #9ca3af;    /* mesmo tom apagado dos ícones ghost */
-            position: relative; /* acima do viz-glider */
-            z-index: 1;
-        }
-
-        .visualizacao-toggle button.active {
-            color: #374151;
-        }
-
         /* Chip dropdown de tipos de feriado */
         
 
@@ -2601,11 +2551,6 @@
 
             .resultado {
                 margin-bottom: 15px;
-            }
-
-            .visualizacao-toggle button {
-                padding: 4px 8px;
-                font-size: 0.75rem;
             }
 
             .calendario-grid {
@@ -4313,61 +4258,158 @@
         }
 
     
-        /* ==================== CALENDÁRIO (faixa contínua) ==================== */
-        /* Cabeçalho em faixa: mês em cima, ano grande embaixo, controles em vidro */
-        .calendario-header.cal-faixa {
-            display: grid; gap: 12px; margin-bottom: 18px; padding: 16px 18px 14px;
-            border-radius: 14px; background: linear-gradient(120deg, #eef5ff 0%, #ecfbf2 100%); border: 1px solid #e3eef0;
+        /* ==================== CALENDÁRIO: CABEÇALHO ==================== */
+        /* Topo do cartão: faixa suave com filete em degradê, de ponta a ponta do cartão */
+        .card.calendario { --cpt: 22px; --cpx: 24px; --cpr: 12px; }
+        @media (max-width: 640px) { .card.calendario { --cpt: 15px; --cpx: 15px; --cpr: 10px; } }
+        @media (max-width: 480px) { .card.calendario { --cpt: 12px; --cpx: 12px; } }
+        .cal-cab {
+            position: relative; container-type: inline-size;
+            margin: calc(-1 * var(--cpt)) calc(-1 * var(--cpx)) 0; padding: calc(var(--cpt) + 2px) var(--cpx) 0;
+            border-radius: var(--cpr) var(--cpr) 0 0;
+            background:
+                radial-gradient(120% 140% at 0% 0%, #eef5ff 0%, rgba(238, 245, 255, 0) 55%),
+                radial-gradient(120% 140% at 100% 0%, #eafbf1 0%, rgba(234, 251, 241, 0) 55%), #fff;
         }
-        .cal-linha { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; flex-wrap: wrap; }
-        .cal-titulo { margin: 0; display: grid; line-height: 1; min-width: 0; font-variant-numeric: tabular-nums; }
-        .cal-mes { font-size: 0.86rem; font-weight: 750; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-blue-600); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .cal-ano { margin-top: 4px; font-size: 2.1rem; font-weight: 800; letter-spacing: -0.04em; color: var(--cp-ink); }
-        .cal-titulo.troca { animation: cpSurgir 0.24s var(--cp-ease) backwards; }
-        .cal-ctl { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
-        .cal-vidro {
-            display: flex; align-items: center; gap: 2px; padding: 3px; border-radius: 12px;
-            background: rgba(255, 255, 255, 0.72); border: 1px solid rgba(255, 255, 255, 0.95); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+        .cal-cab::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; border-radius: var(--cpr) var(--cpr) 0 0; background: var(--gradient-border); }
+        .cal-rotulo {
+            display: flex; align-items: center; gap: 6px; margin-bottom: 12px;
+            font-size: 0.66rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-green-600);
         }
-        .cal-nav-btn {
-            display: grid; place-items: center; height: 30px; min-width: 30px; padding: 0 8px; border: 0; border-radius: 9px; background: none; cursor: pointer;
-            font: inherit; font-size: 0.8rem; font-weight: 650; color: #475569;
-            transition: background-color 0.18s var(--cp-ease), color 0.18s var(--cp-ease), box-shadow 0.2s var(--cp-ease);
+        .cal-cab-linha { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+        /* Ano em cima; meses embaixo com as setas nas pontas, na largura exata do ano */
+        .cal-st { display: inline-grid; min-width: 0; }
+        .cal-st.troca { animation: cpSurgir 0.24s var(--cp-ease) backwards; }
+        .cal-ano {
+            margin: 0; padding-bottom: 3px; font-size: 3.5rem; font-weight: 800; letter-spacing: -0.045em; line-height: 0.92;
+            white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--color-blue-600);
+            background: linear-gradient(100deg, #1d4ed8 0%, #2563eb 30%, #0d9488 70%, #16a34a 100%);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
         }
-        .cal-nav-btn:hover { background: #fff; color: var(--color-blue-600); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12); }
-        .cal-nav-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--cp-focus); }
-        .cal-nav-btn svg { transition: transform 0.22s var(--cp-ease); }
-        .cal-nav-hoje { padding: 0 10px; }
-        .cal-nav-hoje.fora-do-mes { color: var(--color-blue-600); background: #fff; }
-        .cal-linha-sub { gap: 10px; justify-content: flex-start; }
-        .cal-periodo-txt { font-size: 0.76rem; color: #475569; }
-        .cal-periodo-txt b { color: var(--cp-ink); font-weight: 650; }
-        .cal-periodo-txt:empty { display: none; }
-        @media (max-width: 560px) {
-            .calendario-header.cal-faixa { padding: 14px; }
-            .cal-ctl { width: 100%; flex-wrap: nowrap; justify-content: space-between; }
-            .cal-vidro.visualizacao-toggle button { padding: 0 9px; }
-            .cal-ano { font-size: 1.8rem; }
+        .cal-ano small { font-size: 0.46em; font-weight: 300; letter-spacing: -0.01em; margin-left: 1px; }
+        .cal-mline { display: grid; grid-template-columns: 28px minmax(0, 1fr) 28px; align-items: center; gap: 4px; height: 32px; margin-top: 4px; }
+        .cal-mes { text-align: center; font-size: 1.06rem; font-weight: 300; color: #334155; letter-spacing: -0.015em; white-space: nowrap; }
+        .cal-seta {
+            position: relative; display: grid; place-items: center; width: 28px; height: 32px; padding: 0;
+            border: 0; background: none; color: #64748b; cursor: pointer; transition: color 0.2s var(--cp-ease);
         }
-        /* Seletor Mês/Bimestre/Ano no mesmo vidro da navegação */
-        .cal-vidro.visualizacao-toggle { position: relative; border-radius: 12px; padding: 3px; gap: 2px; flex-shrink: 0; }
-        .cal-vidro .viz-glider { top: 3px; bottom: 3px; border-radius: 9px; background: #fff; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12); }
-        .cal-vidro.visualizacao-toggle button { position: relative; z-index: 1; height: 30px; padding: 0 11px; border-radius: 9px; font-size: 0.8rem; font-weight: 650; color: #64748b; transition: color 0.18s var(--cp-ease); }
-        .cal-vidro.visualizacao-toggle button:hover:not(.active) { color: var(--color-blue-600); }
-        .cal-vidro.visualizacao-toggle button.active { color: var(--cp-ink); }
-
-        /* Perfil ativo (linha 2 do topo): chip discreto */
-        .perfil-badge-container { position: relative; min-width: 0; }
-        .perfil-badge {
-            display: inline-flex; align-items: center; gap: 7px; max-width: 100%; height: 28px; padding: 0 11px 0 9px;
-            border-radius: 999px; background: rgba(255, 255, 255, 0.78); border: 1px solid rgba(255, 255, 255, 0.95);
-            font-size: 0.76rem; color: var(--cp-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer;
-            transition: border-color 0.18s var(--cp-ease), background-color 0.18s var(--cp-ease);
+        .cal-seta::before {
+            content: ""; position: absolute; left: 50%; top: 50%; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%;
+            transition: background-color 0.2s var(--cp-ease), box-shadow 0.2s var(--cp-ease);
         }
-        .perfil-badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; background: var(--color-green-600); box-shadow: 0 0 0 3px #dcfce7; }
-        .perfil-badge strong { font-weight: 650; color: var(--cp-text); overflow: hidden; text-overflow: ellipsis; }
-        .perfil-badge:hover { background: #fff; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12); }
-        .perfil-badge.sem-perfil::before { background: #cbd5e1; box-shadow: 0 0 0 3px #f1f5f9; }
+        .cal-seta svg { position: relative; }
+        .cal-seta:hover { color: var(--color-blue-600); }
+        .cal-seta:hover::before { background: rgba(255, 255, 255, 0.9); box-shadow: 0 0 0 1px #dbe6fb; }
+        .cal-seta:active::before { background: #eef4ff; }
+        .cal-seta:focus-visible { outline: none; }
+        .cal-seta:focus-visible::before { box-shadow: 0 0 0 2px var(--cp-focus); }
+        /* Vista: abas sublinhadas no computador, pílula no celular */
+        .cal-vista { display: inline-flex; gap: 2px; margin-bottom: 3px; }
+        .cal-vista button {
+            position: relative; height: 30px; padding: 0 9px; border: 0; border-radius: 8px; background: none; cursor: pointer;
+            font: inherit; font-size: 0.8rem; font-weight: 600; color: var(--cp-muted); transition: color 0.18s var(--cp-ease);
+        }
+        .cal-vista button::after {
+            content: ""; position: absolute; left: 9px; right: 9px; bottom: 0; height: 2px; border-radius: 2px;
+            background: var(--gradient-border); transform: scaleX(0); transition: transform 0.25s var(--cp-ease);
+        }
+        .cal-vista button.active { color: var(--cp-ink); }
+        .cal-vista button.active::after { transform: scaleX(1); }
+        .cal-vista button:hover:not(.active) { color: var(--color-blue-600); }
+        .cal-vista button:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--cp-focus); }
+        /* Painel: sem caixa, só filetes que se apagam nas pontas */
+        .cal-painel { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 20px 0 18px; }
+        .cal-painel::before, .cal-painel::after, .cp-hr {
+            content: ""; display: block; height: 1px;
+            background: linear-gradient(90deg, rgba(226, 232, 240, 0), #e2e8f0 12%, #e2e8f0 88%, rgba(226, 232, 240, 0));
+        }
+        .cal-painel::before, .cal-painel::after { position: absolute; left: 0; right: 0; }
+        .cal-painel::before { top: 0; } .cal-painel::after { bottom: 0; }
+        .cp-hr { grid-column: 1 / -1; background: linear-gradient(90deg, #edf1f5, #edf1f5 88%, rgba(237, 241, 245, 0)); }
+        .cp-hr2 { display: none; }
+        .cp-c { position: relative; display: grid; gap: 3px; align-content: center; min-width: 0; padding: 11px 16px; }
+        .cp-hoje::before, .cp-regra::before, .cp-fer::before {
+            content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 1px;
+            background: linear-gradient(180deg, rgba(226, 232, 240, 0), #e2e8f0 30%, #e2e8f0 70%, rgba(226, 232, 240, 0));
+        }
+        .cp-prazo, .cp-perfil { padding-left: 0; }
+        .cp-prazo { grid-column: span 2; }
+        .cp-c small { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: var(--cp-muted); white-space: nowrap; }
+        .cp-v { font-size: 0.86rem; font-weight: 650; color: var(--cp-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .cp-v em { font-style: normal; font-weight: 400; font-size: 0.78rem; color: var(--cp-faint); }
+        .cp-vazio { color: var(--cp-faint); font-weight: 500; }
+        /* Prazo: início — linha com a duração — prazo final */
+        .cp-prazo.com-prazo { grid-template-columns: auto minmax(56px, 1fr) auto; align-items: center; column-gap: 14px; }
+        .cp-pt { display: grid; gap: 3px; border-radius: 8px; cursor: pointer; }
+        .cp-pt .cp-v { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; text-decoration-thickness: 1px;
+            transition: text-decoration-color 0.2s var(--cp-ease), color 0.2s var(--cp-ease); }
+        .cp-pt:hover .cp-v { text-decoration-color: currentColor; }
+        .cp-pt:not(.cp-final):hover .cp-v { color: var(--color-blue-600); }
+        .cp-pt:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--cp-focus); }
+        .cp-final { text-align: right; }
+        .cp-final .cp-v { color: var(--cp-ok); }
+        .cp-ln { display: grid; gap: 4px; justify-items: center; min-width: 0; }
+        .cp-ln span { font-size: 0.62rem; line-height: 1; color: var(--cp-muted); white-space: nowrap; }
+        .cp-ln span + i + span { color: var(--cp-faint); }
+        .cp-ln i { position: relative; display: block; width: 100%; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #cbd5e1, #86efac); }
+        .cp-ln i::before, .cp-ln i::after { content: ""; position: absolute; top: -2px; width: 6px; height: 6px; border-radius: 50%; }
+        .cp-ln i::before { left: -3px; background: #cbd5e1; } .cp-ln i::after { right: -3px; background: #22c55e; }
+        /* Hoje: a célula inteira é o botão; o rótulo vira "Ir para hoje" */
+        .cp-hoje { cursor: pointer; isolation: isolate; }
+        .cp-hoje::after {
+            content: ""; position: absolute; inset: 5px 4px 5px 8px; z-index: -1; border-radius: 10px; opacity: 0;
+            background: radial-gradient(120% 140% at 100% 0%, #fff, rgba(255, 255, 255, 0.6)); box-shadow: 0 0 0 1px rgba(219, 230, 251, 0.9);
+            transition: opacity 0.22s var(--cp-ease);
+        }
+        .cp-hoje:hover::after, .cp-hoje:focus-visible::after { opacity: 1; }
+        .cp-hoje:focus-visible { outline: none; }
+        .cp-troca { position: relative; display: grid; height: 11px; }
+        .cp-troca span { grid-area: 1 / 1; transition: opacity 0.2s var(--cp-ease), transform 0.2s var(--cp-ease); }
+        .cp-troca span + span { opacity: 0; transform: translateY(3px); color: var(--color-blue-600); }
+        .cp-hoje:hover .cp-troca span:first-child, .cp-hoje:focus-visible .cp-troca span:first-child { opacity: 0; transform: translateY(-3px); }
+        .cp-hoje:hover .cp-troca span + span, .cp-hoje:focus-visible .cp-troca span + span { opacity: 1; transform: none; }
+        .cp-hoje .cp-v { display: flex; align-items: center; gap: 6px; color: var(--color-blue-600); }
+        .cp-hoje .cp-v svg { flex: none; opacity: 0.55; transition: opacity 0.2s var(--cp-ease); }
+        .cp-hoje:hover .cp-v svg { opacity: 1; }
+        /* Perfil: só o nome com a setinha reage */
+        .cp-pf {
+            justify-self: start; display: inline-flex; align-items: center; gap: 5px; min-width: 0; max-width: calc(100% + 12px);
+            margin: -4px -6px; padding: 4px 6px; border: 0; border-radius: 7px; background: none; cursor: pointer; overflow: hidden;
+            font: inherit; font-size: 0.86rem; font-weight: 650; color: var(--cp-ink); transition: color 0.18s var(--cp-ease), background-color 0.18s var(--cp-ease);
+        }
+        .cp-perfil { gap: 5px; }
+        .cp-pf span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .cp-pf svg { flex: none; color: #94a3b8; transition: color 0.18s var(--cp-ease); }
+        .cp-pf:hover { color: var(--color-blue-600); background: rgba(37, 99, 235, 0.06); }
+        .cp-pf:hover svg { color: var(--color-blue-600); }
+        .cp-pf:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--cp-focus); }
+        .cp-pf.sem-perfil span { color: var(--cp-faint); font-weight: 550; }
+        .cp-lk {
+            justify-self: start; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; font-size: 0.86rem; font-weight: 700;
+            color: var(--color-blue-600); text-decoration: underline; text-decoration-color: #bcd0fa; text-underline-offset: 3px;
+        }
+        .cp-lk:hover { text-decoration-color: currentColor; }
+        /* Cartão estreito (celular, coluna apertada): vista em pílula e painel em duas colunas */
+        @container (max-width: 470px) {
+            .cal-cab-linha { display: grid; justify-content: stretch; gap: 14px; }
+            .cal-st { justify-self: start; }
+            .cal-ano { font-size: 3rem; }
+            .cal-mline { grid-template-columns: 32px minmax(0, 1fr) 32px; height: 36px; }
+            .cal-seta { width: 32px; height: 36px; }
+            .cal-vista { display: flex; padding: 3px; gap: 2px; margin: 0; border-radius: 11px; background: rgba(241, 245, 249, 0.9); border: 1px solid #e6ebf1; }
+            .cal-vista button { flex: 1; height: 32px; }
+            .cal-vista button::after { display: none; }
+            .cal-vista button.active { background: #fff; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12); }
+            .cal-painel { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); margin: 18px 0 14px; }
+            .cp-c { padding: 10px 12px; }
+            .cp-prazo, .cp-perfil, .cp-hoje { padding-left: 0; }
+            .cp-hoje::before, .cp-perfil::before { display: none; }
+            .cp-hoje::after { inset: 4px 4px 4px -8px; }
+            .cp-prazo { grid-column: 1 / -1; order: 1; }
+            .cp-hr1 { order: 2; } .cp-hoje { order: 3; } .cp-fer { order: 4; }
+            .cp-hr2 { order: 5; display: block; } .cp-perfil { order: 6; } .cp-regra { order: 7; }
+            .cp-regra .cp-v { white-space: normal; line-height: 1.25; }
+        }
 
         /* Grade de um mês */
         .calendario-single .calendario-grid, .mes-container .calendario-grid { gap: 6px 0; }
@@ -4404,6 +4446,31 @@
         .dia-hoje:not(.dia-final):not(.dia-inicio):not(.dia-publicacao) .dia-numero { background: #e8f0ff; color: var(--color-blue-600); font-weight: 750; }
         .calendario-dia.pulso .dia-numero { animation: cpPulso 0.35s var(--cp-ease); }
         @keyframes cpPulso { 0% { transform: scale(0.85); } 60% { transform: scale(1.06); } 100% { transform: none; } }
+
+        /* Casas vazias que só continuam a faixa entre os meses */
+        .casa-vazia { cursor: default; }
+        .cp-hoje.fora-da-tela .cp-v svg { opacity: 1; }
+
+        /* Foco na data (Hoje, Início, Prazo final): os outros dias recuam e um anel é desenhado. Nada muda de lugar. */
+        #calendarioGrid .calendario-grid > *, #calendarioGrid .calendario-mini-grid > *, #calendarioGrid h4 { transition: opacity 0.28s cubic-bezier(0.4, 0, 0.2, 1); }
+        #calendarioGrid.foco-dim .calendario-grid > *:not(.foco-sel),
+        #calendarioGrid.foco-dim .calendario-mini-grid > *:not(.foco-sel),
+        #calendarioGrid.foco-dim h4 { opacity: 0.22; }
+        #calendarioGrid.foco-dim .foco-mes > h4 { opacity: 1; }
+        .foco-sel { position: relative; z-index: 4; }
+        .foco-anel { position: absolute; left: 50%; top: 50%; z-index: 2; pointer-events: none; overflow: visible; transform: translate(-50%, -50%) rotate(-90deg); }
+        .foco-anel circle {
+            fill: none; stroke: var(--color-blue-600); stroke-width: 2; stroke-linecap: round;
+            stroke-dasharray: var(--c); stroke-dashoffset: var(--c);
+            transition: stroke-dashoffset 0.42s cubic-bezier(0.4, 0, 0.2, 1) 0.06s, opacity 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .foco-anel .halo { stroke: rgba(37, 99, 235, 0.14); stroke-width: 6; stroke-dashoffset: 0; opacity: 0; transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1) 0.12s; }
+        .foco-anel.on circle { stroke-dashoffset: 0; }
+        .foco-anel.on .halo { opacity: 1; }
+        .foco-anel.sai circle { opacity: 0; }
+        @media (prefers-reduced-motion: reduce) {
+            #calendarioGrid .calendario-grid > *, #calendarioGrid .calendario-mini-grid > *, #calendarioGrid h4, .foco-anel circle { transition: none; }
+        }
 
         /* Vários meses lado a lado */
         .calendario-multi-meses { display: grid; gap: 16px; }
@@ -4526,7 +4593,6 @@
         .config-sep { height: 1px; margin: 4px; background: var(--cp-line); }
 
         @media (max-width: 600px) {
-            .cal-titulo { font-size: 1.2rem; }
             .calendario-dia { height: 40px; }
             .calendario-dia .dia-numero { width: 32px; height: 32px; font-size: 0.85rem; }
         }
@@ -4539,7 +4605,7 @@
         /* ==================== INTERAÇÃO (hover, pressionar, foco) ==================== */
         /* Hover = só mudança de tom/borda; pressionar = leve afundar; nada pula, cresce ou gira. */
         button:not(:disabled):active, .btn:not(:disabled):active, .res-btn:active, .ed-btn:active,
-        .perfil-btn:active, .config-item:active, .regra-opcao:active, .cal-nav-btn:active, .dx-aba:active {
+        .perfil-btn:active, .config-item:active, .regra-opcao:active, .dx-aba:active {
             transform: scale(0.98);
             transition: transform 0.08s var(--cp-ease);
         }
@@ -4945,48 +5011,41 @@
             <!-- Coluna direita: Calendário -->
             <div class="col-calendario">
                 <div class="card calendario">
-                    <div class="card-cal-header">
-                        <h3 class="section-title">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                                <line x1="16" y1="2" x2="16" y2="6"></line>
-                                <line x1="8" y1="2" x2="8" y2="6"></line>
-                                <line x1="3" y1="10" x2="21" y2="10"></line>
-                            </svg>
-                            Calendário Interativo
-                        </h3>
-                    </div>
-                    <div class="section-divider"></div>
-
-            <div class="calendario-header cal-faixa">
-                <div class="cal-linha">
-                    <h4 class="cal-titulo"><span class="cal-mes" id="calMes"></span><span class="cal-ano" id="calAno"></span></h4>
-                    <div class="cal-ctl">
-                        <div class="cal-nav cal-vidro">
-                            <button class="cal-nav-btn" onclick="mudarMes(-1)" id="btnNavAnterior" title="Mês anterior" aria-label="Mês anterior">
-                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-                            </button>
-                            <button class="cal-nav-btn cal-nav-hoje" id="btnIrParaHoje" onclick="irParaHoje()" title="Ir para hoje">Hoje</button>
-                            <button class="cal-nav-btn" onclick="mudarMes(1)" id="btnNavProximo" title="Próximo mês" aria-label="Próximo mês">
-                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                            </button>
+                    <!-- Cabeçalho: onde estou (ano e meses, com as setas), como vejo (vista) e o que vale (painel) -->
+                    <div class="cal-cab">
+                        <div class="cal-rotulo"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>Calendário</div>
+                        <div class="cal-cab-linha">
+                            <div class="cal-st">
+                                <h3 class="cal-ano" id="calAno"></h3>
+                                <div class="cal-mline">
+                                    <button type="button" class="cal-seta" onclick="mudarMes(-1)" id="btnNavAnterior" title="Mês anterior" aria-label="Mês anterior"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+                                    <span class="cal-mes" id="calMes" aria-live="polite"></span>
+                                    <button type="button" class="cal-seta" onclick="mudarMes(1)" id="btnNavProximo" title="Próximo mês" aria-label="Próximo mês"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+                                </div>
+                            </div>
+                            <div class="cal-vista" role="tablist" aria-label="Vista do calendário">
+                                <button type="button" role="tab" onclick="alternarVisualizacao('mensal')" id="btnMensal" class="active" aria-selected="true" data-tiptitle="Exibir 1 mês">Mês</button>
+                                <button type="button" role="tab" onclick="alternarVisualizacao('bimestral')" id="btnBimestral" aria-selected="false" data-tiptitle="Exibir 2 meses lado a lado">Bimestre</button>
+                                <button type="button" role="tab" onclick="alternarVisualizacao('anual')" id="btnAnual" aria-selected="false" data-tiptitle="Exibir o ano completo">Ano</button>
+                            </div>
                         </div>
-                        <div class="visualizacao-toggle cal-vidro" role="tablist" aria-label="Vista do calendário">
-                            <span class="viz-glider" id="vizGlider"></span>
-                            <button onclick="alternarVisualizacao('mensal')" id="btnMensal" class="active" data-tiptitle="Exibir 1 mês">Mês</button>
-                            <button onclick="alternarVisualizacao('bimestral')" id="btnBimestral" data-tiptitle="Exibir 2 meses lado a lado">Bimestre</button>
-                            <button onclick="alternarVisualizacao('anual')" id="btnAnual" data-tiptitle="Exibir o ano completo">Ano</button>
+                        <div class="cal-painel" id="calPainel">
+                            <div class="cp-c cp-prazo" id="calPainelPrazo"></div>
+                            <div class="cp-c cp-hoje" id="btnIrParaHoje" role="button" tabindex="0" onclick="irParaHoje()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();irParaHoje();}" title="Ir para hoje">
+                                <small class="cp-troca"><span>Hoje</span><span>Ir para hoje</span></small>
+                                <span class="cp-v" id="calHojeTxt"></span>
+                            </div>
+                            <div class="cp-hr cp-hr1" aria-hidden="true"></div>
+                            <div class="cp-c cp-perfil perfil-badge-container">
+                                <small>Perfil de feriados</small>
+                                <button type="button" class="cp-pf sem-perfil" id="perfilBadge" title="Trocar o perfil de feriados"><span id="perfilBadgeNome">Nenhum</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+                                <div class="perfil-badge-dropdown" id="perfilBadgeDropdown"></div>
+                            </div>
+                            <div class="cp-c cp-regra"><small>Regra</small><span class="cp-v" id="calPainelRegra"></span></div>
+                            <div class="cp-c cp-fer"><small id="calPainelFerRot">Neste mês</small><span id="calPainelFer"></span></div>
+                            <div class="cp-hr cp-hr2" aria-hidden="true"></div>
                         </div>
                     </div>
-                </div>
-                <div class="cal-linha cal-linha-sub">
-                    <div class="perfil-badge-container">
-                        <span class="perfil-badge sem-perfil" id="perfilBadge" style="display:none"></span>
-                        <div class="perfil-badge-dropdown" id="perfilBadgeDropdown"></div>
-                    </div>
-                    <span class="cal-periodo-txt" id="calPeriodoTxt"></span>
-                </div>
-            </div>
 
             <div class="calendario-grid" id="calendarioGrid"></div>
             <div class="cal-periodo" id="calPeriodoInfo" hidden></div>
@@ -6384,28 +6443,12 @@
 
         function atualizarBadgePerfil() {
             const badge = document.getElementById('perfilBadge');
-            if (!badge) return;
-
-            if (perfilAtivoId) {
-                const perfil = perfisData.find(p => p.id === perfilAtivoId);
-                if (perfil) {
-                    badge.className = 'perfil-badge';
-                    const nomeSeguro = perfil.nome.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-                    badge.innerHTML = 'Perfil <strong>' + nomeSeguro + '</strong>';
-                    badge.setAttribute('data-tiptitle', 'Clique para trocar o perfil');
-                    badge.style.cursor = 'pointer';
-                    badge.style.display = '';
-                    badge.onclick = toggleBadgeDropdown;
-                    return;
-                }
-            }
-
-            // Nenhum perfil ativo — badge indicativa e clicável para abrir o dropdown inline
-            badge.className = 'perfil-badge sem-perfil';
-            badge.textContent = 'Sem perfil de feriados';
-            badge.setAttribute('data-tiptitle', 'Clique para selecionar um perfil de feriados');
-            badge.style.cursor = 'pointer';
-            badge.style.display = '';
+            const nome = document.getElementById('perfilBadgeNome');
+            if (!badge || !nome) return;
+            const perfil = perfilAtivoId ? perfisData.find(p => p.id === perfilAtivoId) : null;
+            nome.textContent = perfil ? perfil.nome : 'Nenhum';
+            badge.classList.toggle('sem-perfil', !perfil);
+            badge.title = perfil ? `${perfil.nome}: clique para trocar` : 'Clique para escolher um perfil de feriados';
             badge.onclick = toggleBadgeDropdown;
         }
 
@@ -6457,12 +6500,13 @@
             if (isOpen) {
                 menu.classList.remove('show');
             } else {
+                if (menu.parentElement !== document.body) document.body.appendChild(menu);
                 atualizarBadgeDropdown();
                 menu.classList.add('show');
                 posicionarMenuFlutuante(menu, document.getElementById('perfilBadge'));
                 setTimeout(() => {
                     const fechar = (e) => {
-                        if (!e.target.closest('.perfil-badge-container')) {
+                        if (!(e.target instanceof Element) || !e.target.closest('.perfil-badge-container, #perfilBadgeDropdown')) {
                             menu.classList.remove('show');
                             document.removeEventListener('click', fechar);
                         }
@@ -7496,23 +7540,7 @@
             }
         }
 
-        function posicionarGliderVisualizacao() {
-            const glider = document.getElementById('vizGlider');
-            const activeBtn = document.getElementById(
-                ({ mensal: 'btnMensal', bimestral: 'btnBimestral', anual: 'btnAnual' })[visualizacaoCalendario] || 'btnMensal'
-            );
-            if (glider && activeBtn && activeBtn.offsetWidth > 0) {
-                glider.style.left = activeBtn.offsetLeft + 'px';
-                glider.style.width = activeBtn.offsetWidth + 'px';
-            }
-        }
-
-        // Reposiciona ambos os gliders quando o layout muda por resize de janela.
-        // Sem isso, o retângulo branco "congela" ao redimensionar.
-        window.addEventListener('resize', () => {
-            posicionarGliderVisualizacao();
-            atualizarVisibilidadeSidebar();
-        });
+        window.addEventListener('resize', atualizarVisibilidadeSidebar);
 
         // Controla visibilidade da sidebar com base na posição atual do header.
         // Chamado no resize e também para sincronizar após carregamento.
@@ -7609,6 +7637,29 @@
             return null;
         }
 
+        // Casas vazias do começo/fim da grade de um mês. Quando o prazo atravessa a virada do mês,
+        // elas recebem a faixa, para dar continuidade (ex.: do dia 30 até a coluna de sábado).
+        function _casasVazias(ano, mes, lado, base) {
+            const faixa = _faixaPeriodo();
+            const ult = new Date(ano, mes + 1, 0);
+            const qtd = lado === 'antes' ? new Date(ano, mes, 1).getDay() : 6 - ult.getDay();
+            if (!qtd) return '';
+            const naFaixa = d => !!faixa && d >= faixa.ini && d < faixa.fim;
+            const ateFim = d => !!faixa && (naFaixa(d) || d === faixa.fim);
+            let preencher = false;
+            if (faixa) {
+                if (lado === 'antes') preencher = ateFim(formatarDataCompleta(new Date(ano, mes, 1))) && naFaixa(formatarDataCompleta(new Date(ano, mes, 0)));
+                else preencher = naFaixa(formatarDataCompleta(ult)) && ateFim(formatarDataCompleta(new Date(ano, mes + 1, 1)));
+            }
+            let html = '';
+            for (let i = 0; i < qtd; i++) {
+                if (!preencher) { html += '<div aria-hidden="true"></div>'; continue; }
+                const ponta = lado === 'antes' ? (i === 0 ? ' faixa-esq' : '') : (i === qtd - 1 ? ' faixa-dir' : '');
+                html += `<div class="${base} na-faixa casa-vazia${ponta}" aria-hidden="true"></div>`;
+            }
+            return html;
+        }
+
         // Faixa do período calculado: do 1º dia da contagem até a véspera do prazo final
         function _faixaPeriodo() {
             if (!calculoRealizado || !dataFinal || !todosOsDias.length) return null;
@@ -7634,14 +7685,14 @@
             if (tipoFeriado === 'personalizado') className += ' feriado-personalizado';
             else if (tipoFeriado) className += ' feriado';
 
+            // A faixa atravessa a virada do mês (as casas vazias também são preenchidas);
+            // só arredonda onde o prazo começa ou termina de verdade, ou na ponta da semana
             const dentro = naFaixa(dataStr);
             if (dentro) {
                 className += ' na-faixa';
-                const primeiroDoMes = data.getDate() === 1;
-                const ultimoDoMes = data.getDate() === new Date(data.getFullYear(), data.getMonth() + 1, 0).getDate();
-                if (dow === 0 || primeiroDoMes || !naFaixa(vizinho(-1))) className += ' faixa-esq';
-                if (dow === 6 || ultimoDoMes || (!naFaixa(vizinho(1)) && vizinho(1) !== (faixa && faixa.fim))) className += ' faixa-dir';
-            } else if (ehFim && dow !== 0 && data.getDate() !== 1 && naFaixa(vizinho(-1))) {
+                if (dow === 0 || !naFaixa(vizinho(-1))) className += ' faixa-esq';
+                if (dow === 6 || (!naFaixa(vizinho(1)) && vizinho(1) !== (faixa && faixa.fim))) className += ' faixa-dir';
+            } else if (ehFim && dow !== 0 && naFaixa(vizinho(-1))) {
                 className += ' faixa-ate-fim';
             }
 
@@ -7819,7 +7870,7 @@
             mostrarResultado();
             renderizarCalendario();
             if (navegarParaPeriodo) navegarCalendarioParaPeriodo();
-            if (visualizacaoCalendario !== 'anual') { atualizarTextoBotaoVisualizacao(); posicionarGliderVisualizacao(); }
+            if (visualizacaoCalendario !== 'anual') { atualizarTextoBotaoVisualizacao(); }
             animarFaixaCalendario();
             document.getElementById('btnLimpar').style.display = 'inline-flex';
 
@@ -8202,7 +8253,6 @@
             visualizacaoCalendario = 'mensal';
             ['btnMensal', 'btnBimestral', 'btnAnual'].forEach((id, k) => { const b = document.getElementById(id); if (b) b.className = k === 0 ? 'active' : ''; });
             atualizarTextoBotaoVisualizacao();
-            posicionarGliderVisualizacao();
 
             renderizarCalendario();
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -8330,7 +8380,6 @@
             } else {
                 atualizarTitlesBotoesNav();
             }
-            posicionarGliderVisualizacao();
 
             renderizarCalendario();
             animarCalendario(0);
@@ -8343,7 +8392,7 @@
             const grid = document.getElementById('calendarioGrid');
             const dx = direcao > 0 ? 14 : direcao < 0 ? -14 : 0;
             if (grid && grid.animate) grid.animate([{ opacity: 0, transform: `translateX(${dx}px)` }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(0.2, 0, 0, 1)' });
-            const t = document.querySelector('.cal-titulo');
+            const t = document.querySelector('.cal-st');
             if (t) { t.classList.remove('troca'); void t.offsetWidth; t.classList.add('troca'); }
         }
         // Faixa do prazo aparece em sequência depois de calcular
@@ -8366,13 +8415,81 @@
             animarCalendario(direcao);
         }
 
-        function irParaHoje() {
+        // Leva o calendário até uma data (trocando de mês, ou de ano na vista Ano) e chama o olho para ela
+        function irParaData(dataStr) {
+            const alvo = new Date(dataStr + 'T00:00:00');
+            if (isNaN(alvo)) return;
             const antes = mesAtual ? mesAtual.getFullYear() * 12 + mesAtual.getMonth() : 0;
-            mesAtual = new Date();
-            renderizarCalendario();
-            const depois = mesAtual.getFullYear() * 12 + mesAtual.getMonth();
-            if (antes !== depois) animarCalendario(depois > antes ? 1 : -1);
+            let mudou = false;
+            if (visualizacaoCalendario === 'anual') {
+                if (mesAtual.getFullYear() !== alvo.getFullYear()) { mesAtual = new Date(alvo.getFullYear(), 0, 1); mudou = true; }
+            } else {
+                const n = calcularMesesVisiveis();
+                const ini = mesAtual.getFullYear() * 12 + mesAtual.getMonth(), a = alvo.getFullYear() * 12 + alvo.getMonth();
+                if (a < ini || a >= ini + n) {
+                    // No bimestre, mantém o mês anterior visível quando o alvo é o fim de um período em curso
+                    mesAtual = new Date(alvo.getFullYear(), alvo.getMonth() - (n > 1 && a === ini + n ? 1 : 0), 1);
+                    mudou = true;
+                }
+            }
+            if (mudou) {
+                renderizarCalendario();
+                const depois = mesAtual.getFullYear() * 12 + mesAtual.getMonth();
+                animarCalendario(depois > antes ? 1 : -1);
+            }
+            focarDataCalendario(dataStr, mudou ? 220 : 0);
         }
+
+        function irParaHoje() {
+            irParaData(formatarDataCompleta(new Date()));
+        }
+
+        // Foco na data: os outros dias recuam e um anel é desenhado em volta da data. Nada muda de lugar.
+        let _foco = null;
+        function dispensarFocoCalendario() {
+            if (!_foco) return;
+            const f = _foco; _foco = null;
+            clearTimeout(f.timer);
+            f.grade.classList.remove('foco-dim');
+            f.anel.classList.add('sai');
+            setTimeout(() => { f.anel.remove(); f.cel.classList.remove('foco-sel'); f.grade.classList.remove('foco-alvo'); if (f.mes) f.mes.classList.remove('foco-mes'); }, 260);
+        }
+        function focarDataCalendario(dataStr, espera) {
+            dispensarFocoCalendario();
+            setTimeout(() => {
+                const grade = document.getElementById('calendarioGrid');
+                const cel = grade && grade.querySelector(`[data-data="${dataStr}"]`);
+                if (!cel) return;
+                const num = cel.querySelector('.dia-numero');
+                const r = num.getBoundingClientRect().width / 2 + 5, lado = Math.ceil(2 * r + 10), c = (2 * Math.PI * r).toFixed(1);
+                const anel = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                anel.setAttribute('class', 'foco-anel'); anel.setAttribute('aria-hidden', 'true');
+                anel.setAttribute('width', lado); anel.setAttribute('height', lado); anel.setAttribute('viewBox', `0 0 ${lado} ${lado}`);
+                anel.style.setProperty('--c', c);
+                anel.innerHTML = `<circle class="halo" cx="${lado / 2}" cy="${lado / 2}" r="${r}"/><circle cx="${lado / 2}" cy="${lado / 2}" r="${r}"/>`;
+                grade.classList.add('foco-alvo'); cel.classList.add('foco-sel');
+                const mes = cel.closest('.mes-container, .mes-mini'); if (mes) mes.classList.add('foco-mes');
+                cel.appendChild(anel);
+                _foco = { grade, cel, anel, mes };
+                const rc = cel.getBoundingClientRect();
+                if (rc.top < 70 || rc.bottom > window.innerHeight - 20) cel.scrollIntoView({ block: 'center', behavior: _reduzirMovimento() ? 'auto' : 'smooth' });
+                // dois quadros: o estado inicial é pintado antes da transição (sem salto)
+                requestAnimationFrame(() => requestAnimationFrame(() => {
+                    if (!_foco || _foco.anel !== anel) return;
+                    grade.classList.add('foco-dim'); anel.classList.add('on');
+                }));
+                _foco.timer = setTimeout(dispensarFocoCalendario, 1600);
+            }, espera || 0);
+        }
+        document.addEventListener('click', e => {
+            const alvo = e.target instanceof Element ? e.target.closest('#calPainelPrazo [data-ir]') : null;
+            if (alvo) { irParaData(alvo.dataset.ir); return; }
+            if (_foco && !(e.target instanceof Element && e.target.closest('#btnIrParaHoje'))) dispensarFocoCalendario();
+        });
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') dispensarFocoCalendario();
+            if ((e.key === 'Enter' || e.key === ' ') && e.target instanceof Element && e.target.matches('#calPainelPrazo [data-ir]')) { e.preventDefault(); irParaData(e.target.dataset.ir); }
+        });
 
         // Desativa o editor de personalizados quando o perfil tem múltiplas fontes mescladas.
         function atualizarEstadoEditorPersonalizados() {
@@ -8487,18 +8604,63 @@
             }
             atualizarBotaoHoje();
             atualizarInfoPeriodoCalendario();
-            atualizarPeriodoTexto();
+            atualizarPainelCalendario();
             atualizarMetaPerfil();
         }
 
-        function atualizarPeriodoTexto() {
-            const el = document.getElementById('calPeriodoTxt');
-            if (!el) return;
-            const periodo = mesesDoPeriodo();
-            if (!periodo || !todosOsDias.length) { el.innerHTML = ''; return; }
-            const n = periodo.length;
-            const primeiro = todosOsDias.find(d => d.contado) || todosOsDias[0];
-            el.innerHTML = `Contagem de <b>${ddmm(primeiro.data)}</b> a <b>${ddmm(dataFinal)}</b> · ${n} ${n === 1 ? 'mês' : 'meses'}`;
+        // Painel do cabeçalho: prazo (início, duração, prazo final), Hoje, perfil, regra e feriados
+        const _SETA_IR = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+        function _dataCurta(d) {
+            const sem = d.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', '');
+            return `${d.getDate()} ${MESES_PT[d.getMonth()].slice(0, 3).toLowerCase()} <em>${sem}</em>`;
+        }
+        function _rotuloRegraCurto() {
+            const p = regraContagemAtual();
+            const nome = p ? ({ civ: 'CPC', dje: 'DJe', cpp: 'CPP', cp: 'CP, art. 10', sim: 'Simples' })[p.id] : 'Personalizada';
+            return `${nome} <em>· ${regraContagem.uteis ? 'dias úteis' : 'corridos'}</em>`;
+        }
+        function atualizarPainelCalendario() {
+            const elPrazo = document.getElementById('calPainelPrazo');
+            if (!elPrazo) return;
+            const faixa = _faixaPeriodo();
+            if (faixa) {
+                const ini = new Date(faixa.ini + 'T00:00:00');
+                const contados = todosOsDias.filter(d => d.contado).length;
+                const corridos = Math.round((dataFinal - ini) / 864e5) + 1;
+                const sobre = regraContagem.uteis ? `${corridos} ${corridos === 1 ? 'dia' : 'dias'}` : `${contados} ${contados === 1 ? 'dia' : 'dias'}`;
+                const sob = regraContagem.uteis ? `${contados} ${contados === 1 ? 'útil' : 'úteis'}` : 'corridos';
+                elPrazo.className = 'cp-c cp-prazo com-prazo';
+                elPrazo.innerHTML =
+                    `<div class="cp-pt" role="button" tabindex="0" data-ir="${faixa.ini}" title="Mostrar no calendário: primeiro dia contado"><small>Início</small><span class="cp-v">${_dataCurta(ini)}</span></div>` +
+                    `<div class="cp-ln" aria-hidden="true"><span>${sobre}</span><i></i><span>${sob}</span></div>` +
+                    `<div class="cp-pt cp-final" role="button" tabindex="0" data-ir="${faixa.fim}" title="Mostrar no calendário: prazo final"><small>Prazo final</small><span class="cp-v">${_dataCurta(dataFinal)}</span></div>`;
+            } else {
+                elPrazo.className = 'cp-c cp-prazo';
+                elPrazo.innerHTML = '<small>Prazo</small><span class="cp-v cp-vazio">Nenhum prazo calculado</span>';
+            }
+            const hoje = document.getElementById('calHojeTxt');
+            if (hoje) hoje.innerHTML = _dataCurta(new Date()) + _SETA_IR;
+            const regra = document.getElementById('calPainelRegra');
+            if (regra) regra.innerHTML = _rotuloRegraCurto();
+            // Feriados: os do cálculo (abre a lista) ou os da tela (só informa)
+            const rot = document.getElementById('calPainelFerRot'), val = document.getElementById('calPainelFer');
+            if (!rot || !val) return;
+            if (faixa) {
+                // Mesma contagem do cartão de resultado
+                const D = _dadosRelatorioCalculo();
+                const n = D ? D.dias.filter(d => d.kind && !d.prorrogacao && (D.uteis ? !d.contado : true)).length : 0;
+                rot.textContent = D && D.uteis ? 'Feriados pulados' : 'No período';
+                val.innerHTML = n ? `<button type="button" class="cp-lk" onclick="abrirModalFeriadosCalculo()">${n} ${n === 1 ? 'feriado' : 'feriados'}</button>` : '<span class="cp-v cp-vazio">Nenhum feriado</span>';
+            } else {
+                const anual = visualizacaoCalendario === 'anual';
+                const meses = anual ? 12 : calcularMesesVisiveis();
+                const de = anual ? new Date(mesAtual.getFullYear(), 0, 1) : new Date(mesAtual.getFullYear(), mesAtual.getMonth(), 1);
+                const ate = new Date(de.getFullYear(), de.getMonth() + meses, 1);
+                let n = 0;
+                for (let d = new Date(de); d < ate; d.setDate(d.getDate() + 1)) if (getTipoFeriado(d)) n++;
+                rot.textContent = anual ? 'Neste ano' : meses > 1 ? 'Nestes meses' : 'Neste mês';
+                val.innerHTML = `<span class="cp-v${n ? '' : ' cp-vazio'}">${n ? `${n} ${n === 1 ? 'feriado' : 'feriados'}` : 'Nenhum feriado'}</span>`;
+            }
         }
 
         function atualizarMetaPerfil() {
@@ -8531,7 +8693,7 @@
             } else {
                 visivel = mesAtual.getFullYear() === hoje.getFullYear();
             }
-            btn.classList.toggle('fora-do-mes', !visivel);
+            btn.classList.toggle('fora-da-tela', !visivel);
         }
 
         // Meses cobertos pelo prazo calculado (do mês da data informada ao mês do prazo final)
@@ -8557,22 +8719,17 @@
             const elMes = document.getElementById('calMes');
             const elAno = document.getElementById('calAno');
 
+            const abrev = d => ucFirst(d.toLocaleDateString('pt-BR', { month: 'short' })).replace('.', '');
             if (mesesVisiveis === 1) {
                 elMes.textContent = ucFirst(MESES_PT[mesAtual.getMonth()]);
                 elAno.textContent = mesAtual.getFullYear();
             } else {
-                const mesInicio = mesAtual;
                 const mesFim = new Date(mesAtual.getFullYear(), mesAtual.getMonth() + mesesVisiveis - 1, 1);
-                const abrevInicio = ucFirst(mesInicio.toLocaleDateString('pt-BR', { month: 'short' })).replace('.', '');
-                const abrevFim   = ucFirst(mesFim.toLocaleDateString('pt-BR', { month: 'short' })).replace('.', '');
-
-                if (mesInicio.getFullYear() === mesFim.getFullYear()) {
-                    elMes.textContent = `${abrevInicio} – ${abrevFim}`;
-                    elAno.textContent = mesInicio.getFullYear();
-                } else {
-                    elMes.textContent = `${abrevInicio} ${mesInicio.getFullYear()} – ${abrevFim}`;
-                    elAno.textContent = mesFim.getFullYear();
-                }
+                elMes.textContent = `${abrev(mesAtual)} – ${abrev(mesFim)}`;
+                // Na virada do ano: 2026/27
+                elAno.innerHTML = mesAtual.getFullYear() === mesFim.getFullYear()
+                    ? String(mesAtual.getFullYear())
+                    : `${mesAtual.getFullYear()}<small>/${String(mesFim.getFullYear()).slice(-2)}</small>`;
             }
 
             // Renderizar meses
@@ -8601,10 +8758,8 @@
                     `<div class="calendario-dia-semana">${dia}</div>`
                 ).join('');
 
-                // Espaços vazios antes do primeiro dia
-                for (let j = 0; j < diaSemanaInicio; j++) {
-                    htmlMes += '<div></div>';
-                }
+                // Espaços vazios antes do primeiro dia (preenchidos pela faixa se o prazo vem do mês anterior)
+                htmlMes += _casasVazias(ano, mes, 'antes', 'calendario-dia');
 
                 // Dias do mês
                 for (let dia = 1; dia <= diasNoMes; dia++) {
@@ -8613,8 +8768,9 @@
                     const { className, ehFds, tooltip } = obterClassesDia(data, 'calendario-dia');
                     const onclick = (ehFds || !regraUsaFeriados()) ? '' : `onclick="toggleDia('${dataStr}')"`;
                     const tooltipAttr = tooltip ? `data-tooltip="${escapeHtml(tooltip)}"` : '';
-                    htmlMes += `<div class="${className}" ${onclick} ${tooltipAttr}><span class="dia-numero">${dia}</span></div>`;
+                    htmlMes += `<div class="${className}" data-data="${dataStr}" ${onclick} ${tooltipAttr}><span class="dia-numero">${dia}</span></div>`;
                 }
+                htmlMes += _casasVazias(ano, mes, 'depois', 'calendario-dia');
 
                 htmlMes += '</div>';
 
@@ -8638,7 +8794,7 @@
         function renderizarCalendarioAnual() {
             const ano = mesAtual.getFullYear();
 
-            document.getElementById('calMes').textContent = 'Ano';
+            document.getElementById('calMes').textContent = 'Jan – Dez';
             document.getElementById('calAno').textContent = ano;
 
             let html = '';
@@ -8659,9 +8815,7 @@
                 });
 
                 // Espaços vazios antes do primeiro dia
-                for (let i = 0; i < diaSemanaInicio; i++) {
-                    html += '<div></div>';
-                }
+                html += _casasVazias(ano, mes, 'antes', 'calendario-mini-dia');
 
                 // Dias do mês
                 for (let dia = 1; dia <= diasNoMes; dia++) {
@@ -8670,8 +8824,9 @@
                     const { className, ehFds, tooltip } = obterClassesDia(data, 'calendario-mini-dia');
                     const onclick = (ehFds || !regraUsaFeriados()) ? '' : `onclick="toggleDia('${dataStr}')"`;
                     const tooltipAttr = tooltip ? `data-tooltip="${escapeHtml(tooltip)}"` : '';
-                    html += `<div class="${className}" ${onclick} ${tooltipAttr}><span class="dia-numero">${dia}</span></div>`;
+                    html += `<div class="${className}" data-data="${dataStr}" ${onclick} ${tooltipAttr}><span class="dia-numero">${dia}</span></div>`;
                 }
+                html += _casasVazias(ano, mes, 'depois', 'calendario-mini-dia');
 
                 html += `</div></div>`;
             }
@@ -10743,7 +10898,7 @@ ${_htmlRelatorio(D, completo, 'print')}
             const b = document.querySelector('.sidebar-recolher span');
             if (b) b.textContent = recolher ? 'Expandir menu' : 'Recolher menu';
             try { localStorage.setItem('contaprazo_sidebar_recolhida', recolher ? '1' : '0'); } catch (e) { /* sem armazenamento */ }
-            setTimeout(() => { posicionarGliderVisualizacao(); renderizarCalendario(); }, 320);
+            setTimeout(() => { renderizarCalendario(); }, 320);
         }
 
         function moverSliderSidebar(pagina) {
@@ -10794,7 +10949,6 @@ ${_htmlRelatorio(D, completo, 'print')}
             if (pagina === 'calculo') {
                 cacheDom.paginas.calculo.classList.add('active');
                 cacheDom.navTabs.calculo.classList.add('active');
-                    posicionarGliderVisualizacao();
             } else if (pagina === 'gerenciamento') {
                 cacheDom.paginas.gerenciamento.classList.add('active');
                 cacheDom.navTabs.gerenciamento.classList.add('active');
@@ -14076,7 +14230,6 @@ ${_htmlRelatorio(D, completo, 'print')}
         setTimeout(verificarNovosConjuntosOnline, 3500);
         atualizarTextoBotaoVisualizacao();
         atualizarTitlesBotoesNav();
-        posicionarGliderVisualizacao();
         atualizarToggleNavegarPeriodo();
         atualizarEstadoEditorPersonalizados();
 
@@ -14156,7 +14309,6 @@ ${_htmlRelatorio(D, completo, 'print')}
                 }
                 // Sempre reposiciona após o debounce: o texto do botão pode ter
                 // mudado (Mensal ↔ Bimestral ↔ Trimestral), alterando sua largura.
-                posicionarGliderVisualizacao();
                 moverSliderNav();
                 const activeSideTab = document.querySelector('.sidebar-tab.active');
                 if (activeSideTab) moverSliderSidebar(activeSideTab.dataset.page);
