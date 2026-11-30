@@ -3220,29 +3220,6 @@
                 radial-gradient(120% 140% at 0% 0%, #eef5ff 0%, rgba(238, 245, 255, 0) 55%),
                 radial-gradient(120% 140% at 100% 0%, #eafbf1 0%, rgba(234, 251, 241, 0) 55%), #fff;
         }
-        /* Botão de atualizações dos conjuntos (canto do cartão) */
-        .calc-nuvem { position: absolute; top: 16px; right: 18px; display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 12px 0 10px; border: 1px solid #dbe3ee; border-radius: 999px; background: rgba(255, 255, 255, 0.85); color: var(--cp-muted); font-family: inherit; font-size: 0.76rem; font-weight: 600; line-height: 1; cursor: pointer; white-space: nowrap; transition: border-color 0.18s var(--cp-ease), color 0.18s var(--cp-ease), background-color 0.18s var(--cp-ease), box-shadow 0.18s var(--cp-ease); }
-        .calc-nuvem:hover { border-color: #bfd3fb; color: var(--color-blue-600); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1); }
-        .calc-nuvem:focus-visible { outline: none; box-shadow: var(--cp-focus); }
-        .calc-nuvem .cn-ic { position: relative; display: inline-grid; width: 15px; height: 15px; }
-        .calc-nuvem .cn-ic svg { grid-area: 1 / 1; }
-        .calc-nuvem .cn-giro, .calc-nuvem .cn-ok, .calc-nuvem .cn-curto { display: none; }
-        .calc-nuvem[data-estado="verificando"] { pointer-events: none; color: var(--cp-muted); }
-        .calc-nuvem[data-estado="verificando"] .cn-nuvem { display: none; }
-        .calc-nuvem[data-estado="verificando"] .cn-giro { display: block; animation: cnGiro 0.8s linear infinite; }
-        .calc-nuvem[data-estado="ok"] { border-color: #bbf7d0; color: var(--color-green-600); background: #f3fdf6; }
-        .calc-nuvem[data-estado="ok"] .cn-nuvem { display: none; }
-        .calc-nuvem[data-estado="ok"] .cn-ok { display: block; }
-        .calc-nuvem[data-estado="erro"] { border-color: #fecdd3; color: #be123c; background: #fff5f6; }
-        /* Há novidade: pílula preenchida com ponto pulsando, sem precisar abrir nada para descobrir */
-        .calc-nuvem[data-estado="novidade"] { border-color: transparent; color: #fff; background: linear-gradient(100deg, #2563eb, #0d9488); box-shadow: 0 4px 14px -6px rgba(37, 99, 235, 0.55); }
-        .calc-nuvem[data-estado="novidade"]:hover { box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18), 0 4px 14px -6px rgba(37, 99, 235, 0.55); color: #fff; }
-        .calc-nuvem[data-estado="novidade"] .cn-ic::after { content: ""; position: absolute; top: -3px; right: -4px; width: 7px; height: 7px; border-radius: 50%; background: #fde047; box-shadow: 0 0 0 2px #2563eb; animation: cnPulso 1.8s var(--cp-ease) infinite; }
-        .calc-nuvem.btn-novos-conjuntos::after { content: none; }
-        @keyframes cnGiro { to { transform: rotate(360deg); } }
-        @keyframes cnPulso { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.35); } }
-        @media (max-width: 560px) { .calc-nuvem .cn-longo { display: none; } .calc-nuvem .cn-curto { display: inline; } .calc-nuvem { top: 13px; right: 12px; height: 30px; } }
-        @media (prefers-reduced-motion: reduce) { .calc-nuvem .cn-ic::after { animation: none; } .calc-nuvem[data-estado="verificando"] .cn-giro { animation-duration: 2s; } }
         .calc-topo::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; border-radius: inherit; background: var(--gradient-border); }
         .calc-rotulo { display: flex; align-items: center; gap: 6px; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-green-600); }
         .calc-titulo { margin: 10px 0 4px; font-size: 1.65rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; color: var(--cp-ink); }
@@ -3743,6 +3720,31 @@
         .perfil-btn:hover { border-color: #cbd5e1; background: #fafbfc; color: var(--cp-ink); }
         .perfil-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--cp-focus); }
         .perfil-btn svg { width: 16px; height: 16px; }
+        /* Botão de nuvem (atualizações dos conjuntos): discreto, só ícone; mostra texto quando tem algo a dizer */
+        .btn-nuvem { position: relative; gap: 7px; white-space: nowrap; font-family: inherit; }
+        .btn-nuvem .bn-ic { position: relative; display: inline-grid; flex: none; }
+        .btn-nuvem .bn-ic svg { grid-area: 1 / 1; width: 16px; height: 16px; }
+        .btn-nuvem .bn-giro, .btn-nuvem .bn-ok { display: none; }
+        .btn-nuvem .bn-txt { font-size: 0.78rem; font-weight: 650; }
+        .btn-nuvem .bn-txt:empty { display: none; }
+        .btn-nuvem.btn-novos-conjuntos::after { content: none; }
+        .btn-nuvem[data-estado] { display: inline-flex; align-items: center; width: auto; padding: 0 12px 0 11px; }
+        .btn-nuvem[data-estado="verificando"] { pointer-events: none; color: var(--cp-muted); }
+        .btn-nuvem[data-estado="verificando"] .bn-nuvem { display: none; }
+        .btn-nuvem[data-estado="verificando"] .bn-giro { display: block; animation: bnGiro 0.8s linear infinite; }
+        .btn-nuvem[data-estado="ok"], .btn-nuvem[data-estado="ok"]:hover { border-color: #bbf7d0; background: #f3fdf6; color: var(--color-green-600); }
+        .btn-nuvem[data-estado="ok"] .bn-nuvem { display: none; }
+        .btn-nuvem[data-estado="ok"] .bn-ok { display: block; }
+        .btn-nuvem[data-estado="erro"], .btn-nuvem[data-estado="erro"]:hover { border-color: #fecdd3; background: #fff5f6; color: #be123c; }
+        .btn-nuvem[data-estado="novidade"] { border-color: #bfd3fb; background: #eef4ff; color: #1d4ed8; }
+        .btn-nuvem[data-estado="novidade"]:hover { border-color: #93b4f5; background: #e5eeff; color: #1d4ed8; }
+        .btn-nuvem[data-estado="novidade"] .bn-ic::after { content: ""; position: absolute; top: -2px; right: -3px; width: 7px; height: 7px; border-radius: 50%; background: var(--color-blue-600); box-shadow: 0 0 0 2px #eef4ff; }
+        .calc-nv { display: inline-grid; place-items: center; width: 30px; height: 30px; margin-right: auto; margin-left: -4px; padding: 0; border: 1px solid transparent; border-radius: 8px; background: none; color: #94a3b8; cursor: pointer; transition: color 0.18s var(--cp-ease), background-color 0.18s var(--cp-ease), border-color 0.18s var(--cp-ease); }
+        .calc-nv:hover { color: var(--color-blue-600); background: rgba(37, 99, 235, 0.06); }
+        .calc-nv:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--cp-focus); }
+        .calc-nv[data-estado] { height: 30px; padding: 0 10px 0 9px; }
+        @keyframes bnGiro { to { transform: rotate(360deg); } }
+        @media (prefers-reduced-motion: reduce) { .btn-nuvem[data-estado="verificando"] .bn-giro { animation-duration: 2s; } }
         .perfil-unsaved-indicator {
             display: none; align-items: center; gap: 8px; padding: 7px 8px 7px 12px;
             border: 1px solid #fde68a; border-radius: 10px; background: #fffbeb; font-size: 0.78rem; font-weight: 600; color: #92400e;
@@ -4041,10 +4043,6 @@
                         <div class="calc-rotulo"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3m16 0H4m16 0v1.75M4 10v9a2 2 0 0 0 2 2h5M8 3v4M16 3v4"/><path d="m14 19 2 2 5-5"/></svg>Calculadora</div>
                         <h2 class="calc-titulo">Calcular prazo</h2>
                         <p class="calc-sub">Informe a data, a quantidade de dias e a regra.</p>
-                        <button type="button" class="calc-nuvem" id="btnImportarOnlineCalculo" onclick="acaoBotaoNovidades()" title="Verificar se há conjuntos de feriados novos ou atualizados">
-                            <span class="cn-ic" aria-hidden="true"><svg class="cn-nuvem" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 18.1A5 5 0 0 0 18 9h-1.3A8 8 0 1 0 3 16.3"/><path d="m8 17 4 4 4-4M12 12v9"/></svg><svg class="cn-giro" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-6.2-8.6"/></svg><svg class="cn-ok" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
-                            <span class="cn-txt" aria-live="polite"><span class="cn-longo">Verificar atualizações</span><span class="cn-curto">Atualizações</span></span>
-                        </button>
                     </div>
                     <div class="calc-corpo">
                         <div class="calc-par">
@@ -4095,6 +4093,7 @@
                                     <span class="calc-lb">Feriados considerados <span class="tooltip-icon" tabindex="0" aria-label="Ajuda sobre feriados">?<span class="tooltip-box">Defina quais tipos de feriado devem ser considerados no cálculo e no calendário.<br><br><strong>Fixos:</strong> feriados nacionais de data fixa (Natal, Independência etc.).<br><strong>Móveis:</strong> Carnaval, Páscoa, Corpus Christi.<br><strong>Personalizados:</strong> feriados locais e conjuntos importados.</span></span></span>
                                     <div class="calc-fer-linha">
                                         <button type="button" class="calc-pf" id="perfilCalculoBtn" onclick="toggleBadgeDropdown(this)" title="Trocar o perfil de feriados"><span class="k">Perfil</span><span class="calc-pf-nome" id="perfilCalculoNome">Nenhum</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+                                        <button type="button" id="btnImportarOnlineCalculo" class="calc-nv btn-nuvem" onclick="acaoBotaoNovidades()" title="Conjuntos de feriados online: verificar atualizações" aria-label="Verificar atualizações dos conjuntos de feriados"><span class="bn-ic" aria-hidden="true"><svg class="bn-nuvem" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 18.1A5 5 0 0 0 18 9h-1.3A8 8 0 1 0 3 16.3"/><path d="m8 17 4 4 4-4M12 12v9"/></svg><svg class="bn-giro" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-6.2-8.6"/></svg><svg class="bn-ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="bn-txt" aria-live="polite"></span></button>
                                         <div class="calc-tipos">
                                             <button type="button" class="calc-tog" id="rowFixos" onclick="toggleFeriados('fixos')" aria-pressed="true" title="Feriados nacionais fixos (Natal, Independência etc.)"><span class="calc-ck" id="switchFixos"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>Fixos</button>
                                             <button type="button" class="calc-tog" id="rowMoveis" onclick="toggleFeriados('moveis')" aria-pressed="true" title="Feriados móveis (Carnaval, Paixão de Cristo, Corpus Christi)"><span class="calc-ck" id="switchMoveis"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>Móveis</button>
@@ -4192,9 +4191,7 @@
                     <button class="perfil-btn" onclick="abrirModalCriarPerfil()" title="Criar novo perfil" aria-label="Criar novo perfil">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
                     </button>
-                    <button id="btnImportarOnlinePerfis" class="perfil-btn" onclick="abrirModalImportarPerfisOnline()" title="Importar conjuntos de feriados online" aria-label="Importar conjuntos de feriados online">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="8 17 12 21 16 17"></polyline><line x1="12" y1="12" x2="12" y2="21"></line><path d="M20.88 18.09A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.29"></path></svg>
-                    </button>
+                    <button type="button" id="btnImportarOnlinePerfis" class="perfil-btn btn-nuvem" onclick="acaoBotaoNovidades()" title="Conjuntos de feriados online: verificar atualizações" aria-label="Verificar atualizações dos conjuntos de feriados"><span class="bn-ic" aria-hidden="true"><svg class="bn-nuvem" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 18.1A5 5 0 0 0 18 9h-1.3A8 8 0 1 0 3 16.3"/><path d="m8 17 4 4 4-4M12 12v9"/></svg><svg class="bn-giro" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-6.2-8.6"/></svg><svg class="bn-ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="bn-txt" aria-live="polite"></span></button>
                     <button class="perfil-btn" onclick="abrirModalGerenciarPerfis()" title="Gerenciar perfis" aria-label="Gerenciar perfis">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
                     </button>
@@ -9387,52 +9384,45 @@
         function _temConjuntosImportados() {
             return perfisData.some(p => p.conjuntosImportados && p.conjuntosImportados.length) || obterMetadataConjuntos().length > 0;
         }
-        function _textoBotaoNovidades(btn, longo, curto) {
-            btn.querySelector('.cn-longo').textContent = longo;
-            btn.querySelector('.cn-curto').textContent = curto || longo;
+        const _botoesNuvem = () => [...document.querySelectorAll('.btn-nuvem')];
+        let _nuvemFixo = false, _nuvemTempo = null, _nuvemVerificando = false;
+        function _estadoNuvem(estado, texto, titulo) {
+            _botoesNuvem().forEach(btn => {
+                if (estado) btn.dataset.estado = estado; else delete btn.dataset.estado;
+                btn.querySelector('.bn-txt').textContent = texto || '';
+                btn.title = titulo || 'Conjuntos de feriados online: verificar atualizações';
+            });
         }
         function atualizarBotaoNovidades() {
-            const btn = document.getElementById('btnImportarOnlineCalculo');
-            if (!btn || btn.dataset.estado === 'verificando' || btn._fixo) return;
+            if (_nuvemVerificando || _nuvemFixo) return;
             const { atualizacoes, novos } = _contarNovidades();
-            if (atualizacoes) {
-                btn.dataset.estado = 'novidade';
-                _textoBotaoNovidades(btn, atualizacoes === 1 ? '1 atualização disponível' : `${atualizacoes} atualizações disponíveis`, atualizacoes === 1 ? '1 atualização' : `${atualizacoes} atualizações`);
-                btn.title = 'Aplicar as datas novas aos perfis';
-            } else if (novos) {
-                btn.dataset.estado = 'novidade';
-                _textoBotaoNovidades(btn, novos === 1 ? '1 conjunto novo' : `${novos} conjuntos novos`, novos === 1 ? '1 novo' : `${novos} novos`);
-                btn.title = 'Ver os conjuntos de feriados novos';
-            } else {
-                delete btn.dataset.estado;
-                _textoBotaoNovidades(btn, 'Verificar atualizações', 'Atualizações');
-                btn.title = 'Verificar se há conjuntos de feriados novos ou atualizados';
-            }
+            if (atualizacoes) _estadoNuvem('novidade', atualizacoes === 1 ? '1 atualização' : `${atualizacoes} atualizações`, 'Aplicar as datas novas aos perfis');
+            else if (novos) _estadoNuvem('novidade', novos === 1 ? '1 conjunto novo' : `${novos} conjuntos novos`, 'Ver os conjuntos de feriados novos');
+            else _estadoNuvem('');
         }
         // Mostra um estado por alguns segundos (Tudo em dia / Sem conexão) e volta ao normal
-        function _estadoTemporarioNovidades(btn, estado, longo, curto) {
-            btn._fixo = true; btn.dataset.estado = estado; _textoBotaoNovidades(btn, longo, curto);
-            clearTimeout(btn._tempo);
-            btn._tempo = setTimeout(() => { btn._fixo = false; atualizarBotaoNovidades(); }, 2600);
+        function _estadoTemporarioNovidades(estado, texto) {
+            _nuvemFixo = true; _estadoNuvem(estado, texto);
+            clearTimeout(_nuvemTempo);
+            _nuvemTempo = setTimeout(() => { _nuvemFixo = false; atualizarBotaoNovidades(); }, 2600);
         }
         async function acaoBotaoNovidades() {
-            const btn = document.getElementById('btnImportarOnlineCalculo');
             const { atualizacoes, novos } = _contarNovidades();
             if (atualizacoes) return atualizarFeriadosAPartirDoBanner();
             if (novos || !_temConjuntosImportados()) return abrirModalImportarPerfisOnline();
-            clearTimeout(btn._tempo); btn._fixo = false;
-            btn.dataset.estado = 'verificando'; _textoBotaoNovidades(btn, 'Verificando…');
+            clearTimeout(_nuvemTempo); _nuvemFixo = false;
+            _nuvemVerificando = true; _estadoNuvem('verificando', 'Verificando…');
             const [r] = await Promise.all([verificarAtualizacoesFeriados(false), verificarNovosConjuntosOnline(), new Promise(ok => setTimeout(ok, 600))]);
-            delete btn.dataset.estado;
+            _nuvemVerificando = false;
             const depois = _contarNovidades();
-            if (r === 'erro') _estadoTemporarioNovidades(btn, 'erro', 'Sem conexão', 'Sem conexão');
-            else if (!depois.atualizacoes && !depois.novos) _estadoTemporarioNovidades(btn, 'ok', 'Tudo em dia', 'Em dia');
+            if (r === 'erro') _estadoTemporarioNovidades('erro', 'Sem conexão');
+            else if (!depois.atualizacoes && !depois.novos) _estadoTemporarioNovidades('ok', 'Tudo em dia');
             else atualizarBotaoNovidades();
         }
         // Os pontos do código que marcam/desmarcam novidades mexem na classe do botão: acompanha-os
         document.addEventListener('DOMContentLoaded', () => {
-            const btn = document.getElementById('btnImportarOnlineCalculo');
-            if (btn) new MutationObserver(atualizarBotaoNovidades).observe(btn, { attributes: true, attributeFilter: ['class'] });
+            const obs = new MutationObserver(atualizarBotaoNovidades);
+            _botoesNuvem().forEach(btn => obs.observe(btn, { attributes: true, attributeFilter: ['class'] }));
             atualizarBotaoNovidades();
         });
 
