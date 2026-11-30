@@ -166,8 +166,9 @@
 
         /* Cartão padrão do app (calculadora, calendário, resultado, telas): mesmo raio, contorno e sombra */
         .card {
+            --cp-raio: 16px;
             background: white;
-            border-radius: 16px;
+            border-radius: var(--cp-raio);
             border: 1px solid var(--cp-line);
             box-shadow: var(--cp-shadow-card);
             padding: 22px 24px;
@@ -618,9 +619,10 @@
 
         /* ==================== CARTÃO DE RESULTADO ==================== */
         .resultado {
-            border-radius: 16px;
+            --cp-raio: 16px;
+            position: relative;
+            border-radius: var(--cp-raio);
             margin-bottom: 30px;
-            overflow: hidden;
             background: #fff;
             border: 1px solid var(--cp-line);
             box-shadow: var(--cp-shadow-card);
@@ -639,15 +641,19 @@
         .resultado .res-resumo > :nth-child(n+4) { animation-delay: 480ms; }
         .resultado .res-acoes { animation: mvEsmaece var(--mv-m) var(--mv-ease) 460ms backwards; }
         .res-topo {
-            position: relative;
+            position: relative; border-radius: calc(var(--cp-raio) - 1px) calc(var(--cp-raio) - 1px) 0 0;
             padding: 22px 24px 18px;
             background:
                 radial-gradient(120% 140% at 0% 0%, #eef5ff 0%, rgba(238, 245, 255, 0) 55%),
                 radial-gradient(120% 140% at 100% 0%, #eafbf1 0%, rgba(234, 251, 241, 0) 55%),
                 #fff;
         }
-        .res-topo::before {
-            content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--gradient-border);
+        /* Filete do alto dos cartões: é a borda de cima do próprio cartão (acompanha a curva do canto) */
+        .res-topo::before, .calc-topo::before, .cal-cab::before, .help-section h3::after, .batch-editor h3::after, .pg-topo::after {
+            content: ""; position: absolute; inset: -1px -1px auto; height: calc(var(--cp-raio, 16px) + 2px); pointer-events: none;
+            border-top: 3px solid transparent; border-radius: var(--cp-raio, 16px) var(--cp-raio, 16px) 0 0; background: var(--gradient-border) border-box;
+            -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+            mask: linear-gradient(#000 0 0) padding-box exclude, linear-gradient(#000 0 0);
         }
         .res-rotulo {
             display: flex; align-items: center; gap: 6px;
@@ -686,6 +692,29 @@
         .res-regua-ponta strong { font-size: 0.88rem; font-weight: 700; color: var(--cp-ink); }
         .res-regua-ponta small { font-size: 0.66rem; color: var(--cp-muted); }
         .res-regua-ponta.direita { text-align: right; }
+        /* Régua: passar o mouse (ou arrastar o dedo) abre uma lupa com os dias em volta e o que é cada um */
+        .res-regua-barra { cursor: crosshair; }
+        .regua-lupa {
+            position: fixed; z-index: 9998; pointer-events: none; padding: 10px 12px 9px; border-radius: 12px;
+            background: #1f2937; color: #fff; box-shadow: 0 14px 32px -12px rgba(15, 23, 42, 0.55);
+            opacity: 0; transform: translateY(4px); transition: opacity 0.12s ease, transform 0.12s ease;
+        }
+        .regua-lupa.on { opacity: 1; transform: none; }
+        .regua-lupa::after { content: ""; position: absolute; bottom: -5px; left: var(--seta-x, 50%); width: 10px; height: 10px; margin-left: -5px; background: #1f2937; transform: rotate(45deg); }
+        .rl-dias { display: flex; gap: 3px; justify-content: center; }
+        .rl-dia { display: grid; justify-items: center; gap: 3px; width: 17px; }
+        .rl-dia i { display: block; width: 15px; height: 15px; border-radius: 4px; background: #86efac; opacity: 0.55; }
+        .rl-dia i.w { background: #cbd5e1; } .rl-dia i.x { background: #fb7185; } .rl-dia i.p { background: #c084fc; }
+        .rl-dia i.z { background: repeating-linear-gradient(135deg, #fde68a 0 3px, #fcd34d 3px 6px); } .rl-dia i.e { background: linear-gradient(180deg, #3b82f6, #16a34a); }
+        .rl-dia i.vazio { background: transparent; }
+        .rl-dia small { font-size: 0.58rem; line-height: 1; color: rgba(255, 255, 255, 0.45); font-variant-numeric: tabular-nums; }
+        .rl-dia.atual i { opacity: 1; box-shadow: 0 0 0 2px #fff; transform: scale(1.15); }
+        .rl-dia.atual small { color: #fff; font-weight: 700; }
+        .rl-txt { margin-top: 8px; text-align: center; font-size: 0.78rem; line-height: 1.35; white-space: nowrap; }
+        .rl-txt b { display: block; font-weight: 650; }
+        .rl-txt span { color: rgba(255, 255, 255, 0.65); font-size: 0.72rem; }
+        .res-regua-barra i.lupa-alvo { box-shadow: inset 0 0 0 2px #0f172a; }
+        @media (prefers-reduced-motion: reduce) { .regua-lupa { transition: none; } }
         .res-regua-ir { padding: 2px 6px; margin: -2px -6px; border: 0; border-radius: 7px; background: none; cursor: pointer; font: inherit; color: inherit; text-align: left; transition: background-color 0.18s var(--cp-ease); }
         .res-regua-ir.direita { text-align: right; }
         .res-regua-ir strong { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: text-decoration-color 0.18s var(--cp-ease), color 0.18s var(--cp-ease); }
@@ -839,7 +868,7 @@
         .dx-lista-modal { max-height: none; border: 0; padding: 0; }
         .dx-mes {
             position: sticky; top: 0; z-index: 3; display: flex; align-items: baseline; gap: 8px; margin: 0;
-            padding: 14px 8px 8px; background: rgba(255, 255, 255, 0.96); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+            padding: 14px 8px 8px; background: #fff;
             box-shadow: 0 1px 0 var(--cp-line-soft);
             font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-blue-500);
         }
@@ -1458,9 +1487,6 @@
             border-radius: 16px 16px 0 0; border-bottom: 1px solid #eef1f5; background: radial-gradient(120% 140% at 0% 0%, #eef5ff 0%, rgba(238, 245, 255, 0) 55%), radial-gradient(120% 140% at 100% 0%, #eafbf1 0%, rgba(234, 251, 241, 0) 55%), #fff;
             font-size: 1.12rem; font-weight: 750; letter-spacing: -0.02em; line-height: 1.25; color: var(--cp-ink);
         }
-        .help-section h3::after, .batch-editor h3::after, .pg-topo::after {
-            content: ""; position: absolute; inset: 0 0 auto; height: 3px; border-radius: 16px 16px 0 0; background: var(--gradient-border);
-        }
         .card { --tp: 22px; --tx: 24px; }
         .pg-topo-grande { display: block; padding-bottom: 16px; font-size: inherit; font-weight: inherit; letter-spacing: normal; line-height: inherit; }
         .pg-topo-grande .calc-titulo { margin-top: 8px; }
@@ -1730,13 +1756,13 @@
             .card {
                 padding: 15px;
                 margin-bottom: 15px;
-                border-radius: 14px;
+                --cp-raio: 14px;
                 --tp: 15px; --tx: 15px;
             }
 
             .resultado {
                 margin-bottom: 15px;
-                border-radius: 14px;
+                --cp-raio: 14px;
             }
 
             .calendario-grid {
@@ -3036,7 +3062,6 @@
                 radial-gradient(120% 140% at 0% 0%, #eef5ff 0%, rgba(238, 245, 255, 0) 55%),
                 radial-gradient(120% 140% at 100% 0%, #eafbf1 0%, rgba(234, 251, 241, 0) 55%), #fff;
         }
-        .calc-topo::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; border-radius: inherit; background: var(--gradient-border); }
         .calc-rotulo { display: flex; align-items: center; gap: 6px; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-green-600); }
         .calc-titulo { margin: 10px 0 4px; font-size: 1.65rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; color: var(--cp-ink); }
         .calc-sub { margin: 0; font-size: 0.82rem; color: var(--cp-muted); }
@@ -3261,7 +3286,6 @@
                 radial-gradient(120% 140% at 0% 0%, #eef5ff 0%, rgba(238, 245, 255, 0) 55%),
                 radial-gradient(120% 140% at 100% 0%, #eafbf1 0%, rgba(234, 251, 241, 0) 55%), #fff;
         }
-        .cal-cab::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; border-radius: var(--cpr) var(--cpr) 0 0; background: var(--gradient-border); }
         .cal-rotulo {
             display: flex; align-items: center; gap: 6px; margin-bottom: 12px;
             font-size: 0.66rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-green-600);
@@ -3270,7 +3294,7 @@
         /* Ano em cima e o mês logo abaixo; a navegação (‹ vista ›) fica à direita */
         .cal-st { display: inline-grid; min-width: 0; }
         .cal-ano {
-            margin: 0; padding-bottom: 3px; font-size: 3.5rem; font-weight: 800; letter-spacing: -0.045em; line-height: 0.92;
+            margin: 0 -0.08em 0 0; padding: 0 0.08em 3px 0; font-size: 3.5rem; font-weight: 800; letter-spacing: -0.045em; line-height: 0.92;
             white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--color-blue-600);
             background: linear-gradient(100deg, #1d4ed8 0%, #2563eb 30%, #0d9488 70%, #16a34a 100%);
             -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
@@ -7012,7 +7036,15 @@
                 else if (c === 'ext') k = 'z';
                 else if (d.kind && (!D.uteis || !d.contado)) { k = d.kind === 'per' ? 'p' : 'x'; d.kind === 'per' ? nPer++ : nNac++; }
                 else if (c === 'fds') k = 'w';
-                return `<i class="${k}" style="animation-delay:${Math.min(i * 6, 400)}ms"></i>`;
+                // Texto da lupa/dica de cada dia
+                let t;
+                if (c === 'fin') t = d.prorrogacao ? 'Prazo final (prorrogado)' : `Prazo final · ${d.numero}º dia ${D.uteis ? 'útil' : 'contado'}`;
+                else if (c === 'ext') t = `Prorrogação · ${d.kind ? d.nome : 'dia não útil'}`;
+                else if (d.kind && !d.contado) t = d.nome;
+                else if (c === 'fds') t = 'Fim de semana';
+                else t = `${d.numero}º dia ${D.uteis ? 'útil' : 'contado'}${d.kind ? ' · ' + d.nome : ''}`;
+                const dt = d.data;
+                return `<i class="${k}" data-t="${escapeHtml(t).replace(/"/g, '&quot;')}" data-d="${DIAS_CURTOS[dt.getDay()]}, ${dt.getDate()} ${MESES_ABREV[dt.getMonth()]} ${dt.getFullYear()}" data-n="${dt.getDate()}"></i>`;
             }).join('');
             let meses = '';
             D.dias.forEach((d, i) => {
@@ -7573,6 +7605,56 @@
             }
             focarDataCalendario(dataStr, mudou ? 220 : 0);
         }
+
+        // ── Lupa da régua: os ~15 dias em volta do ponteiro, ampliados, e o que é o dia apontado ──
+        (() => {
+            let lupa = null, alvo = null;
+            const RAIO = 7;
+            const obter = () => { if (!lupa) { lupa = document.createElement('div'); lupa.className = 'regua-lupa'; lupa.setAttribute('aria-hidden', 'true'); document.body.appendChild(lupa); } return lupa; };
+            const esconder = () => { if (lupa) lupa.classList.remove('on'); if (alvo) alvo.classList.remove('lupa-alvo'); alvo = null; };
+            const mostrar = (barra, x) => {
+                const dias = barra.children, N = dias.length;
+                if (!N) return;
+                const r = barra.getBoundingClientRect();
+                const i = Math.max(0, Math.min(N - 1, Math.floor((x - r.left) / r.width * N)));
+                const el = dias[i];
+                if (alvo !== el) { if (alvo) alvo.classList.remove('lupa-alvo'); alvo = el; el.classList.add('lupa-alvo'); }
+                let h = '<div class="rl-dias">';
+                for (let k = i - RAIO; k <= i + RAIO; k++) {
+                    const d = dias[k];
+                    h += d ? `<span class="rl-dia${k === i ? ' atual' : ''}"><i class="${d.className.replace('lupa-alvo', '').trim()}"></i><small>${d.dataset.n}</small></span>`
+                           : '<span class="rl-dia"><i class="vazio"></i><small>&nbsp;</small></span>';
+                }
+                h += `</div><div class="rl-txt"><b>${el.dataset.t || ''}</b><span>${el.dataset.d || ''}</span></div>`;
+                const l = obter(); l.innerHTML = h;
+                const w = l.offsetWidth, hh = l.offsetHeight, er = el.getBoundingClientRect();
+                const cx = er.left + er.width / 2;
+                const left = Math.min(Math.max(8, cx - w / 2), innerWidth - w - 8);
+                l.style.left = left + 'px'; l.style.top = Math.max(8, r.top - hh - 12) + 'px';
+                l.style.setProperty('--seta-x', Math.max(14, Math.min(w - 14, cx - left)) + 'px');
+                l.classList.add('on');
+            };
+            // A área sensível vai 14px acima e abaixo da barra (ela tem só 12px de altura)
+            const barraEm = (alvoEl, x, y) => {
+                const regua = alvoEl instanceof Element && alvoEl.closest('.res-regua');
+                const barra = regua && regua.querySelector('.res-regua-barra');
+                if (!barra) return null;
+                const r = barra.getBoundingClientRect();
+                return x >= r.left && x <= r.right && y >= r.top - 14 && y <= r.bottom + 14 ? barra : null;
+            };
+            document.addEventListener('pointermove', e => {
+                const barra = barraEm(e.target, e.clientX, e.clientY);
+                if (barra) mostrar(barra, e.clientX); else if (alvo) esconder();
+            }, { passive: true });
+            document.addEventListener('pointerdown', e => { const barra = barraEm(e.target, e.clientX, e.clientY); if (barra) mostrar(barra, e.clientX); }, { passive: true });
+            document.addEventListener('touchmove', e => {
+                const t = e.touches[0]; if (!t) return;
+                const barra = barraEm(document.elementFromPoint(t.clientX, t.clientY), t.clientX, t.clientY);
+                if (barra) mostrar(barra, t.clientX);
+            }, { passive: true });
+            document.addEventListener('scroll', esconder, { passive: true, capture: true });
+            document.addEventListener('touchend', () => setTimeout(esconder, 1400), { passive: true });
+        })();
 
         // Atalho do resultado: se o calendário está fora da tela (celular), rola até ele antes de destacar
         function verNoCalendario(dataStr) {
