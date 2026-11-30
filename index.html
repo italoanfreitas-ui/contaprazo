@@ -994,37 +994,30 @@
         }
 
         /* Conjuntos online usados no cálculo: mesma linguagem do rodapé do calendário */
-        .cj-usados { margin-top: 14px; padding-top: 10px; border-top: 1px solid #e9edf3; }
-        .cj-cab {
-            display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 12px; align-items: center; width: calc(100% + 16px); margin: 0 -8px; padding: 6px 8px;
-            border: 0; border-radius: 10px; background: none; cursor: pointer; text-align: left; font: inherit; transition: background-color 0.18s var(--cp-ease);
+        .cju { margin-top: 12px; border-top: 1px solid #e9edf3; }
+        .cju-cab {
+            display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 0; border: 0; background: none; cursor: pointer;
+            text-align: left; font: inherit; border-radius: 8px;
         }
-        .cj-cab:hover { background: rgba(37, 99, 235, 0.05); }
-        .cj-cab:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--cp-focus); }
-        .cj-cab .config-item-ic { background: #eef4ff; color: var(--color-blue-600); }
-        .cj-cab-txt { display: grid; min-width: 0; }
-        .cj-cab-txt small { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: var(--cp-muted); }
-        .cj-cab-txt strong { font-size: 0.84rem; font-weight: 650; color: var(--cp-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .cj-cab-txt strong em { font-style: normal; font-weight: 500; color: var(--cp-muted); }
-        .cj-cab-acao { display: inline-flex; align-items: center; gap: 3px; font-size: 0.74rem; font-weight: 650; color: var(--color-blue-600); white-space: nowrap; }
-        .cj-cab-acao svg { transition: transform 0.22s var(--cp-ease); }
-        .cj-cab[aria-expanded="true"] .cj-cab-acao svg { transform: rotate(180deg); }
-        .cj-corpo { display: grid; gap: 12px; padding: 4px 0 4px 46px; animation: mvSurge var(--mv-s) var(--mv-ease) backwards; }
-        .cj-corpo[hidden] { display: none; }
-        .cj-uso { display: grid; gap: 6px; }
-        .cj-uso-nome { font-size: 0.82rem; font-weight: 650; color: var(--cp-ink); }
-        .cj-uso small { font-size: 0.74rem; line-height: 1.45; color: var(--cp-muted); }
-        @media (max-width: 520px) { .cj-corpo { padding-left: 0; } }
-        .cj-atos { display: flex; flex-wrap: wrap; gap: 6px; }
-        .cj-ato {
-            display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 10px; border: 1px solid var(--cp-line); border-radius: 8px;
-            font-size: 0.74rem; font-weight: 600; color: var(--cp-text); text-decoration: none; white-space: nowrap; background: #fff;
-            transition: border-color 0.18s var(--cp-ease), color 0.18s var(--cp-ease), background-color 0.18s var(--cp-ease), box-shadow 0.18s var(--cp-ease);
-        }
-        .cj-ato svg { color: var(--cp-faint); transition: color 0.18s var(--cp-ease); }
-        .cj-ato:hover { border-color: #bfd3fb; color: var(--color-blue-600); background: #f5f9ff; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12); }
-        .cj-ato:hover svg { color: var(--color-blue-600); }
-        .cj-ato:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--cp-focus); }
+        .cju-cab small { flex: none; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cp-muted); }
+        .cju-cab strong { flex: 1; min-width: 0; font-size: 0.84rem; font-weight: 600; color: var(--cp-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .cju-cab strong em { font-style: normal; font-weight: 500; color: var(--cp-muted); }
+        .cju-cab svg { flex: none; color: #94a3b8; transition: transform 0.25s var(--cp-ease), color 0.18s var(--cp-ease); }
+        .cju-cab:hover svg { color: var(--color-blue-600); }
+        .cju-cab:hover strong { color: var(--color-blue-600); }
+        .cju-cab[aria-expanded="true"] svg { transform: rotate(180deg); }
+        .cju-cab:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--cp-focus); }
+        .cju-corpo { display: grid; gap: 12px; padding: 0 0 4px; animation: mvSurge var(--mv-s) var(--mv-ease) backwards; }
+        .cju-corpo[hidden] { display: none; }
+        .cju-item { display: grid; gap: 4px; }
+        .cju-item strong { font-size: 0.82rem; font-weight: 650; color: var(--cp-ink); }
+        .cju-item p { margin: 0; font-size: 0.76rem; line-height: 1.5; color: var(--cp-muted); }
+        .cju-data { font-size: 0.72rem; color: var(--cp-faint); }
+        .cju-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; margin-top: 2px; font-size: 0.74rem; }
+        .cju-meta a { display: inline-flex; align-items: center; gap: 3px; font-weight: 600; color: var(--color-blue-600); text-decoration: underline; text-decoration-color: #bcd0fa; text-underline-offset: 3px; }
+        .cju-meta a:hover { text-decoration-color: currentColor; }
+        .cju-meta a:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--cp-focus); border-radius: 3px; }
+        @media (max-width: 520px) { .cju-cab { flex-wrap: wrap; row-gap: 2px; } .cju-cab small { flex-basis: 100%; order: 0; } .cju-cab strong { order: 1; } .cju-cab svg { order: 2; } }
 
         /* Removido margin-top para alinhar com o formulário no layout de duas colunas */
         @media (max-width: 1024px) {
@@ -7227,28 +7220,30 @@
             const corpo = botao.nextElementSibling;
             if (corpo) corpo.hidden = !abre;
         }
+        // Data de atualização de um conjunto (aceita AAAA-MM-DD e DD-MM-AAAA)
+        function _dataConjunto(d) { let m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ''); if (m) return `${m[3]}/${m[2]}/${m[1]}`; m = /^(\d{2})-(\d{2})-(\d{4})/.exec(d || ''); return m ? `${m[1]}/${m[2]}/${m[3]}` : (d || ''); }
+        // Conjuntos online usados: uma linha recolhível, no mesmo padrão de "Mais opções"
+        // (rótulo · nome · setinha). Aberto, tudo alinhado à margem do cartão:
+        // descrição, e numa linha só a data de atualização e os atos normativos como links.
         function _renderConjuntosNotaD(D) {
             if (!D.conjuntos || !D.conjuntos.length) return '';
-            const ic = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 1 0 6 16.9"/><path d="M8 19h9.5"/></svg>';
-            const fora = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
-            const quando = d => { let m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ''); if (m) return `${m[3]}/${m[2]}/${m[1]}`; m = /^(\d{2})-(\d{2})-(\d{4})/.exec(d || ''); return m ? `${m[1]}/${m[2]}/${m[3]}` : (d || ''); };
+            const fora = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
             const varios = D.conjuntos.length > 1;
             const itens = D.conjuntos.map(c => {
                 const links = obterLinksDoConjunto(c);
-                const sub = [c.descricao, c.dataAtualizacao ? `atualizado em ${quando(c.dataAtualizacao)}` : ''].filter(Boolean).map(escapeHtml).join(' · ');
-                const atos = links.map(l => `<a class="cj-ato" href="${escapeHtml(l.url)}" target="_blank" rel="noopener">${escapeHtml(l.rotulo || 'Ato normativo')}${fora}</a>`).join('');
-                return `<div class="cj-uso">${varios ? `<strong class="cj-uso-nome">${escapeHtml(c.nome)}</strong>` : ''}${sub ? `<small>${sub}</small>` : ''}${atos ? `<span class="cj-atos">${atos}</span>` : ''}</div>`;
+                const data = c.dataAtualizacao ? `<span class="cju-data">Atualizado em ${escapeHtml(_dataConjunto(c.dataAtualizacao))}</span>` : '';
+                const atos = links.map(l => `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener">${escapeHtml(l.rotulo || 'Ato normativo')}${fora}</a>`).join('');
+                return `<div class="cju-item">${varios ? `<strong>${escapeHtml(c.nome)}</strong>` : ''}${c.descricao ? `<p>${escapeHtml(c.descricao)}</p>` : ''}${data}${atos ? `<div class="cju-meta">${atos}</div>` : ''}</div>`;
             }).join('');
-            // Recolhido: só o nome; aberto: descrição, data de atualização e os atos normativos
             const nomes = D.conjuntos.map(c => c.nome);
-            const resumo = nomes.length > 1 ? `${escapeHtml(nomes[0])} <em>e mais ${nomes.length - 1}</em>` : escapeHtml(nomes[0]);
-            return `<section class="cj-usados">
-                <button type="button" class="cj-cab" aria-expanded="false" onclick="alternarConjuntosUsados(this)" title="${escapeHtml(nomes.join(' · '))}">
-                    <span class="config-item-ic" aria-hidden="true">${ic}</span>
-                    <span class="cj-cab-txt"><small>${nomes.length > 1 ? 'Conjuntos online usados' : 'Conjunto online usado'}</small><strong>${resumo}</strong></span>
-                    <span class="cj-cab-acao">Detalhes<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+            const resumo = varios ? `${escapeHtml(nomes[0])} <em>e mais ${nomes.length - 1}</em>` : escapeHtml(nomes[0]);
+            return `<section class="cju">
+                <button type="button" class="cju-cab" aria-expanded="false" onclick="alternarConjuntosUsados(this)" title="${escapeHtml(nomes.join(' · '))}">
+                    <small>${varios ? 'Conjuntos online' : 'Conjunto online'}</small>
+                    <strong>${resumo}</strong>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                 </button>
-                <div class="cj-corpo" hidden>${itens}</div>
+                <div class="cju-corpo" hidden>${itens}</div>
             </section>`;
         }
 
@@ -9814,14 +9809,16 @@
             .rel-leg-q { margin-top: 10px; }
             .rel-ato { display: block; margin-top: 2px; font-size: 10.5px; font-weight: 600; }
             /* Conjuntos online usados: mesma linguagem do app (ícone, nome, descrição e os atos como botões) */
-            .rel-conj { margin-top: 14px; padding-top: 14px; border-top: 1px solid #e9edf3; display: grid; gap: 6px; }
-            .rel-conj > small { font-size: 9.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #64748b; margin-bottom: 2px; }
-            .rel-cj { display: grid; grid-template-columns: 32px 1fr; gap: 6px 12px; align-items: start; padding: 4px 0; break-inside: avoid; page-break-inside: avoid; }
-            .rel-cj-ic { width: 32px; height: 32px; border-radius: 9px; background: #eef4ff; color: #2563eb; display: flex; align-items: center; justify-content: center; }
-            .rel-cj b { display: block; font-size: 12.5px; font-weight: 650; color: #0f172a; }
-            .rel-cj span { display: block; font-size: 11px; line-height: 1.45; color: #64748b; }
-            .rel-cj-atos { grid-column: 2; display: flex; flex-wrap: wrap; gap: 6px; }
-            .rel-cj-atos a, .rel-cj-atos em { display: inline-flex; align-items: center; height: 24px; padding: 0 9px; border: 1px solid #e2e8f0; border-radius: 7px; font-style: normal; font-size: 10.5px; font-weight: 600; color: #334155; text-decoration: none; background: #fff; }
+            /* Conjuntos online usados: mesma estrutura do app, sempre aberta, alinhada à margem do cartão */
+            .rel-conj { margin-top: 12px; padding-top: 12px; border-top: 1px solid #e9edf3; display: grid; gap: 10px; }
+            .rel-conj-cab { display: flex; align-items: baseline; gap: 10px; }
+            .rel-conj-cab small, .rel-conj > small { flex: none; font-size: 9.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #64748b; }
+            .rel-conj-cab b, .rel-cj b { font-size: 12.5px; font-weight: 650; color: #0f172a; }
+            .rel-cj { display: grid; gap: 3px; break-inside: avoid; page-break-inside: avoid; }
+            .rel-cj p { margin: 0; font-size: 11px; line-height: 1.5; color: #64748b; }
+            .rel-cj-data { font-size: 10.5px; color: #94a3b8; }
+            .rel-cj-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; margin-top: 1px; font-size: 10.5px; }
+            .rel-cj-meta a, .rel-cj-meta em { font-style: normal; font-weight: 600; color: #2563eb; text-decoration: underline; text-decoration-color: #bcd0fa; text-underline-offset: 2px; }
             .rel-rodape { margin-top: 22px; padding-top: 12px; border-top: 1px solid #f0f2f6; display: flex; justify-content: space-between; font-size: 10.5px; color: #94a3b8; }
         `;
 
@@ -9936,14 +9933,16 @@
                 }).join('<div class="rel-mes">');
             }
 
-            const quando = d => { let m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ''); if (m) return `${m[3]}/${m[2]}/${m[1]}`; m = /^(\d{2})-(\d{2})-(\d{4})/.exec(d || ''); return m ? `${m[1]}/${m[2]}/${m[3]}` : (d || ''); };
-            const icNuvem = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 1 0 6 16.9"/><path d="M8 19h9.5"/></svg>';
-            const conj = (D.conjuntos || []).length ? `<div class="rel-conj"><small>Conjuntos online usados</small>${D.conjuntos.map(c => {
+            const cjs = D.conjuntos || [];
+            const blocoCj = (c, comNome) => {
                 const ls = obterLinksDoConjunto(c);
-                const sub = [c.descricao, c.dataAtualizacao ? `atualizado em ${quando(c.dataAtualizacao)}` : ''].filter(Boolean).map(esc).join(' · ');
+                const data = c.dataAtualizacao ? `<span class="rel-cj-data">Atualizado em ${esc(_dataConjunto(c.dataAtualizacao))}</span>` : '';
                 const atos = ls.map(l => contexto === 'print' ? `<a href="${esc(l.url)}">${esc(l.rotulo || 'Ato normativo')} ↗</a>` : `<em>${esc(l.rotulo || 'Ato normativo')}</em>`).join('');
-                return `<div class="rel-cj"><div class="rel-cj-ic">${icNuvem}</div><div><b>${esc(c.nome)}</b>${sub ? `<span>${sub}</span>` : ''}</div>${atos ? `<div class="rel-cj-atos">${atos}</div>` : ''}</div>`;
-            }).join('')}</div>` : '';
+                return `<div class="rel-cj">${comNome ? `<b>${esc(c.nome)}</b>` : ''}${c.descricao ? `<p>${esc(c.descricao)}</p>` : ''}${data}${atos ? `<div class="rel-cj-meta">${atos}</div>` : ''}</div>`;
+            };
+            const conj = !cjs.length ? '' : cjs.length === 1
+                ? `<div class="rel-conj"><div class="rel-conj-cab"><small>Conjunto online</small><b>${esc(cjs[0].nome)}</b></div>${blocoCj(cjs[0], false)}</div>`
+                : `<div class="rel-conj"><small>Conjuntos online</small>${cjs.map(c => blocoCj(c, true)).join('')}</div>`;
 
             const hoje = new Date();
             return `
