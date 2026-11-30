@@ -995,7 +995,7 @@
         }
 
         /* Conjuntos online usados no cálculo: mesma linguagem do rodapé do calendário */
-        .cj-usados { display: grid; gap: 4px; padding-top: 16px; border-top: 1px solid var(--cp-line); }
+        .cj-usados { display: grid; gap: 4px; margin-top: 14px; padding-top: 14px; border-top: 1px solid #e9edf3; }
         .cj-usados .cal-painel-rotulo { margin-bottom: 4px; }
         .cj-uso { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 8px 12px; align-items: start; padding: 6px 0; }
         .cj-uso .config-item-ic { background: #eef4ff; color: var(--color-blue-600); }
@@ -7331,6 +7331,7 @@
                         ${_renderReguaD(D, true)}
                         ${_renderResumoD(D, true)}
                         ${_renderNotaD(D)}
+                        ${conjuntosHTML}
                     </div>
 
                     <div class="res-acoes">
@@ -7353,7 +7354,6 @@
 
                     <div class="res-corpo">
                         ${_renderDetalhamentoD(D)}
-                        ${conjuntosHTML}
                     </div>
                 </div>
             `;
@@ -9799,7 +9799,7 @@
             .rel-leg-q { margin-top: 10px; }
             .rel-ato { display: block; margin-top: 2px; font-size: 10.5px; font-weight: 600; }
             /* Conjuntos online usados: mesma linguagem do app (ícone, nome, descrição e os atos como botões) */
-            .rel-conj { margin-top: 22px; padding-top: 16px; border-top: 1px solid #e9edf3; display: grid; gap: 6px; }
+            .rel-conj { margin-top: 14px; padding-top: 14px; border-top: 1px solid #e9edf3; display: grid; gap: 6px; }
             .rel-conj > small { font-size: 9.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #64748b; margin-bottom: 2px; }
             .rel-cj { display: grid; grid-template-columns: 32px 1fr; gap: 6px 12px; align-items: start; padding: 4px 0; break-inside: avoid; page-break-inside: avoid; }
             .rel-cj-ic { width: 32px; height: 32px; border-radius: 9px; background: #eef4ff; color: #2563eb; display: flex; align-items: center; justify-content: center; }
@@ -9956,9 +9956,9 @@
             <div><small>${D.uteis ? 'Feriados pulados' : 'Feriados'}</small><b>${ferContados.length}</b></div>
         </div>
         <p class="rel-nota">* ${nota}${regraNome ? ` Regra de contagem: ${esc(regraNome.titulo)} (${esc(regraNome.ref)}).` : ''}</p>
+        ${conj}
     </div></div>
     ${completo ? `<div class="rel-secao"><h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h8M8 18h5"/></svg>Detalhamento do cálculo</h3>${linha}</div>` : ''}
-    ${conj}
     <div class="rel-rodape"><span>Calculado com ContaPrazo · contaprazo.netlify.app</span><span>Gerado em ${ddmmaaaa(hoje)}</span></div>
 </div>`;
         }
@@ -12109,10 +12109,10 @@ ${_htmlRelatorio(D, completo, 'print')}
                         ${_renderReguaD(D)}
                         ${_renderResumoD(D, false)}
                         ${_renderNotaD(D, perfilNota)}
+                        ${_renderConjuntosNotaD(D)}
                     </div>
                     <div class="res-corpo">
                         ${_renderDetalhamentoD(D)}
-                        ${_renderConjuntosNotaD(D)}
                     </div>
                 </div>
             `;
