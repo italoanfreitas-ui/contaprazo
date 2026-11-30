@@ -336,9 +336,23 @@
             .rp-opcao { font-size: 0.74rem; padding: 0 4px; }
         }
 
+        /* ==================== MOVIMENTO (nível "Equilibrado") ====================
+           Entrar sobe, sair some; tempo proporcional ao tamanho; uma curva só; cascata curta. */
+        :root {
+            --mv-xs: 140ms; --mv-s: 200ms; --mv-m: 260ms; --mv-l: 320ms;
+            --mv-dist: 8px; --mv-esc: 0.985; --mv-stag: 40ms;
+            --mv-ease: cubic-bezier(0.2, 0.8, 0.2, 1); --mv-sai: cubic-bezier(0.4, 0, 1, 1);
+        }
+        @keyframes mvSobe { from { opacity: 0; transform: translateY(var(--mv-dist)); } }
+        @keyframes mvSurge { from { opacity: 0; transform: translateY(calc(var(--mv-dist) / 2)); } }
+        @keyframes mvCartao { from { opacity: 0; transform: translateY(var(--mv-dist)) scale(var(--mv-esc)); } }
+        @keyframes mvEsmaece { from { opacity: 0; } }
+        /* A régua do resultado é revelada inteira, da esquerda para a direita, como uma fita */
+        @keyframes mvVarre { from { clip-path: inset(0 100% 0 0 round 6px); } to { clip-path: inset(0 0 0 0 round 6px); } }
         @keyframes cpAbrir { from { opacity: 0; transform: translateY(-4px) scale(0.99); } to { opacity: 1; transform: none; } }
         @keyframes cpSurgir { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
-        @keyframes cpPonto { from { transform: scale(0); } to { transform: scale(1); } }
+        /* Botões afundam 2% ao clicar */
+        :is(.btn, .res-btn, .btn-calcular, .btn-limpar-calc, .perfil-btn, .calc-at, .calc-stp, .ed-btn, .agenda-toolbar-btn, .toast-btn-acao, .rm-ok):active:not(:disabled) { transform: scale(0.98); }
 
         /* ================================================
            SIDEBAR DE NAVEGAÇÃO (desktop ≥ 1025px)
@@ -608,9 +622,20 @@
             background: #fff;
             border: 1px solid var(--cp-line);
             box-shadow: var(--cp-shadow-card);
-            animation: resEntrada 0.35s ease backwards;
+            animation: mvCartao var(--mv-l) var(--mv-ease) backwards;
         }
-        @keyframes resEntrada { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+        /* Guia o olho: rótulo, data e linha de apoio; depois a régua se desenha; por fim o resumo e as ações */
+        .resultado .res-topo > :is(.res-rotulo, .res-descricao, .res-data, .res-sub) { animation: mvSurge var(--mv-m) var(--mv-ease) backwards; }
+        .resultado .res-topo > .res-rotulo { animation-delay: 80ms; }
+        .resultado .res-topo > .res-descricao { animation-delay: 110ms; }
+        .resultado .res-topo > .res-data { animation-delay: 140ms; }
+        .resultado .res-topo > .res-sub { animation-delay: 200ms; }
+        .resultado .res-regua-barra { animation: mvVarre 560ms cubic-bezier(0.45, 0, 0.25, 1) 230ms backwards; }
+        .resultado .res-resumo > * { animation: mvSurge var(--mv-m) var(--mv-ease) backwards; animation-delay: 360ms; }
+        .resultado .res-resumo > :nth-child(2) { animation-delay: 400ms; }
+        .resultado .res-resumo > :nth-child(3) { animation-delay: 440ms; }
+        .resultado .res-resumo > :nth-child(n+4) { animation-delay: 480ms; }
+        .resultado .res-acoes { animation: mvEsmaece var(--mv-m) var(--mv-ease) 460ms backwards; }
         .res-topo {
             position: relative;
             padding: 22px 24px 18px;
@@ -662,14 +687,13 @@
         .res-regua-barra.densa { gap: 0; }
         .res-regua-barra i {
             flex: 1; min-width: 0; background: var(--cp-cnt-strong);
-            transform-origin: left; animation: reguaCresce 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+            transform-origin: left;
         }
         .res-regua-barra i.w { background: var(--cp-wk); }
         .res-regua-barra i.x { background: #fb7185; }
         .res-regua-barra i.p { background: #c084fc; }
         .res-regua-barra i.z { background: repeating-linear-gradient(135deg, var(--cp-ext) 0 3px, #fcd34d 3px 6px); }
         .res-regua-barra i.e { background: linear-gradient(180deg, #3b82f6, #16a34a); }
-        @keyframes reguaCresce { from { transform: scaleX(0); opacity: 0; } to { transform: none; opacity: 1; } }
         .res-regua-meses {
             position: relative; height: 16px; margin-top: 5px;
             font-size: 0.65rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cp-muted);
@@ -984,17 +1008,6 @@
             }
         }
 
-        @keyframes radar-pulse-hoje {
-            0%   { transform: scale(0.9); opacity: 0.7; }
-            100% { transform: scale(1.45); opacity: 0; }
-        }
-        @media (max-width: 600px) {
-
-            @keyframes radar-pulse-hoje {
-                0%   { transform: scale(0.92); opacity: 0.65; }
-                100% { transform: scale(1.28); opacity: 0; }
-            }
-        }
 
         /* Chip dropdown de tipos de feriado */
 
@@ -1062,14 +1075,14 @@
 
         @keyframes modalContentSlideOut {
             from { opacity: 1; transform: scale(1)    translateY(0);  }
-            to   { opacity: 0; transform: scale(0.95) translateY(8px);}
+            to   { opacity: 0; transform: translateY(4px) scale(0.985); }
         }
 
         .modal.closing,
         .modal-aviso.closing,
         .modal-detalhes.closing,
         .modal-input-titulo.closing {
-            animation: modalOverlayFadeOut 0.18s ease forwards;
+            animation: modalOverlayFadeOut var(--mv-s) var(--mv-sai) forwards;
             pointer-events: none;
         }
 
@@ -1077,7 +1090,7 @@
         .modal-aviso.closing .modal-aviso-content,
         .modal-detalhes.closing .modal-detalhes-content,
         .modal-input-titulo.closing .modal-input-content {
-            animation: modalContentSlideOut 0.18s cubic-bezier(0.4, 0, 1, 1) forwards;
+            animation: modalContentSlideOut var(--mv-s) var(--mv-sai) forwards;
         }
 
         .modal {
@@ -1287,23 +1300,6 @@
             position: relative;
         }
 
-        .btn-novos-conjuntos::after {
-            content: '';
-            position: absolute;
-            top: -4px;
-            right: -4px;
-            width: 9px;
-            height: 9px;
-            background: #3b82f6;
-            border-radius: 50%;
-            border: 2px solid white;
-            animation: novos-conjuntos-pulse 1.8s ease-in-out infinite;
-        }
-
-        @keyframes novos-conjuntos-pulse {
-            0%, 100% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.4); opacity: 0.7; }
-        }
 
         .conjunto-badge-novo {
             display: inline-flex;
@@ -1941,181 +1937,6 @@
 
         }
 
-        /* ==================== BANNER DE ATUALIZAÇÃO DE FERIADOS (ESTILO iOS) ==================== */
-        .update-banner {
-            display: none;
-            position: fixed;
-            top: 20px;
-            left: 50%;
-            transform: translateX(-50%) translateY(-120%);
-            width: 90%;
-            max-width: 600px;
-            z-index: 10000;
-            background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
-            border: 1px solid rgba(59, 130, 246, 0.2);
-            border-radius: 16px;
-            padding: 18px 24px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15),
-                        0 4px 12px rgba(59, 130, 246, 0.1);
-            backdrop-filter: blur(10px);
-            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
-                        opacity 0.4s ease-out;
-            opacity: 0;
-        }
-
-        .update-banner.active {
-            display: block;
-            animation: slideDownBounce 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-        }
-
-        .update-banner.hiding {
-            animation: slideUpFade 0.4s cubic-bezier(0.4, 0, 0.6, 1) forwards;
-        }
-
-        @keyframes slideDownBounce {
-            0% {
-                opacity: 0;
-                transform: translateX(-50%) translateY(-120%);
-            }
-            100% {
-                opacity: 1;
-                transform: translateX(-50%) translateY(0);
-            }
-        }
-
-        @keyframes slideUpFade {
-            0% {
-                opacity: 1;
-                transform: translateX(-50%) translateY(0);
-            }
-            100% {
-                opacity: 0;
-                transform: translateX(-50%) translateY(-120%);
-            }
-        }
-
-        .update-banner-content {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-
-        .update-banner-icon {
-            font-size: 1.5rem;
-            flex-shrink: 0;
-        }
-
-        .update-banner-text {
-            flex: 1;
-            min-width: 250px;
-        }
-
-        .update-banner-title {
-            font-weight: 600;
-            color: #1f2937;
-            margin-bottom: 4px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .update-banner-description {
-            font-size: 0.875rem;
-            color: #6b7280;
-            line-height: 1.4;
-        }
-
-        .update-banner-actions {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .update-banner-btn {
-            padding: 8px 16px;
-            border: none;
-            border-radius: 6px;
-            font-size: 0.875rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background-color 0.18s var(--cp-ease), border-color 0.18s var(--cp-ease), color 0.18s var(--cp-ease), box-shadow 0.18s var(--cp-ease), opacity 0.18s var(--cp-ease);
-            white-space: nowrap;
-        }
-
-        .update-banner-btn-primary {
-            background: linear-gradient(135deg, var(--color-blue-500), var(--color-blue-600));
-            color: white;
-            box-shadow: 0 2px 4px rgba(59, 130, 246, 0.3);
-        }
-
-        .update-banner-btn-primary:hover {
-            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 12px -6px rgba(15, 23, 42, 0.18);
-        }
-
-        .update-banner-btn-secondary {
-            background: white;
-            color: #6b7280;
-            border: 1px solid #e5e7eb;
-        }
-
-        .update-banner-btn-secondary:hover {
-            background: #f9fafb;
-            color: #1f2937;
-        }
-
-        .update-banner-btn-close {
-            background: transparent;
-            color: #9ca3af;
-            padding: 4px 8px;
-            font-size: 1.2rem;
-            line-height: 1;
-        }
-
-        .update-banner-btn-close:hover {
-            color: #6b7280;
-            background: rgba(0, 0, 0, 0.05);
-        }
-
-        @media (max-width: 768px) {
-            .update-banner {
-                top: 10px;
-                width: 95%;
-                max-width: calc(100% - 20px);
-                padding: 16px 20px;
-                border-radius: 12px;
-            }
-
-            .update-banner-content {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 12px;
-            }
-
-            .update-banner-icon {
-                font-size: 1.25rem;
-            }
-
-            .update-banner-title {
-                font-size: 0.95rem;
-            }
-
-            .update-banner-description {
-                font-size: 0.8rem;
-            }
-
-            .update-banner-actions {
-                width: 100%;
-            }
-
-            .update-banner-btn {
-                flex: 1;
-                text-align: center;
-                font-size: 0.8rem;
-                padding: 8px 12px;
-            }
-        }
-
         /* ── Agenda Toolbar ── */
         .agenda-toolbar {
             display: flex;
@@ -2456,6 +2277,7 @@
 
         /* Lista de Prazos Linear */
         .agenda-lista {
+            position: relative;
             display: flex;
             flex-direction: column;
             gap: 0;
@@ -3268,7 +3090,7 @@
         .calc-dica b { color: var(--cp-ink); font-weight: 650; }
         /* Prazo: − [ número + sufixo, digitável ] + */
         .calc-dias { padding: 0 6px; gap: 0; }
-        .calc-num { margin: 0; flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: text; }
+        .calc-num { margin: 0; flex: 1; min-width: 0; height: 100%; overflow: hidden; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: text; }
         .calc-num input { flex: none; height: 24px; padding: 0; line-height: 24px; width: 3ch; text-align: right; font-size: 1rem; font-weight: 700; -moz-appearance: textfield; appearance: textfield; }
         .calc-num input::-webkit-outer-spin-button, .calc-num input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
         .calc-suf { display: block; height: 24px; padding-top: 2px; line-height: 24px; font-size: 0.8rem; font-weight: 500; color: var(--cp-faint); white-space: nowrap; }
@@ -3386,7 +3208,7 @@
             position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 60; overflow: hidden;
             background: #fff; border: 1px solid #e3e8ef; border-radius: 14px;
             box-shadow: 0 18px 40px -16px rgba(15, 23, 42, 0.35), 0 2px 6px rgba(15, 23, 42, 0.06);
-            animation: regraMenuEntra 0.16s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; transform-origin: top center;
+            animation: regraMenuEntra var(--mv-s) var(--mv-ease) backwards; transform-origin: top center;
         }
         .regra-menu.para-cima { top: auto; bottom: calc(100% + 6px); transform-origin: bottom center; }
         @keyframes regraMenuEntra { from { opacity: 0; transform: translateY(-4px) scale(0.985); } }
@@ -3735,7 +3557,6 @@
         .btn-nuvem .bn-giro, .btn-nuvem .bn-ok { display: none; }
         .btn-nuvem .bn-txt { font-size: 0.78rem; font-weight: 650; }
         .btn-nuvem .bn-txt:empty { display: none; }
-        .btn-nuvem.btn-novos-conjuntos::after { content: none; }
         .btn-nuvem[data-estado] { display: inline-flex; align-items: center; width: auto; padding: 0 12px 0 11px; }
         .btn-nuvem[data-estado="verificando"] { pointer-events: none; color: var(--cp-muted); }
         .btn-nuvem[data-estado="verificando"] .bn-nuvem { display: none; }
@@ -3776,7 +3597,7 @@
         .config-feriados-toggle { margin-left: auto; display: grid; color: var(--cp-faint); transition: transform 0.2s; }
         .config-feriados-toggle.aberto { transform: rotate(180deg); }
         .config-feriados-content { display: none; }
-        .config-feriados-content.aberto { display: grid; animation: resEntrada 0.2s ease backwards; }
+        .config-feriados-content.aberto { display: grid; animation: mvSurge var(--mv-s) var(--mv-ease) backwards; }
         .config-item {
             display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 10px; align-items: center;
             width: 100%; padding: 8px 4px; border: 0; border-radius: 10px; background: none; cursor: pointer; text-align: left; font: inherit;
@@ -3816,8 +3637,10 @@
         }
     
         /* Entrada sutil ao trocar de página (sem efeito preso no fim) */
-        .page-content.active { animation: cpPagina 0.3s var(--cp-ease) backwards; }
-        @keyframes cpPagina { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+        .page-content.active > * { animation: mvSobe var(--mv-l) var(--mv-ease) backwards; }
+        .page-content.active > :nth-child(2) { animation-delay: 40ms; }
+        .page-content.active > :nth-child(3) { animation-delay: 80ms; }
+        .page-content.active > :nth-child(n+4) { animation-delay: 120ms; }
         .config-feriados-content.aberto .config-item { animation: cpSurgir 0.22s var(--cp-ease) backwards; }
         .config-feriados-content.aberto .config-item:nth-child(2) { animation-delay: 30ms; }
         .config-feriados-content.aberto .config-item:nth-child(3) { animation-delay: 60ms; }
@@ -3920,7 +3743,7 @@
         .menu-flutuante .perfil-dropdown-item, .menu-flutuante .perfil-badge-dropdown-item { border-radius: 8px; transition: background-color 0.15s var(--cp-ease), color 0.15s var(--cp-ease); }
         .agenda-filtro-menu, .agenda-ordenacao-menu, .agenda-mais-menu { animation: cpMenu 0.16s var(--cp-ease) backwards; transform-origin: top right; }
         .agenda-filtro-menu { transform-origin: top left; }
-        .resultado-hero-dropdown.active, .prazo-menu-dropdown.active { animation: cpMenu 0.16s var(--cp-ease) backwards; }
+        .resultado-hero-dropdown.active, .prazo-menu-dropdown.active { animation: cpMenu var(--mv-s) var(--mv-ease) backwards; }
     </style>
     <!-- Biblioteca html-to-image para exportação de PNG -->
     <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.min.js"></script>
@@ -3946,31 +3769,6 @@
     </header>
 
     <!-- Banner de Atualização de Feriados -->
-    <div id="updateBanner" class="update-banner" style="display:none!important;">
-        <div class="update-banner-content">
-            <div class="update-banner-icon">🔔</div>
-            <div class="update-banner-text">
-                <div class="update-banner-title" id="updateBannerTitle">
-                    Atualizações disponíveis
-                </div>
-                <div class="update-banner-description" id="updateBannerDescription">
-                    Verificando atualizações...
-                </div>
-            </div>
-            <div class="update-banner-actions">
-                <button class="update-banner-btn update-banner-btn-primary" onclick="atualizarFeriadosAPartirDoBanner()">
-                    Atualizar
-                </button>
-                <button class="update-banner-btn update-banner-btn-secondary" onclick="fecharBannerAtualizacao()">
-                    Agora não
-                </button>
-                <button class="update-banner-btn update-banner-btn-close" onclick="fecharBannerAtualizacao()" title="Fechar">
-                    ✕
-                </button>
-            </div>
-        </div>
-    </div>
-
     <!-- Sidebar de navegação lateral (desktop, ativada ao rolar) -->
     <nav id="sidebarNav" aria-label="Navegação lateral">
         <div class="sidebar-brand-area">
@@ -6848,7 +6646,10 @@
         function passoDias(delta) {
             const el = document.getElementById('diasUteis');
             const atual = parseInt(el.value, 10);
-            el.value = Math.min(9999, Math.max(1, (Number.isFinite(atual) ? atual : 0) + delta));
+            const novo = Math.min(9999, Math.max(1, (Number.isFinite(atual) ? atual : 0) + delta));
+            if (novo !== atual && el.animate && !_reduzirMovimento())
+                el.animate([{ opacity: 0, transform: `translateY(${delta > 0 ? 60 : -60}%)` }, { opacity: 1, transform: 'none' }], { duration: 200, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' });
+            el.value = novo;
             atualizarCamposCalculo();
             mostrarAvisoRecalculo();
         }
@@ -7362,8 +7163,10 @@
             });
             ajustarConectores(lista);
             lista.scrollTop = 0;
+            // Os itens que ficam entram em cascata curta (sem piscar a lista inteira)
             if (lista.animate && !_reduzirMovimento()) {
-                lista.animate([{ opacity: 0.35, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'cubic-bezier(0.2, 0, 0, 1)' });
+                [...lista.querySelectorAll('.dx-item:not([hidden])')].slice(0, 8).forEach((it, i) =>
+                    it.animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 200, delay: i * 20, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)', fill: 'backwards' }));
             }
         }
 
@@ -7600,19 +7403,45 @@
         function animarCalendario(direcao) {
             if (_reduzirMovimento()) return;
             const grid = document.getElementById('calendarioGrid');
-            const dx = direcao > 0 ? 14 : direcao < 0 ? -14 : 0;
-            if (grid && grid.animate) grid.animate([{ opacity: 0, transform: `translateX(${dx}px)` }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(0.2, 0, 0, 1)' });
+            const dx = direcao > 0 ? 12 : direcao < 0 ? -12 : 0;
+            if (grid && grid.animate) grid.animate([{ opacity: 0, transform: `translateX(${dx}px)` }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' });
             const t = document.querySelector('.cal-st');
             if (t) { t.classList.remove('troca'); void t.offsetWidth; t.classList.add('troca'); }
         }
-        // Faixa do prazo aparece em sequência depois de calcular
+        // Faixa do prazo: uma fita só, que se desenha da esquerda para a direita, linha a linha,
+        // em velocidade constante (cada célula pinta só o fundo, os números não se mexem);
+        // o dia final chega por último.
         function animarFaixaCalendario() {
             if (_reduzirMovimento()) return;
-            document.querySelectorAll('#calendarioGrid .na-faixa, #calendarioGrid .dia-final, #calendarioGrid .dia-inicio').forEach((el, i) => {
-                if (el.animate) el.animate([{ opacity: 0.2, transform: 'scale(0.92)' }, { opacity: 1, transform: 'none' }], { duration: 260, delay: Math.min(i * 10, 320), easing: 'cubic-bezier(0.2, 0, 0, 1)', fill: 'backwards' });
+            const grid = document.getElementById('calendarioGrid');
+            if (!grid || !grid.animate) return;
+            const linhas = [];
+            grid.querySelectorAll('.na-faixa').forEach(el => {
+                const r = el.getBoundingClientRect();
+                if (!r.width) return;
+                const ult = linhas[linhas.length - 1];
+                if (ult && ult.pai === el.parentElement && Math.abs(ult.top - r.top) < 2) { ult.itens.push({ el, w: r.width }); ult.w += r.width; }
+                else linhas.push({ pai: el.parentElement, top: r.top, itens: [{ el, w: r.width }], w: r.width });
             });
+            if (!linhas.length) return;
+            const total = linhas.reduce((a, l) => a + l.w, 0);
+            const dur = Math.min(820, Math.max(380, linhas.length * 120));
+            let acum = 0;
+            linhas.forEach(l => l.itens.forEach(({ el, w }) => {
+                const cor = getComputedStyle(el).backgroundColor;
+                const tinta = { backgroundImage: `linear-gradient(90deg, ${cor} 50%, transparent 50%)`, backgroundColor: 'transparent', backgroundSize: '200% 100%' };
+                el.animate([{ ...tinta, backgroundPosition: '100% 0' }, { ...tinta, backgroundPosition: '0% 0' }],
+                    { duration: w / total * dur, delay: acum / total * dur, easing: 'linear', fill: 'backwards' });
+                acum += w;
+            }));
+            const ini = grid.querySelector('.dia-inicio .dia-numero');
+            if (ini) ini.animate([{ opacity: 0, transform: 'scale(0.8)' }, { opacity: 1, transform: 'none' }], { duration: 200, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)', fill: 'backwards' });
+            const fim = grid.querySelector('.dia-final .dia-numero');
+            if (fim) fim.animate([{ opacity: 0, transform: 'scale(0.6)' }, { opacity: 1, transform: 'none' }], { duration: 260, delay: Math.max(0, dur - 60), easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)', fill: 'backwards' });
         }
 
+        // Trocar de mês: o atual sai para um lado, o novo entra do outro (sem cruzar os dois)
+        let _saidaGrade = null;
         function mudarMes(direcao) {
             if (visualizacaoCalendario !== 'anual') {
                 const mesesVisiveis = calcularMesesVisiveis();
@@ -7621,8 +7450,13 @@
             } else {
                 mesAtual = new Date(mesAtual.getFullYear() + direcao, 0, 1);
             }
-            renderizarCalendario();
-            animarCalendario(direcao);
+            const grid = document.getElementById('calendarioGrid');
+            const trocar = () => { renderizarCalendario(); animarCalendario(direcao); };
+            if (_reduzirMovimento() || !grid || !grid.animate) { trocar(); return; }
+            if (_saidaGrade) _saidaGrade.cancel();
+            const saida = grid.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${-direcao * 12}px)` }], { duration: 140, easing: 'cubic-bezier(0.4, 0, 1, 1)', fill: 'forwards' });
+            _saidaGrade = saida;
+            saida.finished.then(() => { if (_saidaGrade !== saida) return; _saidaGrade = null; trocar(); saida.cancel(); }, () => {});
         }
 
         // Leva o calendário até uma data (trocando de mês, ou de ano na vista Ano) e chama o olho para ela
@@ -11109,7 +10943,6 @@ ${_htmlRelatorio(D, completo, 'print')}
         }
 
         // Retrocompatibilidade (não é mais necessário fechar manualmente)
-        function fecharBannerPrazoSalvo() {}
 
         function irParaAgenda() {
             trocarPagina('agenda');
@@ -11429,6 +11262,7 @@ ${_htmlRelatorio(D, completo, 'print')}
                 return;
             }
             _ocultarTelaSetupAgenda();
+            _animarAgenda = true;
             renderizarPrazos();
             verificarPrazosVencendo();
         }
@@ -11492,7 +11326,46 @@ ${_htmlRelatorio(D, completo, 'print')}
             }
         }
 
+        // Agenda com movimento: ao abrir ou trocar filtro/ordem/página, os prazos entram em cascata
+        // (no máximo 8 em fila); nas demais mudanças, quem sai esmaece no lugar e os outros
+        // deslizam para a nova posição; quem volta (desfazer) surge no lugar.
+        let _animarAgenda = false, _chaveAgenda = '';
         function renderizarPrazos() {
+            const cont = document.getElementById('agendaLista');
+            const chave = [modoVisualizacao, filtroAtual, ordenacaoAtual.modo, ordenacaoAtual.direcao, paginaAtual].join('|');
+            const cascata = _animarAgenda || chave !== _chaveAgenda;
+            _animarAgenda = false; _chaveAgenda = chave;
+            const animar = cont && cont.animate && !_reduzirMovimento() && cont.offsetParent !== null;
+            const antes = new Map();
+            const cAntes = cont ? cont.getBoundingClientRect() : null;
+            if (animar && !cascata) cont.querySelectorAll('.prazo-item[data-id]').forEach(el => antes.set(el.dataset.id, { el, r: el.getBoundingClientRect() }));
+            _renderizarPrazosAgora();
+            if (!animar) return;
+            const itens = [...cont.querySelectorAll('.prazo-item[data-id]')];
+            if (cascata) {
+                itens.forEach((el, i) => el.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 260, delay: Math.min(i, 7) * 40, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)', fill: 'backwards' }));
+                return;
+            }
+            if (!antes.size) return;
+            const ficaram = new Set();
+            itens.forEach(el => {
+                const a = antes.get(el.dataset.id);
+                ficaram.add(el.dataset.id);
+                if (!a) { el.animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 260, delay: 60, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)', fill: 'backwards' }); return; }
+                const dy = a.r.top - el.getBoundingClientRect().top;
+                if (Math.abs(dy) > 1) el.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 260, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' });
+            });
+            antes.forEach((a, id) => {
+                if (ficaram.has(id)) return;
+                const g = a.el;
+                g.classList.add('prazo-fantasma'); g.removeAttribute('data-id'); g.setAttribute('aria-hidden', 'true');
+                Object.assign(g.style, { position: 'absolute', left: (a.r.left - cAntes.left) + 'px', top: (a.r.top - cAntes.top) + 'px', width: a.r.width + 'px', height: a.r.height + 'px', margin: '0', pointerEvents: 'none', zIndex: '0' });
+                cont.appendChild(g);
+                g.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateX(12px)' }], { duration: 200, easing: 'cubic-bezier(0.4, 0, 1, 1)', fill: 'forwards' }).finished.then(() => g.remove(), () => g.remove());
+            });
+        }
+
+        function _renderizarPrazosAgora() {
             document.querySelectorAll('body > .prazo-menu-dropdown').forEach(m => m.remove());
             const container = document.getElementById('agendaLista');
             const vazio = document.getElementById('agendaVazia');
@@ -14163,47 +14036,8 @@ ${_htmlRelatorio(D, completo, 'print')}
         })();
     </script>
 
-    <!-- Banner de Notificação de Prazo Salvo -->
-    <div id="bannerPrazoSalvo" class="update-banner" style="display:none!important;">
-        <div class="update-banner-content">
-            <div class="update-banner-icon">✅</div>
-            <div class="update-banner-text">
-                <div class="update-banner-title">Prazo salvo com sucesso!</div>
-                <div class="update-banner-description">O prazo foi adicionado à sua agenda.</div>
-            </div>
-            <div class="update-banner-actions">
-                <button class="update-banner-btn update-banner-btn-primary" onclick="irParaAgenda()">
-                    Ver Agenda
-                </button>
-                <button class="update-banner-btn update-banner-btn-secondary" onclick="fecharBannerPrazoSalvo()">
-                    OK
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Banner de Notificação Genérico -->
-    <!-- Container de toasts empilháveis (substitui o bannerNotificacao) -->
+    <!-- Notificações em fita (as que ficam no contexto vão direto para o body) -->
     <div id="toastContainer"></div>
-
-    <!-- bannerNotificacao mantido para retrocompatibilidade de IDs, mas não é mais exibido -->
-    <div id="bannerNotificacao" class="update-banner" style="display:none!important;">
-        <div class="update-banner-content">
-            <div class="update-banner-icon" id="notificacaoIcone">✅</div>
-            <div class="update-banner-text">
-                <div class="update-banner-title" id="notificacaoTitulo">Sucesso!</div>
-                <div class="update-banner-description" id="notificacaoDescricao">Operação realizada com sucesso.</div>
-            </div>
-            <div class="update-banner-actions">
-                <button class="update-banner-btn update-banner-btn-primary" id="notificacaoBtnPrimario" style="display:none;">
-                    Ação
-                </button>
-                <button class="update-banner-btn update-banner-btn-secondary" id="notificacaoBtnSecundario" onclick="fecharNotificacao()">
-                    OK
-                </button>
-            </div>
-        </div>
-    </div>
 
     <!-- Modal de Arquivamento -->
     <div id="modalArquivamento" class="modal-detalhes">
