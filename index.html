@@ -1643,63 +1643,91 @@
             height: 20px;
         }
 
-        /* ==================== TOASTS EMPILHÁVEIS ==================== */
-        /* Notificações: canto inferior direito, a mais nova embaixo; somem com uma linha de tempo */
-        #toastContainer {
-            position: fixed; right: 20px; bottom: 20px; z-index: 10000; pointer-events: none;
-            display: flex; flex-direction: column-reverse; gap: 8px; width: 380px; max-width: calc(100vw - 32px);
-        }
+        /* ==================== NOTIFICAÇÕES ==================== */
+        /* Dois lugares: (1) "fita" que desce de dentro da barra superior, para avisos gerais;
+           (2) balão "no contexto", que nasce do botão ou campo que causou o aviso.
+           Cada tipo tinge o fundo e o contorno de leve, para não sumir no branco da página. */
         .toast-item {
-            pointer-events: all; position: relative; overflow: hidden; display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: start; gap: 2px 10px;
-            padding: 11px 10px 12px 12px; border-radius: 14px; background: #fff; border: 1px solid #e6eaf0;
-            box-shadow: 0 16px 32px -16px rgba(15, 23, 42, 0.35), 0 2px 6px rgba(15, 23, 42, 0.06);
-            animation: toastEntra 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+            --tom: var(--color-blue-600); --tom-forte: #1d4ed8; --tom-fundo: #f4f8ff; --tom-borda: #c6d8fb;
+            pointer-events: all; position: relative; overflow: hidden;
+            background: var(--tom-fundo); border: 1px solid var(--tom-borda);
+            box-shadow: 0 18px 36px -20px rgba(15, 23, 42, 0.45), 0 2px 6px rgba(15, 23, 42, 0.06);
         }
-        .toast-item.hiding { animation: toastSai 0.22s cubic-bezier(0.4, 0, 1, 1) forwards; pointer-events: none; }
-        @keyframes toastEntra { from { opacity: 0; transform: translateY(10px) scale(0.98); } }
-        @keyframes toastSai { to { opacity: 0; transform: translateX(16px); } }
-        .toast-icon-circle { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; }
-        .toast-icon-circle svg { width: 15px; height: 15px; stroke-width: 2.2; }
-        .toast-item[data-tipo="sucesso"] .toast-icon-circle { background: #effcf4; color: var(--color-green-600); }
-        .toast-item[data-tipo="erro"] .toast-icon-circle { background: #fff1f3; color: #e11d48; }
-        .toast-item[data-tipo="aviso"] .toast-icon-circle { background: #fff8eb; color: #d97706; }
-        .toast-item[data-tipo="info"] .toast-icon-circle { background: #eef4ff; color: var(--color-blue-600); }
-        .toast-body { min-width: 0; padding-top: 4px; }
-        .toast-titulo { display: block; margin-bottom: 2px; font-size: 0.84rem; font-weight: 700; color: var(--cp-ink); }
+        .toast-item[data-tipo="sucesso"] { --tom: var(--color-green-600); --tom-forte: #15803d; --tom-fundo: #f3fcf6; --tom-borda: #b4e8c6; }
+        .toast-item[data-tipo="erro"] { --tom: #e11d48; --tom-forte: #be123c; --tom-fundo: #fff5f7; --tom-borda: #fbc5d0; }
+        .toast-item[data-tipo="aviso"] { --tom: #d97706; --tom-forte: #b45309; --tom-fundo: #fffaf1; --tom-borda: #f4d6a0; }
+        .toast-rotulo { font-size: 0.6rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--tom); white-space: nowrap; }
+        .toast-titulo { font-weight: 700; color: var(--cp-ink); }
         .toast-titulo:empty { display: none; }
         .toast-mensagem { margin: 0; font-size: 0.82rem; line-height: 1.45; color: var(--cp-text); }
         .toast-mensagem strong, .toast-mensagem b { color: var(--cp-ink); font-weight: 650; }
-        .toast-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+        .toast-actions { display: flex; flex-wrap: wrap; gap: 6px; }
         .toast-btn-acao, .toast-btn-secundario {
-            height: 28px; padding: 0 10px; border-radius: 8px; cursor: pointer; font: inherit; font-size: 0.76rem; font-weight: 650;
-            transition: background-color 0.18s var(--cp-ease), border-color 0.18s var(--cp-ease), color 0.18s var(--cp-ease);
+            height: 28px; padding: 0 11px; border-radius: 8px; cursor: pointer; font: inherit; font-size: 0.76rem; font-weight: 650; white-space: nowrap;
+            transition: background-color 0.18s var(--cp-ease), border-color 0.18s var(--cp-ease), color 0.18s var(--cp-ease), box-shadow 0.18s var(--cp-ease);
         }
-        .toast-btn-acao { border: 1px solid transparent; background: #eef4ff; color: #1d4ed8; }
-        .toast-btn-acao:hover { background: #dbe8ff; }
-        .toast-btn-secundario { border: 1px solid #e3e8ef; background: #fff; color: #475569; }
-        .toast-btn-secundario:hover { border-color: #cbd5e1; color: var(--cp-ink); }
-        .toast-close {
-            display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 8px; background: none; color: #94a3b8; cursor: pointer;
-        }
+        .toast-btn-acao { border: 1px solid var(--tom-borda); background: #fff; color: var(--tom-forte); }
+        .toast-btn-acao:hover { border-color: var(--tom); box-shadow: 0 0 0 3px color-mix(in srgb, var(--tom) 14%, transparent); }
+        .toast-btn-secundario { border: 1px solid transparent; background: none; color: #475569; }
+        .toast-btn-secundario:hover { background: rgba(15, 23, 42, 0.05); color: var(--cp-ink); }
+        .toast-close { display: grid; place-items: center; width: 26px; height: 26px; flex: none; padding: 0; border: 0; border-radius: 8px; background: none; color: #94a3b8; cursor: pointer; }
         .toast-close svg { width: 11px; height: 11px; stroke-width: 2; display: block; }
-        .toast-close:hover { background: #f1f5f9; color: var(--cp-ink); }
+        .toast-close:hover { background: rgba(15, 23, 42, 0.06); color: var(--cp-ink); }
         .toast-close:focus-visible, .toast-btn-acao:focus-visible, .toast-btn-secundario:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--cp-focus); }
-        /* Linha de tempo: ao terminar, a notificação fecha; passar o mouse pausa */
-        .toast-tempo { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; transform-origin: left; background: currentColor; opacity: 0.35; animation: toastTempo linear forwards; }
-        .toast-item[data-tipo="sucesso"] .toast-tempo { color: var(--color-green-600); }
-        .toast-item[data-tipo="erro"] .toast-tempo { color: #e11d48; }
-        .toast-item[data-tipo="aviso"] .toast-tempo { color: #d97706; }
-        .toast-item[data-tipo="info"] .toast-tempo { color: var(--color-blue-600); }
+        /* Linha de tempo: ao terminar, o aviso fecha; passar o mouse pausa */
+        .toast-tempo { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; transform-origin: left; background: var(--tom); opacity: 0.55; animation: toastTempo linear forwards; }
         .toast-item:hover .toast-tempo, .toast-item:focus-within .toast-tempo { animation-play-state: paused; }
         @keyframes toastTempo { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+
+        /* (1) Fita: presa à base da barra superior (ou ao topo da janela, quando a barra rolou) */
+        #toastContainer {
+            position: fixed; top: var(--fita-top, 0px); left: 50%; transform: translateX(-50%); z-index: 10000; pointer-events: none;
+            display: flex; flex-direction: column; gap: 6px; width: min(640px, calc(100vw - 16px));
+            clip-path: inset(0 -60px -90px -60px); transition: top 0.12s linear;
+        }
+        #toastContainer .toast-item {
+            display: flex; align-items: center; gap: 12px; padding: 9px 8px 9px 14px; border-radius: 14px;
+            animation: fitaEntra var(--mv-m, 260ms) var(--mv-ease, cubic-bezier(0.2, 0.8, 0.2, 1)) backwards;
+        }
+        #toastContainer .toast-item:first-child { border-top-color: transparent; border-radius: 0 0 14px 14px; animation-name: fitaDesce; }
+        #toastContainer .toast-rotulo { align-self: stretch; display: flex; align-items: center; padding-right: 12px; border-right: 1px solid var(--tom-borda); }
+        #toastContainer .toast-body { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+        #toastContainer .toast-mensagem { flex: 1 1 220px; }
+        .toast-item.hiding { animation: toastSai var(--mv-s, 200ms) var(--mv-sai, cubic-bezier(0.4, 0, 1, 1)) forwards !important; pointer-events: none; }
+        @keyframes fitaDesce { from { transform: translateY(-100%); } }
+        @keyframes fitaEntra { from { opacity: 0; transform: translateY(-8px); } }
+        @keyframes toastSai { to { opacity: 0; } }
         @media (max-width: 640px) {
-            #toastContainer { left: 8px; right: 8px; width: auto; max-width: none; bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+            #toastContainer { width: calc(100vw - 12px); }
+            #toastContainer .toast-item { flex-wrap: wrap; row-gap: 4px; padding: 9px 8px 10px 12px; }
+            #toastContainer .toast-rotulo { align-self: center; }
+            #toastContainer .toast-body { order: 3; flex-basis: 100%; }
+            #toastContainer .toast-close { margin-left: auto; }
         }
-        @media (prefers-reduced-motion: reduce) { .toast-item, .toast-item.hiding { animation-duration: 0.01s; } }
-        /* Com um modal aberto: a notificação vai para o topo, centralizada, e o modal desce para não ser coberto */
-        body:has(.modal.active, .modal-aviso.active, .modal-detalhes.active, .modal-input-titulo.active) #toastContainer {
-            top: 12px; bottom: auto; left: 50%; right: auto; width: min(420px, calc(100vw - 24px)); transform: translateX(-50%); flex-direction: column;
+
+        /* (2) No contexto: balão com seta, junto do botão ou campo */
+        .aviso-ctx {
+            position: fixed; z-index: 10001; width: max-content; max-width: min(330px, calc(100vw - 16px)); overflow: visible;
+            display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; padding: 9px 6px 11px 12px; border-radius: 12px;
+            animation: ctxEntra var(--mv-s, 200ms) var(--mv-ease, cubic-bezier(0.2, 0.8, 0.2, 1)) backwards;
         }
+        .aviso-ctx.acima { animation-name: ctxEntraAcima; }
+        .aviso-ctx::before {
+            content: ""; position: absolute; top: -6px; left: var(--seta-x, 20px); width: 10px; height: 10px;
+            background: var(--tom-fundo); border-left: 1px solid var(--tom-borda); border-top: 1px solid var(--tom-borda); transform: rotate(45deg);
+        }
+        .aviso-ctx.acima::before { top: auto; bottom: -6px; transform: rotate(225deg); }
+        .aviso-ctx .toast-rotulo { grid-column: 1; align-self: center; padding-top: 2px; }
+        .aviso-ctx .toast-close { grid-column: 2; grid-row: 1; width: 22px; height: 22px; margin: -3px 0 -4px; }
+        .aviso-ctx .toast-body { grid-column: 1 / -1; padding-right: 6px; display: grid; gap: 8px; }
+        .aviso-ctx .toast-tempo { border-radius: 0 0 12px 12px; }
+        .aviso-ctx.oculto { visibility: hidden; }
+        @keyframes ctxEntra { from { opacity: 0; transform: translateY(-6px); } }
+        @keyframes ctxEntraAcima { from { opacity: 0; transform: translateY(6px); } }
+        /* Campo que precisa de atenção (o balão de erro nasce dele) */
+        .campo-alerta { border-color: #f43f5e !important; box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.12) !important; }
+        @media (prefers-reduced-motion: reduce) { .toast-item, .toast-item.hiding, .aviso-ctx { animation-duration: 0.01s !important; } #toastContainer { transition: none; } }
+        /* Com a fita aparecendo sobre um modal, o modal desce para não ser coberto */
         body:has(#toastContainer .toast-item:not(.hiding)) :is(.modal, .modal-aviso, .modal-detalhes, .modal-input-titulo).active { padding-top: 92px; }
         body:has(#toastContainer .toast-item:not(.hiding)) :is(.modal, .modal-aviso, .modal-detalhes, .modal-input-titulo).active > * { max-height: calc(100vh - 110px); overflow-y: auto; }
         :is(.modal, .modal-aviso, .modal-detalhes, .modal-input-titulo).active { transition: padding-top 0.22s var(--cp-ease); }
@@ -2952,26 +2980,6 @@
             box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 12px -6px rgba(15, 23, 42, 0.18);
         }
 
-        /* Toast de Undo */
-        /* Desfazer: faixa escura curta, centralizada na base */
-        .toast-undo {
-            position: fixed; left: 50%; bottom: 24px; z-index: 3000; display: flex; align-items: center; gap: 10px;
-            width: max-content; max-width: calc(100% - 32px); padding: 7px 8px 7px 14px; border-radius: 12px;
-            background: #0f172a; color: #e2e8f0; box-shadow: 0 16px 32px -12px rgba(15, 23, 42, 0.55);
-            opacity: 0; pointer-events: none; transform: translate(-50%, 12px);
-            transition: opacity 0.22s var(--cp-ease), transform 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
-        }
-        .toast-undo.active { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
-        .toast-undo-icon { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: rgba(74, 222, 128, 0.16); color: #4ade80; flex-shrink: 0; }
-        .toast-undo-icon svg { width: 12px; height: 12px; stroke-width: 3; }
-        .toast-undo-texto { min-width: 0; font-size: 0.82rem; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .toast-undo-btn {
-            flex-shrink: 0; height: 30px; padding: 0 11px; border: 0; border-radius: 8px; background: rgba(255, 255, 255, 0.1); color: #93c5fd; cursor: pointer;
-            font: inherit; font-size: 0.8rem; font-weight: 700; transition: background-color 0.18s var(--cp-ease);
-        }
-        .toast-undo-btn:hover { background: rgba(255, 255, 255, 0.18); }
-        .toast-undo-btn:focus-visible { outline: none; box-shadow: 0 0 0 2px #93c5fd; }
-        @media (max-width: 640px) { .toast-undo { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); } }
 
         /* Paginação da Agenda */
         .agenda-paginacao {
@@ -5739,17 +5747,17 @@
         function confirmarCriarPerfil() {
             const nome = document.getElementById('inputNomePerfil').value.trim();
             if (!nome) {
-                mostrarNotificacao('Digite um nome para o perfil.', 'erro');
+                mostrarNotificacao('Digite um nome para o perfil.', 'erro', null, null, '#inputNomePerfil');
                 return;
             }
             if (nome.length > MAX_NOME_PERFIL) {
-                mostrarNotificacao('O nome do perfil deve ter no máximo ' + MAX_NOME_PERFIL + ' caracteres.', 'erro');
+                mostrarNotificacao('O nome do perfil deve ter no máximo ' + MAX_NOME_PERFIL + ' caracteres.', 'erro', null, null, '#inputNomePerfil');
                 return;
             }
 
             // Verifica duplicatas
             if (perfisData.some(p => p.nome.toLowerCase() === nome.toLowerCase())) {
-                mostrarNotificacao('Já existe um perfil com esse nome.', 'erro');
+                mostrarNotificacao('Já existe um perfil com esse nome.', 'erro', null, null, '#inputNomePerfil');
                 return;
             }
 
@@ -5867,17 +5875,17 @@
         function confirmarRenomearPerfil() {
             const novoNome = document.getElementById('inputRenomearPerfil').value.trim();
             if (!novoNome) {
-                mostrarNotificacao('Digite um nome para o perfil.', 'erro');
+                mostrarNotificacao('Digite um nome para o perfil.', 'erro', null, null, '#inputRenomearPerfil');
                 return;
             }
             if (novoNome.length > MAX_NOME_PERFIL) {
-                mostrarNotificacao('O nome do perfil deve ter no máximo ' + MAX_NOME_PERFIL + ' caracteres.', 'erro');
+                mostrarNotificacao('O nome do perfil deve ter no máximo ' + MAX_NOME_PERFIL + ' caracteres.', 'erro', null, null, '#inputRenomearPerfil');
                 return;
             }
 
             // Verifica duplicatas (excluindo o próprio perfil)
             if (perfisData.some(p => p.id !== perfilRenomeandoId && p.nome.toLowerCase() === novoNome.toLowerCase())) {
-                mostrarNotificacao('Já existe um perfil com esse nome.', 'erro');
+                mostrarNotificacao('Já existe um perfil com esse nome.', 'erro', null, null, '#inputRenomearPerfil');
                 return;
             }
 
@@ -6073,7 +6081,6 @@
         let filtroAtual = 'todos'; // Filtro ativo
         let prazoEmEdicao = null; // ID do prazo sendo editado
         let undoState = null; // Estado para desfazer ações
-        let undoTimeout = null; // Timeout para limpar undo
         let paginaAtual = 1; // Página atual na lista
         const ITENS_POR_PAGINA = 20; // Limite de itens por página
         const DIAS_PARA_ARQUIVAR = 90; // Dias após conclusão para arquivar automaticamente
@@ -6233,7 +6240,7 @@
             clearTimeout(avisoRecalculoTimeout);
             avisoRecalculoTimeout = setTimeout(() => {
                 mostrarAvisoLinha(null, {
-                    id: 'recalculo', tipo: 'ambar', titulo: 'Os dados mudaram',
+                    id: 'recalculo', tipo: 'ambar', rotulo: 'Os dados mudaram', ancora: '.btn-calcular',
                     mensagemHTML: 'O resultado na tela é do cálculo anterior. Recalcule para atualizar.',
                     botoes: [
                         { texto: 'Recalcular', acao: () => calcularPrazo() },
@@ -6922,19 +6929,19 @@
             descricaoPrazo = document.getElementById('descricaoPrazo').value.trim();
 
             if (!dataInicio || !diasUteis) {
-                mostrarNotificacao('Por favor, preencha a data de início e a quantidade de dias.', 'aviso');
+                mostrarNotificacao(!dataInicio ? 'Informe a data para calcular.' : 'Informe a quantidade de dias.', 'aviso', null, null, !dataInicio ? '.calc-data' : '.calc-dias');
                 return;
             }
 
             const inicio = new Date(dataInicio + 'T00:00:00');
             if (isNaN(inicio.getTime())) {
-                mostrarNotificacao('A data de início informada é inválida.', 'erro');
+                mostrarNotificacao('A data informada é inválida.', 'erro', null, null, '.calc-data');
                 return;
             }
 
             const diasNum = parseInt(diasUteis, 10);
             if (!Number.isFinite(diasNum) || diasNum < 1 || diasNum > 9999) {
-                mostrarNotificacao('A quantidade de dias deve ser um número entre 1 e 9999.', 'erro');
+                mostrarNotificacao('Use um número de 1 a 9999.', 'erro', null, null, '.calc-dias');
                 return;
             }
             let diasContados = 0;
@@ -7469,7 +7476,7 @@
             if (houveMudanca) {
                 const perfil = perfilAtivoId ? perfisData.find(p => p.id === perfilAtivoId) : null;
                 mostrarAvisoLinha('avisosCalc', {
-                    id: 'fixos-desativados', tipo: 'ambar', titulo: 'Fixos e móveis desativados',
+                    id: 'fixos-desativados', tipo: 'ambar', titulo: 'Fixos e móveis desativados', ancora: '.calc-tipos',
                     mensagemHTML: `${perfil ? `Com o perfil <strong>${escapeHtml(perfil.nome)}</strong>, os` : 'Com feriados personalizados, os'} feriados fixos e móveis foram desligados para não contar duas vezes. O app lembra da sua escolha.`,
                     botoes: [
                         { texto: 'Reativar', primario: true, acao: () => { if (!feriadosFixosAtivos) toggleFeriados('fixos'); if (!feriadosMoveisAtivos) toggleFeriados('moveis'); } },
@@ -7496,7 +7503,7 @@
                     if (localStorage.getItem('contaprazo_aviso_duplicidade_dispensado') !== 'true') {
                         fecharAvisoLinha('fixos-desativados');
                         mostrarAvisoLinha('avisosCalc', {
-                            id: 'duplicidade', tipo: 'ambar', titulo: 'Atenção à contagem duplicada',
+                            id: 'duplicidade', tipo: 'ambar', titulo: 'Atenção à contagem duplicada', ancora: '.calc-tipos',
                             mensagemHTML: 'Conjuntos de feriados costumam já incluir suspensões em datas de feriados nacionais. Com fixos e móveis ligados, uma mesma data pode entrar duas vezes.',
                             botoes: [
                                 { texto: 'Entendi', primario: true },
@@ -8554,7 +8561,7 @@
                     : nomesExibidos;
 
                 mostrarAvisoLinha('avisosCalendario', {
-                    id: 'conjuntos-novos', tipo: 'info',
+                    id: 'conjuntos-novos', tipo: 'info', rotulo: 'Novidade',
                     titulo: plural ? `${novos.length} conjuntos novos disponíveis` : 'Conjunto novo disponível',
                     mensagemHTML: `Desde a sua última visita: ${nomesHTML}.`,
                     botoes: [
@@ -9305,7 +9312,7 @@
 
             criarToast({
                 tipo: 'info',
-                icone: _SVG_BELL,
+                rotulo: 'Atualização',
                 titulo,
                 mensagemHTML,
                 botaoTexto: 'Atualizar',
@@ -11165,25 +11172,20 @@ ${_htmlRelatorio(D, completo, 'print')}
             }
         }
 
-        const _SVG_CHECK    = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
-        const _SVG_X_CIRCLE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>';
-        const _SVG_WARN     = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
-        const _SVG_INFO     = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>';
-        const _SVG_BELL     = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>';
-
         const TOAST_CONFIGS = {
-            sucesso: { titulo: '', icone: _SVG_CHECK },
-            erro:    { titulo: '', icone: _SVG_X_CIRCLE },
-            aviso:   { titulo: '', icone: _SVG_WARN },
-            info:    { titulo: '', icone: _SVG_INFO }
+            sucesso: { titulo: '' },
+            erro:    { titulo: '' },
+            aviso:   { titulo: '' },
+            info:    { titulo: '' }
         };
 
         /**
          * Função central de toasts — todas as notificações passam por aqui.
          * opts:
          *   tipo        – 'sucesso'|'erro'|'aviso'|'info'
-         *   icone       – override do ícone padrão do tipo
-         *   titulo      – override do título padrão do tipo
+                 *   titulo      – texto em negrito antes da mensagem
+ *   rotulo      – palavra curta em maiúsculas (padrão pelo tipo)
+ *   ancora      – elemento/seletor/função: o aviso nasce junto dele (false = sempre na fita)
          *   mensagem    – texto simples (escapado automaticamente)
          *   mensagemHTML– HTML literal (para rich text)
          *   botaoTexto  – rótulo do botão de ação principal
@@ -11193,20 +11195,20 @@ ${_htmlRelatorio(D, completo, 'print')}
          *   toastId     – data-toast-id para localizar o toast depois
          */
         function criarToast({
-            tipo = 'info', icone, titulo, mensagem, mensagemHTML,
+            tipo = 'info', titulo, mensagem, mensagemHTML,
             botaoTexto, botaoCallback,
             botaoSecundarioTexto, botaoSecundarioCallback,
-            autoFechar = 5000, aoFechar = null, toastId = null
+            autoFechar = 5000, aoFechar = null, toastId = null, rotulo, ancora
         } = {}) {
             const container = document.getElementById('toastContainer');
             const cfg = TOAST_CONFIGS[tipo] || TOAST_CONFIGS.info;
+            if (toastId) document.querySelectorAll(`.toast-item[data-toast-id="${toastId}"]:not(.hiding)`).forEach(t => t.remove());
 
             const toast = document.createElement('div');
             toast.className = 'toast-item';
             toast.dataset.tipo = tipo;
             if (toastId) toast.dataset.toastId = toastId;
 
-            const iconeDisplay  = icone  !== undefined ? icone  : cfg.icone;
             const tituloDisplay = titulo !== undefined ? titulo : cfg.titulo;
             const bodyContent   = mensagemHTML !== undefined
                 ? mensagemHTML
@@ -11219,19 +11221,19 @@ ${_htmlRelatorio(D, completo, 'print')}
                    </div>`
                 : '';
 
+            const rotuloDisplay = rotulo || ROTULOS_TOAST[tipo] || 'Aviso';
             toast.innerHTML = `
-                <span class="toast-icon-circle" aria-hidden="true">${iconeDisplay}</span>
+                <span class="toast-rotulo">${escapeHtml(rotuloDisplay)}</span>
                 <div class="toast-body">
-                    ${tituloDisplay ? `<strong class="toast-titulo">${escapeHtml(tituloDisplay)}</strong>` : ''}
-                    <p class="toast-mensagem">${bodyContent}</p>
+                    <p class="toast-mensagem">${tituloDisplay ? `<strong class="toast-titulo">${escapeHtml(tituloDisplay)}.</strong> ` : ''}${bodyContent}</p>
                     ${botoesHTML}
                 </div>
                 <button class="toast-close" aria-label="Fechar"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="1" y1="1" x2="11" y2="11"/><line x1="11" y1="1" x2="1" y2="11"/></svg></button>`;
 
-            container.prepend(toast);
-            // No máximo 3 avisos visíveis: os mais antigos saem para não cobrir a tela
-            const visiveis = [...container.querySelectorAll('.toast-item:not(.hiding)')];
-            visiveis.slice(3).forEach(t => fecharToast(t));
+            // No contexto (junto do botão/campo que causou) ou na fita da barra superior
+            const alvo = _escolherAncora(ancora, autoFechar, bodyContent);
+            if (alvo) _mostrarNoContexto(toast, alvo, ancora, tipo);
+            else _mostrarNaFita(toast);
             tocarSomToast(tipo);
 
             // Botão primário: executa callback (opcional) e fecha sem disparar aoFechar
@@ -11268,10 +11270,115 @@ ${_htmlRelatorio(D, completo, 'print')}
         }
 
         function fecharToast(toast) {
-            if (!toast || !toast.parentNode) return;
+            if (!toast || !toast.parentNode || toast.classList.contains('hiding')) return;
             toast.classList.add('hiding');
+            if (toast._aoSair) toast._aoSair();
             setTimeout(() => toast.remove(), 230);
         }
+
+        const ROTULOS_TOAST = { sucesso: 'Pronto', erro: 'Erro', aviso: 'Atenção', info: 'Aviso' };
+
+        // ── Fita: acompanha a barra superior; quando ela rola para fora, prende no topo ──
+        function _posicionarFita() {
+            const cont = document.getElementById('toastContainer');
+            if (!cont) return;
+            const barra = document.querySelector('.topbar');
+            let topo = 0;
+            if (barra && !_modalAberto()) topo = Math.max(0, Math.round(barra.getBoundingClientRect().bottom));
+            cont.style.setProperty('--fita-top', topo + 'px');
+        }
+        window.addEventListener('scroll', _posicionarFita, { passive: true });
+        window.addEventListener('resize', _posicionarFita);
+        function _mostrarNaFita(toast) {
+            const cont = document.getElementById('toastContainer');
+            toast.classList.remove('aviso-ctx', 'acima', 'oculto');
+            toast.style.left = toast.style.top = '';
+            _posicionarFita();
+            cont.prepend(toast);
+            // No máximo 3 na fita: os mais antigos saem
+            [...cont.querySelectorAll('.toast-item:not(.hiding)')].slice(3).forEach(t => fecharToast(t));
+        }
+
+        // ── No contexto ──
+        // O que a pessoa acabou de tocar: um aviso que chega logo depois nasce dali
+        let _ultimoToque = { el: null, t: 0 };
+        ['pointerdown', 'keydown'].forEach(tp => document.addEventListener(tp, e => {
+            if (tp === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+            const el = e.target instanceof Element && e.target.closest('button, [role="button"], a[href], input, select, textarea');
+            if (!el || el.closest('.toast-item')) return;
+            _ultimoToque = { el: el.closest('.calc-inp') || el, t: Date.now() };
+        }, true));
+        function _resolverAncora(a) {
+            if (!a) return null;
+            if (typeof a === 'function') { try { return a(); } catch (e) { return null; } }
+            if (typeof a === 'string') return document.querySelector(a);
+            return a instanceof Element ? a : null;
+        }
+        function _ancoraVisivel(el) {
+            if (!el || !el.isConnected) return false;
+            const modal = el.closest('.modal, .modal-aviso, .modal-detalhes, .modal-input-titulo');
+            if (modal && !modal.classList.contains('active')) return false;
+            if (!modal && _modalAberto()) return false;
+            const r = el.getBoundingClientRect();
+            if (r.width < 2 || r.height < 2 || r.bottom < 4 || r.top > innerHeight - 4) return false;
+            const cs = getComputedStyle(el);
+            return cs.visibility !== 'hidden' && (el.offsetParent !== null || cs.position === 'fixed');
+        }
+        function _escolherAncora(ancora, autoFechar, texto) {
+            if (ancora === false) return null;
+            if (ancora) { const el = _resolverAncora(ancora); return _ancoraVisivel(el) ? el : null; }
+            // Sem âncora indicada: só avisos curtos e passageiros, logo depois de um toque
+            if (autoFechar === false || Date.now() - _ultimoToque.t > 1500) return null;
+            if (String(texto).replace(/<[^>]+>/g, '').length > 150) return null;
+            return _ancoraVisivel(_ultimoToque.el) ? _ultimoToque.el : null;
+        }
+        const _ehCampo = el => el && (el.matches('input, select, textarea, .calc-inp') || !!el.querySelector(':scope > input'));
+        function _mostrarNoContexto(toast, alvo, ancora, tipo) {
+            const nascimento = Date.now();
+            toast.classList.add('aviso-ctx');
+            document.body.appendChild(toast);
+            let el = alvo;
+            const campo = (tipo === 'erro' || tipo === 'aviso') && _ehCampo(el) ? el : null;
+            if (campo) {
+                campo.classList.add('campo-alerta');
+                const inp = campo.matches('input, select, textarea') ? campo : campo.querySelector('input, select, textarea');
+                if (inp) { inp.addEventListener('input', () => fecharToast(toast), { once: true }); try { inp.focus({ preventScroll: true }); } catch (e) {} }
+            }
+            let quadro = 0;
+            const posicionar = () => {
+                quadro = 0;
+                if (!toast.isConnected || toast.classList.contains('hiding')) return;
+                if (typeof ancora === 'function' || typeof ancora === 'string') { const n = _resolverAncora(ancora); if (n) el = n; }
+                if (!_ancoraVisivel(el)) {
+                    // Sumiu logo de cara (modal fechou, lista redesenhou): vai para a fita
+                    if (!el || !el.isConnected || Date.now() - nascimento < 900) { soltar(); _mostrarNaFita(toast); return; }
+                    if (toast.querySelector('.toast-tempo')) { fecharToast(toast); return; }
+                    toast.classList.add('oculto'); return;
+                }
+                toast.classList.remove('oculto');
+                const r = el.getBoundingClientRect(), w = toast.offsetWidth, h = toast.offsetHeight, folga = 8;
+                const acima = r.bottom + 10 + h > innerHeight - folga && r.top - 10 - h > folga;
+                let left = Math.min(Math.max(folga, r.left), innerWidth - w - folga);
+                toast.classList.toggle('acima', acima);
+                toast.style.left = left + 'px';
+                toast.style.top = (acima ? r.top - 10 - h : r.bottom + 10) + 'px';
+                const centro = Math.min(r.left + r.width / 2, r.left + 28);
+                toast.style.setProperty('--seta-x', Math.round(Math.max(12, Math.min(w - 22, centro - left - 5))) + 'px');
+            };
+            const agendar = () => { if (!quadro) quadro = requestAnimationFrame(posicionar); };
+            const soltar = () => {
+                window.removeEventListener('scroll', agendar, true); window.removeEventListener('resize', agendar);
+                if (campo) campo.classList.remove('campo-alerta');
+            };
+            window.addEventListener('scroll', agendar, { passive: true, capture: true });
+            window.addEventListener('resize', agendar);
+            toast._aoSair = soltar;
+            toast._reposicionar = agendar;
+            posicionar();
+        }
+        // Os balões acompanham mudanças de layout (lista redesenhada, campo que cresceu)
+        new MutationObserver(() => document.querySelectorAll('.aviso-ctx:not(.hiding)').forEach(t => t._reposicionar && t._reposicionar()))
+            .observe(document.documentElement, { childList: true, subtree: true });
 
         // Retrocompatibilidade — fecha o toast mais recente
         function fecharNotificacao() {
@@ -11279,11 +11386,6 @@ ${_htmlRelatorio(D, completo, 'print')}
             if (container && container.firstElementChild) fecharToast(container.firstElementChild);
         }
 
-        // Avisos que pedem decisão: ficam no lugar a que se referem (hostId) até serem resolvidos
-        const _AV_IC = {
-            info: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 18.1A5 5 0 0 0 18 9h-1.3A8 8 0 1 0 3 16.3"/><path d="m8 17 4 4 4-4M12 12v9"/></svg>',
-            ambar: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>'
-        };
         // Avisos que pedem decisão: notificação flutuante que fica até ser resolvida ou dispensada
         function _modalAberto() { return !!document.querySelector('.modal.active, .modal-aviso.active, .modal-detalhes.active, .modal-input-titulo.active'); }
         function mostrarAvisoLinha(_host, opcoes) {
@@ -11292,26 +11394,25 @@ ${_htmlRelatorio(D, completo, 'print')}
                 const espera = setInterval(() => { if (!_modalAberto()) { clearInterval(espera); setTimeout(() => mostrarAvisoLinha(_host, opcoes), 300); } }, 400);
                 return null;
             }
-            const { id, tipo = 'info', titulo, mensagemHTML, botoes = [] } = opcoes;
-            const cont = document.getElementById('toastContainer');
-            if (id && cont && cont.querySelector(`[data-toast-id="${id}"]:not(.hiding)`)) return null;
+            const { id, tipo = 'info', titulo, mensagemHTML, botoes = [], ancora, rotulo } = opcoes;
+            if (id && document.querySelector(`.toast-item[data-toast-id="${id}"]:not(.hiding)`)) return null;
             const [b1, b2] = botoes;
             const dispensa = botoes.find(b => b.aoDispensar);
             return criarToast({
-                tipo: tipo === 'ambar' ? 'aviso' : 'info', titulo, mensagemHTML, toastId: id || null, autoFechar: false,
+                tipo: tipo === 'ambar' ? 'aviso' : 'info', titulo, mensagemHTML, toastId: id || null, autoFechar: false, ancora, rotulo,
                 botaoTexto: b1 && b1.texto, botaoCallback: b1 && b1.acao,
                 botaoSecundarioTexto: b2 && b2.texto, botaoSecundarioCallback: b2 && b2.acao,
                 aoFechar: dispensa ? dispensa.aoDispensar : null
             });
         }
         function fecharAvisoLinha(av) {
-            if (typeof av === 'string') av = document.querySelector(`#toastContainer [data-toast-id="${av}"]`);
+            if (typeof av === 'string') av = document.querySelector(`.toast-item[data-toast-id="${av}"]:not(.hiding)`);
             if (av) fecharToast(av);
         }
 
         // API pública — interface simples para o caso mais comum
-        function mostrarNotificacao(mensagem, tipo = 'sucesso', botaoTexto = null, botaoCallback = null) {
-            criarToast({ tipo, mensagem, botaoTexto, botaoCallback });
+        function mostrarNotificacao(mensagem, tipo = 'sucesso', botaoTexto = null, botaoCallback = null, ancora) {
+            return criarToast({ tipo, mensagem, botaoTexto, botaoCallback, ancora });
         }
 
         // Carregar e renderizar agenda
@@ -11883,28 +11984,20 @@ ${_htmlRelatorio(D, completo, 'print')}
 
         // Mostrar toast de undo
         function mostrarToastUndo(tipo) {
-            const toast = document.getElementById('toastUndo');
-            const texto = document.getElementById('toastUndoTexto');
-            const icon = document.getElementById('toastUndoIcon');
-
             const isConcluido = tipo === 'concluido';
-            texto.textContent = isConcluido ? 'Marcado como concluído' : 'Conclusão desfeita';
-            if (icon) icon.hidden = !isConcluido;
-            toast.classList.add('active');
-
-            // Limpar timeout anterior
-            if (undoTimeout) clearTimeout(undoTimeout);
-
-            // Auto-esconder após 5 segundos
-            undoTimeout = setTimeout(() => {
-                esconderToastUndo();
-            }, 5000);
+            const id = undoState && undoState.prazoId;
+            criarToast({
+                tipo: isConcluido ? 'sucesso' : 'info', rotulo: isConcluido ? 'Concluído' : 'Desfeito', toastId: 'desfazer',
+                mensagem: isConcluido ? 'Prazo marcado como concluído.' : 'Conclusão desfeita.',
+                botaoTexto: 'Desfazer', botaoCallback: () => desfazerAcao(), autoFechar: 5000,
+                aoFechar: () => { undoState = null; },
+                ancora: id ? () => document.querySelector(`.prazo-item[data-id="${id}"] .prazo-checkbox-wrapper`) : undefined
+            });
         }
 
         // Esconder toast de undo
         function esconderToastUndo() {
-            const toast = document.getElementById('toastUndo');
-            toast.classList.remove('active');
+            fecharAvisoLinha('desfazer');
             undoState = null;
         }
 
@@ -12140,7 +12233,7 @@ ${_htmlRelatorio(D, completo, 'print')}
             const novaDescricao = document.getElementById('editDescricao').value.trim();
 
             if (!novoTitulo) {
-                mostrarNotificacao('O título não pode estar vazio.', 'aviso');
+                mostrarNotificacao('O título não pode estar vazio.', 'aviso', null, null, '#editTitulo');
                 return;
             }
 
@@ -13835,13 +13928,6 @@ ${_htmlRelatorio(D, completo, 'print')}
     </div>
 
     <!-- Toast de Undo -->
-    <div id="toastUndo" class="toast-undo">
-        <div class="toast-undo-icon" id="toastUndoIcon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg>
-        </div>
-        <span class="toast-undo-texto" id="toastUndoTexto">Marcado como concluído</span>
-        <button class="toast-undo-btn" onclick="desfazerAcao()">Desfazer</button>
-    </div>
 
     <!-- Modal de Input de Título -->
     <div id="modalInputTitulo" class="modal-input-titulo">
