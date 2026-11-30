@@ -7101,6 +7101,13 @@
                 </div>`;
         }
 
+        // Nome curto da regra (resumo do app e dos relatórios)
+        function regraNomeCurto(r) {
+            const nr = _nomeRegraRelatorio(r);
+            if (!nr) return '';
+            const p = REGRAS_CONTAGEM.find(x => x.titulo === nr.titulo);
+            return p ? ({ civ: 'CPC', dje: 'DJe', cpp: 'CPP', cp: 'CP, art. 10', sim: 'Simples' })[p.id] : 'Personalizada';
+        }
         // Coluna "Regra" do resumo: nome curto; ao passar o mouse (ou tocar), a dica explica a contagem
         function _renderRegraResumoD(D) {
             const r = D.regra || {};
@@ -9712,11 +9719,11 @@
         const CSS_RELATORIO = `
             .rel { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; color: #0f172a; background: #fff; width: 900px; box-sizing: border-box; padding: 34px 38px 30px; line-height: 1.45; }
             .rel * { box-sizing: border-box; }
-            .rel-marca { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
-            .rel-logo { width: 46px; height: 46px; border-radius: 13px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; color: #fff; background: linear-gradient(135deg, #3b82f6, #16a34a); }
-            .rel-nome { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
-            .rel-nome .a { color: #3b82f6; } .rel-nome .b { color: #16a34a; }
-            .rel-sub { padding-left: 14px; margin-left: 2px; border-left: 1px solid #e2e8f0; font-size: 13px; color: #475569; }
+            .rel-marca { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+            .rel-logo { width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; color: #fff; background: linear-gradient(135deg, #2563eb, #16a34a); box-shadow: 0 6px 14px -8px rgba(37, 99, 235, .7); }
+            .rel-nome { font-size: 22px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.05; }
+            .rel-nome .a { color: #2563eb; } .rel-nome .b { color: #16a34a; }
+            .rel-sub { display: block; margin-top: 3px; font-size: 9.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #64748b; }
             .rel-site { margin-left: auto; font-size: 11px; color: #94a3b8; text-decoration: none; }
             .rel-card { border: 1px solid #e6eaf0; border-radius: 16px; overflow: hidden; }
             .rel-topo { position: relative; padding: 24px 28px 20px; background: radial-gradient(120% 140% at 0% 0%, #eef5ff 0%, rgba(238,245,255,0) 55%), radial-gradient(120% 140% at 100% 0%, #eafbf1 0%, rgba(234,251,241,0) 55%), #fff; }
@@ -9749,8 +9756,9 @@
             .rel-nota { margin: 10px 0 0; font-size: 11px; color: #94a3b8; line-height: 1.5; }
             .rel-nota b { color: #64748b; font-weight: 600; }
             .rel-secao { margin-top: 22px; }
-            .rel-secao h3 { margin: 0 0 10px; font-size: 15px; font-weight: 700; color: #0f172a; }
-            .rel-mes { margin: 14px 0 6px; font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #3b82f6; display: flex; gap: 8px; }
+            .rel-secao h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; font-size: 15px; font-weight: 700; color: #0f172a; }
+            .rel-secao h3 svg { color: #3b82f6; flex: none; }
+            .rel-mes { margin: 16px 0 6px; padding: 0 8px 7px; border-bottom: 1px solid #eef1f5; font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #3b82f6; display: flex; gap: 8px; }
             .rel-mes em { margin-left: auto; font-style: normal; font-weight: 600; letter-spacing: 0; text-transform: none; color: #94a3b8; }
             .rel-it { position: relative; display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: center; padding: 5px 8px; break-inside: avoid; page-break-inside: avoid; }
             .rel-it::before { content: ""; position: absolute; left: 21px; top: 0; bottom: 0; width: 2px; background: #eef1f5; }
@@ -9790,10 +9798,15 @@
             .rel-q-mini { width: 11px; height: 11px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; display: inline-block; }
             .rel-leg-q { margin-top: 10px; }
             .rel-ato { display: block; margin-top: 2px; font-size: 10.5px; font-weight: 600; }
-            .rel-conj .rel-ato { display: inline; margin-left: 6px; }
-            .rel-conj { margin-top: 22px; padding: 12px 16px; border: 1px dashed #e2e8f0; border-radius: 10px; font-size: 11.5px; color: #64748b; }
-            .rel-conj small { display: block; font-size: 9.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 4px; }
-            .rel-conj b { color: #334155; font-weight: 650; }
+            /* Conjuntos online usados: mesma linguagem do app (ícone, nome, descrição e os atos como botões) */
+            .rel-conj { margin-top: 22px; padding-top: 16px; border-top: 1px solid #e9edf3; display: grid; gap: 6px; }
+            .rel-conj > small { font-size: 9.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #64748b; margin-bottom: 2px; }
+            .rel-cj { display: grid; grid-template-columns: 32px 1fr; gap: 6px 12px; align-items: start; padding: 4px 0; break-inside: avoid; page-break-inside: avoid; }
+            .rel-cj-ic { width: 32px; height: 32px; border-radius: 9px; background: #eef4ff; color: #2563eb; display: flex; align-items: center; justify-content: center; }
+            .rel-cj b { display: block; font-size: 12.5px; font-weight: 650; color: #0f172a; }
+            .rel-cj span { display: block; font-size: 11px; line-height: 1.45; color: #64748b; }
+            .rel-cj-atos { grid-column: 2; display: flex; flex-wrap: wrap; gap: 6px; }
+            .rel-cj-atos a, .rel-cj-atos em { display: inline-flex; align-items: center; height: 24px; padding: 0 9px; border: 1px solid #e2e8f0; border-radius: 7px; font-style: normal; font-size: 10.5px; font-weight: 600; color: #334155; text-decoration: none; background: #fff; }
             .rel-rodape { margin-top: 22px; padding-top: 12px; border-top: 1px solid #f0f2f6; display: flex; justify-content: space-between; font-size: 10.5px; color: #94a3b8; }
         `;
 
@@ -9833,7 +9846,8 @@
 
             // Resumo
             const r = D.regra || {};
-            const rotIni = r.ini === 'disp' ? 'Disponibilização' : r.ini === 'inc' ? '1º dia do prazo' : (r.uteis || r.s310) ? 'Intimação / publicação' : 'Data de início';
+            const rotIni = r.ini === 'disp' ? 'Disponibilização' : r.ini === 'inc' ? '1º dia do prazo' : (r.uteis || r.s310) ? 'Intimação' : 'Data de início';
+            const pRegra = regraNomeCurto(D.regra);
             const ferContados = D.dias.filter((d, i) => d.kind && !d.prorrogacao && (D.uteis ? !d.contado : true));
             const regraNome = _nomeRegraRelatorio(D.regra);
 
@@ -9907,9 +9921,13 @@
                 }).join('<div class="rel-mes">');
             }
 
-            const conj = (D.conjuntos || []).length ? `<div class="rel-conj"><small>Feriados online utilizados</small>${D.conjuntos.map(c => {
+            const quando = d => { let m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ''); if (m) return `${m[3]}/${m[2]}/${m[1]}`; m = /^(\d{2})-(\d{2})-(\d{4})/.exec(d || ''); return m ? `${m[1]}/${m[2]}/${m[3]}` : (d || ''); };
+            const icNuvem = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 1 0 6 16.9"/><path d="M8 19h9.5"/></svg>';
+            const conj = (D.conjuntos || []).length ? `<div class="rel-conj"><small>Conjuntos online usados</small>${D.conjuntos.map(c => {
                 const ls = obterLinksDoConjunto(c);
-                return `<div><b>${esc(c.nome)}</b>${c.descricao ? ' — ' + esc(c.descricao) : ''}${ls.map(l => linkHTML(l)).join('')}</div>`;
+                const sub = [c.descricao, c.dataAtualizacao ? `atualizado em ${quando(c.dataAtualizacao)}` : ''].filter(Boolean).map(esc).join(' · ');
+                const atos = ls.map(l => contexto === 'print' ? `<a href="${esc(l.url)}">${esc(l.rotulo || 'Ato normativo')} ↗</a>` : `<em>${esc(l.rotulo || 'Ato normativo')}</em>`).join('');
+                return `<div class="rel-cj"><div class="rel-cj-ic">${icNuvem}</div><div><b>${esc(c.nome)}</b>${sub ? `<span>${sub}</span>` : ''}</div>${atos ? `<div class="rel-cj-atos">${atos}</div>` : ''}</div>`;
             }).join('')}</div>` : '';
 
             const hoje = new Date();
@@ -9917,8 +9935,7 @@
 <div class="rel">
     <div class="rel-marca">
         <div class="rel-logo">CP</div>
-        <div class="rel-nome"><span class="a">Conta</span><span class="b">Prazo</span></div>
-        <div class="rel-sub">Calculadora de Prazos</div>
+        <div><div class="rel-nome"><span class="a">Conta</span><span class="b">Prazo</span></div><span class="rel-sub">Calculadora de prazos</span></div>
         <a class="rel-site" href="https://contaprazo.netlify.app/">contaprazo.netlify.app</a>
     </div>
     <div class="rel-card"><div class="rel-topo">
@@ -9935,12 +9952,12 @@
         <div class="rel-resumo">
             <div><small>${rotIni} *</small><b>${ddmmaaaa(D.ini)} <span style="font-weight:500;color:#64748b">(${DIAS_CURTOS[D.ini.getDay()]})</span></b></div>
             <div><small>Contagem</small><b>${D.n} ${D.uteis ? 'dias úteis' : 'dias corridos'}</b></div>
-            <div><small>${D.uteis ? 'Feriados pulados' : 'Feriados no período'}</small><b>${ferContados.length}</b></div>
-            ${regraNome ? `<div><small>Regra</small><b>${esc(regraNome.titulo)}</b></div>` : ''}
+            ${pRegra ? `<div><small>Regra</small><b>${esc(pRegra)} <span style="font-weight:500;color:#64748b">· ${D.uteis ? 'úteis' : 'corridos'}</span></b></div>` : ''}
+            <div><small>${D.uteis ? 'Feriados pulados' : 'Feriados'}</small><b>${ferContados.length}</b></div>
         </div>
         <p class="rel-nota">* ${nota}${regraNome ? ` Regra de contagem: ${esc(regraNome.titulo)} (${esc(regraNome.ref)}).` : ''}</p>
     </div></div>
-    ${completo ? `<div class="rel-secao"><h3>Detalhamento do cálculo</h3>${linha}</div>` : ''}
+    ${completo ? `<div class="rel-secao"><h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h8M8 18h5"/></svg>Detalhamento do cálculo</h3>${linha}</div>` : ''}
     ${conj}
     <div class="rel-rodape"><span>Calculado com ContaPrazo · contaprazo.netlify.app</span><span>Gerado em ${ddmmaaaa(hoje)}</span></div>
 </div>`;
