@@ -735,13 +735,16 @@
         }
         .res-btn:hover { border-color: #cbd5e1; }
         .res-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--cp-focus); }
-        .res-btn-salvar {
-            flex: 1; border: 0; color: #fff;
-            background: linear-gradient(180deg, #22c55e, #16a34a);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 8px 18px -10px rgba(22, 163, 74, 0.9);
-        }
-        .res-btn-salvar:hover { filter: brightness(1.04); }
-        .res-btn-icone { width: 40px; padding: 0; flex-shrink: 0; }
+        /* Três ações de mesmo peso: salvar, exportar e Google Agenda */
+        .res-acoes > .res-btn { flex: 1 1 0; min-width: 0; }
+        .res-btn span { overflow: hidden; text-overflow: ellipsis; }
+        .res-btn svg { flex: none; }
+        .res-btn-salvar svg { color: var(--color-green-600); }
+        .res-btn-exportar svg { color: var(--color-blue-600); }
+        .res-btn-exportar .res-btn-chev { color: #94a3b8; margin-left: -2px; transition: transform 0.2s var(--cp-ease); }
+        .res-btn-exportar[aria-expanded="true"] .res-btn-chev { transform: rotate(180deg); }
+        .res-btn:hover { border-color: #bfd3fb; color: var(--cp-ink); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1); }
+        @media (max-width: 480px) { .res-acoes { flex-wrap: wrap; } .res-acoes > .res-btn-salvar { flex-basis: 100%; } }
 
         /* Corpo: detalhamento + conjuntos */
         .res-corpo { padding: 18px 24px 20px; display: grid; gap: 14px; }
@@ -844,8 +847,6 @@
             .res-resumo > div:first-child { grid-column: 1 / -1; padding: 0 0 10px; border-bottom: 1px solid #e9edf3; }
             .res-resumo > div:nth-child(2) { padding-left: 0; border-left: 0; }
             .res-acoes { padding: 12px 16px; }
-            .res-btn-google span { display: none; }
-            .res-btn-google { width: 40px; padding: 0; flex-shrink: 0; }
             .res-corpo { padding: 16px 14px 18px; }
             .dx-lista { max-height: 420px; padding: 0 4px 6px; }
             .dx-item { gap: 10px; padding: 7px 6px; }
@@ -1101,9 +1102,10 @@
 
         .modal-content { max-width: 520px; position: relative; width: 100%; background: #fff; border-radius: 18px; box-shadow: 0 30px 60px -20px rgba(15, 23, 42, 0.45), 0 2px 6px rgba(15, 23, 42, 0.08); overflow: hidden; animation: modalContentSlideIn 0.22s cubic-bezier(0.2, 0.8, 0.2, 1); }
 
-        .modal-header { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "ic rot x" "ic tit x"; align-items: center; column-gap: 12px; padding: 22px 22px 16px; background: radial-gradient(120% 140% at 0% 0%, #eef5ff 0%, rgba(238, 245, 255, 0) 55%), radial-gradient(120% 140% at 100% 0%, #eafbf1 0%, rgba(234, 251, 241, 0) 55%), #fff; }
+        .modal-header { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "ic x" "rot x" "tit x"; align-items: start; column-gap: 12px; padding: 22px 22px 14px; background: radial-gradient(120% 140% at 0% 0%, #eef5ff 0%, rgba(238, 245, 255, 0) 55%), radial-gradient(120% 140% at 100% 0%, #eafbf1 0%, rgba(234, 251, 241, 0) 55%), #fff; }
 
-        .modal-header-icon { grid-area: ic; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px; flex-shrink: 0; }
+        .modal-header-icon { grid-area: ic; display: none; place-items: center; justify-self: start; width: 42px; height: 42px; margin-bottom: 14px; border-radius: 12px; flex-shrink: 0; }
+        .modal-header-icon.modal-icon-red, .modal-header-icon.modal-icon-amber { display: grid; }
 
         .modal-header-icon svg { width: 18px; height: 18px; stroke-width: 2; }
 
@@ -1143,7 +1145,7 @@
         .modal-content .btn:disabled, .modal-input-footer .btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
         .modal-content .btn:focus-visible, .modal-aviso-content .btn:focus-visible, .modal-input-footer .btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--cp-focus); }
         /* Rótulo do assunto acima do título (vem de data-rotulo) */
-        .modal-header::after { content: attr(data-rotulo); grid-area: rot; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-green-600); }
+        .modal-header::after { content: attr(data-rotulo); grid-area: rot; margin-bottom: 4px; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-green-600); }
         .modal-header:not([data-rotulo])::after { display: none; }
         /* Filete em degradê no alto de toda caixa de modal */
         .modal-content::before, .modal-aviso-content::before, .modal-input-content::before, .modal-detalhes-content::before {
@@ -1378,25 +1380,23 @@
             animation: modalOverlayFadeIn 0.25s ease;
         }
 
-        .modal-aviso-content { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 14px; align-content: start; max-width: 440px; padding: 22px 22px 0; text-align: left; position: relative; width: 100%; background: #fff; border-radius: 18px; box-shadow: 0 30px 60px -20px rgba(15, 23, 42, 0.45), 0 2px 6px rgba(15, 23, 42, 0.08); overflow: hidden; animation: modalContentSlideIn 0.22s cubic-bezier(0.2, 0.8, 0.2, 1); }
+        .modal-aviso-content { display: block; max-width: 440px; padding: 24px 22px 0; text-align: left; position: relative; width: 100%; background: #fff; border-radius: 18px; box-shadow: 0 30px 60px -20px rgba(15, 23, 42, 0.45), 0 2px 6px rgba(15, 23, 42, 0.08); overflow: hidden; animation: modalContentSlideIn 0.22s cubic-bezier(0.2, 0.8, 0.2, 1); }
 
-        .modal-aviso-icon { grid-column: 1; grid-row: 1 / span 2; align-self: start; display: grid; place-items: center; width: 40px; height: 40px; margin: 0; border-radius: 12px; }
+        .modal-aviso-icon { display: grid; place-items: center; width: 42px; height: 42px; margin: 0 0 14px; border-radius: 12px; }
 
         .modal-aviso-icon svg { width: 18px; height: 18px; }
 
-        .modal-aviso-content h3 { grid-column: 2; margin: 1px 36px 4px 0; font-size: 1.12rem; font-weight: 750; letter-spacing: -0.02em; line-height: 1.25; color: var(--cp-ink); }
+        .modal-aviso-content h3 { margin: 0 40px 6px 0; font-size: 1.12rem; font-weight: 750; letter-spacing: -0.02em; line-height: 1.25; color: var(--cp-ink); }
 
-        .modal-aviso-content p { grid-column: 2; margin: 0 0 12px; font-size: 0.88rem; line-height: 1.55; color: var(--cp-text); text-align: left !important; }
+        .modal-aviso-content p { margin: 0 0 14px; font-size: 0.88rem; line-height: 1.55; color: var(--cp-text); text-align: left !important; }
 
-        .modal-aviso-content > * { grid-column: 2; min-width: 0; }
-        .modal-aviso-content > .modal-close-btn-abs { grid-column: auto; }
-        .modal-aviso-content > .modal-aviso-icon { grid-column: 1; }
         .modal-aviso-acoes {
-            grid-column: 1 / -1 !important; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px;
+            display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px;
             margin: 6px -22px 0; padding: 12px 22px; border-top: 1px solid #e9edf3; background: #fbfcfd;
         }
         .modal-aviso-rot { display: block; margin-bottom: 7px; font-size: 0.8rem; font-weight: 650; color: var(--cp-text); }
-        .modal-aviso-lista { grid-column: 1 / -1 !important; display: grid; gap: 6px; margin-bottom: 16px; }
+        .modal-aviso-lista { display: grid; gap: 6px; margin-bottom: 16px; }
+        .modal-aviso-acoes > .btn, .modal-buttons > .btn { flex: none; }
         .modal-aviso-lista .btn { justify-content: flex-start; width: 100%; height: 42px; border: 1px solid #e3e8ef; background: #fff; color: var(--cp-text); }
         .modal-aviso-lista .btn:hover { border-color: #bfd3fb; background: #f8fbff; color: var(--color-blue-600); }
         .modal-aviso-lista .btn-danger, .modal-aviso-lista .btn-perigo { border-color: #fecdd3; background: #fff; color: #e11d48; box-shadow: none; }
@@ -1643,49 +1643,6 @@
         }
         @media (prefers-reduced-motion: reduce) { .toast-item, .toast-item.hiding { animation-duration: 0.01s; } }
 
-        /* Avisos que pedem decisão: ficam no lugar a que se referem até serem resolvidos */
-        .av-linha {
-            display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: start; gap: 2px 12px; padding: 12px 10px 12px 14px;
-            border: 1px solid #dbe6fb; border-radius: 14px; background: linear-gradient(90deg, #f3f7ff, #f5fbf7);
-            animation: avLinhaEntra 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
-        }
-        .av-linha.saindo { animation: avLinhaSai 0.2s cubic-bezier(0.4, 0, 1, 1) forwards; }
-        @keyframes avLinhaEntra { from { opacity: 0; transform: translateY(-4px); } }
-        @keyframes avLinhaSai { to { opacity: 0; transform: translateY(-4px); } }
-        .av-linha.ambar { border-color: #fde7b0; background: #fffbf0; }
-        .av-linha-ic { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: #fff; color: var(--color-blue-600); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06); }
-        .av-linha.ambar .av-linha-ic { color: #d97706; }
-        .av-linha-t { padding-top: 5px; font-size: 0.83rem; font-weight: 700; color: var(--cp-ink); }
-        .av-linha-x { grid-column: 3; grid-row: 1; display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 8px; background: none; color: #94a3b8; cursor: pointer; }
-        .av-linha-x:hover { background: rgba(15, 23, 42, 0.05); color: var(--cp-ink); }
-        .av-linha-p { grid-column: 2 / -1; margin: 0; font-size: 0.79rem; line-height: 1.5; color: var(--cp-text); }
-        .av-linha-p strong { color: var(--cp-ink); font-weight: 650; }
-        .av-linha-acs { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-        .av-linha-acs button {
-            height: 30px; padding: 0 11px; border: 1px solid #e3e8ef; border-radius: 9px; background: #fff; color: #475569; cursor: pointer; font: inherit; font-size: 0.77rem; font-weight: 650;
-            transition: border-color 0.18s var(--cp-ease), color 0.18s var(--cp-ease), background-color 0.18s var(--cp-ease);
-        }
-        .av-linha-acs button:hover { border-color: #cbd5e1; color: var(--cp-ink); }
-        .av-linha-acs button.p { border-color: #bfd3fb; color: #1d4ed8; }
-        .av-linha-acs button.p:hover { background: #f5f9ff; }
-        .av-linha-acs button:focus-visible, .av-linha-x:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--cp-focus); }
-        .avisos-host { display: grid; gap: 8px; }
-        .avisos-host:empty { display: none; }
-        /* Resultado desatualizado: a data recua e um aviso pede o recálculo */
-        .res-desatualizado {
-            display: flex; align-items: center; gap: 10px; margin: 0 24px 4px; padding: 10px 10px 10px 12px; border-radius: 12px;
-            background: #fff8eb; border: 1px solid #fde7b0; font-size: 0.8rem; color: #92400e; animation: avLinhaEntra 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
-        }
-        .res-desatualizado svg { flex: none; color: #d97706; }
-        .res-desatualizado span { flex: 1; min-width: 0; }
-        .res-desatualizado button {
-            flex: none; height: 32px; padding: 0 12px; border: 0; border-radius: 9px; background: #d97706; color: #fff; cursor: pointer; font: inherit; font-size: 0.78rem; font-weight: 700;
-            transition: background-color 0.18s var(--cp-ease), box-shadow 0.2s var(--cp-ease);
-        }
-        .res-desatualizado button:hover { background: #b45309; box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.16); }
-        .res-desatualizado button:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--cp-focus); }
-        .resultado.desatualizado .res-data, .resultado.desatualizado .res-regua { opacity: 0.45; transition: opacity 0.25s var(--cp-ease); }
-        @media (max-width: 640px) { .res-desatualizado { margin: 0 16px 4px; } }
 
         /* Responsividade mobile - densidade aumentada para evitar scroll horizontal */
         @media (max-width: 640px) {
@@ -3111,7 +3068,7 @@
                 content: ""; position: absolute; top: 8px; left: 50%; width: 38px; height: 4px; margin-left: -19px; border-radius: 2px; background: #d6dde7; z-index: 3;
             }
             .modal-header, .modal-input-header, .modal-detalhes-header { padding-top: 26px; }
-            .modal-aviso-content { padding-top: 26px; }
+            .modal-aviso-content { padding-top: 30px; }
             .modal-close-btn-abs { top: 20px; }
             .modal-buttons, .modal-input-footer, .modal-aviso-acoes { flex-wrap: nowrap; }
             .modal-buttons > .btn, .modal-input-footer .btn, .modal-aviso-acoes .btn { flex: 1 1 0; min-width: 0; }
@@ -3208,8 +3165,8 @@
         .calc-sub { margin: 0; font-size: 0.82rem; color: var(--cp-muted); }
         .calc-corpo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 20px 24px 6px; }
         .calc-par { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 14px; }
-        .calc-campo { display: grid; gap: 7px; min-width: 0; }
-        .calc-lb { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 0.8rem; font-weight: 650; color: var(--cp-text); }
+        .calc-campo { display: grid; gap: 7px; min-width: 0; align-content: start; }
+        .calc-lb { display: flex; align-items: center; gap: 6px; margin: 0; min-height: 18px; line-height: 18px; font-size: 0.8rem; font-weight: 650; color: var(--cp-text); }
         .calc-opc { font-weight: 500; color: var(--cp-faint); }
         /* Campo: a caixa inteira é o campo (o foco acende a borda toda; nada de caixa dentro de caixa) */
         .calc-inp {
@@ -3242,10 +3199,10 @@
         .calc-dica b { color: var(--cp-ink); font-weight: 650; }
         /* Prazo: − [ número + sufixo, digitável ] + */
         .calc-dias { padding: 0 6px; gap: 0; }
-        .calc-num { flex: 1; min-width: 0; height: 100%; display: flex; flex-wrap: wrap; align-content: center; align-items: baseline; justify-content: center; gap: 6px; cursor: text; }
-        .calc-num input { flex: none; height: auto; line-height: 1.3; width: 3ch; text-align: right; font-size: 1rem; font-weight: 700; -moz-appearance: textfield; appearance: textfield; }
+        .calc-num { margin: 0; flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: text; }
+        .calc-num input { flex: none; height: 24px; padding: 0; line-height: 24px; width: 3ch; text-align: right; font-size: 1rem; font-weight: 700; -moz-appearance: textfield; appearance: textfield; }
         .calc-num input::-webkit-outer-spin-button, .calc-num input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-        .calc-suf { font-size: 0.8rem; font-weight: 500; color: var(--cp-faint); white-space: nowrap; }
+        .calc-suf { display: block; height: 24px; padding-top: 2px; line-height: 24px; font-size: 0.8rem; font-weight: 500; color: var(--cp-faint); white-space: nowrap; }
         .calc-stp {
             flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 9px; background: none; cursor: pointer;
             color: #64748b; transition: background-color 0.18s var(--cp-ease), color 0.18s var(--cp-ease);
@@ -4043,8 +4000,6 @@
                             <div class="calc-inp calc-txt"><input type="text" id="descricaoPrazo" maxlength="200" placeholder="Ex.: contestação, recurso de apelação…" autocomplete="off"></div>
                         </div>
 
-                        <div class="avisos-host" id="avisosCalc" aria-live="polite"></div>
-
                         <div class="calc-mais" id="calcMais">
                             <button type="button" class="calc-mais-cab" onclick="alternarMaisOpcoes()" aria-expanded="false" aria-controls="calcMaisCorpo">
                                 <span class="calc-mais-t">Mais opções</span><span class="calc-mais-r" id="calcMaisResumo"></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
@@ -4134,7 +4089,6 @@
 
             <!-- Rodapé do card: perfil de feriados + configuração, como seção do próprio cartão -->
             <div class="card-cal-footer">
-                <div class="avisos-host" id="avisosCalendario" aria-live="polite"></div>
                 <div class="cal-painel-rotulo">Perfil de feriados
                     <span class="tooltip-icon" tabindex="0" aria-label="Ajuda sobre Perfil de Feriados">?<span class="tooltip-box">Salve e alterne entre diferentes conjuntos de feriados personalizados.<br><br>Útil para quem atua em múltiplas jurisdições (ex: TJBA, TJSP, TRF). Cada perfil armazena seus feriados importados e clicados no calendário.</span></span>
                 </div>
@@ -6258,18 +6212,17 @@
         let avisoRecalculoTimeout = null;
         // Dados mudaram depois do cálculo: o resultado recua e um aviso no próprio cartão pede o recálculo
         function mostrarAvisoRecalculo() {
-            if (!calculoRealizado) return;
+            if (!calculoRealizado || localStorage.getItem('naoMostrarAvisoRecalculo') === 'true') return;
             clearTimeout(avisoRecalculoTimeout);
             avisoRecalculoTimeout = setTimeout(() => {
-                const card = document.querySelector('#resultado .resultado');
-                if (!card || card.querySelector('.res-desatualizado')) return;
-                const topo = card.querySelector('.res-topo');
-                const av = document.createElement('div');
-                av.className = 'res-desatualizado';
-                av.setAttribute('role', 'status');
-                av.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span>Os dados mudaram depois do cálculo. Este resultado pode não valer mais.</span><button type="button" onclick="calcularPrazo()">Recalcular</button>';
-                if (topo) topo.after(av); else card.prepend(av);
-                card.classList.add('desatualizado');
+                mostrarAvisoLinha(null, {
+                    id: 'recalculo', tipo: 'ambar', titulo: 'Os dados mudaram',
+                    mensagemHTML: 'O resultado na tela é do cálculo anterior. Recalcule para atualizar.',
+                    botoes: [
+                        { texto: 'Recalcular', acao: () => calcularPrazo() },
+                        { texto: 'Não avisar de novo', acao: () => localStorage.setItem('naoMostrarAvisoRecalculo', 'true') }
+                    ]
+                });
             }, TEMPOS.DEBOUNCE_AVISO);
         }
 
@@ -6593,14 +6546,18 @@
             if (novo || menu.dataset.tela !== regraSubtela) menu.innerHTML = html.trim(); else _morphHTML(menu, html);
             menu.dataset.tela = regraSubtela;
             if (!celular) {
-                // Abre para cima se não couber embaixo
+                // Abre sempre para baixo; se faltar espaço, a página rola e a lista se ajusta à altura visível
                 menu.classList.remove('para-cima');
-                const r1 = menu.getBoundingClientRect();
-                if (r1.bottom > window.innerHeight - 8) {
-                    const campo = document.getElementById('regraCampo').getBoundingClientRect();
-                    if (campo.top > window.innerHeight - campo.bottom) menu.classList.add('para-cima');
-                    else menu.scrollIntoView({ block: 'nearest', behavior: _reduzirMovimento() ? 'auto' : 'smooth' });
+                const lista = menu.querySelector('.rm-lista, .regra-personal');
+                if (lista) lista.style.maxHeight = '';
+                const campo = document.getElementById('regraCampo').getBoundingClientRect();
+                const alto = menu.offsetHeight, margem = 16;
+                let abaixo = window.innerHeight - campo.bottom - 6 - margem;
+                if (alto > abaixo && novo) {
+                    const sobe = Math.min(alto - abaixo, Math.max(0, campo.top - 12));
+                    if (sobe > 0) { window.scrollBy({ top: sobe, behavior: _reduzirMovimento() ? 'auto' : 'smooth' }); abaixo += sobe; }
                 }
+                if (lista && alto > abaixo) lista.style.maxHeight = Math.max(160, lista.offsetHeight - (alto - abaixo)) + 'px';
             }
             if (novo) {
                 const alvo = menu.querySelector('.rm-op.on') || menu.querySelector('.rm-op, .rp-opcao');
@@ -6922,6 +6879,7 @@
         }
 
         function calcularPrazo() {
+            fecharAvisoLinha('recalculo');
             dataInicio = document.getElementById('dataInicio').value;
             diasUteis = document.getElementById('diasUteis').value;
             descricaoPrazo = document.getElementById('descricaoPrazo').value.trim();
@@ -7066,7 +7024,12 @@
             setTimeout(() => {
                 const resultadoElement = document.getElementById('resultado');
                 if (resultadoElement) {
-                    const y = resultadoElement.getBoundingClientRect().top + window.pageYOffset - 10;
+                    // No computador, o topo do resultado para na mesma altura do calendário (coluna fixa)
+                    const col = document.querySelector('.col-calendario');
+                    const cs = col && getComputedStyle(col);
+                    const lado = col && cs.position === 'sticky' && col.getBoundingClientRect().left > resultadoElement.getBoundingClientRect().right - 1;
+                    const folga = lado ? (parseFloat(cs.top) || 20) : 10;
+                    const y = resultadoElement.getBoundingClientRect().top + window.pageYOffset - folga;
                     window.scrollTo({ top: y, behavior: 'smooth' });
                 }
             }, 100);
@@ -7088,7 +7051,8 @@
             lista: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h8M8 18h5"/></svg>',
             salvar: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>',
             mais: '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>',
-            gcal: '<svg width="17" height="17" viewBox="0 0 200 200" aria-hidden="true"><rect x="22" y="22" width="156" height="156" rx="22" fill="#fff" stroke="#4285F4" stroke-width="14"/><path d="M22 64h156" stroke="#EA4335" stroke-width="22"/><text x="100" y="152" font-size="74" font-weight="700" text-anchor="middle" fill="#34A853" font-family="Arial, sans-serif">31</text></svg>'
+            exportar: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg>',
+            gcal: '<svg width="17" height="17" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g transform="translate(3.75 3.75)"><path fill="#FFFFFF" d="M148.882,43.618l-47.368-5.263l-57.895,5.263L38.355,96.25l5.263,52.632l52.632,6.579l52.632-6.579l5.263-53.947L148.882,43.618z"/><path fill="#1A73E8" d="M65.211,125.276c-3.934-2.658-6.658-6.539-8.145-11.671l9.132-3.763c0.829,3.158,2.276,5.605,4.342,7.342c2.053,1.737,4.553,2.592,7.474,2.592c2.987,0,5.553-0.908,7.697-2.724s3.224-4.132,3.224-6.934c0-2.868-1.132-5.211-3.395-7.026s-5.105-2.724-8.5-2.724h-5.276v-9.039H76.5c2.921,0,5.382-0.789,7.382-2.368c2-1.579,3-3.737,3-6.487c0-2.447-0.895-4.395-2.684-5.855s-4.053-2.197-6.803-2.197c-2.684,0-4.816,0.711-6.395,2.145s-2.724,3.197-3.447,5.276l-9.039-3.763c1.197-3.395,3.395-6.395,6.618-8.987c3.224-2.592,7.342-3.895,12.342-3.895c3.697,0,7.026,0.711,9.974,2.145c2.947,1.434,5.263,3.421,6.934,5.947c1.671,2.539,2.5,5.382,2.5,8.539c0,3.224-0.776,5.947-2.329,8.184c-1.553,2.237-3.461,3.947-5.724,5.145v0.539c2.987,1.25,5.421,3.158,7.342,5.724c1.908,2.566,2.868,5.632,2.868,9.211s-0.908,6.776-2.724,9.579c-1.816,2.803-4.329,5.013-7.513,6.618c-3.197,1.605-6.789,2.421-10.776,2.421C73.408,129.263,69.145,127.934,65.211,125.276z"/><path fill="#1A73E8" d="M121.25,79.961l-9.974,7.25l-5.013-7.605l17.987-12.974h6.895v61.197h-9.895L121.25,79.961z"/><path fill="#EA4335" d="M148.882,196.25l47.368-47.368l-23.684-10.526l-23.684,10.526l-10.526,23.684L148.882,196.25z"/><path fill="#34A853" d="M33.092,172.566l10.526,23.684h105.263v-47.368H43.618L33.092,172.566z"/><path fill="#4285F4" d="M12.039-3.75C3.316-3.75-3.75,3.316-3.75,12.039v136.842l23.684,10.526l23.684-10.526V43.618h105.263l10.526-23.684L148.882-3.75H12.039z"/><path fill="#188038" d="M-3.75,148.882v31.579c0,8.724,7.066,15.789,15.789,15.789h31.579v-47.368H-3.75z"/><path fill="#FBBC04" d="M148.882,43.618v105.263h47.368V43.618l-23.684-10.526L148.882,43.618z"/><path fill="#1967D2" d="M196.25,43.618V12.039c0-8.724-7.066-15.789-15.789-15.789h-31.579v47.368H196.25z"/></g></svg>'
         };
 
         function _linkAtoNormativo(data) {
@@ -7383,20 +7347,20 @@
                     </div>
 
                     <div class="res-acoes">
-                        <button type="button" class="res-btn res-btn-salvar" onclick="salvarNaAgenda()">${ICO.salvar}<span>Salvar na Minha Agenda</span></button>
+                        <button type="button" class="res-btn res-btn-salvar" onclick="salvarNaAgenda()">${ICO.salvar}<span>Salvar na agenda</span></button>
+                        <button type="button" class="res-btn res-btn-exportar" onclick="toggleMenuResultado(event)" id="btn-resultado-menu" aria-haspopup="menu" title="Exportar em PDF ou imagem">${ICO.exportar}<span>Exportar</span><svg class="res-btn-chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
                         <button type="button" class="res-btn res-btn-google" onclick="abrirNoGoogleAgenda()" title="Salvar no Google Agenda">${ICO.gcal}<span>Google Agenda</span></button>
-                        <button type="button" class="res-btn res-btn-icone" onclick="toggleMenuResultado(event)" id="btn-resultado-menu" title="Exportar PDF ou imagem" aria-label="Mais opções">${ICO.mais}</button>
                     </div>
 
                     <!-- Dropdown de exportação (position:fixed, sobrepõe tudo) -->
                     <div class="resultado-hero-dropdown" id="menu-resultado">
                         <button class="resultado-menu-item menu-pdf" onclick="abrirModalExportPDF(); fecharMenuResultado()">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-                            Exportar PDF
+                            PDF
                         </button>
                         <button class="resultado-menu-item menu-png" onclick="abrirModalExportPNG(); fecharMenuResultado()">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-                            Exportar PNG
+                            Imagem (PNG)
                         </button>
                     </div>
 
@@ -11210,30 +11174,22 @@ ${_htmlRelatorio(D, completo, 'print')}
             info: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 18.1A5 5 0 0 0 18 9h-1.3A8 8 0 1 0 3 16.3"/><path d="m8 17 4 4 4-4M12 12v9"/></svg>',
             ambar: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>'
         };
-        function mostrarAvisoLinha(hostId, { id, tipo = 'info', titulo, mensagemHTML, botoes = [] }) {
-            const host = document.getElementById(hostId);
-            if (!host) return null;
-            let av = id ? host.querySelector(`[data-aviso="${id}"]`) : null;
-            const novo = !av;
-            if (novo) { av = document.createElement('div'); if (id) av.dataset.aviso = id; }
-            av.className = 'av-linha' + (tipo === 'ambar' ? ' ambar' : '');
-            av.setAttribute('role', 'status');
-            av.innerHTML = `<span class="av-linha-ic" aria-hidden="true">${_AV_IC[tipo] || _AV_IC.info}</span>
-                <strong class="av-linha-t">${escapeHtml(titulo)}</strong>
-                <button type="button" class="av-linha-x" aria-label="Dispensar aviso"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 1l10 10M11 1 1 11"/></svg></button>
-                <p class="av-linha-p">${mensagemHTML}</p>
-                ${botoes.length ? `<div class="av-linha-acs">${botoes.map((b, i) => `<button type="button" class="${b.primario ? 'p' : ''}" data-i="${i}">${escapeHtml(b.texto)}</button>`).join('')}</div>` : ''}`;
-            const fechar = () => fecharAvisoLinha(av);
-            av.querySelector('.av-linha-x').onclick = () => { const d = botoes.find(b => b.aoDispensar); if (d && d.aoDispensar) d.aoDispensar(); fechar(); };
-            av.querySelectorAll('.av-linha-acs button').forEach(btn => { btn.onclick = () => { const b = botoes[+btn.dataset.i]; if (b.acao) b.acao(); if (b.fecha !== false) fechar(); }; });
-            if (novo) host.prepend(av);
-            return av;
+        // Avisos que pedem decisão: notificação flutuante que fica até ser resolvida ou dispensada
+        function mostrarAvisoLinha(_host, { id, tipo = 'info', titulo, mensagemHTML, botoes = [] }) {
+            const cont = document.getElementById('toastContainer');
+            if (id && cont && cont.querySelector(`[data-toast-id="${id}"]:not(.hiding)`)) return null;
+            const [b1, b2] = botoes;
+            const dispensa = botoes.find(b => b.aoDispensar);
+            return criarToast({
+                tipo: tipo === 'ambar' ? 'aviso' : 'info', titulo, mensagemHTML, toastId: id || null, autoFechar: false,
+                botaoTexto: b1 && b1.texto, botaoCallback: b1 && b1.acao,
+                botaoSecundarioTexto: b2 && b2.texto, botaoSecundarioCallback: b2 && b2.acao,
+                aoFechar: dispensa ? dispensa.aoDispensar : null
+            });
         }
         function fecharAvisoLinha(av) {
-            if (typeof av === 'string') av = document.querySelector(`[data-aviso="${av}"]`);
-            if (!av || !av.parentNode || av.classList.contains('saindo')) return;
-            av.classList.add('saindo');
-            setTimeout(() => av.remove(), 200);
+            if (typeof av === 'string') av = document.querySelector(`#toastContainer [data-toast-id="${av}"]`);
+            if (av) fecharToast(av);
         }
 
         // API pública — interface simples para o caso mais comum
@@ -11574,7 +11530,7 @@ ${_htmlRelatorio(D, completo, 'print')}
             const wasActive = menu.classList.contains('active');
 
             if (wasActive) {
-                menu.classList.remove('active');
+                fecharMenuResultado();
                 return;
             }
 
@@ -11643,6 +11599,8 @@ ${_htmlRelatorio(D, completo, 'print')}
             }
 
             menu.classList.add('active');
+            const btnExp = document.getElementById('btn-resultado-menu');
+            if (btnExp) btnExp.setAttribute('aria-expanded', 'true');
 
             setTimeout(() => {
                 const button = document.getElementById('btn-resultado-menu');
@@ -11651,8 +11609,8 @@ ${_htmlRelatorio(D, completo, 'print')}
                 const viewportHeight = window.innerHeight;
                 const viewportWidth = window.innerWidth;
 
-                let left = buttonRect.right - menuRect.width;
-                if (left < 10) left = buttonRect.left;
+                menu.style.minWidth = Math.max(180, buttonRect.width) + 'px';
+                let left = buttonRect.left;
                 if (left + menuRect.width > viewportWidth - 10) {
                     left = viewportWidth - menuRect.width - 10;
                 }
@@ -11671,6 +11629,8 @@ ${_htmlRelatorio(D, completo, 'print')}
         function fecharMenuResultado() {
             const menu = document.getElementById('menu-resultado');
             if (menu) menu.classList.remove('active');
+            const btnExp = document.getElementById('btn-resultado-menu');
+            if (btnExp) btnExp.setAttribute('aria-expanded', 'false');
         }
 
         // Fechar menus ao clicar fora
