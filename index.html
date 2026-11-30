@@ -3405,25 +3405,22 @@
         }
         .regra-menu.para-cima { top: auto; bottom: calc(100% + 6px); transform-origin: bottom center; }
         @keyframes regraMenuEntra { from { opacity: 0; transform: translateY(-4px) scale(0.985); } }
-        .rm-lista { max-height: 380px; overflow-y: auto; padding: 6px; scrollbar-width: thin; scrollbar-color: #cbd5e1 transparent; }
-        .rm-grupo { padding: 10px 10px 4px; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cp-faint); }
+        .rm-lista { max-height: 320px; overflow-y: auto; padding: 5px; scrollbar-width: thin; scrollbar-color: #cbd5e1 transparent; }
         .rm-op {
-            display: grid; grid-template-columns: minmax(0, 1fr) 20px; gap: 2px 10px; width: 100%; padding: 9px 10px; border: 0; border-radius: 10px; background: none; cursor: pointer; text-align: left; font: inherit;
+            display: grid; grid-template-columns: minmax(0, 1fr) 18px; gap: 1px 10px; width: 100%; padding: 7px 10px; border: 0; border-radius: 9px; background: none; cursor: pointer; text-align: left; font: inherit;
             transition: background-color 0.14s var(--cp-ease);
         }
         .rm-op:hover, .rm-op.foco { background: #f4f7fb; }
         .rm-op:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--cp-focus); }
-        .rm-op strong { font-size: 0.83rem; font-weight: 650; color: var(--cp-ink); }
-        .rm-ref { grid-column: 1; font-size: 0.71rem; color: var(--cp-muted); }
-        .rm-aj { grid-column: 1; font-size: 0.72rem; line-height: 1.4; color: var(--cp-faint); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-        .rm-vs { grid-column: 2; grid-row: 1 / span 3; align-self: center; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; color: transparent; }
+        .rm-op strong { grid-column: 1; font-size: 0.82rem; font-weight: 650; line-height: 1.3; color: var(--cp-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .rm-ref { grid-column: 1; font-size: 0.7rem; line-height: 1.3; color: var(--cp-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .rm-vs { grid-column: 2; grid-row: 1 / span 2; align-self: center; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; color: transparent; }
+        .rm-nota { margin: 0; padding: 9px 14px 10px; border-top: 1px solid #eef1f5; background: #fbfcfd; font-size: 0.72rem; line-height: 1.45; color: var(--cp-muted); min-height: calc(2 * 1.45em + 19px); }
         .rm-op.on { background: #eef4ff; }
         .rm-op.on strong { color: #1d4ed8; }
         .rm-op.on .rm-vs { background: var(--color-blue-600); color: #fff; }
         .rm-op.rm-pers:not(.on) .rm-vs { color: #94a3b8; }
-        .rm-sep { height: 1px; margin: 6px 8px; background: #eef1f5; }
-        .rm-pe { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 14px; border-top: 1px solid #eef1f5; background: #fbfcfd; font-size: 0.7rem; color: var(--cp-faint); }
-        .rm-pe kbd { font: inherit; font-size: 0.66rem; font-weight: 650; padding: 1px 6px; border-radius: 5px; border: 1px solid #e3e8ef; background: #fff; color: var(--cp-muted); }
+        .rm-sep { height: 1px; margin: 4px 8px; background: #eef1f5; }
         .rm-volta {
             display: flex; align-items: center; gap: 6px; width: 100%; padding: 12px 14px; border: 0; border-bottom: 1px solid #eef1f5; background: none; cursor: pointer; text-align: left;
             font: inherit; font-size: 0.82rem; font-weight: 650; color: var(--cp-ink);
@@ -3450,8 +3447,9 @@
         .folha-cab b { font-size: 0.95rem; font-weight: 700; color: var(--cp-ink); }
         .folha-x { display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 9px; background: #f4f7fb; color: #64748b; cursor: pointer; }
         .regra-menu.folha .rm-lista { max-height: none; flex: 1; padding: 4px 8px 16px; }
-        .regra-menu.folha .rm-op { padding: 11px 10px; }
-        .regra-menu.folha .rm-pe { display: none; }
+        .regra-menu.folha .rm-op { padding: 10px 10px; }
+        .regra-menu.folha .rm-op strong { white-space: normal; }
+        .regra-menu.folha .rm-nota { flex: none; padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
         .regra-menu.folha .regra-personal { overflow-y: auto; }
         @media (prefers-reduced-motion: reduce) { .regra-menu, .regra-fundo { animation: none; } }
 
@@ -5529,11 +5527,6 @@
                 m.classList.remove('show');
                 const seta = document.getElementById('perfilPillArrow'); if (seta) seta.classList.remove('open');
             });
-            document.querySelectorAll('.prazo-menu-dropdown.active').forEach(m => {
-                if (e.target instanceof Node && m.contains(e.target)) return;
-                if (Date.now() - Number(m.dataset.abertoEm || 0) < 350) return;
-                fecharMenusPrazo();
-            });
         }, { passive: true, capture: true });
 
         function toggleBadgeDropdown(ancora) {
@@ -6539,19 +6532,23 @@
                     </div>
                     <div class="rm-acao"><button type="button" class="rm-ok" onclick="escolherRegraContagem('pers'); alternarRegraPicker(false)">Usar esta regra</button></div>`;
             } else {
-                const grupos = { civ: 'Processo civil e trabalhista', dje: 'Processo civil e trabalhista', cpp: 'Penal', cp: 'Penal', sim: 'Outras' };
+                // Uma linha por regra (título + referência); a explicação aparece só no rodapé,
+                // para a regra sob o mouse/teclado — o menu fica curto e não empurra a página.
+                const grupos = { civ: 'civ', dje: 'civ', cpp: 'pen', cp: 'pen', sim: 'out' };
                 let g = '', lista = '';
                 REGRAS_CONTAGEM.forEach(p => {
-                    if (grupos[p.id] !== g) { g = grupos[p.id]; lista += `<div class="rm-grupo" role="presentation">${g}</div>`; }
+                    if (g && grupos[p.id] !== g) lista += `<div class="rm-sep" role="presentation"></div>`;
+                    g = grupos[p.id];
                     const on = idAtual === p.id;
-                    lista += `<button type="button" class="rm-op${on ? ' on' : ''}" role="option" aria-selected="${on}" onclick="escolherRegraContagem('${p.id}'); alternarRegraPicker(false)">
-                        <strong>${escapeHtml(p.titulo)}</strong><span class="rm-vs">${visto}</span><span class="rm-ref">${escapeHtml(p.ref)}</span><span class="rm-aj">${escapeHtml(p.ajuda)}</span></button>`;
+                    lista += `<button type="button" class="rm-op${on ? ' on' : ''}" role="option" aria-selected="${on}" data-aj="${escapeHtml(p.ajuda)}" onclick="escolherRegraContagem('${p.id}'); alternarRegraPicker(false)">
+                        <strong>${escapeHtml(p.titulo)}</strong><span class="rm-ref">${escapeHtml(p.ref)}</span><span class="rm-vs">${visto}</span></button>`;
                 });
                 const persOn = idAtual === 'pers';
-                lista += `<div class="rm-sep" role="presentation"></div><button type="button" class="rm-op rm-pers${persOn ? ' on' : ''}" role="option" aria-selected="${persOn}" onclick="abrirRegraPersonalizada()">
-                    <strong>Personalizada</strong><span class="rm-vs">${persOn ? visto : ico('<path d="m9 18 6-6-6-6"/>', 13, 2.4)}</span><span class="rm-ref">Monte a regra: dias úteis ou corridos, marco inicial e prorrogação</span></button>`;
+                lista += `<div class="rm-sep" role="presentation"></div><button type="button" class="rm-op rm-pers${persOn ? ' on' : ''}" role="option" aria-selected="${persOn}" data-aj="Monte a regra: dias úteis ou corridos, o que é o dia informado e se prorroga." onclick="abrirRegraPersonalizada()">
+                    <strong>Personalizada</strong><span class="rm-ref">monte a sua</span><span class="rm-vs">${persOn ? visto : ico('<path d="m9 18 6-6-6-6"/>', 13, 2.4)}</span></button>`;
+                const sel = REGRAS_CONTAGEM.find(p => p.id === idAtual);
                 html = `<div class="rm-lista" role="listbox" aria-label="Regras de contagem">${lista}</div>
-                    <div class="rm-pe"><span><kbd>↑</kbd> <kbd>↓</kbd> navegar · <kbd>Enter</kbd> escolher</span><span><kbd>Esc</kbd> fechar</span></div>`;
+                    <p class="rm-nota" aria-live="polite">${escapeHtml(sel ? sel.ajuda : 'Monte a regra: dias úteis ou corridos, o que é o dia informado e se prorroga.')}</p>`;
             }
             if (celular) html = `<div class="folha-alca" aria-hidden="true"></div>${regraSubtela === 'pers' ? '' : `<div class="folha-cab"><b>Regra de contagem</b><button type="button" class="folha-x" onclick="alternarRegraPicker(false)" aria-label="Fechar">${ico('<path d="M18 6 6 18M6 6l12 12"/>', 15, 2.4)}</button></div>`}` + html;
             const novo = !menu;
@@ -6573,18 +6570,19 @@
             if (novo || menu.dataset.tela !== regraSubtela) menu.innerHTML = html.trim(); else _morphHTML(menu, html);
             menu.dataset.tela = regraSubtela;
             if (!celular) {
-                // Abre sempre para baixo; se faltar espaço, a página rola e a lista se ajusta à altura visível
+                // Sem rolar a página: abre para baixo se couber; senão para cima se couber;
+                // senão para o lado com mais espaço, com a lista ajustada à altura visível.
                 menu.classList.remove('para-cima');
                 const lista = menu.querySelector('.rm-lista, .regra-personal');
                 if (lista) lista.style.maxHeight = '';
                 const campo = document.getElementById('regraCampo').getBoundingClientRect();
-                const alto = menu.offsetHeight, margem = 16;
-                let abaixo = window.innerHeight - campo.bottom - 6 - margem;
-                if (alto > abaixo && novo) {
-                    const sobe = Math.min(alto - abaixo, Math.max(0, campo.top - 12));
-                    if (sobe > 0) { window.scrollBy({ top: sobe, behavior: _reduzirMovimento() ? 'auto' : 'smooth' }); abaixo += sobe; }
-                }
-                if (lista && alto > abaixo) lista.style.maxHeight = Math.max(160, lista.offsetHeight - (alto - abaixo)) + 'px';
+                const alto = menu.offsetHeight, margem = 12;
+                const abaixo = window.innerHeight - campo.bottom - 6 - margem;
+                const acima = campo.top - 6 - margem;
+                const paraCima = alto > abaixo && (acima >= alto || acima > abaixo);
+                menu.classList.toggle('para-cima', paraCima);
+                const cabe = paraCima ? acima : abaixo;
+                if (lista && alto > cabe) lista.style.maxHeight = Math.max(150, lista.offsetHeight - (alto - cabe)) + 'px';
             }
             if (novo) {
                 const alvo = menu.querySelector('.rm-op.on') || menu.querySelector('.rm-op, .rp-opcao');
@@ -6611,10 +6609,25 @@
             e.preventDefault();
             i = i < 0 ? 0 : (i + (e.key === 'ArrowDown' ? 1 : -1) + ops.length) % ops.length;
             ops.forEach((o, k) => o.classList.toggle('foco', k === i));
+            _notaRegra(ops[i]);
             ops[i].focus({ preventScroll: true });
             ops[i].scrollIntoView({ block: 'nearest' });
         });
         window.addEventListener('resize', () => { if (regraPickerAberto) renderizarMenuRegra(); });
+        function _notaRegra(op) {
+            const nota = document.querySelector('#regraMenu .rm-nota');
+            if (nota && op && op.dataset.aj && nota.textContent !== op.dataset.aj) nota.textContent = op.dataset.aj;
+        }
+        ['mouseover', 'focusin'].forEach(tipo => document.addEventListener(tipo, e => {
+            const op = e.target instanceof Element && e.target.closest('#regraMenu .rm-op');
+            if (op) _notaRegra(op);
+        }));
+        document.addEventListener('mouseout', e => {
+            const m = document.getElementById('regraMenu');
+            if (!m || !(e.target instanceof Element) || !e.target.closest('#regraMenu .rm-lista')) return;
+            if (e.relatedTarget instanceof Node && m.querySelector('.rm-lista').contains(e.relatedTarget)) return;
+            _notaRegra(m.querySelector('.rm-op.foco') || m.querySelector('.rm-op.on'));
+        });
 
         // Atualiza o DOM no lugar (sem recriar o que já existe): mantém foco, deixa as
         // transições de classe acontecerem e só anima o que de fato entrou na tela.
@@ -7058,6 +7071,17 @@
                     const folga = lado ? (parseFloat(cs.top) || 20) : 10;
                     const y = resultadoElement.getBoundingClientRect().top + window.pageYOffset - folga;
                     window.scrollTo({ top: y, behavior: 'smooth' });
+                    // O layout acima ainda pode assentar (fontes, textos que quebram de linha):
+                    // ao fim da rolagem, confere e acerta os pixels que faltarem.
+                    let conferido = false;
+                    const conferir = () => {
+                        if (conferido) return; conferido = true;
+                        window.removeEventListener('scrollend', conferir);
+                        const d = resultadoElement.getBoundingClientRect().top - folga;
+                        if (Math.abs(d) > 1 && Math.abs(d) < 120) window.scrollBy({ top: d, behavior: 'smooth' });
+                    };
+                    window.addEventListener('scrollend', conferir);
+                    setTimeout(conferir, 1200);
                 }
             }, 100);
         }
