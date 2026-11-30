@@ -1379,8 +1379,6 @@
         @media (max-width: 640px) {
             .modal-buttons, .modal-aviso-acoes, .modal-input-footer { flex-wrap: wrap; }
             .modal-buttons .btn-aux, .modal-aviso-acoes .btn-aux, .modal-input-footer .btn-aux { order: 3; flex: 1 1 100% !important; margin: 0; }
-            /* Com uma folha aberta, as notificações vão para o topo para não cobri-la */
-            body:has(.modal.active, .modal-aviso.active, .modal-detalhes.active, .modal-input-titulo.active) #toastContainer { top: 10px; bottom: auto; flex-direction: column; }
         }
         .modal-perfis-list { display: grid; gap: 6px; max-height: 320px; overflow-y: auto; overflow-x: hidden; }
 
@@ -1698,6 +1696,13 @@
             #toastContainer { left: 8px; right: 8px; width: auto; max-width: none; bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
         }
         @media (prefers-reduced-motion: reduce) { .toast-item, .toast-item.hiding { animation-duration: 0.01s; } }
+        /* Com um modal aberto: a notificação vai para o topo, centralizada, e o modal desce para não ser coberto */
+        body:has(.modal.active, .modal-aviso.active, .modal-detalhes.active, .modal-input-titulo.active) #toastContainer {
+            top: 12px; bottom: auto; left: 50%; right: auto; width: min(420px, calc(100vw - 24px)); transform: translateX(-50%); flex-direction: column;
+        }
+        body:has(#toastContainer .toast-item:not(.hiding)) :is(.modal, .modal-aviso, .modal-detalhes, .modal-input-titulo).active { padding-top: 92px; }
+        body:has(#toastContainer .toast-item:not(.hiding)) :is(.modal, .modal-aviso, .modal-detalhes, .modal-input-titulo).active > * { max-height: calc(100vh - 110px); overflow-y: auto; }
+        :is(.modal, .modal-aviso, .modal-detalhes, .modal-input-titulo).active { transition: padding-top 0.22s var(--cp-ease); }
 
         /* Responsividade mobile - densidade aumentada para evitar scroll horizontal */
         @media (max-width: 640px) {
@@ -11171,7 +11176,14 @@ ${_htmlRelatorio(D, completo, 'print')}
             ambar: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>'
         };
         // Avisos que pedem decisão: notificação flutuante que fica até ser resolvida ou dispensada
-        function mostrarAvisoLinha(_host, { id, tipo = 'info', titulo, mensagemHTML, botoes = [] }) {
+        function _modalAberto() { return !!document.querySelector('.modal.active, .modal-aviso.active, .modal-detalhes.active, .modal-input-titulo.active'); }
+        function mostrarAvisoLinha(_host, opcoes) {
+            // Avisos que pedem decisão não interrompem um modal: aparecem quando ele fechar
+            if (_modalAberto()) {
+                const espera = setInterval(() => { if (!_modalAberto()) { clearInterval(espera); setTimeout(() => mostrarAvisoLinha(_host, opcoes), 300); } }, 400);
+                return null;
+            }
+            const { id, tipo = 'info', titulo, mensagemHTML, botoes = [] } = opcoes;
             const cont = document.getElementById('toastContainer');
             if (id && cont && cont.querySelector(`[data-toast-id="${id}"]:not(.hiding)`)) return null;
             const [b1, b2] = botoes;
