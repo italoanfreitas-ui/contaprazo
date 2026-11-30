@@ -334,6 +334,12 @@
 
         /* ==================== MOVIMENTO (nível "Equilibrado") ====================
            Entrar sobe, sair some; tempo proporcional ao tamanho; uma curva só; cascata curta. */
+        /* Véu dos modais: clareia o fundo (como o recuo do "Ir para hoje") em vez de escurecer */
+        :root { --cp-veu: rgba(241, 245, 250, 0.74); --cp-veu-filtro: blur(6px) saturate(1.1); }
+        :is(.modal-content, .modal-aviso-content, .modal-detalhes-content, .modal-input-content) {
+            box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.07), 0 2px 6px rgba(15, 23, 42, 0.05), 0 30px 60px -22px rgba(15, 23, 42, 0.32) !important;
+        }
+        .regra-menu.folha { box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.07), 0 -12px 40px -14px rgba(15, 23, 42, 0.32); }
         :root {
             --mv-xs: 140ms; --mv-s: 200ms; --mv-m: 260ms; --mv-l: 320ms;
             --mv-dist: 8px; --mv-esc: 0.985; --mv-stag: 40ms;
@@ -1079,8 +1085,8 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(15, 23, 42, 0.42);
-            backdrop-filter: blur(3px);
+            background: var(--cp-veu);
+            -webkit-backdrop-filter: var(--cp-veu-filtro); backdrop-filter: var(--cp-veu-filtro);
             z-index: 1000;
             align-items: center;
             justify-content: center;
@@ -1401,8 +1407,8 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(15, 23, 42, 0.42);
-            backdrop-filter: blur(3px);
+            background: var(--cp-veu);
+            -webkit-backdrop-filter: var(--cp-veu-filtro); backdrop-filter: var(--cp-veu-filtro);
             z-index: 1000;
             align-items: center;
             justify-content: center;
@@ -2623,8 +2629,8 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(15, 23, 42, 0.42);
-            backdrop-filter: blur(3px);
+            background: var(--cp-veu);
+            -webkit-backdrop-filter: var(--cp-veu-filtro); backdrop-filter: var(--cp-veu-filtro);
             z-index: 2000;
             align-items: center;
             justify-content: center;
@@ -2865,8 +2871,8 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(15, 23, 42, 0.42);
-            backdrop-filter: blur(3px);
+            background: var(--cp-veu);
+            -webkit-backdrop-filter: var(--cp-veu-filtro); backdrop-filter: var(--cp-veu-filtro);
             z-index: 2000;
             align-items: center;
             justify-content: center;
@@ -3223,7 +3229,7 @@
         .rm-ok:hover { background-position: 100% 0; box-shadow: 0 8px 20px -8px rgba(13, 148, 136, 0.6); }
         .rm-ok:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--cp-focus); }
         /* Celular: o menu vira uma folha que sobe da base */
-        .regra-fundo { position: fixed; inset: 0; z-index: 1190; background: rgba(15, 23, 42, 0.38); animation: regraFundo 0.2s ease backwards; }
+        .regra-fundo { position: fixed; inset: 0; z-index: 1190; background: var(--cp-veu); -webkit-backdrop-filter: var(--cp-veu-filtro); backdrop-filter: var(--cp-veu-filtro); animation: regraFundo 0.2s ease backwards; }
         @keyframes regraFundo { from { opacity: 0; } }
         .regra-menu.folha {
             position: fixed; left: 0; right: 0; top: auto; bottom: 0; z-index: 1200; max-height: 86vh; display: flex; flex-direction: column;
@@ -3261,9 +3267,8 @@
             font-size: 0.66rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-green-600);
         }
         .cal-cab-linha { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
-        /* Ano em cima; meses embaixo com as setas nas pontas, na largura exata do ano */
+        /* Ano em cima e o mês logo abaixo; a navegação (‹ vista ›) fica à direita */
         .cal-st { display: inline-grid; min-width: 0; }
-        .cal-st.troca { animation: cpSurgir 0.24s var(--cp-ease) backwards; }
         .cal-ano {
             margin: 0; padding-bottom: 3px; font-size: 3.5rem; font-weight: 800; letter-spacing: -0.045em; line-height: 0.92;
             white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--color-blue-600);
@@ -3271,8 +3276,10 @@
             -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
         }
         .cal-ano small { font-size: 0.46em; font-weight: 300; letter-spacing: -0.01em; margin-left: 1px; }
-        .cal-mline { display: grid; grid-template-columns: 28px minmax(0, 1fr) 28px; align-items: center; gap: 4px; height: 32px; margin-top: 4px; }
-        .cal-mes { text-align: center; font-size: 1.06rem; font-weight: 300; color: #334155; letter-spacing: -0.015em; white-space: nowrap; }
+        .cal-mline { display: block; margin-top: 2px; }
+        .cal-mes { display: block; font-size: 1.1rem; font-weight: 300; line-height: 1.25; color: #334155; letter-spacing: -0.015em; white-space: nowrap; }
+        .cal-ctl { display: inline-flex; align-items: center; gap: 2px; margin-bottom: 1px; }
+        .cal-ctl .cal-vista { margin: 0 2px; }
         .cal-seta {
             position: relative; display: grid; place-items: center; width: 28px; height: 32px; padding: 0;
             border: 0; background: none; color: #64748b; cursor: pointer; transition: color 0.2s var(--cp-ease);
@@ -3355,8 +3362,9 @@
             .cal-cab-linha { display: grid; justify-content: stretch; gap: 14px; }
             .cal-st { justify-self: start; }
             .cal-ano { font-size: 3rem; }
-            .cal-mline { grid-template-columns: 32px minmax(0, 1fr) 32px; height: 36px; }
-            .cal-seta { width: 32px; height: 36px; }
+            .cal-ctl { display: flex; width: 100%; gap: 4px; }
+            .cal-ctl .cal-vista { flex: 1; margin: 0; }
+            .cal-seta { width: 36px; height: 38px; }
             .cal-vista { display: flex; padding: 3px; gap: 2px; margin: 0; border-radius: 11px; background: rgba(241, 245, 249, 0.9); border: 1px solid #e6ebf1; }
             .cal-vista button { flex: 1; height: 32px; }
             .cal-vista button::after { display: none; }
@@ -3438,6 +3446,7 @@
         .calendario-multi-meses.meses-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
         .mes-container { min-width: 0; }
         .mes-container h4 { margin: 0 0 6px; text-align: center; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-blue-500); }
+        .mes-container h4 .mes-ano { font-weight: 500; color: var(--cp-faint); letter-spacing: 0.02em; }
         .calendario-multi-meses .calendario-dia { height: 30px; }
         .calendario-multi-meses .calendario-dia .dia-numero { width: 25px; height: 25px; font-size: 0.72rem; }
         .calendario-multi-meses .calendario-dia-semana { font-size: 0.58rem; }
@@ -3907,15 +3916,17 @@
                             <div class="cal-st">
                                 <h3 class="cal-ano" id="calAno"></h3>
                                 <div class="cal-mline">
-                                    <button type="button" class="cal-seta" onclick="mudarMes(-1)" id="btnNavAnterior" title="Mês anterior" aria-label="Mês anterior"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
                                     <span class="cal-mes" id="calMes" aria-live="polite"></span>
-                                    <button type="button" class="cal-seta" onclick="mudarMes(1)" id="btnNavProximo" title="Próximo mês" aria-label="Próximo mês"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
                                 </div>
                             </div>
+                            <div class="cal-ctl">
+                            <button type="button" class="cal-seta" onclick="mudarMes(-1)" id="btnNavAnterior" title="Mês anterior" aria-label="Mês anterior"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
                             <div class="cal-vista" role="tablist" aria-label="Vista do calendário">
                                 <button type="button" role="tab" onclick="escolherVisualizacao('mensal')" id="btnMensal" class="active" aria-selected="true" data-tiptitle="Exibir 1 mês">Mês</button>
                                 <button type="button" role="tab" onclick="escolherVisualizacao('bimestral')" id="btnBimestral" aria-selected="false" data-tiptitle="Exibir 2 meses lado a lado">Bimestre</button>
                                 <button type="button" role="tab" onclick="escolherVisualizacao('anual')" id="btnAnual" aria-selected="false" data-tiptitle="Exibir o ano completo">Ano</button>
+                            </div>
+                            <button type="button" class="cal-seta" onclick="mudarMes(1)" id="btnNavProximo" title="Próximo mês" aria-label="Próximo mês"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
                             </div>
                         </div>
                         <div class="cal-painel" id="calPainel">
@@ -7486,8 +7497,6 @@
             const grid = document.getElementById('calendarioGrid');
             const dx = direcao > 0 ? 12 : direcao < 0 ? -12 : 0;
             if (grid && grid.animate) grid.animate([{ opacity: 0, transform: `translateX(${dx}px)` }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' });
-            const t = document.querySelector('.cal-st');
-            if (t) { t.classList.remove('troca'); void t.offsetWidth; t.classList.add('troca'); }
         }
         // Faixa do prazo: uma fita só, que se desenha da esquerda para a direita, linha a linha,
         // em velocidade constante (cada célula pinta só o fundo, os números não se mexem);
@@ -7847,7 +7856,9 @@
 
                 // Título do mês (apenas se múltiplos meses)
                 if (mesesVisiveis > 1) {
-                    htmlMes += `<h4>${MESES_PT[mes]}</h4>`;
+                    const fimVis = new Date(mesAtual.getFullYear(), mesAtual.getMonth() + mesesVisiveis - 1, 1);
+                    const viraAno = fimVis.getFullYear() !== mesAtual.getFullYear();
+                    htmlMes += `<h4>${MESES_PT[mes]}${viraAno ? `<span class="mes-ano"> / ${ano}</span>` : ''}</h4>`;
                 }
 
                 htmlMes += '<div class="calendario-grid">';
