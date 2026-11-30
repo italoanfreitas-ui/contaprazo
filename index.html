@@ -680,6 +680,12 @@
         .res-regua-ponta strong { font-size: 0.88rem; font-weight: 700; color: var(--cp-ink); }
         .res-regua-ponta small { font-size: 0.66rem; color: var(--cp-muted); }
         .res-regua-ponta.direita { text-align: right; }
+        .res-regua-ir { padding: 2px 6px; margin: -2px -6px; border: 0; border-radius: 7px; background: none; cursor: pointer; font: inherit; color: inherit; text-align: left; transition: background-color 0.18s var(--cp-ease); }
+        .res-regua-ir.direita { text-align: right; }
+        .res-regua-ir strong { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: text-decoration-color 0.18s var(--cp-ease), color 0.18s var(--cp-ease); }
+        .res-regua-ir:hover { background: rgba(37, 99, 235, 0.06); }
+        .res-regua-ir:hover strong { color: var(--color-blue-600); text-decoration-color: currentColor; }
+        .res-regua-ir:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--cp-focus); }
         .res-regua-meio { font-size: 0.7rem; color: var(--cp-faint); white-space: nowrap; padding-bottom: 1px; }
         .res-regua-barra { display: flex; gap: 1px; height: 12px; border-radius: 6px; overflow: hidden; background: #eef1f5; }
         .res-regua-barra.densa { gap: 0; }
@@ -710,8 +716,9 @@
         .rg-fin { background: linear-gradient(135deg, #3b82f6, #16a34a); }
 
         /* Resumo em linha */
+        .res-topo { container-type: inline-size; }
         .res-resumo {
-            display: grid; grid-template-columns: repeat(3, auto); justify-content: start;
+            display: grid; grid-template-columns: repeat(4, auto); justify-content: start;
             margin-top: 16px; padding: 10px 0; border-top: 1px solid #e9edf3; border-bottom: 1px solid #e9edf3;
         }
         .res-resumo > div { display: grid; gap: 1px; padding: 0 18px; border-left: 1px solid #e9edf3; min-width: 0; }
@@ -721,6 +728,15 @@
         }
         .res-resumo strong { font-size: 0.86rem; font-weight: 650; color: var(--cp-ink); white-space: nowrap; }
         .res-resumo strong span { font-weight: 500; color: var(--cp-muted); }
+        .res-resumo-regra { cursor: help; border-radius: 6px; }
+        .res-resumo-regra strong { text-decoration: underline dotted #cbd5e1; text-underline-offset: 4px; }
+        .res-resumo-regra:hover strong, .res-resumo-regra:focus-visible strong { text-decoration-color: var(--color-blue-600); }
+        .res-resumo-regra:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--cp-focus); }
+        @container (max-width: 600px) {
+            .res-resumo { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 12px; }
+            .res-resumo > * { padding-left: 14px !important; padding-right: 8px !important; }
+            .res-resumo > :nth-child(odd) { padding-left: 0 !important; border-left: 0 !important; margin-left: 0 !important; }
+        }
         .res-resumo-fer {
             display: grid; gap: 1px; align-content: start; min-width: 0; margin: -6px 0 -6px 0; padding: 6px 12px 6px 18px;
             border: 0; border-left: 1px solid #e9edf3; border-radius: 0 10px 10px 0; background: none; cursor: pointer; text-align: left; font: inherit;
@@ -861,10 +877,6 @@
             .res-topo { padding: 18px 16px 16px; }
             .res-data { font-size: 1.75rem; }
             .res-regua-meio { display: none; }
-            .res-resumo { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 10px; }
-            .res-resumo > div { padding: 0 12px; }
-            .res-resumo > div:first-child { grid-column: 1 / -1; padding: 0 0 10px; border-bottom: 1px solid #e9edf3; }
-            .res-resumo > div:nth-child(2) { padding-left: 0; border-left: 0; }
             .res-acoes { padding: 12px 16px; }
             .res-corpo { padding: 16px 14px 18px; }
             .dx-lista { padding: 0 0 4px; }
@@ -993,6 +1005,8 @@
             box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
         }
         #calTooltipEl.visible { opacity: 1; }
+        #calTooltipEl .tip-sub { opacity: 0.72; font-size: 0.74rem; }
+        #calTooltipEl .tip-par { display: block; margin-top: 7px; padding-top: 7px; border-top: 1px solid rgba(255, 255, 255, 0.14); }
 
         .rodape {
             text-align: center;
@@ -3277,42 +3291,24 @@
         .cal-vista button:hover:not(.active) { color: var(--color-blue-600); }
         .cal-vista button:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--cp-focus); }
         /* Painel: sem caixa, só filetes que se apagam nas pontas */
-        .cal-painel { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 20px 0 18px; }
-        .cal-painel::before, .cal-painel::after, .cp-hr {
+        /* Painel do calendário: só o que é do calendário — perfil de feriados, hoje e feriados à vista */
+        .cal-painel { position: relative; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr); margin: 20px 0 18px; }
+        .cal-painel::before, .cal-painel::after {
             content: ""; display: block; height: 1px;
             background: linear-gradient(90deg, rgba(226, 232, 240, 0), #e2e8f0 12%, #e2e8f0 88%, rgba(226, 232, 240, 0));
         }
         .cal-painel::before, .cal-painel::after { position: absolute; left: 0; right: 0; }
         .cal-painel::before { top: 0; } .cal-painel::after { bottom: 0; }
-        .cp-hr { grid-column: 1 / -1; background: linear-gradient(90deg, #edf1f5, #edf1f5 88%, rgba(237, 241, 245, 0)); }
-        .cp-hr2 { display: none; }
         .cp-c { position: relative; display: grid; gap: 3px; align-content: center; min-width: 0; padding: 11px 16px; }
-        .cp-hoje::before, .cp-regra::before, .cp-fer::before {
+        .cp-hoje::before, .cp-fer::before {
             content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 1px;
             background: linear-gradient(180deg, rgba(226, 232, 240, 0), #e2e8f0 30%, #e2e8f0 70%, rgba(226, 232, 240, 0));
         }
-        .cp-prazo, .cp-perfil { padding-left: 0; }
-        .cp-prazo { grid-column: span 2; }
+        .cp-perfil { padding-left: 0; }
         .cp-c small { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: var(--cp-muted); white-space: nowrap; }
         .cp-v { font-size: 0.86rem; font-weight: 650; color: var(--cp-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .cp-v em { font-style: normal; font-weight: 400; font-size: 0.78rem; color: var(--cp-faint); }
         .cp-vazio { color: var(--cp-faint); font-weight: 500; }
-        /* Prazo: início — linha com a duração — prazo final */
-        .cp-prazo.com-prazo { grid-template-columns: auto minmax(56px, 1fr) auto; align-items: center; column-gap: 14px; }
-        .cp-pt { display: grid; gap: 3px; border-radius: 8px; cursor: pointer; }
-        .cp-pt .cp-v { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; text-decoration-thickness: 1px;
-            transition: text-decoration-color 0.2s var(--cp-ease), color 0.2s var(--cp-ease); }
-        .cp-pt:hover .cp-v { text-decoration-color: currentColor; }
-        .cp-pt:not(.cp-final):hover .cp-v { color: var(--color-blue-600); }
-        .cp-pt:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--cp-focus); }
-        .cp-final { text-align: right; }
-        .cp-final .cp-v { color: var(--cp-ok); }
-        .cp-ln { display: grid; gap: 4px; justify-items: center; min-width: 0; }
-        .cp-ln span { font-size: 0.62rem; line-height: 1; color: var(--cp-muted); white-space: nowrap; }
-        .cp-ln span + i + span { color: var(--cp-faint); }
-        .cp-ln i { position: relative; display: block; width: 100%; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #cbd5e1, #86efac); }
-        .cp-ln i::before, .cp-ln i::after { content: ""; position: absolute; top: -2px; width: 6px; height: 6px; border-radius: 50%; }
-        .cp-ln i::before { left: -3px; background: #cbd5e1; } .cp-ln i::after { right: -3px; background: #22c55e; }
         /* Hoje: a célula inteira é o botão; o rótulo vira "Ir para hoje" */
         .cp-hoje { cursor: pointer; isolation: isolate; }
         .cp-hoje::after {
@@ -3343,11 +3339,6 @@
         .cp-pf:hover svg { color: var(--color-blue-600); }
         .cp-pf:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--cp-focus); }
         .cp-pf.sem-perfil span { color: var(--cp-faint); font-weight: 550; }
-        .cp-lk {
-            justify-self: start; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; font-size: 0.86rem; font-weight: 700;
-            color: var(--color-blue-600); text-decoration: underline; text-decoration-color: #bcd0fa; text-underline-offset: 3px;
-        }
-        .cp-lk:hover { text-decoration-color: currentColor; }
         /* Cartão estreito (celular, coluna apertada): vista em pílula e painel em duas colunas */
         @container (max-width: 470px) {
             .cal-cab-linha { display: grid; justify-content: stretch; gap: 14px; }
@@ -3359,14 +3350,13 @@
             .cal-vista button { flex: 1; height: 32px; }
             .cal-vista button::after { display: none; }
             .cal-vista button.active { background: #fff; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12); }
-            .cal-painel { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); margin: 18px 0 14px; }
+            .cal-painel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin: 18px 0 14px; }
             .cp-c { padding: 10px 12px; }
-            .cp-prazo, .cp-perfil, .cp-hoje { padding-left: 0; }
-            .cp-hoje::before, .cp-perfil::before { display: none; }
+            .cp-perfil, .cp-hoje { padding-left: 0; }
+            .cp-perfil { grid-column: 1 / -1; }
+            .cp-perfil::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, #edf1f5, #edf1f5 88%, rgba(237, 241, 245, 0)); }
+            .cp-hoje::before { display: none; }
             .cp-hoje::after { inset: 4px 4px 4px -8px; }
-            .cp-prazo { grid-column: 1 / -1; order: 1; }
-            .cp-hr1 { order: 2; } .cp-hoje { order: 3; } .cp-fer { order: 4; }
-            .cp-hr2 { order: 5; display: block; } .cp-perfil { order: 6; } .cp-regra { order: 7; }
 
         }
 
@@ -3918,20 +3908,16 @@
                             </div>
                         </div>
                         <div class="cal-painel" id="calPainel">
-                            <div class="cp-c cp-prazo" id="calPainelPrazo"></div>
-                            <div class="cp-c cp-hoje" id="btnIrParaHoje" role="button" tabindex="0" onclick="irParaHoje()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();irParaHoje();}" title="Ir para hoje">
-                                <small class="cp-troca"><span>Hoje</span><span>Ir para hoje</span></small>
-                                <span class="cp-v" id="calHojeTxt"></span>
-                            </div>
-                            <div class="cp-hr cp-hr1" aria-hidden="true"></div>
                             <div class="cp-c cp-perfil perfil-badge-container">
                                 <small>Perfil de feriados</small>
                                 <button type="button" class="cp-pf sem-perfil" id="perfilBadge" title="Trocar o perfil de feriados"><span id="perfilBadgeNome">Nenhum</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
                                 <div class="perfil-badge-dropdown" id="perfilBadgeDropdown"></div>
                             </div>
-                            <div class="cp-c cp-regra"><small>Regra</small><span class="cp-v" id="calPainelRegra"></span></div>
+                            <div class="cp-c cp-hoje" id="btnIrParaHoje" role="button" tabindex="0" onclick="irParaHoje()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();irParaHoje();}" title="Ir para hoje">
+                                <small class="cp-troca"><span>Hoje</span><span>Ir para hoje</span></small>
+                                <span class="cp-v" id="calHojeTxt"></span>
+                            </div>
                             <div class="cp-c cp-fer"><small id="calPainelFerRot">Neste mês</small><span id="calPainelFer"></span></div>
-                            <div class="cp-hr cp-hr2" aria-hidden="true"></div>
                         </div>
                     </div>
 
@@ -6994,7 +6980,7 @@
             return 'cnt';
         }
 
-        function _renderReguaD(D) {
+        function _renderReguaD(D, navegavel) {
             const N = D.dias.length;
             let nNac = 0, nPer = 0;
             const barras = D.dias.map((d, i) => {
@@ -7021,12 +7007,16 @@
                 D.prorrogadoDe ? '<span><i class="rg-ext"></i>Prorrogação</span>' : '',
                 '<span><i class="rg-fin"></i>Prazo final</span>'
             ].join('');
+            // No resultado, as pontas são atalhos: levam o calendário até a data e a destacam
+            const ponta = (d, rot, lado) => navegavel
+                ? `<button type="button" class="res-regua-ponta res-regua-ir${lado}" onclick="verNoCalendario('${formatarDataCompleta(d)}')" title="Ver no calendário"><strong>${ddmm(d)}</strong><small>${rot}</small></button>`
+                : `<div class="res-regua-ponta${lado}"><strong>${ddmm(d)}</strong><small>${rot}</small></div>`;
             return `
                 <div class="res-regua">
                     <div class="res-regua-topo">
-                        <div class="res-regua-ponta"><strong>${ddmm(D.dias[0].data)}</strong><small>1º dia do período</small></div>
+                        ${ponta(D.dias[0].data, '1º dia do período', '')}
                         <div class="res-regua-meio">${N} ${N === 1 ? 'dia' : 'dias'} no calendário</div>
-                        <div class="res-regua-ponta direita"><strong>${ddmm(D.fim)}</strong><small>${D.prorrogadoDe ? 'prazo final (prorrogado)' : 'prazo final'}</small></div>
+                        ${ponta(D.fim, D.prorrogadoDe ? 'prazo final (prorrogado)' : 'prazo final', ' direita')}
                     </div>
                     <div class="res-regua-barra${N > 60 ? ' densa' : ''}" aria-hidden="true">${barras}</div>
                     <div class="res-regua-meses" aria-hidden="true">${meses}</div>
@@ -7052,8 +7042,27 @@
                 <div class="res-resumo">
                     <div><small>${rotuloIni} *</small><strong>${ddmmaaaa(D.ini)} <span>(${DIAS_CURTOS[D.ini.getDay()]})</span></strong></div>
                     <div><small>Contagem</small><strong>${D.n} ${D.uteis ? 'dias úteis' : 'dias corridos'}</strong></div>
+                    ${_renderRegraResumoD(D)}
                     ${blocoFer}
                 </div>`;
+        }
+
+        // Coluna "Regra" do resumo: nome curto; ao passar o mouse (ou tocar), a dica explica a contagem
+        function _renderRegraResumoD(D) {
+            const r = D.regra || {};
+            const nr = _nomeRegraRelatorio(r);
+            if (!nr) return '';
+            const p = REGRAS_CONTAGEM.find(x => x.titulo === nr.titulo);
+            const curto = p ? ({ civ: 'CPC', dje: 'DJe', cpp: 'CPP', cp: 'CP, art. 10', sim: 'Simples' })[p.id] : 'Personalizada';
+            let como;
+            if (p) como = p.ajuda;
+            else {
+                como = `${r.uteis ? 'Dias úteis' : 'Dias corridos'}. ${MARCOS_INICIAIS[r.ini].ajuda(r.uteis)}`;
+                if (!r.uteis) como += r.prorrogar ? ' Se o último dia não for útil, vai para o próximo dia útil.' : ' Não prorroga.';
+                if (!r.uteis && r.ini === 'pub' && r.s310) como += ' Se o dia seguinte não for útil, a contagem começa no 1º dia útil (Súmula 310 do STF).';
+            }
+            const dica = `<strong>${escapeHtml(p ? p.titulo : 'Regra personalizada')}</strong><br><span class="tip-sub">${escapeHtml(p ? p.ref : nr.ref)}</span><span class="tip-par">${escapeHtml(como)}</span>`;
+            return `<div class="res-resumo-regra" tabindex="0" data-tooltip-html="${escapeHtml(dica).replace(/"/g, '&quot;')}" aria-label="Regra: ${escapeHtml(p ? p.titulo : 'personalizada')}"><small>Regra</small><strong>${escapeHtml(curto)} <span>· ${r.uteis ? 'úteis' : 'corridos'}</span></strong></div>`;
         }
 
         function _renderNotaD(D, extra) {
@@ -7073,8 +7082,6 @@
                 t = 'O dia informado não conta: o dia 1 é o dia seguinte.';
             }
             if (D.prorrogadoDe) t += ` O prazo terminaria em ${dia(D.prorrogadoDe)}, dia não útil, e foi prorrogado para o próximo dia útil.`;
-            const regra = _nomeRegraRelatorio(D.regra);
-            if (regra) t += ` Regra: ${escapeHtml(regra.titulo)} (${escapeHtml(regra.ref)}).`;
             if (extra) t += ' ' + extra;
             return `<p class="res-nota"><sup>*</sup> ${t}</p>`;
         }
@@ -7252,7 +7259,7 @@
                             <span class="res-sep" aria-hidden="true">·</span>
                             <span class="res-status res-status-${st.classe}">${st.texto}</span>
                         </div>
-                        ${_renderReguaD(D)}
+                        ${_renderReguaD(D, true)}
                         ${_renderResumoD(D, true)}
                         ${_renderNotaD(D)}
                     </div>
@@ -7539,6 +7546,16 @@
             focarDataCalendario(dataStr, mudou ? 220 : 0);
         }
 
+        // Atalho do resultado: se o calendário está fora da tela (celular), rola até ele antes de destacar
+        function verNoCalendario(dataStr) {
+            const cal = document.querySelector('.card.calendario');
+            const r = cal ? cal.getBoundingClientRect() : null;
+            if (r && (r.top > innerHeight * 0.55 || r.bottom < 120)) {
+                cal.scrollIntoView({ behavior: _reduzirMovimento() ? 'auto' : 'smooth', block: 'start' });
+                setTimeout(() => irParaData(dataStr), 420);
+            } else irParaData(dataStr);
+        }
+
         function irParaHoje() {
             irParaData(formatarDataCompleta(new Date()));
         }
@@ -7581,13 +7598,10 @@
             }, espera || 0);
         }
         document.addEventListener('click', e => {
-            const alvo = e.target instanceof Element ? e.target.closest('#calPainelPrazo [data-ir]') : null;
-            if (alvo) { irParaData(alvo.dataset.ir); return; }
             if (_foco && !(e.target instanceof Element && e.target.closest('#btnIrParaHoje'))) dispensarFocoCalendario();
         });
         document.addEventListener('keydown', e => {
             if (e.key === 'Escape') dispensarFocoCalendario();
-            if ((e.key === 'Enter' || e.key === ' ') && e.target instanceof Element && e.target.matches('#calPainelPrazo [data-ir]')) { e.preventDefault(); irParaData(e.target.dataset.ir); }
         });
 
         // Desativa o editor de personalizados quando o perfil tem múltiplas fontes mescladas.
@@ -7713,57 +7727,20 @@
             const sem = d.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', '');
             return `${d.getDate()} ${MESES_PT[d.getMonth()].slice(0, 3).toLowerCase()} <em>${sem}</em>`;
         }
-        function _rotuloRegraCurto() {
-            const p = regraContagemAtual();
-            const nome = p ? ({ civ: 'CPC', dje: 'DJe', cpp: 'CPP', cp: 'CP, art. 10', sim: 'Simples' })[p.id] : 'Personalizada';
-            return `${nome} <em>· ${regraContagem.uteis ? 'úteis' : 'corridos'}</em>`;
-        }
         function atualizarPainelCalendario() {
-            const elPrazo = document.getElementById('calPainelPrazo');
-            if (!elPrazo) return;
-            const faixa = _faixaPeriodo();
-            if (faixa) {
-                const ini = new Date(faixa.ini + 'T00:00:00');
-                const contados = todosOsDias.filter(d => d.contado).length;
-                const corridos = Math.round((dataFinal - ini) / 864e5) + 1;
-                const sobre = regraContagem.uteis ? `${corridos} ${corridos === 1 ? 'dia' : 'dias'}` : `${contados} ${contados === 1 ? 'dia' : 'dias'}`;
-                const sob = regraContagem.uteis ? `${contados} ${contados === 1 ? 'útil' : 'úteis'}` : 'corridos';
-                elPrazo.className = 'cp-c cp-prazo com-prazo';
-                elPrazo.innerHTML =
-                    `<div class="cp-pt" role="button" tabindex="0" data-ir="${faixa.ini}" title="Mostrar no calendário: primeiro dia contado"><small>Início</small><span class="cp-v">${_dataCurta(ini)}</span></div>` +
-                    `<div class="cp-ln" aria-hidden="true"><span>${sobre}</span><i></i><span>${sob}</span></div>` +
-                    `<div class="cp-pt cp-final" role="button" tabindex="0" data-ir="${faixa.fim}" title="Mostrar no calendário: prazo final"><small>Prazo final</small><span class="cp-v">${_dataCurta(dataFinal)}</span></div>`;
-            } else {
-                elPrazo.className = 'cp-c cp-prazo';
-                elPrazo.innerHTML = '<small>Prazo</small><span class="cp-v cp-vazio">Nenhum prazo calculado</span>';
-            }
             const hoje = document.getElementById('calHojeTxt');
             if (hoje) hoje.innerHTML = _dataCurta(new Date()) + _SETA_IR;
-            const regra = document.getElementById('calPainelRegra');
-            if (regra) {
-                regra.innerHTML = _rotuloRegraCurto();
-                const atual = regraContagemAtual();
-                regra.title = `${atual ? atual.titulo : 'Regra personalizada'} · ${regraContagem.uteis ? 'dias úteis' : 'dias corridos'}`;
-            }
-            // Feriados: os do cálculo (abre a lista) ou os da tela (só informa)
+            // Feriados à vista no calendário (mês, meses ou ano mostrados)
             const rot = document.getElementById('calPainelFerRot'), val = document.getElementById('calPainelFer');
             if (!rot || !val) return;
-            if (faixa) {
-                // Mesma contagem do cartão de resultado
-                const D = _dadosRelatorioCalculo();
-                const n = D ? D.dias.filter(d => d.kind && !d.prorrogacao && (D.uteis ? !d.contado : true)).length : 0;
-                rot.textContent = D && D.uteis ? 'Feriados pulados' : 'No período';
-                val.innerHTML = n ? `<button type="button" class="cp-lk" onclick="abrirModalFeriadosCalculo()">${n} ${n === 1 ? 'feriado' : 'feriados'}</button>` : '<span class="cp-v cp-vazio">Nenhum feriado</span>';
-            } else {
-                const anual = visualizacaoCalendario === 'anual';
-                const meses = anual ? 12 : calcularMesesVisiveis();
-                const de = anual ? new Date(mesAtual.getFullYear(), 0, 1) : new Date(mesAtual.getFullYear(), mesAtual.getMonth(), 1);
-                const ate = new Date(de.getFullYear(), de.getMonth() + meses, 1);
-                let n = 0;
-                for (let d = new Date(de); d < ate; d.setDate(d.getDate() + 1)) if (getTipoFeriado(d)) n++;
-                rot.textContent = anual ? 'Neste ano' : meses > 1 ? 'Nestes meses' : 'Neste mês';
-                val.innerHTML = `<span class="cp-v${n ? '' : ' cp-vazio'}">${n ? `${n} ${n === 1 ? 'feriado' : 'feriados'}` : 'Nenhum feriado'}</span>`;
-            }
+            const anual = visualizacaoCalendario === 'anual';
+            const meses = anual ? 12 : calcularMesesVisiveis();
+            const de = anual ? new Date(mesAtual.getFullYear(), 0, 1) : new Date(mesAtual.getFullYear(), mesAtual.getMonth(), 1);
+            const ate = new Date(de.getFullYear(), de.getMonth() + meses, 1);
+            let n = 0;
+            for (let d = new Date(de); d < ate; d.setDate(d.getDate() + 1)) if (getTipoFeriado(d)) n++;
+            rot.textContent = anual ? 'Neste ano' : meses > 1 ? 'Nestes meses' : 'Neste mês';
+            val.innerHTML = `<span class="cp-v${n ? '' : ' cp-vazio'}">${n ? `${n} ${n === 1 ? 'feriado' : 'feriados'}` : 'Nenhum feriado'}</span>`;
         }
 
         function atualizarMetaPerfil() {
@@ -13706,7 +13683,7 @@ ${_htmlRelatorio(D, completo, 'print')}
                 //              e células do calendário (data-tooltip)
                 // Com delay:   tudo o mais (data-tiptitle / title)
                 const isInstant = result.el.classList.contains('tooltip-icon') ||
-                                  result.el.hasAttribute('data-tooltip');
+                                  result.el.hasAttribute('data-tooltip') || result.el.hasAttribute('data-tooltip-html');
                 if (isInstant) {
                     posicionarTip(result.el, result.content, result.isHtml);
                 } else {
@@ -13715,6 +13692,8 @@ ${_htmlRelatorio(D, completo, 'print')}
             });
 
             document.addEventListener('mouseout', function(e) {
+                // Mouse simulado logo depois de um toque não fecha a dica aberta pelo toque
+                if (Date.now() - lastTouchMs < 600) return;
                 const result = obterTooltip(e.target);
                 if (!result) return;
                 clearTimeout(showTimer);
