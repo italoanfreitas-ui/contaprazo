@@ -104,125 +104,6 @@
             min-height: calc(100vh - 64px);
         }
 
-        .page-header {
-            background: #ffffff;
-            border-bottom: 1px solid #f0f0f0;
-            padding: 16px 24px;
-            margin-bottom: 16px;
-            box-shadow: 0 1px 6px rgba(0, 0, 0, 0.06);
-            position: relative;
-        }
-
-        .page-header::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 3px;
-            background: linear-gradient(90deg, #3b82f6, #16a34a);
-        }
-
-        .page-header-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
-
-        .page-header .brand-subtitle {
-            font-size: 0.875rem;
-            color: #6b7280;
-            font-weight: 500;
-            margin: 0;
-            padding: 0;
-            line-height: 1;
-            display: inline-flex;
-            align-items: center;
-            transform: translateY(4px);
-        }
-
-        .brand-separator {
-            color: #d1d5db;
-            margin: 0;
-            padding: 0;
-            font-weight: 300;
-            line-height: 1;
-            display: inline-flex;
-            align-items: center;
-        }
-
-        .nav-tabs {
-            max-width: 1200px;
-            transition: opacity 0.2s ease;
-            margin: 0 auto 20px;
-            display: flex;
-            gap: 4px;
-            background: transparent;
-            padding: 4px;
-            border-radius: 12px;
-            position: relative;
-        }
-
-        .nav-tab-slider {
-            position: absolute;
-            top: 4px;
-            height: calc(100% - 8px);
-            background: linear-gradient(135deg, #3b82f6, #16a34a);
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(59, 130, 246, 0.3), 0 1px 3px rgba(0, 0, 0, 0.08);
-            transition: left 0.32s cubic-bezier(0.4, 0, 0.2, 1),
-                        width 0.32s cubic-bezier(0.4, 0, 0.2, 1);
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .nav-tab {
-            flex: 1;
-            padding: 9px 12px;
-            border: none;
-            background: transparent;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 0.875rem;
-            color: #64748b;
-            transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 7px;
-            position: relative;
-            z-index: 1;
-        }
-
-        .nav-tab svg {
-            transition: transform 0.2s ease;
-            flex-shrink: 0;
-        }
-
-        @media (hover: hover) {
-            .nav-tab:hover:not(.active) {
-                background: #f1f5f9;
-                color: #334155;
-            }
-
-        }
-
-        .nav-tab:active:not(.active) {
-            transform: translateY(0) scale(0.97);
-            transition-duration: 0.08s;
-        }
-
-        .nav-tab.active {
-            color: #ffffff;
-        }
-
-        .nav-tab.active svg {
-            color: #ffffff;
-        }
-
         .page-content {
             display: none;
             flex: 1;
@@ -353,35 +234,6 @@
             margin-bottom: 20px;
         }
 
-        .logo-cp {
-            width: 56px;
-            height: 56px;
-            background: var(--gradient-primary);
-            border-radius: var(--radius-lg);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 800;
-            font-size: 24px;
-            color: white;
-            flex-shrink: 0;
-            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
-        }
-
-        .brand-title {
-            font-size: 2.25rem;
-            color: #1f2937;
-            font-weight: 800;
-            letter-spacing: -0.5px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin: 0 !important;
-            padding: 0 !important;
-            line-height: 1;
-            height: fit-content;
-        }
-
         .brand-conta {
             background: linear-gradient(135deg, var(--color-blue-500), var(--color-blue-600));
             -webkit-background-clip: text;
@@ -406,94 +258,15 @@
             padding: 0;
         }
 
-        .brand-name {
-            display: flex;
-            align-items: center;
-            gap: 0;
-            line-height: 1;
-        }
-
-        .form-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
-            margin-bottom: 20px;
-        }
-
         /* Reduzir minmax do form-grid em telas pequenas */
-        @media (max-width: 640px) {
-            .form-grid {
-                grid-template-columns: 1fr;
-                gap: 20px;
-            }
-        }
-
-        .form-group {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .form-group-with-toggle {
-            display: flex;
-            flex-direction: column;
-            /* sem gap — label { margin-bottom: 8px } já provê o espaçamento,
-               igual ao .form-group; gap aqui dobrava o espaço visível */
-        }
 
         /* Empilha input e segmented control verticalmente: ambos ocupam 100% da
            largura automaticamente via align-items: stretch (padrão do flex column).
            Evita o colapso de altura que acontecia quando o wrap jogava o segmented
            control para sua própria linha sem garantia de min-height. */
-        .dias-input-wrapper {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .dias-input-container {
-            display: flex;
-        }
 
         /* O input de número não tem width por padrão (usa tamanho do browser, ~200px).
            Forçar 100% garante que ele preencha toda a coluna, sem espaço em branco. */
-        .dias-input-container input {
-            width: 100%;
-            box-sizing: border-box;
-        }
-
-        .data-input-wrapper {
-            display: flex;
-            gap: 10px;
-            align-items: center;
-        }
-
-        .data-input-wrapper input[type="date"] {
-            flex: 1;
-        }
-
-        .btn-data-hoje {
-            padding: 12px 16px;
-            background: linear-gradient(135deg, var(--color-blue-500), var(--color-blue-600));
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-size: 0.875rem;
-            font-weight: 500;
-            box-shadow: 0 1px 3px rgba(59, 130, 246, 0.2);
-            transition: background-color 0.18s var(--cp-ease), border-color 0.18s var(--cp-ease), color 0.18s var(--cp-ease), box-shadow 0.18s var(--cp-ease), opacity 0.18s var(--cp-ease);
-            white-space: nowrap;
-            cursor: pointer;
-            flex-shrink: 0;
-        }
-
-        .btn-data-hoje:hover {
-            background: linear-gradient(135deg, var(--color-blue-600), #1d4ed8);
-            box-shadow: 0 2px 6px rgba(59, 130, 246, 0.3);
-        }
-
-        .btn-data-hoje:active {
-            transform: translateY(0);
-        }
 
         .tooltip-icon {
             display: inline-flex; align-items: center; justify-content: center;
@@ -534,62 +307,6 @@
         }
 
         /* ==================== REGRA DE CONTAGEM ==================== */
-        .regra-group { margin-bottom: 20px; }
-        .regra-resumo, .regra-topo, .regra-opcao {
-            font: inherit; border: 0; background: none; width: 100%; text-align: left; cursor: pointer; color: inherit;
-        }
-        .regra-resumo {
-            display: flex; align-items: center; gap: 12px; padding: 10px 12px;
-            border: 1px solid #d1d5db; border-radius: 11px; background: #fff;
-            transition: border-color 0.15s, box-shadow 0.15s;
-        }
-        .regra-resumo:hover { border-color: #93b4f5; }
-        .regra-resumo:focus-visible, .regra-opcao:focus-visible, .regra-topo:focus-visible {
-            outline: none; box-shadow: 0 0 0 3px var(--cp-focus);
-        }
-        .regra-resumo-ic {
-            width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
-            display: grid; place-items: center; background: #eef4ff; color: var(--color-blue-600);
-        }
-        .regra-resumo-txt { min-width: 0; flex: 1; display: grid; }
-        .regra-resumo-txt strong { font-size: 0.9rem; font-weight: 650; color: var(--cp-ink); }
-        .regra-resumo-txt small { font-size: 0.76rem; color: var(--cp-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .regra-acao {
-            display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
-            font-size: 0.82rem; font-weight: 650; color: var(--color-blue-600); white-space: nowrap;
-        }
-        .regra-chev-up { display: inline-grid; transform: rotate(180deg); }
-        .regra-caixa { border: 1px solid #d1d5db; border-radius: 12px; padding: 6px; background: #fff; }
-        .regra-topo {
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 6px 10px 8px; margin-bottom: 4px; border-bottom: 1px solid var(--cp-line-soft);
-            font-size: 0.78rem; font-weight: 600; color: var(--cp-muted);
-        }
-        .regra-lista { display: grid; gap: 2px; }
-        .regra-opcao {
-            display: grid; grid-template-columns: 20px 1fr; gap: 10px; align-items: start;
-            padding: 8px 10px; border-radius: 10px; transition: background 0.15s;
-        }
-        .regra-opcao:hover { background: #f8fafc; }
-        .regra-opcao.ativa { background: #f5f9ff; box-shadow: inset 0 0 0 1px #d6e4fd; }
-        .regra-radio {
-            width: 18px; height: 18px; margin-top: 1px; border-radius: 50%;
-            border: 1.5px solid #cbd5e1; background: #fff; display: grid; place-items: center;
-        }
-        .regra-opcao.ativa .regra-radio { border-color: var(--color-blue-500); box-shadow: 0 0 0 3px var(--cp-focus); }
-        .regra-opcao.ativa .regra-radio::after {
-            content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--gradient-primary);
-        }
-        .regra-opcao-txt strong { display: block; font-size: 0.86rem; font-weight: 600; color: #1e293b; }
-        .regra-ref { margin-left: 6px; font-size: 0.7rem; font-weight: 500; color: var(--cp-faint); }
-        .regra-opcao-txt small {
-            display: block; margin-top: 2px; font-size: 0.74rem; line-height: 1.4; color: var(--cp-muted); font-weight: 400;
-            animation: cpSurgir 0.22s var(--cp-ease) backwards;
-        }
-        .regra-caixa { animation: cpAbrir 0.24s var(--cp-ease) backwards; transform-origin: top center; }
-        .regra-resumo { animation: cpSurgir 0.2s var(--cp-ease) backwards; }
-        .regra-radio, .regra-opcao.ativa .regra-radio::after { transition: border-color 0.18s var(--cp-ease), box-shadow 0.18s var(--cp-ease); }
-        .regra-opcao.ativa .regra-radio::after { animation: cpPonto 0.22s var(--cp-ease) backwards; }
 
         /* Regra personalizada: três linhas de controles compactos */
         .regra-personal {
@@ -821,11 +538,6 @@
 
         /* Fade out nav horizontal quando sidebar está ativa */
 
-        body.sidebar-mode .nav-tabs {
-            opacity: 0;
-            pointer-events: none;
-        }
-
         /* Sidebar só no desktop — mobile mantém nav horizontal */
         @media (max-width: 1024px) {
             #sidebarNav {
@@ -834,16 +546,6 @@
             body.sidebar-mode {
                 padding-left: 16px;
             }
-            body.sidebar-mode .nav-tabs {
-                opacity: 1;
-                pointer-events: auto;
-            }
-        }
-
-        .quick-buttons {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
         }
 
         /* Pills de tipos de feriado no formulário de cálculo */
@@ -851,104 +553,6 @@
             margin-bottom: 16px;
             padding-top: 14px;
             border-top: 1px solid #f3f4f6;
-        }
-
-        .tipos-feriado-calc-header {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            margin-bottom: 10px;
-        }
-
-        .tipos-feriado-calc-label {
-            font-size: 0.875rem;
-            font-weight: 600;
-            color: #374151;
-            margin-bottom: 8px;
-        }
-
-        .perfil-calculo-select {
-            width: 100%;
-            padding: 10px 12px;
-            border: 1px solid #d1d5db;
-            border-radius: 8px;
-            font-size: 0.95rem;
-            color: #374151;
-            background: white;
-            cursor: pointer;
-            transition: border-color 0.2s, box-shadow 0.2s;
-            box-sizing: border-box;
-        }
-        .perfil-calculo-select:focus {
-            outline: none;
-            border-color: var(--color-green-600);
-            box-shadow: 0 0 0 3px rgba(22,163,74,0.12);
-        }
-        .perfil-calculo-hint {
-            margin: 6px 0 0;
-            font-size: 0.75rem;
-            color: #9ca3af;
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            line-height: 1.4;
-        }
-        .perfil-calculo-hint a {
-            color: var(--color-green-600);
-        }
-
-        .tipos-feriado-pills {
-            display: flex;
-            gap: 20px;
-            flex-wrap: wrap;
-            align-items: center;
-        }
-
-        .tipos-feriado-toggle-row {
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            cursor: pointer;
-            user-select: none;
-            padding: 2px 0;
-        }
-
-        .tipos-feriado-checkbox {
-            position: relative;
-            width: 17px;
-            height: 17px;
-            border: 2px solid #d1d5db;
-            border-radius: 4px;
-            background: white;
-            flex-shrink: 0;
-            transition: border-color 0.2s, background 0.2s;
-        }
-
-        .tipos-feriado-checkbox.active {
-            border-color: var(--color-green-600);
-            background: var(--color-green-600);
-        }
-
-        .tipos-feriado-checkbox::after {
-            content: '\2714';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%) scale(0);
-            font-size: 11px;
-            color: white;
-            line-height: 1;
-            transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .tipos-feriado-checkbox.active::after {
-            transform: translate(-50%, -50%) scale(1);
-        }
-
-        .tipos-feriado-toggle-label {
-            font-size: 0.8rem;
-            font-weight: 500;
-            color: #374151;
         }
 
         .btn {
@@ -1009,36 +613,6 @@
             box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 12px -6px rgba(15, 23, 42, 0.18);
         }
 
-        
-
-        
-
-        .btn-quick {
-            flex: 1;
-            background: #f3f4f6;
-            color: #374151;
-            padding: 8px 12px;
-        }
-
-        .btn-quick:hover {
-            background: #e5e7eb;
-        }
-
-        .btn-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 20px;
-        }
-
-        .btn-group .btn {
-            flex: 1 1 calc(33.333% - 10px);
-            min-width: 200px;
-            white-space: normal;
-            text-align: center;
-            line-height: 1.3;
-        }
-
         .btn svg {
             flex-shrink: 0;
             min-width: 18px;
@@ -1046,28 +620,6 @@
         }
 
         /* Breakpoint inteligente: quando o espaço ficar apertado */
-        @media (max-width: 900px) {
-            .btn-group .btn {
-                font-size: 0.85rem;
-                min-width: 180px;
-                padding: 10px 16px;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .btn-group .btn {
-                flex: 1 1 calc(50% - 10px);
-                min-width: 160px;
-            }
-        }
-
-        @media (max-width: 640px) {
-            .btn-group .btn {
-                flex: 1 1 100%;
-                font-size: 0.95rem;
-                white-space: nowrap;
-            }
-        }
 
         /* ==================== CARTÃO DE RESULTADO ==================== */
         .resultado {
@@ -1452,8 +1004,6 @@
             }
         }
 
-        
-
         @keyframes radar-pulse-hoje {
             0%   { transform: scale(0.9); opacity: 0.7; }
             100% { transform: scale(1.45); opacity: 0; }
@@ -1467,37 +1017,6 @@
         }
 
         /* Chip dropdown de tipos de feriado */
-        
-
-        
-
-        
-
-        
-
-        
-        
-
-        
-
-        
-
-        
-
-        
-        
-
-        
-
-        
-
-        
-
-        
-
-        
-
-        
 
         .calendario-grid {
             display: grid;
@@ -2502,46 +2021,9 @@
                 max-width: 100%;
             }
 
-            .page-header {
-                padding: 12px;
-                margin-bottom: 12px;
-            }
-
-            .page-header-content {
-                gap: 8px;
-            }
-
-            .logo-cp {
-                width: 44px;
-                height: 44px;
-                font-size: 18px;
-            }
-
-            .nav-tabs {
-                margin-bottom: 12px;
-            }
-
-            .nav-tab {
-                padding: 9px 8px;
-                font-size: 0.8rem;
-                gap: 5px;
-            }
-
             /* Proteger ícones SVG do menu de encolher demais */
-            .nav-tab svg {
-                flex-shrink: 0;
-                min-width: 16px;
-                min-height: 16px;
-            }
 
             /* Reduzir fonte do cabeçalho para evitar quebra */
-            .brand-title {
-                font-size: 1.4rem;
-            }
-
-            .page-header .brand-subtitle {
-                font-size: 0.7rem;
-            }
 
             .card {
                 padding: 15px;
@@ -2563,8 +2045,7 @@
             }
 
             /* Ajustar inputs e labels */
-            label,
-            .tipos-feriado-calc-label {
+            label {
                 font-size: 0.85rem;
                 margin-bottom: 6px;
             }
@@ -2572,11 +2053,6 @@
             input, select, textarea {
                 font-size: 0.9rem;
                 padding: 10px;
-            }
-
-            .btn-data-hoje {
-                padding: 10px 12px;
-                font-size: 0.8rem;
             }
 
             /* Reduzir tamanho dos parágrafos nas abas de editor e ajuda */
@@ -2623,37 +2099,10 @@
                 padding: 6px;
             }
 
-            .page-header {
-                padding: 10px;
-            }
-
-            .logo-cp {
-                width: 38px;
-                height: 38px;
-                font-size: 16px;
-            }
-
             /* Cabeçalho ainda menor para telas muito pequenas */
-            .brand-title {
-                font-size: 1.2rem;
-            }
-
-            .page-header .brand-subtitle {
-                font-size: 0.65rem;
-            }
-
-            .brand-separator {
-                font-size: 0.9rem;
-            }
 
             .card {
                 padding: 12px;
-            }
-
-            
-
-            .btn-group {
-                gap: 6px;
             }
 
             label {
@@ -2680,26 +2129,6 @@
             .btn {
                 font-size: 0.85rem;
                 padding: 10px 14px;
-            }
-
-            .nav-tab {
-                padding: 8px 4px 6px;
-                gap: 2px;
-                flex-direction: column;
-                font-size: 0;
-            }
-
-            .nav-label {
-                display: block;
-                font-size: 0.6rem;
-                font-weight: 600;
-                line-height: 1.2;
-                text-align: center;
-                word-break: break-word;
-                overflow-wrap: break-word;
-                hyphens: auto;
-                max-width: 100%;
-                white-space: normal;
             }
 
             /* Ajustes completos para aba de Ajuda em telas muito pequenas */
@@ -2977,14 +2406,6 @@
             }
         }
 
-        
-
-        
-
-        
-
-        
-
         /* ── Agenda Toolbar ── */
         .agenda-toolbar {
             display: flex;
@@ -3151,7 +2572,6 @@
         .agenda-mais-menu button:hover { background: #f9fafb; }
         .agenda-mais-menu button svg { width: 15px; height: 15px; stroke-width: 2; flex-shrink: 0; color: #6b7280; }
 
-        
         .agenda-mais-sep { height: 1px; background: #f3f4f6; margin: 3px 0; }
         .agenda-mais-arquivo-info {
             padding: 10px 14px 8px;
@@ -3469,14 +2889,6 @@
             color: #9ca3af;
         }
 
-        
-
-        
-
-        
-
-        
-
         /* Badges de Status - Discreto */
         .prazo-badge {
             padding: 3px 8px;
@@ -3517,40 +2929,20 @@
         }
 
         /* Contador Regressivo - Discreto mas Claro */
-        
-
-        
-
-        
-
-        
-
-        
 
         /* Atrasado - vermelho */
-        
 
         /* Vencendo - laranja */
-        
 
         /* Pendente - azul */
-        
 
         /* Contador Inline (sem caixa{
             color: #dc2626;
         }
 
-        
-
         .prazo-contador-inline.vencendo {
             color: #ea580c;
         }
-
-        
-
-        
-
-        
 
         /* Countdown como linha dedicada abaixo da meta */
         .prazo-countdown {
@@ -3684,16 +3076,6 @@
         .prazo-menu-item.menu-excluir svg {
             stroke: #dc2626;
         }
-
-        
-
-        
-
-        
-
-        
-
-        
 
         /* Estado vazio */
         .agenda-vazia {
@@ -3848,12 +3230,6 @@
             flex-shrink: 0;
         }
 
-        
-        
-        
-        
-        
-        
         .agenda-setup-screen { display: flex; flex-direction: column; align-items: center; padding: 32px 16px; text-align: center; }
         .agenda-setup-icon { width: 64px; height: 64px; background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 2px solid #86efac; border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; color: #16a34a; }
         .agenda-setup-titulo { font-size: 1.15rem; font-weight: 700; color: #111827; margin-bottom: 8px; }
@@ -4074,7 +3450,6 @@
         }
 
         /* Botões de Gerenciamento da Agenda */
-        
 
         /* Modal de Input de Título */
         .modal-input-titulo {
@@ -4257,7 +3632,283 @@
             .agenda-filtro-btn { font-size: 0.85rem; }
         }
 
-    
+        /* ==================== BARRA SUPERIOR ==================== */
+        .topbar {
+            position: relative; margin: -16px -16px 22px; background: rgba(255, 255, 255, 0.9); border-bottom: 1px solid #e9edf3;
+        }
+        .topbar::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--gradient-border); }
+        @media (min-width: 641px) { .topbar { -webkit-backdrop-filter: saturate(1.4) blur(10px); backdrop-filter: saturate(1.4) blur(10px); } }
+        .tb-in { max-width: 1232px; margin: 0 auto; padding: 0 16px; height: 68px; display: flex; align-items: center; gap: 28px; }
+        .tb-marca { display: flex; align-items: center; gap: 10px; min-width: 0; text-decoration: none; border-radius: 10px; }
+        .tb-marca:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--cp-focus); }
+        .tb-logo {
+            flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px;
+            background: var(--gradient-primary); color: #fff; font-size: 0.86rem; font-weight: 800; box-shadow: 0 6px 14px -8px rgba(37, 99, 235, 0.8);
+        }
+        .tb-nome { display: grid; min-width: 0; }
+        .tb-wm { display: flex; font-size: 1.25rem; font-weight: 800; letter-spacing: -0.025em; line-height: 1; }
+        .tb-sub { margin-top: 3px; font-size: 0.64rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cp-faint); white-space: nowrap; }
+        .nav-tabs { position: relative; display: flex; align-items: stretch; gap: 2px; height: 100%; margin-left: auto; }
+        .nav-tab {
+            position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 0 12px; border: 0; border-radius: 0; background: none; cursor: pointer;
+            font: inherit; font-size: 0.85rem; font-weight: 600; color: var(--cp-muted); white-space: nowrap; transition: color 0.18s var(--cp-ease);
+        }
+        .nav-tab svg { flex: none; color: #94a3b8; transition: color 0.18s var(--cp-ease); }
+        .nav-tab.active { color: var(--cp-ink); }
+        .nav-tab.active svg { color: var(--color-blue-600); }
+        @media (hover: hover) { .nav-tab:hover:not(.active), .nav-tab:hover:not(.active) svg { color: var(--color-blue-600); } }
+        .nav-tab:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--cp-focus); border-radius: 8px; }
+        .nav-label-curta { display: none; }
+        .nav-sep { align-self: center; width: 1px; height: 22px; margin: 0 6px; background: #e6eaf0; }
+        /* O traço do item ativo desliza entre as abas */
+        .nav-tab-slider { position: absolute; bottom: -1px; height: 2px; pointer-events: none; transition: left 0.32s var(--cp-ease), width 0.32s var(--cp-ease); }
+        .nav-tab-slider::after { content: ""; position: absolute; left: 12px; right: 12px; top: 0; bottom: 0; border-radius: 2px; background: var(--gradient-border); }
+        @media (max-width: 860px) and (min-width: 641px) { .tb-sub { display: none; } .nav-tab { padding: 0 9px; gap: 6px; } .nav-tab-slider::after { left: 9px; right: 9px; } }
+        /* Celular: marca no topo e o menu numa barra na base da tela */
+        @media (max-width: 640px) {
+            .topbar { margin: -8px -8px 12px; }
+            .tb-in { height: 56px; padding: 0 12px; }
+            .tb-logo { width: 32px; height: 32px; font-size: 0.8rem; }
+            .tb-wm { font-size: 1.12rem; }
+            .tb-sub { display: none; }
+            .nav-tabs {
+                position: fixed; left: 0; right: 0; bottom: 0; z-index: 900; height: auto; margin: 0; gap: 0;
+                display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+                padding: 4px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+                background: rgba(255, 255, 255, 0.94); border-top: 1px solid #e9edf3;
+                -webkit-backdrop-filter: saturate(1.4) blur(12px); backdrop-filter: saturate(1.4) blur(12px);
+            }
+            .nav-sep, .nav-label { display: none; }
+            .nav-label-curta { display: block; }
+            .nav-tab { flex-direction: column; justify-content: center; gap: 3px; padding: 8px 0 10px; font-size: 0.68rem; }
+            .nav-tab svg { width: 19px; height: 19px; }
+            .nav-tab-slider { bottom: calc(8px + env(safe-area-inset-bottom, 0px)); }
+            .nav-tab-slider::after { left: 50%; right: auto; width: 22px; margin-left: -11px; }
+            body { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+            .scroll-to-top { bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important; }
+        }
+        @media (max-width: 480px) { .topbar { margin: -6px -6px 12px; } }
+
+        /* ==================== FORMULÁRIO DE CÁLCULO ==================== */
+        .card.calc-card { padding: 0; }
+        .calc-topo {
+            position: relative; padding: 22px 24px 2px; border-radius: inherit; border-bottom-left-radius: 0; border-bottom-right-radius: 0;
+            background:
+                radial-gradient(120% 140% at 0% 0%, #eef5ff 0%, rgba(238, 245, 255, 0) 55%),
+                radial-gradient(120% 140% at 100% 0%, #eafbf1 0%, rgba(234, 251, 241, 0) 55%), #fff;
+        }
+        .calc-topo::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; border-radius: inherit; background: var(--gradient-border); }
+        .calc-rotulo { display: flex; align-items: center; gap: 6px; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-green-600); }
+        .calc-titulo { margin: 10px 0 4px; font-size: 1.65rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; color: var(--cp-ink); }
+        .calc-sub { margin: 0; font-size: 0.82rem; color: var(--cp-muted); }
+        .calc-corpo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 20px 24px 6px; }
+        .calc-par { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 14px; }
+        .calc-campo { display: grid; gap: 7px; min-width: 0; }
+        .calc-lb { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 0.8rem; font-weight: 650; color: var(--cp-text); }
+        .calc-opc { font-weight: 500; color: var(--cp-faint); }
+        /* Campo: a caixa inteira é o campo (o foco acende a borda toda; nada de caixa dentro de caixa) */
+        .calc-inp {
+            position: relative; display: flex; align-items: center; gap: 10px; min-width: 0; height: 46px; padding: 0 6px 0 13px;
+            border: 1px solid #dde3ec; border-radius: 12px; background: #fff; cursor: text;
+            transition: border-color 0.18s var(--cp-ease), box-shadow 0.18s var(--cp-ease);
+        }
+        .calc-inp:hover { border-color: #c9d3e1; }
+        .calc-inp:focus-within { border-color: #93b4f5; box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12); }
+        .calc-inp > svg { flex: none; color: #94a3b8; }
+        .calc-inp input {
+            min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: none; box-shadow: none;
+            font: inherit; font-size: 0.95rem; font-weight: 600; color: var(--cp-ink); font-variant-numeric: tabular-nums;
+        }
+        .calc-inp input::placeholder { color: #a3adbd; font-weight: 450; }
+        .calc-data input { flex: 1; }
+        .calc-data input { position: static; }
+        .calc-data input::-webkit-calendar-picker-indicator { position: absolute; left: 0; top: 0; width: 44px; height: 100%; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
+        .calc-sem { font-size: 0.86rem; font-weight: 450; color: var(--cp-faint); white-space: nowrap; }
+        .calc-sem:empty { display: none; }
+        .calc-hoje {
+            flex: none; height: 32px; padding: 0 10px; border: 0; border-radius: 9px; background: none; cursor: pointer;
+            font: inherit; font-size: 0.8rem; font-weight: 650; color: var(--color-blue-600); transition: background-color 0.18s var(--cp-ease);
+        }
+        .calc-hoje:hover { background: #eef4ff; }
+        .calc-hoje:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--cp-focus); }
+        .calc-dica { display: flex; align-items: center; gap: 7px; font-size: 0.75rem; color: var(--cp-muted); }
+        .calc-dica[hidden] { display: none; }
+        .calc-dica i { flex: none; width: 6px; height: 6px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 3px #dcfce7; }
+        .calc-dica b { color: var(--cp-ink); font-weight: 650; }
+        /* Prazo: − [ número + sufixo, digitável ] + */
+        .calc-dias { padding: 0 6px; gap: 0; }
+        .calc-num { flex: 1; min-width: 0; height: 100%; display: flex; flex-wrap: wrap; align-content: center; align-items: baseline; justify-content: center; gap: 6px; cursor: text; }
+        .calc-num input { flex: none; height: auto; line-height: 1.3; width: 3ch; text-align: right; font-size: 1rem; font-weight: 700; -moz-appearance: textfield; appearance: textfield; }
+        .calc-num input::-webkit-outer-spin-button, .calc-num input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+        .calc-suf { font-size: 0.8rem; font-weight: 500; color: var(--cp-faint); white-space: nowrap; }
+        .calc-stp {
+            flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 9px; background: none; cursor: pointer;
+            color: #64748b; transition: background-color 0.18s var(--cp-ease), color 0.18s var(--cp-ease);
+        }
+        .calc-stp:hover { background: #f1f5f9; color: var(--color-blue-600); }
+        .calc-stp:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--cp-focus); }
+        .calc-atalhos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+        .calc-at {
+            height: 32px; padding: 0; border: 1px solid #edf1f5; border-radius: 10px; background: #f6f8fb; cursor: pointer; white-space: nowrap;
+            font: inherit; font-size: 0.8rem; font-weight: 650; color: #475569; font-variant-numeric: tabular-nums;
+            transition: background-color 0.18s var(--cp-ease), border-color 0.18s var(--cp-ease), color 0.18s var(--cp-ease), box-shadow 0.2s var(--cp-ease);
+        }
+        .calc-at:hover { background: #fff; border-color: #bfd3fb; color: var(--color-blue-600); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1); }
+        .calc-at.on { background: #eef4ff; border-color: #bfd3fb; color: #1d4ed8; }
+        .calc-at:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--cp-focus); }
+        .calc-txt { padding-right: 13px; }
+        .calc-txt input { flex: 1; font-weight: 500; font-size: 0.9rem; }
+        /* Mais opções */
+        .calc-mais { border-top: 1px solid #eef1f5; }
+        .calc-mais-cab {
+            display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 0; border: 0; background: none; cursor: pointer; text-align: left; font: inherit; border-radius: 8px;
+        }
+        .calc-mais-cab:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--cp-focus); }
+        .calc-mais-t { flex: none; font-size: 0.8rem; font-weight: 650; color: var(--cp-text); }
+        .calc-mais-r { flex: 1; min-width: 0; font-size: 0.78rem; color: var(--cp-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .calc-mais-r b { font-weight: 600; color: var(--cp-ink); }
+        .calc-mais-cab > svg { flex: none; color: #94a3b8; transition: transform 0.25s var(--cp-ease), color 0.18s var(--cp-ease); }
+        .calc-mais-cab:hover > svg { color: var(--color-blue-600); }
+        .calc-mais.aberto .calc-mais-cab > svg { transform: rotate(180deg); }
+        .calc-mais-corpo { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.28s var(--cp-ease); }
+        .calc-mais.aberto .calc-mais-corpo { grid-template-rows: 1fr; }
+        .calc-mais-corpo > div { display: grid; gap: 14px; min-width: 0; overflow: hidden; }
+        .calc-mais.aberto .calc-mais-corpo > div { padding: 2px 0 12px; }
+        .calc-mais:not(.aberto) .calc-mais-corpo > div { visibility: hidden; transition: visibility 0s 0.28s; }
+        .calc-fer-linha { display: flex; align-items: center; justify-content: space-between; gap: 10px 12px; flex-wrap: wrap; }
+        .calc-pf {
+            display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%; margin: -4px -6px; padding: 4px 6px; border: 0; border-radius: 8px; background: none; cursor: pointer;
+            font: inherit; font-size: 0.86rem; font-weight: 650; color: var(--cp-ink); transition: color 0.18s var(--cp-ease), background-color 0.18s var(--cp-ease);
+        }
+        .calc-pf .k { font-weight: 500; color: var(--cp-muted); }
+        .calc-pf-nome { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .calc-pf svg { flex: none; color: #94a3b8; }
+        .calc-pf:hover { color: var(--color-blue-600); background: rgba(37, 99, 235, 0.06); }
+        .calc-pf:hover svg { color: var(--color-blue-600); }
+        .calc-pf:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--cp-focus); }
+        .calc-tipos { display: flex; gap: 6px; flex-wrap: wrap; }
+        .calc-tog {
+            display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px 0 8px; border: 1px solid #bbe8cc; border-radius: 9px;
+            background: #effcf4; color: #166534; cursor: pointer; font: inherit; font-size: 0.78rem; font-weight: 600;
+            transition: background-color 0.18s var(--cp-ease), border-color 0.18s var(--cp-ease), color 0.18s var(--cp-ease), box-shadow 0.2s var(--cp-ease);
+        }
+        .calc-ck { display: grid; place-items: center; width: 16px; height: 16px; border-radius: 5px; border: 1.5px solid var(--color-green-600); background: var(--color-green-600); color: #fff; transition: background-color 0.18s var(--cp-ease), border-color 0.18s var(--cp-ease); }
+        .calc-ck svg { transition: opacity 0.15s var(--cp-ease); }
+        .calc-tog.inativo { background: #fff; border-color: #e3e8ef; color: var(--cp-muted); }
+        .calc-tog.inativo .calc-ck { background: #fff; border-color: #cbd5e1; }
+        .calc-tog.inativo .calc-ck svg { opacity: 0; }
+        .calc-tog:hover { box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.1); }
+        .calc-tog:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--cp-focus); }
+        .calc-sw-linha { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 0.8rem; color: var(--cp-text); }
+        .calc-sw { flex: none; position: relative; width: 34px; height: 20px; padding: 0; border: 0; border-radius: 999px; background: #cbd5e1; cursor: pointer; transition: background-color 0.2s var(--cp-ease); }
+        .calc-sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.25); transition: transform 0.2s var(--cp-ease); }
+        .calc-sw.active { background: var(--color-green-600); }
+        .calc-sw.active::after { transform: translateX(14px); }
+        .calc-sw:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--cp-focus); }
+        /* Ações no rodapé, como no cartão de resultado */
+        .calc-acoes {
+            display: flex; gap: 8px; align-items: center; margin-top: 14px; padding: 14px 24px;
+            border-top: 1px solid #e9edf3; background: #fbfcfd; border-radius: 0 0 12px 12px;
+        }
+        .btn-calcular {
+            flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 9px; height: 46px; padding: 0 16px; border: 0; border-radius: 12px; cursor: pointer;
+            font: inherit; font-size: 0.92rem; font-weight: 700; color: #fff;
+            background: linear-gradient(100deg, #2563eb 0%, #1d4ed8 35%, #0d9488 80%, #16a34a 100%); background-size: 140% 100%; background-position: 0 0;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 10px 22px -12px rgba(37, 99, 235, 0.85);
+            transition: background-position 0.35s var(--cp-ease), box-shadow 0.2s var(--cp-ease);
+        }
+        .btn-calcular:hover { background-position: 100% 0; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 12px 26px -12px rgba(22, 163, 74, 0.85), 0 0 0 4px rgba(59, 130, 246, 0.12); }
+        .btn-calcular:focus-visible { outline: none; box-shadow: 0 0 0 4px var(--cp-focus); }
+        .btn-calcular kbd { font: inherit; font-size: 0.66rem; font-weight: 650; padding: 2px 6px; border-radius: 6px; background: rgba(255, 255, 255, 0.18); color: rgba(255, 255, 255, 0.92); }
+        .btn-limpar-calc {
+            display: inline-flex; align-items: center; gap: 7px; height: 46px; padding: 0 16px; border: 1px solid #e3e8ef; border-radius: 12px; background: #fff; cursor: pointer;
+            font: inherit; font-size: 0.86rem; font-weight: 650; color: var(--cp-muted); transition: border-color 0.18s var(--cp-ease), color 0.18s var(--cp-ease);
+        }
+        .btn-limpar-calc:hover { border-color: #cbd5e1; color: var(--cp-ink); }
+        .btn-limpar-calc:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--cp-focus); }
+        @media (max-width: 640px) {
+            .calc-topo { padding: 18px 15px 2px; }
+            .calc-titulo { font-size: 1.45rem; }
+            .calc-corpo { padding: 16px 15px 4px; gap: 16px; }
+            .calc-par { grid-template-columns: minmax(0, 1fr); }
+            .calc-acoes { padding: 12px 15px; border-radius: 0 0 10px 10px; }
+            .btn-calcular kbd { display: none; }
+        }
+        @media (max-width: 480px) { .calc-topo { padding-left: 12px; padding-right: 12px; } .calc-corpo, .calc-acoes { padding-left: 12px; padding-right: 12px; } }
+
+        /* ==================== REGRA DE CONTAGEM: campo + menu suspenso ==================== */
+        .regra { position: relative; }
+        .regra-campo {
+            display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px 14px; border: 1px solid #dde3ec; border-radius: 14px; background: #fff; cursor: pointer; text-align: left; font: inherit;
+            transition: border-color 0.18s var(--cp-ease), box-shadow 0.2s var(--cp-ease);
+        }
+        .regra-campo:hover { border-color: #bfd3fb; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.08); }
+        .regra-campo[aria-expanded="true"], .regra-campo:focus-visible { outline: none; border-color: #93b4f5; box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12); }
+        .regra-campo-ic { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: #eef4ff; color: var(--color-blue-600); }
+        .regra-campo-txt { flex: 1; min-width: 0; display: grid; gap: 1px; }
+        .regra-campo-txt strong { font-size: 0.86rem; font-weight: 700; color: var(--cp-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .regra-campo-txt small { font-size: 0.72rem; color: var(--cp-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .regra-campo-acao { flex: none; display: inline-flex; align-items: center; gap: 3px; font-size: 0.8rem; font-weight: 650; color: var(--color-blue-600); }
+        .regra-campo-acao svg { transition: transform 0.22s var(--cp-ease); }
+        .regra-campo[aria-expanded="true"] .regra-campo-acao svg { transform: rotate(180deg); }
+        .regra-menu {
+            position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 60; overflow: hidden;
+            background: #fff; border: 1px solid #e3e8ef; border-radius: 14px;
+            box-shadow: 0 18px 40px -16px rgba(15, 23, 42, 0.35), 0 2px 6px rgba(15, 23, 42, 0.06);
+            animation: regraMenuEntra 0.16s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; transform-origin: top center;
+        }
+        .regra-menu.para-cima { top: auto; bottom: calc(100% + 6px); transform-origin: bottom center; }
+        @keyframes regraMenuEntra { from { opacity: 0; transform: translateY(-4px) scale(0.985); } }
+        .rm-lista { max-height: 380px; overflow-y: auto; padding: 6px; scrollbar-width: thin; scrollbar-color: #cbd5e1 transparent; }
+        .rm-grupo { padding: 10px 10px 4px; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cp-faint); }
+        .rm-op {
+            display: grid; grid-template-columns: minmax(0, 1fr) 20px; gap: 2px 10px; width: 100%; padding: 9px 10px; border: 0; border-radius: 10px; background: none; cursor: pointer; text-align: left; font: inherit;
+            transition: background-color 0.14s var(--cp-ease);
+        }
+        .rm-op:hover, .rm-op.foco { background: #f4f7fb; }
+        .rm-op:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--cp-focus); }
+        .rm-op strong { font-size: 0.83rem; font-weight: 650; color: var(--cp-ink); }
+        .rm-ref { grid-column: 1; font-size: 0.71rem; color: var(--cp-muted); }
+        .rm-aj { grid-column: 1; font-size: 0.72rem; line-height: 1.4; color: var(--cp-faint); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .rm-vs { grid-column: 2; grid-row: 1 / span 3; align-self: center; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; color: transparent; }
+        .rm-op.on { background: #eef4ff; }
+        .rm-op.on strong { color: #1d4ed8; }
+        .rm-op.on .rm-vs { background: var(--color-blue-600); color: #fff; }
+        .rm-op.rm-pers:not(.on) .rm-vs { color: #94a3b8; }
+        .rm-sep { height: 1px; margin: 6px 8px; background: #eef1f5; }
+        .rm-pe { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 14px; border-top: 1px solid #eef1f5; background: #fbfcfd; font-size: 0.7rem; color: var(--cp-faint); }
+        .rm-pe kbd { font: inherit; font-size: 0.66rem; font-weight: 650; padding: 1px 6px; border-radius: 5px; border: 1px solid #e3e8ef; background: #fff; color: var(--cp-muted); }
+        .rm-volta {
+            display: flex; align-items: center; gap: 6px; width: 100%; padding: 12px 14px; border: 0; border-bottom: 1px solid #eef1f5; background: none; cursor: pointer; text-align: left;
+            font: inherit; font-size: 0.82rem; font-weight: 650; color: var(--cp-ink);
+        }
+        .rm-volta svg { color: #64748b; transition: color 0.18s var(--cp-ease); }
+        .rm-volta:hover svg { color: var(--color-blue-600); }
+        .rm-volta:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--cp-focus); }
+        .regra-menu .regra-personal { margin: 0; padding: 14px; border: 0; border-radius: 0; background: none; box-shadow: none; animation: none; }
+        .rm-acao { display: flex; justify-content: flex-end; padding: 10px 14px; border-top: 1px solid #eef1f5; background: #fbfcfd; }
+        .rm-ok { height: 34px; padding: 0 14px; border: 0; border-radius: 9px; background: var(--color-blue-600); color: #fff; cursor: pointer; font: inherit; font-size: 0.8rem; font-weight: 650; transition: background-color 0.18s var(--cp-ease); }
+        .rm-ok:hover { background: #1d4ed8; }
+        .rm-ok:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--cp-focus); }
+        /* Celular: o menu vira uma folha que sobe da base */
+        .regra-fundo { position: fixed; inset: 0; z-index: 1190; background: rgba(15, 23, 42, 0.38); animation: regraFundo 0.2s ease backwards; }
+        @keyframes regraFundo { from { opacity: 0; } }
+        .regra-menu.folha {
+            position: fixed; left: 0; right: 0; top: auto; bottom: 0; z-index: 1200; max-height: 86vh; display: flex; flex-direction: column;
+            border: 0; border-radius: 20px 20px 0 0; padding-bottom: env(safe-area-inset-bottom, 0px);
+            box-shadow: 0 -10px 30px -12px rgba(15, 23, 42, 0.35); animation: regraFolha 0.26s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+        }
+        @keyframes regraFolha { from { transform: translateY(100%); } }
+        .folha-alca { flex: none; width: 38px; height: 4px; margin: 8px auto 2px; border-radius: 2px; background: #d6dde7; }
+        .folha-cab { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 8px 16px 6px; }
+        .folha-cab b { font-size: 0.95rem; font-weight: 700; color: var(--cp-ink); }
+        .folha-x { display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 9px; background: #f4f7fb; color: #64748b; cursor: pointer; }
+        .regra-menu.folha .rm-lista { max-height: none; flex: 1; padding: 4px 8px 16px; }
+        .regra-menu.folha .rm-op { padding: 11px 10px; }
+        .regra-menu.folha .rm-pe { display: none; }
+        .regra-menu.folha .regra-personal { overflow-y: auto; }
+        @media (prefers-reduced-motion: reduce) { .regra-menu, .regra-fundo { animation: none; } }
+
         /* ==================== CALENDÁRIO: CABEÇALHO ==================== */
         /* Topo do cartão: faixa suave com filete em degradê, de ponta a ponta do cartão */
         .card.calendario { --cpt: 22px; --cpx: 24px; --cpr: 12px; }
@@ -4507,12 +4158,7 @@
         .cal-pontos { display: inline-flex; gap: 4px; }
         .cal-pontos i { width: 6px; height: 6px; border-radius: 3px; background: #cbd5e1; transition: width 0.2s; }
         .cal-pontos i.ativo { width: 16px; background: var(--color-blue-500); }
-        @media (min-width: 641px) { .btn-group .btn-limpar { flex: 0 0 auto; min-width: 140px; } }
-        .btn-limpar {
-            background: #fff; color: var(--cp-muted); border: 1px solid var(--cp-line);
-            transition: background-color 0.18s var(--cp-ease), color 0.18s var(--cp-ease), border-color 0.18s var(--cp-ease);
-        }
-        .btn-limpar:hover { background: #fafbfc; color: var(--cp-ink); border-color: #cbd5e1; }
+
         .cal-legenda { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; margin-top: 14px; }
         .cal-legenda > span { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 6px 9px; border-radius: 9px; background: #f8fafc; font-size: 0.7rem; font-weight: 600; color: #475569; white-space: nowrap; }
         .cal-legenda > span > i { display: inline-block; flex-shrink: 0; width: 14px; height: 14px; border-radius: 5px; }
@@ -4604,8 +4250,7 @@
     
         /* ==================== INTERAÇÃO (hover, pressionar, foco) ==================== */
         /* Hover = só mudança de tom/borda; pressionar = leve afundar; nada pula, cresce ou gira. */
-        button:not(:disabled):active, .btn:not(:disabled):active, .res-btn:active, .ed-btn:active,
-        .perfil-btn:active, .config-item:active, .regra-opcao:active, .dx-aba:active {
+        button:not(:disabled):active, .btn:not(:disabled):active, .res-btn:active, .ed-btn:active, .perfil-btn:active, .config-item:active, .dx-aba:active {
             transform: scale(0.98);
             transition: transform 0.08s var(--cp-ease);
         }
@@ -4670,16 +4315,15 @@
         body.sidebar-recolhida .sidebar-recolher svg { transform: scaleX(-1); }
 
         /* ==================== BOTÕES: brilho e halo ==================== */
-        .btn, .res-btn, .ed-btn, .perfil-btn, .perfil-pill, .btn-quick, .btn-data-hoje, .agenda-toolbar-btn, .agenda-filtro-btn,
-        .agenda-setup-btn-primario, .agenda-setup-btn-secundario, .regra-resumo, .prazo-menu-btn, .modal-option, .dx-aba, .nav-tab, .rp-opcao {
+        .btn, .res-btn, .ed-btn, .perfil-btn, .perfil-pill, .agenda-toolbar-btn, .agenda-filtro-btn, .agenda-setup-btn-primario, .agenda-setup-btn-secundario, .prazo-menu-btn, .modal-option, .dx-aba, .nav-tab, .rp-opcao {
             transition: background-color 0.2s var(--cp-ease), border-color 0.2s var(--cp-ease), color 0.2s var(--cp-ease),
                         box-shadow 0.25s var(--cp-ease), filter 0.2s var(--cp-ease), transform 0.08s var(--cp-ease);
         }
-        .btn svg, .res-btn svg, .ed-btn svg, .perfil-btn svg, .agenda-toolbar-btn svg, .agenda-setup-btn-primario svg, .agenda-setup-btn-secundario svg, .nav-tab svg, .regra-resumo-ic svg, .config-item-ic svg {
+        .btn svg, .res-btn svg, .ed-btn svg, .perfil-btn svg, .agenda-toolbar-btn svg, .agenda-setup-btn-primario svg, .agenda-setup-btn-secundario svg, .nav-tab svg, .config-item-ic svg {
             transition: transform 0.25s var(--cp-ease);
         }
         /* Coloridos: brilho + halo na própria cor */
-        .btn-primary:hover, .btn-data-hoje:hover, .ed-btn-pri:hover {
+        .btn-primary:hover, .ed-btn-pri:hover {
             filter: brightness(1.06);
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 0 0 4px rgba(59, 130, 246, 0.18), 0 10px 22px -10px rgba(37, 99, 235, 0.9);
         }
@@ -4692,12 +4336,10 @@
             box-shadow: 0 0 0 4px rgba(244, 63, 94, 0.18), 0 10px 22px -10px rgba(225, 29, 72, 0.8);
         }
         /* Contornados: borda e texto azuis, fundo azul-claro, halo leve */
-        .res-btn:not(.res-btn-salvar):hover, .ed-btn:not(.ed-btn-pri):not(.ed-btn-perigo):hover, .perfil-btn:hover, .perfil-pill:hover,
-        .btn-limpar:hover, .agenda-toolbar-btn:hover, .agenda-filtro-btn:hover, .agenda-setup-btn-secundario:hover, .regra-resumo:hover,
-        .prazo-menu-btn:hover, .modal-option:hover {
+        .res-btn:not(.res-btn-salvar):hover, .ed-btn:not(.ed-btn-pri):not(.ed-btn-perigo):hover, .perfil-btn:hover, .perfil-pill:hover, .agenda-toolbar-btn:hover, .agenda-filtro-btn:hover, .agenda-setup-btn-secundario:hover, .prazo-menu-btn:hover, .modal-option:hover {
             border-color: #bfd3fb; color: var(--color-blue-600); background: #f5f9ff; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
         }
-        .btn-quick:hover { background: #e8f0ff; color: var(--color-blue-600); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12); }
+
         .ed-btn-perigo:hover, .modal-detalhes-acoes .btn-red:hover { border-color: #fda4af; background: #fff1f3; color: var(--cp-late); box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.12); filter: none; }
         .modal-detalhes-acoes .btn-primary:hover { background: #f5f9ff; border-color: #bfd3fb; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12); filter: none; }
         .modal-content .btn-secondary:hover, .modal-aviso-content .btn-secondary:hover, .modal-detalhes-acoes .btn-secondary:hover, .modal-input-footer .btn-secondary:hover {
@@ -4709,11 +4351,9 @@
         .dx-aba:hover:not(.ativa) { color: var(--color-blue-600); background: #eef4ff; }
         .dx-abas { gap: 4px !important; }
         .rp-opcao:hover:not(.ativa) { color: var(--color-blue-600); background: rgba(255, 255, 255, 0.9); }
-        .nav-tab:hover:not(.active) { color: var(--color-blue-600) !important; background: #eef4ff !important; }
         .config-item:hover { background: #f5f9ff; }
         .config-item:hover .config-item-ic { background: #e8f0ff; color: var(--color-blue-600); }
-        .regra-opcao:hover:not(.ativa) { background: #f5f9ff; }
-    
+
         /* ==================== MENUS (abertura padronizada) ==================== */
         @keyframes cpMenu { from { opacity: 0; transform: translateY(-4px) scale(0.98); } to { opacity: 1; transform: none; } }
         @keyframes cpMenuCima { from { opacity: 0; transform: translateY(4px) scale(0.98); } to { opacity: 1; transform: none; } }
@@ -4736,18 +4376,23 @@
 </head>
 <body>
     <!-- Cabeçalho Global -->
-    <div class="page-header">
-        <div class="page-header-content">
-            <div class="logo-cp">CP</div>
-            <div class="brand-title">
-                <div class="brand-name">
-                    <span class="brand-conta">Conta</span><span class="brand-prazo">Prazo</span>
-                </div>
-                <span class="brand-separator">|</span>
-                <span class="brand-subtitle">Calculadora de Prazos</span>
-            </div>
+    <!-- Barra superior: marca e navegação numa faixa só (no celular, o menu vai para a base da tela) -->
+    <header class="page-header topbar">
+        <div class="tb-in">
+            <a class="tb-marca" href="#" onclick="trocarPagina('calculo'); return false;" aria-label="ContaPrazo: ir para a calculadora">
+                <span class="tb-logo" aria-hidden="true">CP</span>
+                <span class="tb-nome"><span class="tb-wm"><span class="brand-conta">Conta</span><span class="brand-prazo">Prazo</span></span><span class="tb-sub">Calculadora de prazos</span></span>
+            </a>
+            <nav class="nav-tabs" id="navTabs" aria-label="Navegação principal">
+                <span class="nav-tab-slider" id="navSlider" aria-hidden="true"></span>
+            <button class="nav-tab active" onclick="trocarPagina('calculo')"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3m16 0H4m16 0v1.75M4 10v9a2 2 0 0 0 2 2h5M8 3v4M16 3v4"/><path d="m14 19 2 2 5-5"/></svg><span class="nav-label">Calculadora</span><span class="nav-label-curta">Calcular</span></button>
+            <button class="nav-tab" onclick="trocarPagina('gerenciamento')"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v9a2 2 0 0 0 2 2h5M4 10V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3H4zM8 3v4M16 3v4"/><circle cx="17.5" cy="17.5" r="2.5"/></svg><span class="nav-label">Editor de Feriados</span><span class="nav-label-curta">Feriados</span></button>
+            <button class="nav-tab" onclick="trocarPagina('agenda')"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3m16 0v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-9m16 0H4M8 3v4M16 3v4M8 14h8M8 17h3"/></svg><span class="nav-label">Minha Agenda</span><span class="nav-label-curta">Agenda</span></button>
+                <span class="nav-sep" aria-hidden="true"></span>
+            <button class="nav-tab" onclick="trocarPagina('ajuda')"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg><span class="nav-label">Ajuda</span><span class="nav-label-curta">Ajuda</span></button>
+            </nav>
         </div>
-    </div>
+    </header>
 
     <!-- Banner de Atualização de Feriados -->
     <div id="updateBanner" class="update-banner" style="display:none!important;">
@@ -4773,41 +4418,6 @@
                 </button>
             </div>
         </div>
-    </div>
-
-    <!-- Menu de Navegação -->
-    <div class="nav-tabs" id="navTabs">
-        <div class="nav-tab-slider" id="navSlider"></div>
-        <button class="nav-tab active" onclick="trocarPagina('calculo')">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                <path d="M20 10V7C20 5.89543 19.1046 5 18 5H6C4.89543 5 4 5.89543 4 7V10M20 10H4M20 10V11.75M4 10V19C4 20.1046 4.89543 21 6 21H11M8 3V7M16 3V7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                <path d="M14 19L16 21L21 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <span class="nav-label">Calculadora</span>
-        </button>
-        <button class="nav-tab" onclick="trocarPagina('gerenciamento')">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                <path d="M4 10V19C4 20.1046 4.89543 21 6 21H11M4 10V7C4 5.89543 4.89543 5 6 5H18C19.1046 5 20 5.89543 20 7V10H4ZM8 3V7M16 3V7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M17.4641 15C18.2043 15 18.8506 15.4021 19.1964 15.9998M17.4641 15C16.7239 15 16.0776 15.4021 15.7318 15.9998M17.4641 15V13M17.4641 21V18.9667M20.9282 15L19.1964 15.9998M14 19L15.7318 18.0002M20.9282 19L19.1965 18.0002M14 15L15.7318 15.9998M15.7318 18.0002C15.5615 17.706 15.4641 17.3644 15.4641 17C15.4641 16.6356 15.5615 16.294 15.7318 15.9998M15.7318 18.0002C16.1255 18.6807 16.7977 18.9802 17.4641 18.9667M17.4641 18.9667C18.1521 18.9529 18.8338 18.6057 19.1965 18.0002M19.1965 18.0002C19.3645 17.7197 19.4641 17.3838 19.4641 17C19.4641 16.6356 19.3667 16.294 19.1964 15.9998" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-            </svg>
-            <span class="nav-label">Editor de Feriados</span>
-        </button>
-        <button class="nav-tab" onclick="trocarPagina('agenda')">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                <path d="M20 10V7C20 5.89543 19.1046 5 18 5H6C4.89543 5 4 5.89543 4 7V10M20 10V19C20 20.1046 19.1046 21 18 21H6C4.89543 21 4 20.1046 4 19V10M20 10H4M8 3V7M16 3V7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                <line x1="8" y1="14" x2="16" y2="14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                <line x1="8" y1="17" x2="11" y2="17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-            </svg>
-            <span class="nav-label">Minha Agenda</span>
-        </button>
-        <button class="nav-tab" onclick="trocarPagina('ajuda')">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"></circle>
-                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
-                <line x1="12" y1="17" x2="12.01" y2="17"></line>
-            </svg>
-            <span class="nav-label">Ajuda</span>
-        </button>
     </div>
 
     <!-- Sidebar de navegação lateral (desktop, ativada ao rolar) -->
@@ -4885,127 +4495,84 @@
         <div class="main-layout">
             <!-- Coluna esquerda: Formulário e Resultado -->
             <div>
-                <div class="card">
-                    <h3 class="section-title">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                            <polyline points="14 2 14 8 20 8"></polyline>
-                            <line x1="16" y1="13" x2="8" y2="13"></line>
-                            <line x1="16" y1="17" x2="8" y2="17"></line>
-                            <polyline points="10 9 9 9 8 9"></polyline>
-                        </svg>
-                        Formulário de Cálculo
-                    </h3>
-                    <div class="section-divider"></div>
-
-            <div class="form-grid">
-                <div class="form-group">
-                    <label style="display:inline-flex; align-items:center; gap:6px;"><span id="lblDataInicio">Data da publicação ou intimação</span>
-                        <span class="tooltip-icon" id="iconeAjudaData" tabindex="0" aria-label="Ajuda sobre a data informada">?<span class="tooltip-box" id="ajudaDataInicio">O significado desta data depende da regra de contagem escolhida abaixo.</span></span>
-                    </label>
-                    <div class="data-input-wrapper">
-                        <input type="date" id="dataInicio">
-                        <button class="btn-data-hoje" onclick="setDataHoje()" title="Definir data de hoje">Hoje</button>
+                <div class="card calc-card">
+                    <div class="calc-topo">
+                        <div class="calc-rotulo"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3m16 0H4m16 0v1.75M4 10v9a2 2 0 0 0 2 2h5M8 3v4M16 3v4"/><path d="m14 19 2 2 5-5"/></svg>Calculadora</div>
+                        <h2 class="calc-titulo">Calcular prazo</h2>
+                        <p class="calc-sub">Informe a data, a quantidade de dias e a regra.</p>
                     </div>
-                </div>
-                <div class="form-group-with-toggle">
-                    <label>Quantidade de dias a serem contados</label>
-                    <div class="dias-input-wrapper">
-                        <div class="dias-input-container">
-                            <input type="number" id="diasUteis" min="1" placeholder="Ex: 15">
+                    <div class="calc-corpo">
+                        <div class="calc-par">
+                            <div class="calc-campo">
+                                <label class="calc-lb" for="dataInicio"><span id="lblDataInicio">Data da publicação ou intimação</span>
+                                    <span class="tooltip-icon" id="iconeAjudaData" tabindex="0" aria-label="Ajuda sobre a data informada">?<span class="tooltip-box" id="ajudaDataInicio">O significado desta data depende da regra de contagem escolhida abaixo.</span></span>
+                                </label>
+                                <div class="calc-inp calc-data">
+                                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                                    <input type="date" id="dataInicio">
+                                    <span class="calc-sem" id="dataSemana"></span>
+                                    <button type="button" class="calc-hoje" onclick="setDataHoje()" title="Usar a data de hoje">Hoje</button>
+                                </div>
+                                <div class="calc-dica" id="calcDica" hidden><i aria-hidden="true"></i><span id="calcDicaTxt"></span></div>
+                            </div>
+                            <div class="calc-campo">
+                                <label class="calc-lb" for="diasUteis">Prazo</label>
+                                <div class="calc-inp calc-dias">
+                                    <button type="button" class="calc-stp" onclick="passoDias(-1)" aria-label="Um dia a menos"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+                                    <label class="calc-num" for="diasUteis"><input type="number" id="diasUteis" min="1" max="9999" inputmode="numeric" placeholder="15" autocomplete="off"><span class="calc-suf" id="diasSufixo">dias úteis</span></label>
+                                    <button type="button" class="calc-stp" onclick="passoDias(1)" aria-label="Um dia a mais"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+                                </div>
+                                <div class="calc-atalhos" role="group" aria-label="Atalhos de quantidade de dias">
+                                    <button type="button" class="calc-at" data-d="5" onclick="setDias(5)" aria-label="5 dias">5</button>
+                                    <button type="button" class="calc-at" data-d="10" onclick="setDias(10)" aria-label="10 dias">10</button>
+                                    <button type="button" class="calc-at" data-d="15" onclick="setDias(15)" aria-label="15 dias">15</button>
+                                    <button type="button" class="calc-at" data-d="30" onclick="setDias(30)" aria-label="30 dias">30</button>
+                                </div>
+                            </div>
                         </div>
-                        <div class="quick-buttons">
-                            <button class="btn btn-quick" onclick="setDias(5)">5 dias</button>
-                            <button class="btn btn-quick" onclick="setDias(10)">10 dias</button>
-                            <button class="btn btn-quick" onclick="setDias(15)">15 dias</button>
-                            <button class="btn btn-quick" onclick="setDias(30)">30 dias</button>
+
+                        <div class="calc-campo regra-group">
+                            <span class="calc-lb" id="lblRegra">Regra de contagem <span class="tooltip-icon" tabindex="0" aria-label="Ajuda sobre a regra de contagem">?<span class="tooltip-box">Define como o prazo é contado: dias úteis ou corridos, se o dia informado entra na contagem e o que acontece quando o último dia não é útil. Escolha pela lei aplicável ou monte uma regra personalizada.</span></span></span>
+                            <div id="regraContagem" class="regra"></div>
+                        </div>
+
+                        <div class="calc-campo">
+                            <label class="calc-lb" for="descricaoPrazo">Descrição <span class="calc-opc">(opcional)</span></label>
+                            <div class="calc-inp calc-txt"><input type="text" id="descricaoPrazo" maxlength="200" placeholder="Ex.: contestação, recurso de apelação…" autocomplete="off"></div>
+                        </div>
+
+                        <div class="calc-mais" id="calcMais">
+                            <button type="button" class="calc-mais-cab" onclick="alternarMaisOpcoes()" aria-expanded="false" aria-controls="calcMaisCorpo">
+                                <span class="calc-mais-t">Mais opções</span><span class="calc-mais-r" id="calcMaisResumo"></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                            </button>
+                            <div class="calc-mais-corpo" id="calcMaisCorpo"><div>
+                                <div class="calc-campo tipos-feriado-calc-group">
+                                    <span class="calc-lb">Feriados considerados <span class="tooltip-icon" tabindex="0" aria-label="Ajuda sobre feriados">?<span class="tooltip-box">Defina quais tipos de feriado devem ser considerados no cálculo e no calendário.<br><br><strong>Fixos:</strong> feriados nacionais de data fixa (Natal, Independência etc.).<br><strong>Móveis:</strong> Carnaval, Páscoa, Corpus Christi.<br><strong>Personalizados:</strong> feriados locais e conjuntos importados.</span></span></span>
+                                    <div class="calc-fer-linha">
+                                        <button type="button" class="calc-pf" id="perfilCalculoBtn" onclick="toggleBadgeDropdown(this)" title="Trocar o perfil de feriados"><span class="k">Perfil</span><span class="calc-pf-nome" id="perfilCalculoNome">Nenhum</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+                                        <div class="calc-tipos">
+                                            <button type="button" class="calc-tog" id="rowFixos" onclick="toggleFeriados('fixos')" aria-pressed="true" title="Feriados nacionais fixos (Natal, Independência etc.)"><span class="calc-ck" id="switchFixos"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>Fixos</button>
+                                            <button type="button" class="calc-tog" id="rowMoveis" onclick="toggleFeriados('moveis')" aria-pressed="true" title="Feriados móveis (Carnaval, Paixão de Cristo, Corpus Christi)"><span class="calc-ck" id="switchMoveis"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>Móveis</button>
+                                            <button type="button" class="calc-tog" id="rowPersonalizados" onclick="toggleFeriados('personalizados')" aria-pressed="true" title="Feriados personalizados e conjuntos importados"><span class="calc-ck" id="switchPersonalizados"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>Personalizados</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="calc-sw-linha">
+                                    <span id="lblNavegarPeriodo">Mostrar o período no calendário depois de calcular</span>
+                                    <button type="button" class="calc-sw" id="switchNavegarPeriodo" role="switch" aria-checked="false" aria-labelledby="lblNavegarPeriodo" onclick="toggleNavegarPeriodo()"></button>
+                                </div>
+                            </div></div>
                         </div>
                     </div>
-                </div>
-            </div>
-
-            <div class="form-group regra-group">
-                <label style="display:inline-flex; align-items:center; gap:6px;">Regra de contagem
-                    <span class="tooltip-icon" tabindex="0" aria-label="Ajuda sobre a regra de contagem">?<span class="tooltip-box">Define como o prazo é contado: dias úteis ou corridos, se o dia informado entra na contagem e o que acontece quando o último dia não é útil. Escolha pela lei aplicável ou monte uma regra personalizada.</span></span>
-                </label>
-                <div id="regraContagem" class="regra"></div>
-            </div>
-
-            <div class="form-group" style="margin-bottom: 20px;">
-                <label>Descrição (Opcional)</label>
-                <textarea id="descricaoPrazo" placeholder="Ex: Prazo para recurso administrativo, contestação, etc."></textarea>
-            </div>
-
-            <div class="tipos-feriado-calc-group">
-                <div class="tipos-feriado-calc-header">
-                    <span class="tipos-feriado-calc-label" style="display:inline-flex; align-items:center; gap:6px;">Perfil de feriados personalizados
-                        <span class="tooltip-icon" tabindex="0" aria-label="Ajuda sobre perfil de feriados">?<span class="tooltip-box">Selecione o perfil de feriados personalizados a ser utilizado neste cálculo. O perfil define quais feriados locais e conjuntos importados serão considerados ao contar os dias.<br><br>Use o botão <strong>☁</strong> ao lado para importar conjuntos de feriados pré-configurados diretamente online.</span></span>
-                    </span>
-                </div>
-                <div style="display:flex; gap:8px; align-items:stretch; min-width:0;">
-                    <select id="perfilCalculo" class="perfil-calculo-select" style="flex:1; width:auto; min-width:0;" onchange="selecionarPerfilCalculo(this.value)">
-                        <option value="">Nenhum (sem feriados personalizados)</option>
-                    </select>
-                    <button id="btnImportarOnlineCalculo" onclick="abrirModalImportarPerfisOnline()" title="Importar conjuntos de feriados online" style="flex-shrink:0; padding:0 10px; border:1px solid #d1d5db; border-radius:8px; background:white; color:#6b7280; cursor:pointer; display:flex; align-items:center; transition:border-color 0.2s, color 0.2s;" onmouseover="this.style.borderColor='#3b82f6';this.style.color='#3b82f6';" onmouseout="this.style.borderColor='#d1d5db';this.style.color='#6b7280';">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.88 18.09A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.29"></path><polyline points="8 17 12 21 16 17"></polyline><line x1="12" y1="12" x2="12" y2="21"></line></svg>
-                    </button>
-                </div>
-                <p class="perfil-calculo-hint">
-                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                    Gerencie seus perfis no rodapé do Calendário Interativo
-                </p>
-            </div>
-
-            <div class="tipos-feriado-calc-group">
-                <div class="tipos-feriado-calc-header">
-                    <span class="tipos-feriado-calc-label" style="display:inline-flex; align-items:center; gap:6px;">Feriados a serem considerados no cálculo
-                        <span class="tooltip-icon" tabindex="0" aria-label="Ajuda sobre feriados">?<span class="tooltip-box">Defina quais tipos de feriado devem ser considerados no cálculo e no calendário.<br><br><strong>Fixos:</strong> feriados nacionais de data fixa (Natal, Independência etc.).<br><strong>Móveis:</strong> Carnaval, Páscoa, Corpus Christi.<br><strong>Personalizados:</strong> feriados locais e conjuntos importados.</span></span>
-                    </span>
-                </div>
-                <div class="tipos-feriado-pills">
-                    <div class="tipos-feriado-toggle-row" id="rowFixos" onclick="toggleFeriados('fixos')" title="Feriados nacionais fixos (Natal, Independência, etc.)">
-                        <span class="tipos-feriado-checkbox active" id="switchFixos"></span>
-                        <span class="tipos-feriado-toggle-label">Fixos</span>
-                    </div>
-                    <div class="tipos-feriado-toggle-row" id="rowMoveis" onclick="toggleFeriados('moveis')" title="Feriados móveis (Carnaval, Páscoa, Corpus Christi)">
-                        <span class="tipos-feriado-checkbox active" id="switchMoveis"></span>
-                        <span class="tipos-feriado-toggle-label">Móveis</span>
-                    </div>
-                    <div class="tipos-feriado-toggle-row" id="rowPersonalizados" onclick="toggleFeriados('personalizados')" title="Feriados personalizados e conjuntos importados">
-                        <span class="tipos-feriado-checkbox active" id="switchPersonalizados"></span>
-                        <span class="tipos-feriado-toggle-label">Personalizados</span>
+                    <div class="calc-acoes">
+                        <button type="button" class="btn-calcular" onclick="calcularPrazo()"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3m16 0H4m16 0v1.75M4 10v9a2 2 0 0 0 2 2h5M8 3v4M16 3v4"/><path d="m14 19 2 2 5-5"/></svg>Calcular prazo<kbd>Enter</kbd></button>
+                        <button type="button" class="btn-limpar-calc" onclick="limparResultado()" id="btnLimpar" style="display:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Limpar</button>
                     </div>
                 </div>
-            </div>
-
-            <div class="tipos-feriado-toggle-row" id="rowNavegarPeriodo" onclick="toggleNavegarPeriodo()" title="Após calcular, o calendário navega automaticamente para mostrar o período calculado — ajusta a visualização se necessário" style="border-top:1px solid #f3f4f6; padding-top:14px; margin-top:4px; margin-bottom:16px;">
-                <span class="tipos-feriado-checkbox" id="switchNavegarPeriodo"></span>
-                <span class="tipos-feriado-toggle-label" style="font-weight:400;">Navegar para o período calculado no calendário</span>
-            </div>
-
-            <div class="btn-group">
-                <button class="btn btn-primary" onclick="calcularPrazo()">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                        <line x1="16" y1="2" x2="16" y2="6"></line>
-                        <line x1="8" y1="2" x2="8" y2="6"></line>
-                        <line x1="3" y1="10" x2="21" y2="10"></line>
-                    </svg>
-                    Calcular Prazo
-                </button>
-                <button class="btn btn-limpar" onclick="limparResultado()" id="btnLimpar" style="display:none">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <line x1="18" y1="6" x2="6" y2="18"></line>
-                        <line x1="6" y1="6" x2="18" y2="18"></line>
-                    </svg>
-                    Limpar
-                </button>
-            </div>
 
             <input type="file" id="importarFeriados" accept=".json" style="display:none" onchange="importarFeriados(event)">
 
             <div id="resultado" style="display:none"></div>
-                </div>
             </div>
 
             <!-- Coluna direita: Calendário -->
@@ -5228,7 +4795,7 @@
                     <li><strong>Quantidade de dias:</strong> quantos dias contar. Os atalhos 5, 10, 15 e 30 preenchem o campo.</li>
                     <li><strong>Regra de contagem:</strong> diz se os dias são úteis ou corridos, se o dia informado conta e o que acontece quando o último dia não é útil. Fica recolhida mostrando a regra ativa; clique em "Alterar" para escolher outra. Veja a seção abaixo.</li>
                     <li><strong>Descrição:</strong> opcional, para identificar o cálculo (ex.: "Contestação · Proc. 0001234-56").</li>
-                    <li><strong>Perfil e tipos de feriado:</strong> escolha o perfil de feriados (ex.: TJBA) e quais tipos de feriado considerar (fixos, móveis, personalizados).</li>
+                    <li><strong>Mais opções:</strong> escolha o perfil de feriados (ex.: TJBA), quais tipos de feriado considerar (fixos, móveis, personalizados) e se o calendário deve mostrar o período depois do cálculo.</li>
                     <li><strong>Calcular:</strong> clique em "Calcular Prazo". A página rola até o resultado.</li>
                 </ul>
             </div>
@@ -6423,18 +5990,13 @@
             renderizarDropdownPerfilCalculo();
         }
 
+        // Formulário: nome do perfil ativo (o menu é o mesmo do calendário)
         function renderizarDropdownPerfilCalculo() {
-            const sel = document.getElementById('perfilCalculo');
-            if (!sel) return;
-            while (sel.options.length > 1) sel.remove(1);
-            perfisData.forEach(p => {
-                const opt = document.createElement('option');
-                opt.value = p.id;
-                opt.textContent = p.nome;
-                if (p.id === perfilAtivoId) opt.selected = true;
-                sel.appendChild(opt);
-            });
-            if (!perfilAtivoId) sel.value = '';
+            const nome = document.getElementById('perfilCalculoNome');
+            if (!nome) return;
+            const perfil = perfilAtivoId ? perfisData.find(p => p.id === perfilAtivoId) : null;
+            nome.textContent = perfil ? perfil.nome : 'Nenhum';
+            atualizarResumoMaisOpcoes();
         }
 
         function selecionarPerfilCalculo(id) {
@@ -6493,8 +6055,9 @@
             });
         }, { passive: true, capture: true });
 
-        function toggleBadgeDropdown() {
+        function toggleBadgeDropdown(ancora) {
             const menu = document.getElementById('perfilBadgeDropdown');
+            const alvo = ancora instanceof Element ? ancora : document.getElementById('perfilBadge');
             if (!menu) return;
             const isOpen = menu.classList.contains('show');
             if (isOpen) {
@@ -6503,10 +6066,10 @@
                 if (menu.parentElement !== document.body) document.body.appendChild(menu);
                 atualizarBadgeDropdown();
                 menu.classList.add('show');
-                posicionarMenuFlutuante(menu, document.getElementById('perfilBadge'));
+                posicionarMenuFlutuante(menu, alvo);
                 setTimeout(() => {
                     const fechar = (e) => {
-                        if (!(e.target instanceof Element) || !e.target.closest('.perfil-badge-container, #perfilBadgeDropdown')) {
+                        if (!(e.target instanceof Element) || !e.target.closest('.perfil-badge-container, #perfilBadgeDropdown, #perfilCalculoBtn')) {
                             menu.classList.remove('show');
                             document.removeEventListener('click', fechar);
                         }
@@ -7386,6 +6949,7 @@
         function escolherRegraContagem(id) {
             if (id === 'pers') {
                 regraContagem.personalizada = true;
+                if (regraPickerAberto) regraSubtela = 'pers';
             } else {
                 const p = REGRAS_CONTAGEM.find(x => x.id === id);
                 if (!p) return;
@@ -7406,7 +6970,9 @@
         }
 
         function alternarRegraPicker(aberto) {
+            const antes = regraPickerAberto;
             regraPickerAberto = aberto === undefined ? !regraPickerAberto : !!aberto;
+            if (regraPickerAberto && !antes) regraSubtela = 'lista';
             renderizarRegraContagem();
         }
 
@@ -7436,33 +7002,46 @@
             const iconeAjuda = document.getElementById('iconeAjudaData');
             if (iconeAjuda && iconeAjuda.hasAttribute('data-tooltip-html')) iconeAjuda.setAttribute('data-tooltip-html', escapeHtml(textoAjuda));
 
-            const icoRegra = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>';
-            const chev = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>';
+            const ico = (p, w, sw) => `<svg width="${w || 16}" height="${w || 16}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw || 2}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+            const chev = ico('<path d="m6 9 6 6 6-6"/>', 14, 2.4);
+            const resumo = atual ? atual.ref : [
+                u ? 'Dias úteis' : 'Dias corridos',
+                MARCOS_INICIAIS[r.ini].titulo.toLowerCase(),
+                'dia informado ' + MARCOS_INICIAIS[r.ini].conta,
+                !u ? (r.prorrogar ? 'prorroga' : 'não prorroga') : null
+            ].filter(Boolean).join(' · ');
+            const campo = `
+                <button type="button" class="regra-campo" id="regraCampo" onclick="alternarRegraPicker()" aria-haspopup="listbox" aria-expanded="${regraPickerAberto}" aria-labelledby="lblRegra regraCampoNome">
+                    <span class="regra-campo-ic">${ico('<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>')}</span>
+                    <span class="regra-campo-txt"><strong id="regraCampoNome">${escapeHtml(atual ? atual.titulo : 'Personalizada')}</strong><small>${escapeHtml(resumo)}</small></span>
+                    <span class="regra-campo-acao">Alterar ${chev}</span>
+                </button>`;
+            // O campo tem um contêiner próprio: redesenhá-lo não recria o menu aberto
+            let hostCampo = document.getElementById('regraCampoHost');
+            if (!hostCampo) { el.innerHTML = '<div id="regraCampoHost"></div>'; hostCampo = document.getElementById('regraCampoHost'); }
+            _morphHTML(hostCampo, campo);
+            renderizarMenuRegra(idAtual);
+            if (typeof atualizarCamposCalculo === 'function') atualizarCamposCalculo();
+        }
 
+        // Menu suspenso da regra (no celular, folha que sobe da base da tela)
+        let regraSubtela = 'lista';
+        function _ehCelular() { return window.matchMedia('(max-width: 640px)').matches; }
+        function renderizarMenuRegra(idAtual) {
+            let menu = document.getElementById('regraMenu');
+            let fundo = document.getElementById('regraFundo');
             if (!regraPickerAberto) {
-                const resumo = atual ? atual.ref : [
-                    u ? 'Dias úteis' : 'Dias corridos',
-                    MARCOS_INICIAIS[r.ini].titulo.toLowerCase(),
-                    'dia informado ' + MARCOS_INICIAIS[r.ini].conta,
-                    !u ? (r.prorrogar ? 'prorroga' : 'não prorroga') : null
-                ].filter(Boolean).join(' · ');
-                _morphHTML(el, `
-                    <button type="button" class="regra-resumo" onclick="alternarRegraPicker(true)" aria-expanded="false">
-                        <span class="regra-resumo-ic">${icoRegra}</span>
-                        <span class="regra-resumo-txt"><strong>${escapeHtml(atual ? atual.titulo : 'Personalizada')}</strong><small>${escapeHtml(resumo)}</small></span>
-                        <span class="regra-acao">Alterar ${chev}</span>
-                    </button>`);
+                if (menu) menu.remove();
+                if (fundo) fundo.remove();
                 return;
             }
-
-            const radio = (on, onclick, titulo, ref, ajudaTxt) => `
-                <button type="button" class="regra-opcao${on ? ' ativa' : ''}" onclick="${onclick}" role="radio" aria-checked="${on}">
-                    <span class="regra-radio"></span>
-                    <span class="regra-opcao-txt"><strong>${escapeHtml(titulo)}${ref ? `<span class="regra-ref">${escapeHtml(ref)}</span>` : ''}</strong>${on && ajudaTxt ? `<small>${escapeHtml(ajudaTxt)}</small>` : ''}</span>
-                </button>`;
-
-            let personal = '';
-            if (idAtual === 'pers') {
+            const celular = _ehCelular();
+            if (idAtual === undefined) { const a = regraContagemAtual(); idAtual = a ? a.id : 'pers'; }
+            const r = regraContagem, u = r.uteis;
+            const ico = (p, w, sw) => `<svg width="${w || 16}" height="${w || 16}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw || 2}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+            const visto = ico('<path d="m5 12 5 5 9-10"/>', 11, 3.4);
+            let html;
+            if (regraSubtela === 'pers') {
                 const seg = (chave, valor, rotulo, ativo) =>
                     `<button type="button" class="rp-opcao${ativo ? ' ativa' : ''}" role="radio" aria-checked="${ativo}" onclick="definirOpcaoRegra('${chave}', ${typeof valor === 'string' ? `'${valor}'` : valor})">${rotulo}</button>`;
                 const sw = (chave, on, rotulo, nota) => `
@@ -7470,49 +7049,95 @@
                         <span class="rp-trilho" aria-hidden="true"><span class="rp-bola"></span></span>
                         <span class="rp-switch-txt">${rotulo}<small>${nota}</small></span>
                     </button>`;
-                const marco = MARCOS_INICIAIS[r.ini];
-                let frase = `${u ? 'Dias úteis' : 'Dias corridos'}. ${marco.ajuda(u)}`;
+                let frase = `${u ? 'Dias úteis' : 'Dias corridos'}. ${MARCOS_INICIAIS[r.ini].ajuda(u)}`;
                 if (!u) frase += r.prorrogar ? ' Se o último dia não for útil, vai para o próximo dia útil.' : ' Não prorroga.';
                 if (!u && r.ini === 'pub' && r.s310) frase += ' Se o dia seguinte não for útil, a contagem começa no 1º dia útil (Súmula 310 do STF).';
-                personal = `
+                html = `
+                    <button type="button" class="rm-volta" onclick="mostrarListaRegras()">${ico('<path d="m15 18-6-6 6-6"/>', 15, 2.4)}Regra personalizada</button>
                     <div class="regra-personal">
-                        <div class="rp-linha">
-                            <span class="rp-rotulo">Contagem</span>
-                            <div class="rp-seg" role="radiogroup" aria-label="Tipo de dias">
-                                ${seg('uteis', true, 'Dias úteis', u)}${seg('uteis', false, 'Dias corridos', !u)}
-                            </div>
-                        </div>
-                        <div class="rp-linha">
-                            <span class="rp-rotulo">Dia informado</span>
-                            <div class="rp-seg rp-seg-3" role="radiogroup" aria-label="O que é o dia informado">
-                                ${seg('ini', 'pub', 'Publicação', r.ini === 'pub')}${seg('ini', 'disp', 'Disponib. DJe', r.ini === 'disp')}${seg('ini', 'inc', 'Conta como dia 1', r.ini === 'inc')}
-                            </div>
-                        </div>
-                        ${!u ? `
-                        <div class="rp-linha rp-linha-top">
-                            <span class="rp-rotulo">Ajustes</span>
-                            <div class="rp-switches">
-                                ${sw('prorrogar', r.prorrogar, 'Prorrogar se terminar em dia não útil', 'CPP, art. 798, § 3º · CC, art. 132, § 1º')}
-                                ${r.ini === 'pub' ? sw('s310', r.s310, 'Começar no 1º dia útil', 'Súmula 310 do STF') : ''}
-                            </div>
-                        </div>` : ''}
+                        <div class="rp-linha"><span class="rp-rotulo">Contagem</span>
+                            <div class="rp-seg" role="radiogroup" aria-label="Tipo de dias">${seg('uteis', true, 'Dias úteis', u)}${seg('uteis', false, 'Dias corridos', !u)}</div></div>
+                        <div class="rp-linha"><span class="rp-rotulo">Dia informado</span>
+                            <div class="rp-seg rp-seg-3" role="radiogroup" aria-label="O que é o dia informado">${seg('ini', 'pub', 'Publicação', r.ini === 'pub')}${seg('ini', 'disp', 'Disponib. DJe', r.ini === 'disp')}${seg('ini', 'inc', 'Conta como 1', r.ini === 'inc')}</div></div>
+                        ${!u ? `<div class="rp-linha rp-linha-top"><span class="rp-rotulo">Ajustes</span><div class="rp-switches">
+                            ${sw('prorrogar', r.prorrogar, 'Prorrogar se terminar em dia não útil', 'CPP, art. 798, § 3º · CC, art. 132, § 1º')}
+                            ${r.ini === 'pub' ? sw('s310', r.s310, 'Começar no 1º dia útil', 'Súmula 310 do STF') : ''}</div></div>` : ''}
                         <p class="rp-resumo">${escapeHtml(frase)}</p>
-                    </div>`;
-            }
-
-            const novoHTML = `
-                <div class="regra-caixa">
-                    <button type="button" class="regra-topo" onclick="alternarRegraPicker(false)" aria-expanded="true">
-                        <span>Escolha a regra</span><span class="regra-acao">Recolher <span class="regra-chev-up">${chev}</span></span>
-                    </button>
-                    <div class="regra-lista" role="radiogroup" aria-label="Regra de contagem">
-                        ${REGRAS_CONTAGEM.map(p => radio(idAtual === p.id, `escolherRegraContagem('${p.id}')`, p.titulo, p.ref, p.ajuda)).join('')}
-                        ${radio(idAtual === 'pers', `escolherRegraContagem('pers')`, 'Personalizada', '', 'Escolha cada opção abaixo.')}
                     </div>
-                    ${personal}
-                </div>`;
-            _morphHTML(el, novoHTML);
+                    <div class="rm-acao"><button type="button" class="rm-ok" onclick="escolherRegraContagem('pers'); alternarRegraPicker(false)">Usar esta regra</button></div>`;
+            } else {
+                const grupos = { civ: 'Processo civil e trabalhista', dje: 'Processo civil e trabalhista', cpp: 'Penal', cp: 'Penal', sim: 'Outras' };
+                let g = '', lista = '';
+                REGRAS_CONTAGEM.forEach(p => {
+                    if (grupos[p.id] !== g) { g = grupos[p.id]; lista += `<div class="rm-grupo" role="presentation">${g}</div>`; }
+                    const on = idAtual === p.id;
+                    lista += `<button type="button" class="rm-op${on ? ' on' : ''}" role="option" aria-selected="${on}" onclick="escolherRegraContagem('${p.id}'); alternarRegraPicker(false)">
+                        <strong>${escapeHtml(p.titulo)}</strong><span class="rm-vs">${visto}</span><span class="rm-ref">${escapeHtml(p.ref)}</span><span class="rm-aj">${escapeHtml(p.ajuda)}</span></button>`;
+                });
+                const persOn = idAtual === 'pers';
+                lista += `<div class="rm-sep" role="presentation"></div><button type="button" class="rm-op rm-pers${persOn ? ' on' : ''}" role="option" aria-selected="${persOn}" onclick="abrirRegraPersonalizada()">
+                    <strong>Personalizada</strong><span class="rm-vs">${persOn ? visto : ico('<path d="m9 18 6-6-6-6"/>', 13, 2.4)}</span><span class="rm-ref">Monte a regra: dias úteis ou corridos, marco inicial e prorrogação</span></button>`;
+                html = `<div class="rm-lista" role="listbox" aria-label="Regras de contagem">${lista}</div>
+                    <div class="rm-pe"><span><kbd>↑</kbd> <kbd>↓</kbd> navegar · <kbd>Enter</kbd> escolher</span><span><kbd>Esc</kbd> fechar</span></div>`;
+            }
+            if (celular) html = `<div class="folha-alca" aria-hidden="true"></div>${regraSubtela === 'pers' ? '' : `<div class="folha-cab"><b>Regra de contagem</b><button type="button" class="folha-x" onclick="alternarRegraPicker(false)" aria-label="Fechar">${ico('<path d="M18 6 6 18M6 6l12 12"/>', 15, 2.4)}</button></div>`}` + html;
+            const novo = !menu;
+            if (novo) {
+                menu = document.createElement('div');
+                menu.id = 'regraMenu';
+                menu.setAttribute('role', 'dialog');
+                menu.setAttribute('aria-label', 'Regra de contagem');
+            }
+            menu.className = 'regra-menu' + (celular ? ' folha' : '') + (regraSubtela === 'pers' ? ' rm-menu-pers' : '');
+            if (celular) {
+                if (!fundo) { fundo = document.createElement('div'); fundo.id = 'regraFundo'; fundo.className = 'regra-fundo'; fundo.onclick = () => alternarRegraPicker(false); document.body.appendChild(fundo); }
+                if (menu.parentElement !== document.body) document.body.appendChild(menu);
+            } else {
+                if (fundo) fundo.remove();
+                const host = document.getElementById('regraContagem');
+                if (menu.parentElement !== host) host.appendChild(menu);
+            }
+            if (novo || menu.dataset.tela !== regraSubtela) menu.innerHTML = html.trim(); else _morphHTML(menu, html);
+            menu.dataset.tela = regraSubtela;
+            if (!celular) {
+                // Abre para cima se não couber embaixo
+                menu.classList.remove('para-cima');
+                const r1 = menu.getBoundingClientRect();
+                if (r1.bottom > window.innerHeight - 8) {
+                    const campo = document.getElementById('regraCampo').getBoundingClientRect();
+                    if (campo.top > window.innerHeight - campo.bottom) menu.classList.add('para-cima');
+                    else menu.scrollIntoView({ block: 'nearest', behavior: _reduzirMovimento() ? 'auto' : 'smooth' });
+                }
+            }
+            if (novo) {
+                const alvo = menu.querySelector('.rm-op.on') || menu.querySelector('.rm-op, .rp-opcao');
+                if (alvo) { alvo.classList.add('foco'); if (!celular) alvo.scrollIntoView({ block: 'nearest' }); }
+            }
         }
+        function abrirRegraPersonalizada() { regraSubtela = 'pers'; renderizarRegraContagem(); const v = document.querySelector('#regraMenu .rp-opcao'); if (v) v.focus({ preventScroll: true }); }
+        function mostrarListaRegras() { regraSubtela = 'lista'; renderizarRegraContagem(); const v = document.querySelector('#regraMenu .rm-op.on'); if (v) v.focus(); }
+        // Fecha ao clicar fora; teclado: setas, Enter e Esc
+        document.addEventListener('click', e => {
+            if (!regraPickerAberto || !(e.target instanceof Element)) return;
+            // Alvo que saiu da página durante o próprio clique (o menu trocou de tela) não conta como "fora"
+            if (!document.contains(e.target) || e.target.closest('#regraContagem, #regraMenu, #regraFundo')) return;
+            alternarRegraPicker(false);
+        });
+        document.addEventListener('keydown', e => {
+            if (!regraPickerAberto) return;
+            if (e.key === 'Escape') { e.preventDefault(); alternarRegraPicker(false); const c = document.getElementById('regraCampo'); if (c) c.focus(); return; }
+            if (regraSubtela !== 'lista' || !['ArrowDown', 'ArrowUp', 'Enter'].includes(e.key)) return;
+            const ops = [...document.querySelectorAll('#regraMenu .rm-op')];
+            if (!ops.length) return;
+            let i = ops.findIndex(o => o.classList.contains('foco'));
+            if (e.key === 'Enter') { if (i >= 0 && !(e.target instanceof Element && e.target.closest('#regraMenu .rm-op'))) { e.preventDefault(); ops[i].click(); } return; }
+            e.preventDefault();
+            i = i < 0 ? 0 : (i + (e.key === 'ArrowDown' ? 1 : -1) + ops.length) % ops.length;
+            ops.forEach((o, k) => o.classList.toggle('foco', k === i));
+            ops[i].focus({ preventScroll: true });
+            ops[i].scrollIntoView({ block: 'nearest' });
+        });
+        window.addEventListener('resize', () => { if (regraPickerAberto) renderizarMenuRegra(); });
 
         // Atualiza o DOM no lugar (sem recriar o que já existe): mantém foco, deixa as
         // transições de classe acontecerem e só anima o que de fato entrou na tela.
@@ -7721,7 +7346,76 @@
 
         function setDias(dias) {
             document.getElementById('diasUteis').value = dias;
+            atualizarCamposCalculo();
             mostrarAvisoRecalculo();
+        }
+
+        // − / + do campo de dias (o número também pode ser digitado)
+        function passoDias(delta) {
+            const el = document.getElementById('diasUteis');
+            const atual = parseInt(el.value, 10);
+            el.value = Math.min(9999, Math.max(1, (Number.isFinite(atual) ? atual : 0) + delta));
+            atualizarCamposCalculo();
+            mostrarAvisoRecalculo();
+        }
+
+        // Primeiro dia contado pela regra atual (mesma lógica do cálculo)
+        function primeiroDiaContado(inicio) {
+            const r = regraContagem;
+            const util = d => !ehFimDeSemana(d) && !ehFeriado(d);
+            const proxUtil = d => { const x = new Date(d); do { x.setDate(x.getDate() + 1); } while (!util(x)); return x; };
+            let d = new Date(inicio);
+            if (r.ini === 'disp') d = proxUtil(inicio);
+            else if (r.ini === 'inc') d.setDate(d.getDate() - 1);
+            else if (!r.uteis && r.s310) {
+                const p = proxUtil(inicio), seg = new Date(inicio); seg.setDate(seg.getDate() + 1);
+                if (formatarDataCompleta(p) !== formatarDataCompleta(seg)) { d = new Date(p); d.setDate(d.getDate() - 1); }
+            }
+            let guarda = 0;
+            do { d.setDate(d.getDate() + 1); } while (r.uteis && !util(d) && ++guarda < 400);
+            return d;
+        }
+
+        // Dia da semana ao lado da data, dica do dia 1, sufixo do prazo e atalho marcado
+        function atualizarCamposCalculo() {
+            const v = document.getElementById('dataInicio').value;
+            const d = v ? new Date(v + 'T00:00:00') : null;
+            const ok = d && !isNaN(d) && d.getFullYear() > 1900;
+            const sem = document.getElementById('dataSemana');
+            if (sem) sem.textContent = ok ? d.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', '') : '';
+            const dica = document.getElementById('calcDica'), txt = document.getElementById('calcDicaTxt');
+            if (dica && txt) {
+                if (ok) {
+                    const p = primeiroDiaContado(d);
+                    const semana = p.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', '');
+                    txt.innerHTML = `Dia 1 da contagem: <b>${semana}, ${diaExt(p)} ${MESES_PT[p.getMonth()].slice(0, 3).toLowerCase()}</b>`;
+                    dica.hidden = false;
+                } else dica.hidden = true;
+            }
+            const inp = document.getElementById('diasUteis');
+            const n = parseInt(inp.value, 10);
+            inp.style.width = Math.max(2, String(inp.value || inp.placeholder || '').length) + 0.6 + 'ch';
+            const suf = document.getElementById('diasSufixo');
+            if (suf) suf.textContent = regraContagem.uteis ? (n === 1 ? 'dia útil' : 'dias úteis') : (n === 1 ? 'dia corrido' : 'dias corridos');
+            document.querySelectorAll('.calc-at').forEach(b => b.classList.toggle('on', Number(b.dataset.d) === n));
+        }
+
+        // "Mais opções": feriados considerados e preferência do calendário
+        function alternarMaisOpcoes(aberto) {
+            const el = document.getElementById('calcMais');
+            if (!el) return;
+            const abre = aberto === undefined ? !el.classList.contains('aberto') : !!aberto;
+            el.classList.toggle('aberto', abre);
+            el.querySelector('.calc-mais-cab').setAttribute('aria-expanded', abre);
+            try { localStorage.setItem('contaprazo_mais_opcoes', abre ? '1' : '0'); } catch (e) { /* sem armazenamento */ }
+        }
+        function atualizarResumoMaisOpcoes() {
+            const el = document.getElementById('calcMaisResumo');
+            if (!el) return;
+            const perfil = perfilAtivoId ? perfisData.find(p => p.id === perfilAtivoId) : null;
+            const tipos = [feriadosFixosAtivos && 'fixos', feriadosMoveisAtivos && 'móveis', feriadosPersonalizadosAtivos && 'personalizados'].filter(Boolean);
+            const t = tipos.length === 3 ? 'todos os feriados' : tipos.length ? 'só ' + tipos.join(' e ') : 'nenhum feriado';
+            el.innerHTML = `Perfil <b>${escapeHtml(perfil ? perfil.nome : 'nenhum')}</b> · ${t}`;
         }
 
         function setDataHoje() {
@@ -7730,6 +7424,7 @@
             const mes = String(hoje.getMonth() + 1).padStart(2, '0');
             const dia = String(hoje.getDate()).padStart(2, '0');
             document.getElementById('dataInicio').value = `${ano}-${mes}-${dia}`;
+            atualizarCamposCalculo();
             mostrarAvisoRecalculo();
         }
 
@@ -8337,8 +8032,9 @@
                 const sw = document.getElementById(switchId);
                 const row = document.getElementById(rowId);
                 if (sw) sw.classList.toggle('active', ativo);
-                if (row) row.classList.toggle('inativo', !ativo);
+                if (row) { row.classList.toggle('inativo', !ativo); row.setAttribute('aria-pressed', ativo); }
             });
+            atualizarResumoMaisOpcoes();
         }
 
         // Mantido como alias para compatibilidade com chamadas existentes
@@ -8515,7 +8211,7 @@
 
         function atualizarToggleNavegarPeriodo() {
             const chk = document.getElementById('switchNavegarPeriodo');
-            if (chk) chk.classList.toggle('active', navegarParaPeriodo);
+            if (chk) { chk.classList.toggle('active', navegarParaPeriodo); chk.setAttribute('aria-checked', navegarParaPeriodo); }
         }
 
         function navegarCalendarioParaPeriodo() {
@@ -10966,9 +10662,8 @@ ${_htmlRelatorio(D, completo, 'print')}
             // já esteja definida e o scrollTarget não ultrapasse o máximo scrollável.
             // Em sidebar-mode posiciona logo abaixo das nav-tabs; caso contrário vai ao topo.
             const _header = document.querySelector('.page-header');
-            const _navTabs = document.querySelector('.nav-tabs');
             const _scrollTarget = (document.body.classList.contains('sidebar-mode') && _header)
-                ? (_navTabs ? _navTabs.offsetTop + _navTabs.offsetHeight : _header.offsetTop + _header.offsetHeight + 1)
+                ? _header.offsetTop + _header.offsetHeight + 1
                 : 0;
             window.scrollTo({ top: _scrollTarget, behavior: 'instant' });
             moverSliderNav(pagina);
@@ -14208,12 +13903,16 @@ ${_htmlRelatorio(D, completo, 'print')}
 
         // Adiciona listeners para mostrar aviso quando modificar parâmetros do cálculo
         document.getElementById('dataInicio').addEventListener('change', function() {
+            atualizarCamposCalculo();
             mostrarAvisoRecalculo();
         });
+        document.getElementById('dataInicio').addEventListener('input', atualizarCamposCalculo);
 
         document.getElementById('diasUteis').addEventListener('input', function() {
+            atualizarCamposCalculo();
             mostrarAvisoRecalculo();
         });
+        try { if (localStorage.getItem('contaprazo_mais_opcoes') === '1') alternarMaisOpcoes(true); } catch (e) { /* sem armazenamento */ }
 
         carregarRegraContagem();
         renderizarRegraContagem();
@@ -14825,8 +14524,9 @@ ${_htmlRelatorio(D, completo, 'print')}
             });
 
             /* Enter no campo de quantidade de dias dispara o cálculo */
-            var inputDias = document.getElementById('diasUteis');
-            if (inputDias) {
+            ['diasUteis', 'dataInicio', 'descricaoPrazo'].forEach(function(id) {
+                var inputDias = document.getElementById(id);
+                if (!inputDias) return;
                 inputDias.addEventListener('keydown', function(e) {
                     if (e.key !== 'Enter') return;
                     var modalAberto = document.querySelector(
@@ -14836,7 +14536,7 @@ ${_htmlRelatorio(D, completo, 'print')}
                     e.preventDefault();
                     if (typeof calcularPrazo === 'function') calcularPrazo();
                 });
-            }
+            });
         })();
     </script>
 
