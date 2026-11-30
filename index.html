@@ -3220,6 +3220,29 @@
                 radial-gradient(120% 140% at 0% 0%, #eef5ff 0%, rgba(238, 245, 255, 0) 55%),
                 radial-gradient(120% 140% at 100% 0%, #eafbf1 0%, rgba(234, 251, 241, 0) 55%), #fff;
         }
+        /* Botão de atualizações dos conjuntos (canto do cartão) */
+        .calc-nuvem { position: absolute; top: 16px; right: 18px; display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 12px 0 10px; border: 1px solid #dbe3ee; border-radius: 999px; background: rgba(255, 255, 255, 0.85); color: var(--cp-muted); font-family: inherit; font-size: 0.76rem; font-weight: 600; line-height: 1; cursor: pointer; white-space: nowrap; transition: border-color 0.18s var(--cp-ease), color 0.18s var(--cp-ease), background-color 0.18s var(--cp-ease), box-shadow 0.18s var(--cp-ease); }
+        .calc-nuvem:hover { border-color: #bfd3fb; color: var(--color-blue-600); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1); }
+        .calc-nuvem:focus-visible { outline: none; box-shadow: var(--cp-focus); }
+        .calc-nuvem .cn-ic { position: relative; display: inline-grid; width: 15px; height: 15px; }
+        .calc-nuvem .cn-ic svg { grid-area: 1 / 1; }
+        .calc-nuvem .cn-giro, .calc-nuvem .cn-ok, .calc-nuvem .cn-curto { display: none; }
+        .calc-nuvem[data-estado="verificando"] { pointer-events: none; color: var(--cp-muted); }
+        .calc-nuvem[data-estado="verificando"] .cn-nuvem { display: none; }
+        .calc-nuvem[data-estado="verificando"] .cn-giro { display: block; animation: cnGiro 0.8s linear infinite; }
+        .calc-nuvem[data-estado="ok"] { border-color: #bbf7d0; color: var(--color-green-600); background: #f3fdf6; }
+        .calc-nuvem[data-estado="ok"] .cn-nuvem { display: none; }
+        .calc-nuvem[data-estado="ok"] .cn-ok { display: block; }
+        .calc-nuvem[data-estado="erro"] { border-color: #fecdd3; color: #be123c; background: #fff5f6; }
+        /* Há novidade: pílula preenchida com ponto pulsando, sem precisar abrir nada para descobrir */
+        .calc-nuvem[data-estado="novidade"] { border-color: transparent; color: #fff; background: linear-gradient(100deg, #2563eb, #0d9488); box-shadow: 0 4px 14px -6px rgba(37, 99, 235, 0.55); }
+        .calc-nuvem[data-estado="novidade"]:hover { box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18), 0 4px 14px -6px rgba(37, 99, 235, 0.55); color: #fff; }
+        .calc-nuvem[data-estado="novidade"] .cn-ic::after { content: ""; position: absolute; top: -3px; right: -4px; width: 7px; height: 7px; border-radius: 50%; background: #fde047; box-shadow: 0 0 0 2px #2563eb; animation: cnPulso 1.8s var(--cp-ease) infinite; }
+        .calc-nuvem.btn-novos-conjuntos::after { content: none; }
+        @keyframes cnGiro { to { transform: rotate(360deg); } }
+        @keyframes cnPulso { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.35); } }
+        @media (max-width: 560px) { .calc-nuvem .cn-longo { display: none; } .calc-nuvem .cn-curto { display: inline; } .calc-nuvem { top: 13px; right: 12px; height: 30px; } }
+        @media (prefers-reduced-motion: reduce) { .calc-nuvem .cn-ic::after { animation: none; } .calc-nuvem[data-estado="verificando"] .cn-giro { animation-duration: 2s; } }
         .calc-topo::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; border-radius: inherit; background: var(--gradient-border); }
         .calc-rotulo { display: flex; align-items: center; gap: 6px; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-green-600); }
         .calc-titulo { margin: 10px 0 4px; font-size: 1.65rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; color: var(--cp-ink); }
@@ -4020,6 +4043,10 @@
                         <div class="calc-rotulo"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3m16 0H4m16 0v1.75M4 10v9a2 2 0 0 0 2 2h5M8 3v4M16 3v4"/><path d="m14 19 2 2 5-5"/></svg>Calculadora</div>
                         <h2 class="calc-titulo">Calcular prazo</h2>
                         <p class="calc-sub">Informe a data, a quantidade de dias e a regra.</p>
+                        <button type="button" class="calc-nuvem" id="btnImportarOnlineCalculo" onclick="acaoBotaoNovidades()" title="Verificar se há conjuntos de feriados novos ou atualizados">
+                            <span class="cn-ic" aria-hidden="true"><svg class="cn-nuvem" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 18.1A5 5 0 0 0 18 9h-1.3A8 8 0 1 0 3 16.3"/><path d="m8 17 4 4 4-4M12 12v9"/></svg><svg class="cn-giro" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-6.2-8.6"/></svg><svg class="cn-ok" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                            <span class="cn-txt" aria-live="polite"><span class="cn-longo">Verificar atualizações</span><span class="cn-curto">Atualizações</span></span>
+                        </button>
                     </div>
                     <div class="calc-corpo">
                         <div class="calc-par">
@@ -9193,6 +9220,7 @@
                 // Armazena as atualizações disponíveis globalmente
                 atualizacoesDisponiveis = conjuntosAtualizados;
 
+                atualizarBotaoNovidades();
                 // Mostra feedback
                 if (conjuntosAtualizados.length > 0) {
                     mostrarBannerAtualizacao(conjuntosAtualizados);
@@ -9204,8 +9232,10 @@
                     );
                 }
 
+                return conjuntosAtualizados.length ? 'atualizacoes' : 'ok';
             } catch (error) {
                 console.error('Erro ao verificar atualizações de feriados:', error);
+                if (!mostrarFeedback) return 'erro';
                 if (mostrarFeedback) {
                     mostrarBannerInformativo(
                         'Erro ao verificar atualizações',
@@ -9318,10 +9348,69 @@
                 const c = globalUpdates[0];
                 importarFeriadoPredefinido(c.url, c.nome, c.arquivo, c.dataAtualizacaoNova, c.descricao, c.links);
             } else if (globalUpdates.length > 1) {
-                atualizacoesDisponiveis = globalUpdates;
                 abrirModalPredefinidosComAtualizacoes();
             }
+            atualizacoesDisponiveis = globalUpdates;
+            atualizarBotaoNovidades();
         }
+
+        // ── Botão "Verificar atualizações" do cartão de cálculo ──
+        function _contarNovidades() {
+            let novos = [];
+            try { novos = JSON.parse(localStorage.getItem('contaprazo_conjuntos_novos_pendentes') || '[]'); } catch (e) {}
+            return { atualizacoes: atualizacoesDisponiveis.length, novos: novos.length };
+        }
+        function _temConjuntosImportados() {
+            return perfisData.some(p => p.conjuntosImportados && p.conjuntosImportados.length) || obterMetadataConjuntos().length > 0;
+        }
+        function _textoBotaoNovidades(btn, longo, curto) {
+            btn.querySelector('.cn-longo').textContent = longo;
+            btn.querySelector('.cn-curto').textContent = curto || longo;
+        }
+        function atualizarBotaoNovidades() {
+            const btn = document.getElementById('btnImportarOnlineCalculo');
+            if (!btn || btn.dataset.estado === 'verificando' || btn._fixo) return;
+            const { atualizacoes, novos } = _contarNovidades();
+            if (atualizacoes) {
+                btn.dataset.estado = 'novidade';
+                _textoBotaoNovidades(btn, atualizacoes === 1 ? '1 atualização disponível' : `${atualizacoes} atualizações disponíveis`, atualizacoes === 1 ? '1 atualização' : `${atualizacoes} atualizações`);
+                btn.title = 'Aplicar as datas novas aos perfis';
+            } else if (novos) {
+                btn.dataset.estado = 'novidade';
+                _textoBotaoNovidades(btn, novos === 1 ? '1 conjunto novo' : `${novos} conjuntos novos`, novos === 1 ? '1 novo' : `${novos} novos`);
+                btn.title = 'Ver os conjuntos de feriados novos';
+            } else {
+                delete btn.dataset.estado;
+                _textoBotaoNovidades(btn, 'Verificar atualizações', 'Atualizações');
+                btn.title = 'Verificar se há conjuntos de feriados novos ou atualizados';
+            }
+        }
+        // Mostra um estado por alguns segundos (Tudo em dia / Sem conexão) e volta ao normal
+        function _estadoTemporarioNovidades(btn, estado, longo, curto) {
+            btn._fixo = true; btn.dataset.estado = estado; _textoBotaoNovidades(btn, longo, curto);
+            clearTimeout(btn._tempo);
+            btn._tempo = setTimeout(() => { btn._fixo = false; atualizarBotaoNovidades(); }, 2600);
+        }
+        async function acaoBotaoNovidades() {
+            const btn = document.getElementById('btnImportarOnlineCalculo');
+            const { atualizacoes, novos } = _contarNovidades();
+            if (atualizacoes) return atualizarFeriadosAPartirDoBanner();
+            if (novos || !_temConjuntosImportados()) return abrirModalImportarPerfisOnline();
+            clearTimeout(btn._tempo); btn._fixo = false;
+            btn.dataset.estado = 'verificando'; _textoBotaoNovidades(btn, 'Verificando…');
+            const [r] = await Promise.all([verificarAtualizacoesFeriados(false), verificarNovosConjuntosOnline(), new Promise(ok => setTimeout(ok, 600))]);
+            delete btn.dataset.estado;
+            const depois = _contarNovidades();
+            if (r === 'erro') _estadoTemporarioNovidades(btn, 'erro', 'Sem conexão', 'Sem conexão');
+            else if (!depois.atualizacoes && !depois.novos) _estadoTemporarioNovidades(btn, 'ok', 'Tudo em dia', 'Em dia');
+            else atualizarBotaoNovidades();
+        }
+        // Os pontos do código que marcam/desmarcam novidades mexem na classe do botão: acompanha-os
+        document.addEventListener('DOMContentLoaded', () => {
+            const btn = document.getElementById('btnImportarOnlineCalculo');
+            if (btn) new MutationObserver(atualizarBotaoNovidades).observe(btn, { attributes: true, attributeFilter: ['class'] });
+            atualizarBotaoNovidades();
+        });
 
         // Atualiza o perfil buscando o JSON online e substituindo os feriados diretamente
         async function atualizarPerfilComConjunto(perfilId, arquivo, dataAtualizacaoNova, linksNovos, nomeNovo, descricaoNova) {
