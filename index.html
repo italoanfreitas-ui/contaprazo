@@ -800,16 +800,13 @@
         .dx-aba.ativa::after { transform: scaleX(1); }
         .dx-aba { transition: color 0.18s var(--cp-ease); }
         .dx-aba:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--cp-focus); border-radius: 6px; }
-        .dx-lista {
-            max-height: 440px; overflow-y: auto; padding: 0 8px 8px;
-            border: 1px solid var(--cp-line); border-radius: 14px; background: #fff;
-            scrollbar-width: thin; scrollbar-color: #cbd5e1 transparent;
-        }
+        /* Sem moldura nem rolagem própria: a linha do tempo corre na página; o nome do mês fica no alto ao rolar */
+        .dx-lista { padding: 0 0 4px; }
         .dx-grupo { margin: 0; }
         .dx-lista-modal { max-height: none; border: 0; padding: 0; }
         .dx-mes {
-            position: sticky; top: 0; z-index: 3; display: flex; align-items: baseline; gap: 8px; margin: 0 -8px;
-            padding: 12px 16px 8px; background: #fff;
+            position: sticky; top: 0; z-index: 3; display: flex; align-items: baseline; gap: 8px; margin: 0;
+            padding: 14px 8px 8px; background: rgba(255, 255, 255, 0.96); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
             box-shadow: 0 1px 0 var(--cp-line-soft);
             font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-blue-500);
         }
@@ -870,7 +867,7 @@
             .res-resumo > div:nth-child(2) { padding-left: 0; border-left: 0; }
             .res-acoes { padding: 12px 16px; }
             .res-corpo { padding: 16px 14px 18px; }
-            .dx-lista { max-height: 420px; padding: 0 4px 6px; }
+            .dx-lista { padding: 0 0 4px; }
             .dx-item { gap: 10px; padding: 7px 6px; }
             .dx-item::before { left: 19px; }
         }
@@ -939,65 +936,24 @@
             background: #94a3b8;
         }
 
-        /* Nota de conjuntos de feriados online utilizados */
-        .conjuntos-obs {
-            margin-top: 12px;
-            padding: 10px 14px;
-            background: #f9fafb;
-            border: 1px solid #e5e7eb;
-            border-radius: 8px;
-            font-size: 0.78rem;
-            color: #6b7280;
-            line-height: 1.5;
+        /* Conjuntos online usados no cálculo: mesma linguagem do rodapé do calendário */
+        .cj-usados { display: grid; gap: 4px; padding-top: 16px; border-top: 1px solid var(--cp-line); }
+        .cj-usados .cal-painel-rotulo { margin-bottom: 4px; }
+        .cj-uso { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 8px 12px; align-items: start; padding: 6px 0; }
+        .cj-uso .config-item-ic { background: #eef4ff; color: var(--color-blue-600); }
+        .cj-uso .config-item-txt { min-width: 0; }
+        .cj-uso .config-item-txt strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .cj-uso .config-item-txt small { display: block; line-height: 1.45; margin-top: 1px; }
+        .cj-atos { grid-column: 2; display: flex; flex-wrap: wrap; gap: 6px; }
+        .cj-ato {
+            display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 10px; border: 1px solid var(--cp-line); border-radius: 8px;
+            font-size: 0.74rem; font-weight: 600; color: var(--cp-text); text-decoration: none; white-space: nowrap; background: #fff;
+            transition: border-color 0.18s var(--cp-ease), color 0.18s var(--cp-ease), background-color 0.18s var(--cp-ease), box-shadow 0.18s var(--cp-ease);
         }
-
-        .conjuntos-obs-label {
-            display: block;
-            font-weight: 600;
-            color: #4b5563;
-            font-size: 0.72rem;
-            text-transform: uppercase;
-            letter-spacing: 0.03em;
-            margin-bottom: 4px;
-        }
-
-        .conjunto-obs-item {
-            margin-top: 3px;
-        }
-
-        .conjunto-obs-nome {
-            font-weight: 600;
-            color: #374151;
-        }
-
-        .conjunto-obs-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-top: 3px;
-        }
-
-        .conjunto-obs-link {
-            font-size: 0.78rem;
-            color: #9ca3af;
-            text-decoration: underline;
-            text-underline-offset: 2px;
-            text-decoration-color: #d1d5db;
-            transition: color 0.15s, text-decoration-color 0.15s;
-        }
-
-        .conjunto-obs-link:hover {
-            color: #1d4ed8;
-            text-decoration-color: #1d4ed8;
-        }
-
-        .conjunto-obs-desc {
-            color: #6b7280;
-        }
-
-        .conjunto-obs-desc::before {
-            content: ' — ';
-        }
+        .cj-ato svg { color: var(--cp-faint); transition: color 0.18s var(--cp-ease); }
+        .cj-ato:hover { border-color: #bfd3fb; color: var(--color-blue-600); background: #f5f9ff; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12); }
+        .cj-ato:hover svg { color: var(--color-blue-600); }
+        .cj-ato:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--cp-focus); }
 
         /* Removido margin-top para alinhar com o formulário no layout de duas colunas */
         @media (max-width: 1024px) {
@@ -7206,14 +7162,16 @@
 
         function _renderConjuntosNotaD(D) {
             if (!D.conjuntos || !D.conjuntos.length) return '';
+            const ic = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 1 0 6 16.9"/><path d="M8 19h9.5"/></svg>';
+            const fora = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+            const quando = d => { let m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ''); if (m) return `${m[3]}/${m[2]}/${m[1]}`; m = /^(\d{2})-(\d{2})-(\d{4})/.exec(d || ''); return m ? `${m[1]}/${m[2]}/${m[3]}` : (d || ''); };
             const itens = D.conjuntos.map(c => {
                 const links = obterLinksDoConjunto(c);
-                const linksHTML = links.length > 0
-                    ? `<span class="conjunto-obs-links">${links.map(l => `<a class="conjunto-obs-link" href="${escapeHtml(l.url)}" target="_blank" rel="noopener">${escapeHtml(l.rotulo || 'Ver ato normativo')} ↗</a>`).join('')}</span>`
-                    : '';
-                return `<div class="conjunto-obs-item"><span class="conjunto-obs-nome">${escapeHtml(c.nome)}</span>${c.descricao ? `<span class="conjunto-obs-desc">${escapeHtml(c.descricao)}</span>` : ''}${linksHTML}</div>`;
+                const sub = [c.descricao, c.dataAtualizacao ? `atualizado em ${quando(c.dataAtualizacao)}` : ''].filter(Boolean).map(escapeHtml).join(' · ');
+                const atos = links.map(l => `<a class="cj-ato" href="${escapeHtml(l.url)}" target="_blank" rel="noopener">${escapeHtml(l.rotulo || 'Ato normativo')}${fora}</a>`).join('');
+                return `<div class="cj-uso"><span class="config-item-ic">${ic}</span><span class="config-item-txt"><strong title="${escapeHtml(c.nome)}">${escapeHtml(c.nome)}</strong>${sub ? `<small>${sub}</small>` : ''}</span>${atos ? `<span class="cj-atos">${atos}</span>` : ''}</div>`;
             }).join('');
-            return `<div class="conjuntos-obs"><span class="conjuntos-obs-label">Feriados online utilizados</span>${itens}</div>`;
+            return `<section class="cj-usados" aria-label="Conjuntos online usados"><div class="cal-painel-rotulo">Conjuntos online usados</div>${itens}</section>`;
         }
 
         // Marca, em cada bloco (mês, marcos ou lista do modal), o 1º e o último item visível,
