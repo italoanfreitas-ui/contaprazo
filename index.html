@@ -753,7 +753,7 @@
         /* Resumo em linha */
         .res-topo { container-type: inline-size; }
         .res-resumo {
-            display: grid; grid-template-columns: repeat(4, auto); justify-content: start;
+            display: grid; grid-template-columns: repeat(4, auto); justify-content: stretch;
             margin-top: 16px; padding: 10px 0; border-top: 1px solid #e9edf3; border-bottom: 1px solid #e9edf3;
         }
         .res-resumo > div { display: grid; gap: 1px; padding: 0 12px; border-left: 1px solid #e9edf3; min-width: 0; }
@@ -777,11 +777,9 @@
         }
         .res-resumo-fer {
             display: grid; gap: 1px; align-content: start; min-width: 0; margin: -6px 0 -6px 0; padding: 6px 10px 6px 12px;
-            border: 0; border-left: 1px solid #e9edf3; border-radius: 0 10px 10px 0; background: none; cursor: pointer; text-align: left; font: inherit;
-            transition: background-color 0.2s var(--cp-ease), box-shadow 0.2s var(--cp-ease);
+            border: 0; border-left: 1px solid #e9edf3; border-radius: 0; background: none; cursor: pointer; text-align: left; font: inherit;
         }
-        .res-resumo-fer:hover { background: #f1f6ff; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1); }
-        .res-resumo-fer:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--cp-focus); }
+        .res-resumo-fer:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--cp-focus); border-radius: 8px; }
         .res-resumo-fer-valor { display: inline-flex; align-items: baseline; gap: 8px; }
         .res-resumo-link {
             font-size: 0.86rem; font-weight: 700; color: var(--color-blue-600);
@@ -794,6 +792,7 @@
         }
         .res-resumo-fer-ver svg { transition: transform 0.22s var(--cp-ease); }
         .res-resumo-fer:hover .res-resumo-fer-ver { opacity: 1; }
+        .res-resumo-fer:hover .res-resumo-fer-ver svg { transform: translateX(2px); }
 
         .res-nota { margin: 10px 0 0; font-size: 0.7rem; line-height: 1.5; color: var(--cp-faint); }
         .res-nota strong { color: var(--cp-muted); font-weight: 600; }
@@ -995,14 +994,28 @@
         }
 
         /* Conjuntos online usados no cálculo: mesma linguagem do rodapé do calendário */
-        .cj-usados { display: grid; gap: 4px; margin-top: 14px; padding-top: 14px; border-top: 1px solid #e9edf3; }
-        .cj-usados .cal-painel-rotulo { margin-bottom: 4px; }
-        .cj-uso { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 8px 12px; align-items: start; padding: 6px 0; }
-        .cj-uso .config-item-ic { background: #eef4ff; color: var(--color-blue-600); }
-        .cj-uso .config-item-txt { min-width: 0; }
-        .cj-uso .config-item-txt strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .cj-uso .config-item-txt small { display: block; line-height: 1.45; margin-top: 1px; }
-        .cj-atos { grid-column: 2; display: flex; flex-wrap: wrap; gap: 6px; }
+        .cj-usados { margin-top: 14px; padding-top: 10px; border-top: 1px solid #e9edf3; }
+        .cj-cab {
+            display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 12px; align-items: center; width: calc(100% + 16px); margin: 0 -8px; padding: 6px 8px;
+            border: 0; border-radius: 10px; background: none; cursor: pointer; text-align: left; font: inherit; transition: background-color 0.18s var(--cp-ease);
+        }
+        .cj-cab:hover { background: rgba(37, 99, 235, 0.05); }
+        .cj-cab:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--cp-focus); }
+        .cj-cab .config-item-ic { background: #eef4ff; color: var(--color-blue-600); }
+        .cj-cab-txt { display: grid; min-width: 0; }
+        .cj-cab-txt small { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: var(--cp-muted); }
+        .cj-cab-txt strong { font-size: 0.84rem; font-weight: 650; color: var(--cp-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .cj-cab-txt strong em { font-style: normal; font-weight: 500; color: var(--cp-muted); }
+        .cj-cab-acao { display: inline-flex; align-items: center; gap: 3px; font-size: 0.74rem; font-weight: 650; color: var(--color-blue-600); white-space: nowrap; }
+        .cj-cab-acao svg { transition: transform 0.22s var(--cp-ease); }
+        .cj-cab[aria-expanded="true"] .cj-cab-acao svg { transform: rotate(180deg); }
+        .cj-corpo { display: grid; gap: 12px; padding: 4px 0 4px 46px; animation: mvSurge var(--mv-s) var(--mv-ease) backwards; }
+        .cj-corpo[hidden] { display: none; }
+        .cj-uso { display: grid; gap: 6px; }
+        .cj-uso-nome { font-size: 0.82rem; font-weight: 650; color: var(--cp-ink); }
+        .cj-uso small { font-size: 0.74rem; line-height: 1.45; color: var(--cp-muted); }
+        @media (max-width: 520px) { .cj-corpo { padding-left: 0; } }
+        .cj-atos { display: flex; flex-wrap: wrap; gap: 6px; }
         .cj-ato {
             display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 10px; border: 1px solid var(--cp-line); border-radius: 8px;
             font-size: 0.74rem; font-weight: 600; color: var(--cp-text); text-decoration: none; white-space: nowrap; background: #fff;
@@ -3861,7 +3874,7 @@
                                 </label>
                                 <div class="calc-inp calc-data">
                                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-                                    <input type="date" id="dataInicio">
+                                    <input type="date" id="dataInicio" autocomplete="off">
                                     <span class="calc-sem" id="dataSemana"></span>
                                     <button type="button" class="calc-hoje" onclick="setDataHoje()" title="Usar a data de hoje">Hoje</button>
                                 </div>
@@ -7208,18 +7221,35 @@
                 </div>`;
         }
 
+        function alternarConjuntosUsados(botao) {
+            const abre = botao.getAttribute('aria-expanded') !== 'true';
+            botao.setAttribute('aria-expanded', abre);
+            const corpo = botao.nextElementSibling;
+            if (corpo) corpo.hidden = !abre;
+        }
         function _renderConjuntosNotaD(D) {
             if (!D.conjuntos || !D.conjuntos.length) return '';
             const ic = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 1 0 6 16.9"/><path d="M8 19h9.5"/></svg>';
             const fora = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
             const quando = d => { let m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ''); if (m) return `${m[3]}/${m[2]}/${m[1]}`; m = /^(\d{2})-(\d{2})-(\d{4})/.exec(d || ''); return m ? `${m[1]}/${m[2]}/${m[3]}` : (d || ''); };
+            const varios = D.conjuntos.length > 1;
             const itens = D.conjuntos.map(c => {
                 const links = obterLinksDoConjunto(c);
                 const sub = [c.descricao, c.dataAtualizacao ? `atualizado em ${quando(c.dataAtualizacao)}` : ''].filter(Boolean).map(escapeHtml).join(' · ');
                 const atos = links.map(l => `<a class="cj-ato" href="${escapeHtml(l.url)}" target="_blank" rel="noopener">${escapeHtml(l.rotulo || 'Ato normativo')}${fora}</a>`).join('');
-                return `<div class="cj-uso"><span class="config-item-ic">${ic}</span><span class="config-item-txt"><strong title="${escapeHtml(c.nome)}">${escapeHtml(c.nome)}</strong>${sub ? `<small>${sub}</small>` : ''}</span>${atos ? `<span class="cj-atos">${atos}</span>` : ''}</div>`;
+                return `<div class="cj-uso">${varios ? `<strong class="cj-uso-nome">${escapeHtml(c.nome)}</strong>` : ''}${sub ? `<small>${sub}</small>` : ''}${atos ? `<span class="cj-atos">${atos}</span>` : ''}</div>`;
             }).join('');
-            return `<section class="cj-usados" aria-label="Conjuntos online usados"><div class="cal-painel-rotulo">Conjuntos online usados</div>${itens}</section>`;
+            // Recolhido: só o nome; aberto: descrição, data de atualização e os atos normativos
+            const nomes = D.conjuntos.map(c => c.nome);
+            const resumo = nomes.length > 1 ? `${escapeHtml(nomes[0])} <em>e mais ${nomes.length - 1}</em>` : escapeHtml(nomes[0]);
+            return `<section class="cj-usados">
+                <button type="button" class="cj-cab" aria-expanded="false" onclick="alternarConjuntosUsados(this)" title="${escapeHtml(nomes.join(' · '))}">
+                    <span class="config-item-ic" aria-hidden="true">${ic}</span>
+                    <span class="cj-cab-txt"><small>${nomes.length > 1 ? 'Conjuntos online usados' : 'Conjunto online usado'}</small><strong>${resumo}</strong></span>
+                    <span class="cj-cab-acao">Detalhes<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+                </button>
+                <div class="cj-corpo" hidden>${itens}</div>
+            </section>`;
         }
 
         // Marca, em cada bloco (mês, marcos ou lista do modal), o 1º e o último item visível,
@@ -7235,6 +7265,13 @@
                 });
             });
         }
+        // O navegador (Firefox, sobretudo) devolve ao recarregar o que estava nos campos; sem o resultado
+        // junto, isso confunde. A calculadora sempre abre limpa.
+        window.addEventListener('pageshow', () => {
+            if (calculoRealizado) return;
+            ['dataInicio', 'diasUteis', 'descricaoPrazo'].forEach(id => { const el = document.getElementById(id); if (el && el.value) el.value = ''; });
+            if (typeof atualizarCamposCalculo === 'function') atualizarCamposCalculo();
+        });
         // Esmaecido do fim da lista: some quando não há mais o que rolar
         function _fimDaLista(l) { l.classList.toggle('no-fim', l.scrollHeight - l.scrollTop - l.clientHeight < 4); }
         document.addEventListener('scroll', e => { if (e.target instanceof Element && e.target.classList.contains('dx-lista')) _fimDaLista(e.target); }, { capture: true, passive: true });
