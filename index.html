@@ -995,19 +995,21 @@
 
         /* Conjuntos online usados no cálculo: mesma linguagem do rodapé do calendário */
         .cju { margin-top: 12px; border-top: 1px solid #e9edf3; }
+        /* Rótulo em cima (título da seção) e o nome embaixo, inteiro — como as células do resumo */
         .cju-cab {
-            display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 0; border: 0; background: none; cursor: pointer;
+            display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 0; border: 0; background: none; cursor: pointer;
             text-align: left; font: inherit; border-radius: 8px;
         }
-        .cju-cab small { flex: none; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cp-muted); }
-        .cju-cab strong { flex: 1; min-width: 0; font-size: 0.84rem; font-weight: 600; color: var(--cp-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .cju-tit { flex: 1; min-width: 0; display: grid; gap: 2px; }
+        .cju-cab small { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cp-muted); }
+        .cju-cab strong { font-size: 0.86rem; font-weight: 650; line-height: 1.35; color: var(--cp-ink); text-wrap: pretty; transition: color 0.18s var(--cp-ease); }
         .cju-cab strong em { font-style: normal; font-weight: 500; color: var(--cp-muted); }
         .cju-cab svg { flex: none; color: #94a3b8; transition: transform 0.25s var(--cp-ease), color 0.18s var(--cp-ease); }
         .cju-cab:hover svg { color: var(--color-blue-600); }
         .cju-cab:hover strong { color: var(--color-blue-600); }
         .cju-cab[aria-expanded="true"] svg { transform: rotate(180deg); }
         .cju-cab:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--cp-focus); }
-        .cju-corpo { display: grid; gap: 12px; padding: 0 0 4px; animation: mvSurge var(--mv-s) var(--mv-ease) backwards; }
+        .cju-corpo { display: grid; gap: 12px; padding: 0 28px 4px 0; animation: mvSurge var(--mv-s) var(--mv-ease) backwards; }
         .cju-corpo[hidden] { display: none; }
         .cju-item { display: grid; gap: 4px; }
         .cju-item strong { font-size: 0.82rem; font-weight: 650; color: var(--cp-ink); }
@@ -1017,7 +1019,6 @@
         .cju-meta a { display: inline-flex; align-items: center; gap: 3px; font-weight: 600; color: var(--color-blue-600); text-decoration: underline; text-decoration-color: #bcd0fa; text-underline-offset: 3px; }
         .cju-meta a:hover { text-decoration-color: currentColor; }
         .cju-meta a:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--cp-focus); border-radius: 3px; }
-        @media (max-width: 520px) { .cju-cab { flex-wrap: wrap; row-gap: 2px; } .cju-cab small { flex-basis: 100%; order: 0; } .cju-cab strong { order: 1; } .cju-cab svg { order: 2; } }
 
         /* Removido margin-top para alinhar com o formulário no layout de duas colunas */
         @media (max-width: 1024px) {
@@ -7239,8 +7240,7 @@
             const resumo = varios ? `${escapeHtml(nomes[0])} <em>e mais ${nomes.length - 1}</em>` : escapeHtml(nomes[0]);
             return `<section class="cju">
                 <button type="button" class="cju-cab" aria-expanded="false" onclick="alternarConjuntosUsados(this)" title="${escapeHtml(nomes.join(' · '))}">
-                    <small>${varios ? 'Conjuntos online' : 'Conjunto online'}</small>
-                    <strong>${resumo}</strong>
+                    <span class="cju-tit"><small>${varios ? 'Conjuntos online usados' : 'Conjunto online usado'}</small><strong>${resumo}</strong></span>
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                 </button>
                 <div class="cju-corpo" hidden>${itens}</div>
@@ -9811,7 +9811,7 @@
             /* Conjuntos online usados: mesma linguagem do app (ícone, nome, descrição e os atos como botões) */
             /* Conjuntos online usados: mesma estrutura do app, sempre aberta, alinhada à margem do cartão */
             .rel-conj { margin-top: 12px; padding-top: 12px; border-top: 1px solid #e9edf3; display: grid; gap: 10px; }
-            .rel-conj-cab { display: flex; align-items: baseline; gap: 10px; }
+            .rel-conj-cab { display: grid; gap: 2px; }
             .rel-conj-cab small, .rel-conj > small { flex: none; font-size: 9.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #64748b; }
             .rel-conj-cab b, .rel-cj b { font-size: 12.5px; font-weight: 650; color: #0f172a; }
             .rel-cj { display: grid; gap: 3px; break-inside: avoid; page-break-inside: avoid; }
@@ -9941,8 +9941,8 @@
                 return `<div class="rel-cj">${comNome ? `<b>${esc(c.nome)}</b>` : ''}${c.descricao ? `<p>${esc(c.descricao)}</p>` : ''}${data}${atos ? `<div class="rel-cj-meta">${atos}</div>` : ''}</div>`;
             };
             const conj = !cjs.length ? '' : cjs.length === 1
-                ? `<div class="rel-conj"><div class="rel-conj-cab"><small>Conjunto online</small><b>${esc(cjs[0].nome)}</b></div>${blocoCj(cjs[0], false)}</div>`
-                : `<div class="rel-conj"><small>Conjuntos online</small>${cjs.map(c => blocoCj(c, true)).join('')}</div>`;
+                ? `<div class="rel-conj"><div class="rel-conj-cab"><small>Conjunto online usado</small><b>${esc(cjs[0].nome)}</b></div>${blocoCj(cjs[0], false)}</div>`
+                : `<div class="rel-conj"><small>Conjuntos online usados</small>${cjs.map(c => blocoCj(c, true)).join('')}</div>`;
 
             const hoje = new Date();
             return `
