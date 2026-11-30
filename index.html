@@ -287,53 +287,45 @@
 
         /* ==================== REGRA DE CONTAGEM ==================== */
 
-        /* Regra personalizada: três linhas de controles compactos */
-        .regra-personal {
-            display: grid; gap: 12px; margin: 6px 4px 4px; padding: 14px 12px 12px;
-            border-radius: 12px; background: #f8fafc; border: 1px solid var(--cp-line-soft);
-            animation: cpAbrir 0.26s var(--cp-ease) backwards; transform-origin: top center;
+        /* Regra personalizada: seções com rótulo, cartões de escolha e ajustes sempre no lugar */
+        .rp-corpo { display: grid; gap: 14px; padding: 14px; overflow-y: auto; scrollbar-width: thin; }
+        .rp-sec { display: grid; gap: 7px; }
+        .rp-tit { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cp-faint); }
+        .rp-cartoes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+        .rp-cartoes.rp-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .rp-cartao {
+            position: relative; display: grid; gap: 2px; align-content: start; min-width: 0; padding: 9px 28px 10px 11px; border: 1px solid var(--cp-line); border-radius: 11px;
+            background: #fff; cursor: pointer; text-align: left; font: inherit;
+            transition: border-color 0.18s var(--cp-ease), background-color 0.18s var(--cp-ease), box-shadow 0.18s var(--cp-ease);
         }
-        .rp-linha { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 10px; align-items: center; }
-        .rp-linha-top { align-items: start; }
-        .rp-linha-top .rp-rotulo { padding-top: 6px; }
-        .rp-rotulo { font-size: 0.74rem; font-weight: 600; color: var(--cp-muted); }
-        .rp-seg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; padding: 3px; border-radius: 10px; background: #eceff4; }
-        .rp-seg-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-        .rp-opcao {
-            min-width: 0; height: 30px; padding: 0 8px; border: 0; border-radius: 8px; background: transparent; cursor: pointer;
-            font: inherit; font-size: 0.78rem; font-weight: 600; color: var(--cp-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-            transition: background-color 0.2s var(--cp-ease), color 0.2s var(--cp-ease), box-shadow 0.2s var(--cp-ease);
+        .rp-cartao strong { font-size: 0.8rem; font-weight: 650; color: var(--cp-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .rp-cartao small { font-size: 0.68rem; line-height: 1.3; color: var(--cp-muted); }
+        .rp-marca { position: absolute; top: 9px; right: 9px; display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid #cbd5e1; color: #fff; transition: background-color 0.18s var(--cp-ease), border-color 0.18s var(--cp-ease); }
+        .rp-marca svg { width: 9px; height: 9px; }
+        .rp-cartao:hover:not(.on) { border-color: #bfd3fb; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.08); }
+        .rp-cartao.on { border-color: var(--color-blue-600); background: #f5f8ff; box-shadow: inset 0 0 0 1px var(--color-blue-600); }
+        .rp-cartao.on strong { color: #1d4ed8; }
+        .rp-cartao.on .rp-marca { background: var(--color-blue-600); border-color: var(--color-blue-600); }
+        .rp-cartao:focus-visible, .rp-ajuste:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--cp-focus); }
+        .rp-ajustes { display: grid; gap: 4px; }
+        .rp-ajuste {
+            display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 10px; align-items: start; width: 100%; padding: 7px 8px; border: 0; border-radius: 9px;
+            background: none; cursor: pointer; text-align: left; font: inherit; transition: background-color 0.18s var(--cp-ease), opacity 0.18s var(--cp-ease);
         }
-        .rp-opcao:hover:not(.ativa) { color: var(--cp-ink); background: rgba(255, 255, 255, 0.55); }
-        .rp-opcao.ativa { background: #fff; color: var(--cp-ink); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08), 0 2px 6px -2px rgba(15, 23, 42, 0.12); }
-        .rp-opcao:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--cp-focus); }
-        .rp-switches { display: grid; gap: 6px; }
-        .rp-switch {
-            display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; align-items: start; width: 100%;
-            padding: 6px 8px; border: 0; border-radius: 9px; background: none; cursor: pointer; text-align: left; font: inherit;
-            transition: background-color 0.18s var(--cp-ease); animation: cpSurgir 0.22s var(--cp-ease) backwards;
-        }
-        .rp-switch:hover { background: rgba(255, 255, 255, 0.7); }
-        .rp-switch:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--cp-focus); }
-        .rp-trilho {
-            position: relative; width: 34px; height: 20px; margin-top: 1px; border-radius: 999px; background: #cbd5e1;
-            transition: background-color 0.22s var(--cp-ease);
-        }
-        .rp-bola {
-            position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff;
-            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25); transition: transform 0.22s var(--cp-ease);
-        }
-        .rp-switch.ativa .rp-trilho { background: var(--color-green-600); }
-        .rp-switch.ativa .rp-bola { transform: translateX(14px); }
-        .rp-switch-txt { font-size: 0.82rem; font-weight: 600; color: var(--cp-text); line-height: 1.35; }
-        .rp-switch-txt small { display: block; font-size: 0.7rem; font-weight: 500; color: var(--cp-faint); }
-        .rp-resumo {
-            margin: 0; padding-top: 10px; border-top: 1px solid var(--cp-line); font-size: 0.76rem; line-height: 1.5; color: var(--cp-muted);
-        }
+        .rp-ajuste:hover:not(:disabled) { background: #f4f7fb; }
+        .rp-caixa { display: grid; place-items: center; width: 18px; height: 18px; margin-top: 1px; border-radius: 5px; border: 1.5px solid #cbd5e1; background: #fff; color: transparent; transition: background-color 0.18s var(--cp-ease), border-color 0.18s var(--cp-ease); }
+        .rp-caixa svg { width: 10px; height: 10px; }
+        .rp-ajuste.on .rp-caixa { background: var(--color-green-600); border-color: var(--color-green-600); color: #fff; }
+        .rp-aj-txt { font-size: 0.8rem; font-weight: 600; line-height: 1.35; color: var(--cp-text); }
+        .rp-aj-txt small { display: block; font-size: 0.68rem; font-weight: 500; color: var(--cp-faint); }
+        .rp-ajuste:disabled { cursor: default; }
+        .rp-ajuste:disabled .rp-aj-txt, .rp-ajuste:disabled .rp-caixa { opacity: 0.5; }
+        .rp-resumo { margin: 0; padding: 10px 12px; border-radius: 10px; background: #f6f8fb; font-size: 0.74rem; line-height: 1.5; color: var(--cp-muted); min-height: calc(3 * 1.5em + 20px); }
         @media (max-width: 520px) {
-            .rp-linha { grid-template-columns: 1fr; gap: 6px; }
-            .rp-linha-top .rp-rotulo { padding-top: 0; }
-            .rp-opcao { font-size: 0.74rem; padding: 0 4px; }
+            .rp-cartoes.rp-3 { grid-template-columns: 1fr; }
+            .rp-cartoes.rp-3 .rp-cartao { grid-template-columns: auto 1fr; column-gap: 8px; align-items: baseline; }
+            .rp-resumo { min-height: calc(4 * 1.5em + 20px); }
+            .rp-aj-txt small { min-height: calc(2 * 1.3em); line-height: 1.3; }
         }
 
         /* ==================== MOVIMENTO (nível "Equilibrado") ====================
@@ -3222,7 +3214,7 @@
         .rm-op strong { grid-column: 1; font-size: 0.82rem; font-weight: 650; line-height: 1.3; color: var(--cp-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .rm-ref { grid-column: 1; font-size: 0.7rem; line-height: 1.3; color: var(--cp-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .rm-vs { grid-column: 2; grid-row: 1 / span 2; align-self: center; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; color: transparent; }
-        .rm-nota { margin: 0; padding: 9px 14px 10px; border-top: 1px solid #eef1f5; background: #fbfcfd; font-size: 0.72rem; line-height: 1.45; color: var(--cp-muted); min-height: calc(2 * 1.45em + 19px); }
+        .rm-nota { box-sizing: border-box; margin: 0; padding: 9px 14px 10px; border-top: 1px solid #eef1f5; background: #fbfcfd; font-size: 0.72rem; line-height: 1.45; color: var(--cp-muted); overflow: hidden; }
         .rm-op.on { background: #eef4ff; }
         .rm-op.on strong { color: #1d4ed8; }
         .rm-op.on .rm-vs { background: var(--color-blue-600); color: #fff; }
@@ -3235,10 +3227,12 @@
         .rm-volta svg { color: #64748b; transition: color 0.18s var(--cp-ease); }
         .rm-volta:hover svg { color: var(--color-blue-600); }
         .rm-volta:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--cp-focus); }
-        .regra-menu .regra-personal { margin: 0; padding: 14px; border: 0; border-radius: 0; background: none; box-shadow: none; animation: none; }
+
         .rm-acao { display: flex; justify-content: flex-end; padding: 10px 14px; border-top: 1px solid #eef1f5; background: #fbfcfd; }
-        .rm-ok { height: 34px; padding: 0 14px; border: 0; border-radius: 9px; background: var(--color-blue-600); color: #fff; cursor: pointer; font: inherit; font-size: 0.8rem; font-weight: 650; transition: background-color 0.18s var(--cp-ease); }
-        .rm-ok:hover { background: #1d4ed8; }
+        .rm-ok { height: 36px; padding: 0 16px; border: 0; border-radius: 10px; color: #fff; cursor: pointer; font: inherit; font-size: 0.82rem; font-weight: 700;
+            background: linear-gradient(100deg, #2563eb, #1d4ed8 35%, #0d9488 80%, #16a34a); background-size: 140% 100%; background-position: 0 0;
+            box-shadow: 0 6px 16px -8px rgba(37, 99, 235, 0.6); transition: background-position 0.3s var(--cp-ease), box-shadow 0.18s var(--cp-ease); }
+        .rm-ok:hover { background-position: 100% 0; box-shadow: 0 8px 20px -8px rgba(13, 148, 136, 0.6); }
         .rm-ok:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--cp-focus); }
         /* Celular: o menu vira uma folha que sobe da base */
         .regra-fundo { position: fixed; inset: 0; z-index: 1190; background: rgba(15, 23, 42, 0.38); animation: regraFundo 0.2s ease backwards; }
@@ -3257,7 +3251,7 @@
         .regra-menu.folha .rm-op { padding: 10px 10px; }
         .regra-menu.folha .rm-op strong { white-space: normal; }
         .regra-menu.folha .rm-nota { flex: none; padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
-        .regra-menu.folha .regra-personal { overflow-y: auto; }
+        .regra-menu.folha .rp-corpo { flex: 1; }
         @media (prefers-reduced-motion: reduce) { .regra-menu, .regra-fundo { animation: none; } }
 
         /* ==================== CALENDÁRIO: CABEÇALHO ==================== */
@@ -3410,7 +3404,7 @@
             .cp-prazo { grid-column: 1 / -1; order: 1; }
             .cp-hr1 { order: 2; } .cp-hoje { order: 3; } .cp-fer { order: 4; }
             .cp-hr2 { order: 5; display: block; } .cp-perfil { order: 6; } .cp-regra { order: 7; }
-            .cp-regra .cp-v { white-space: normal; line-height: 1.25; }
+
         }
 
         /* Grade de um mês */
@@ -3550,28 +3544,27 @@
         .perfil-btn:hover { border-color: #cbd5e1; background: #fafbfc; color: var(--cp-ink); }
         .perfil-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--cp-focus); }
         .perfil-btn svg { width: 16px; height: 16px; }
-        /* Botão de nuvem (atualizações dos conjuntos): discreto, só ícone; mostra texto quando tem algo a dizer */
-        .btn-nuvem { position: relative; gap: 7px; white-space: nowrap; font-family: inherit; }
+        /* Botão de nuvem (atualizações dos conjuntos): só ícone e sempre do mesmo tamanho.
+           Novidade = bolinha azul; o resultado da verificação aparece num balão junto do botão. */
+        .btn-nuvem { position: relative; }
         .btn-nuvem .bn-ic { position: relative; display: inline-grid; flex: none; }
         .btn-nuvem .bn-ic svg { grid-area: 1 / 1; width: 16px; height: 16px; }
         .btn-nuvem .bn-giro, .btn-nuvem .bn-ok { display: none; }
-        .btn-nuvem .bn-txt { font-size: 0.78rem; font-weight: 650; }
-        .btn-nuvem .bn-txt:empty { display: none; }
-        .btn-nuvem[data-estado] { display: inline-flex; align-items: center; width: auto; padding: 0 12px 0 11px; }
-        .btn-nuvem[data-estado="verificando"] { pointer-events: none; color: var(--cp-muted); }
+        .btn-nuvem[data-estado="verificando"] { pointer-events: none; }
         .btn-nuvem[data-estado="verificando"] .bn-nuvem { display: none; }
         .btn-nuvem[data-estado="verificando"] .bn-giro { display: block; animation: bnGiro 0.8s linear infinite; }
-        .btn-nuvem[data-estado="ok"], .btn-nuvem[data-estado="ok"]:hover { border-color: #bbf7d0; background: #f3fdf6; color: var(--color-green-600); }
+        .btn-nuvem[data-estado="ok"], .btn-nuvem[data-estado="ok"]:hover { color: var(--color-green-600); }
         .btn-nuvem[data-estado="ok"] .bn-nuvem { display: none; }
         .btn-nuvem[data-estado="ok"] .bn-ok { display: block; }
-        .btn-nuvem[data-estado="erro"], .btn-nuvem[data-estado="erro"]:hover { border-color: #fecdd3; background: #fff5f6; color: #be123c; }
-        .btn-nuvem[data-estado="novidade"] { border-color: #bfd3fb; background: #eef4ff; color: #1d4ed8; }
-        .btn-nuvem[data-estado="novidade"]:hover { border-color: #93b4f5; background: #e5eeff; color: #1d4ed8; }
-        .btn-nuvem[data-estado="novidade"] .bn-ic::after { content: ""; position: absolute; top: -2px; right: -3px; width: 7px; height: 7px; border-radius: 50%; background: var(--color-blue-600); box-shadow: 0 0 0 2px #eef4ff; }
-        .calc-nv { display: inline-grid; place-items: center; width: 30px; height: 30px; margin-right: auto; margin-left: -4px; padding: 0; border: 1px solid transparent; border-radius: 8px; background: none; color: #94a3b8; cursor: pointer; transition: color 0.18s var(--cp-ease), background-color 0.18s var(--cp-ease), border-color 0.18s var(--cp-ease); }
+        .btn-nuvem[data-estado="erro"], .btn-nuvem[data-estado="erro"]:hover { color: #be123c; }
+        .btn-nuvem[data-estado="novidade"] { color: var(--color-blue-600); }
+        .btn-nuvem[data-estado="novidade"] .bn-ic::after { content: ""; position: absolute; top: -3px; right: -4px; width: 8px; height: 8px; border-radius: 50%; background: var(--color-blue-600); box-shadow: 0 0 0 2px #fff; }
+        .calc-mais-linha { display: flex; align-items: center; gap: 6px; }
+        .calc-mais-linha .calc-mais-cab { flex: 1; min-width: 0; }
+        .calc-nv { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 1px solid transparent; border-radius: 9px; background: none; color: #94a3b8; cursor: pointer; transition: color 0.18s var(--cp-ease), background-color 0.18s var(--cp-ease); }
         .calc-nv:hover { color: var(--color-blue-600); background: rgba(37, 99, 235, 0.06); }
         .calc-nv:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--cp-focus); }
-        .calc-nv[data-estado] { height: 30px; padding: 0 10px 0 9px; }
+        .calc-nv[data-estado="novidade"] { background: #eef4ff; }
         @keyframes bnGiro { to { transform: rotate(360deg); } }
         @media (prefers-reduced-motion: reduce) { .btn-nuvem[data-estado="verificando"] .bn-giro { animation-duration: 2s; } }
         .perfil-unsaved-indicator {
@@ -3692,7 +3685,7 @@
         body.sidebar-recolhida .sidebar-recolher svg { transform: scaleX(-1); }
 
         /* ==================== BOTÕES: brilho e halo ==================== */
-        .btn, .res-btn, .ed-btn, .perfil-btn, .perfil-pill, .agenda-toolbar-btn, .agenda-filtro-btn, .agenda-setup-btn-primario, .agenda-setup-btn-secundario, .prazo-menu-btn, .modal-option, .dx-aba, .nav-tab, .rp-opcao {
+        .btn, .res-btn, .ed-btn, .perfil-btn, .perfil-pill, .agenda-toolbar-btn, .agenda-filtro-btn, .agenda-setup-btn-primario, .agenda-setup-btn-secundario, .prazo-menu-btn, .modal-option, .dx-aba, .nav-tab {
             transition: background-color 0.2s var(--cp-ease), border-color 0.2s var(--cp-ease), color 0.2s var(--cp-ease),
                         box-shadow 0.25s var(--cp-ease), filter 0.2s var(--cp-ease), transform 0.08s var(--cp-ease);
         }
@@ -3724,7 +3717,6 @@
         .dx-aba::after { left: 6px !important; right: 6px !important; }
         .dx-aba:hover:not(.ativa) { color: var(--color-blue-600); background: #eef4ff; }
         .dx-abas { gap: 4px !important; }
-        .rp-opcao:hover:not(.ativa) { color: var(--color-blue-600); background: rgba(255, 255, 255, 0.9); }
         .config-item:hover { background: #f5f9ff; }
         .config-item:hover .config-item-ic { background: #e8f0ff; color: var(--color-blue-600); }
 
@@ -3891,15 +3883,17 @@
                         </div>
 
                         <div class="calc-mais" id="calcMais">
+                            <div class="calc-mais-linha">
                             <button type="button" class="calc-mais-cab" onclick="alternarMaisOpcoes()" aria-expanded="false" aria-controls="calcMaisCorpo">
                                 <span class="calc-mais-t">Mais opções</span><span class="calc-mais-r" id="calcMaisResumo"></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                             </button>
+                            <button type="button" id="btnImportarOnlineCalculo" class="calc-nv btn-nuvem" onclick="acaoBotaoNovidades(this)" title="Conjuntos de feriados online: verificar atualizações" aria-label="Verificar atualizações dos conjuntos de feriados"><span class="bn-ic" aria-hidden="true"><svg class="bn-nuvem" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 18.1A5 5 0 0 0 18 9h-1.3A8 8 0 1 0 3 16.3"/><path d="m8 17 4 4 4-4M12 12v9"/></svg><svg class="bn-giro" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-6.2-8.6"/></svg><svg class="bn-ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></button>
+                            </div>
                             <div class="calc-mais-corpo" id="calcMaisCorpo"><div>
                                 <div class="calc-campo tipos-feriado-calc-group">
                                     <span class="calc-lb">Feriados considerados <span class="tooltip-icon" tabindex="0" aria-label="Ajuda sobre feriados">?<span class="tooltip-box">Defina quais tipos de feriado devem ser considerados no cálculo e no calendário.<br><br><strong>Fixos:</strong> feriados nacionais de data fixa (Natal, Independência etc.).<br><strong>Móveis:</strong> Carnaval, Páscoa, Corpus Christi.<br><strong>Personalizados:</strong> feriados locais e conjuntos importados.</span></span></span>
                                     <div class="calc-fer-linha">
                                         <button type="button" class="calc-pf" id="perfilCalculoBtn" onclick="toggleBadgeDropdown(this)" title="Trocar o perfil de feriados"><span class="k">Perfil</span><span class="calc-pf-nome" id="perfilCalculoNome">Nenhum</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-                                        <button type="button" id="btnImportarOnlineCalculo" class="calc-nv btn-nuvem" onclick="acaoBotaoNovidades()" title="Conjuntos de feriados online: verificar atualizações" aria-label="Verificar atualizações dos conjuntos de feriados"><span class="bn-ic" aria-hidden="true"><svg class="bn-nuvem" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 18.1A5 5 0 0 0 18 9h-1.3A8 8 0 1 0 3 16.3"/><path d="m8 17 4 4 4-4M12 12v9"/></svg><svg class="bn-giro" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-6.2-8.6"/></svg><svg class="bn-ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="bn-txt" aria-live="polite"></span></button>
                                         <div class="calc-tipos">
                                             <button type="button" class="calc-tog" id="rowFixos" onclick="toggleFeriados('fixos')" aria-pressed="true" title="Feriados nacionais fixos (Natal, Independência etc.)"><span class="calc-ck" id="switchFixos"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>Fixos</button>
                                             <button type="button" class="calc-tog" id="rowMoveis" onclick="toggleFeriados('moveis')" aria-pressed="true" title="Feriados móveis (Carnaval, Paixão de Cristo, Corpus Christi)"><span class="calc-ck" id="switchMoveis"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>Móveis</button>
@@ -3941,9 +3935,9 @@
                                 </div>
                             </div>
                             <div class="cal-vista" role="tablist" aria-label="Vista do calendário">
-                                <button type="button" role="tab" onclick="alternarVisualizacao('mensal')" id="btnMensal" class="active" aria-selected="true" data-tiptitle="Exibir 1 mês">Mês</button>
-                                <button type="button" role="tab" onclick="alternarVisualizacao('bimestral')" id="btnBimestral" aria-selected="false" data-tiptitle="Exibir 2 meses lado a lado">Bimestre</button>
-                                <button type="button" role="tab" onclick="alternarVisualizacao('anual')" id="btnAnual" aria-selected="false" data-tiptitle="Exibir o ano completo">Ano</button>
+                                <button type="button" role="tab" onclick="escolherVisualizacao('mensal')" id="btnMensal" class="active" aria-selected="true" data-tiptitle="Exibir 1 mês">Mês</button>
+                                <button type="button" role="tab" onclick="escolherVisualizacao('bimestral')" id="btnBimestral" aria-selected="false" data-tiptitle="Exibir 2 meses lado a lado">Bimestre</button>
+                                <button type="button" role="tab" onclick="escolherVisualizacao('anual')" id="btnAnual" aria-selected="false" data-tiptitle="Exibir o ano completo">Ano</button>
                             </div>
                         </div>
                         <div class="cal-painel" id="calPainel">
@@ -3997,7 +3991,7 @@
                     <button class="perfil-btn" onclick="abrirModalCriarPerfil()" title="Criar novo perfil" aria-label="Criar novo perfil">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
                     </button>
-                    <button type="button" id="btnImportarOnlinePerfis" class="perfil-btn btn-nuvem" onclick="acaoBotaoNovidades()" title="Conjuntos de feriados online: verificar atualizações" aria-label="Verificar atualizações dos conjuntos de feriados"><span class="bn-ic" aria-hidden="true"><svg class="bn-nuvem" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 18.1A5 5 0 0 0 18 9h-1.3A8 8 0 1 0 3 16.3"/><path d="m8 17 4 4 4-4M12 12v9"/></svg><svg class="bn-giro" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-6.2-8.6"/></svg><svg class="bn-ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="bn-txt" aria-live="polite"></span></button>
+                    <button type="button" id="btnImportarOnlinePerfis" class="perfil-btn btn-nuvem" onclick="acaoBotaoNovidades(this)" title="Conjuntos de feriados online: verificar atualizações" aria-label="Verificar atualizações dos conjuntos de feriados"><span class="bn-ic" aria-hidden="true"><svg class="bn-nuvem" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 18.1A5 5 0 0 0 18 9h-1.3A8 8 0 1 0 3 16.3"/><path d="m8 17 4 4 4-4M12 12v9"/></svg><svg class="bn-giro" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-6.2-8.6"/></svg><svg class="bn-ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></button>
                     <button class="perfil-btn" onclick="abrirModalGerenciarPerfis()" title="Gerenciar perfis" aria-label="Gerenciar perfis">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
                     </button>
@@ -5103,7 +5097,14 @@
         let todosOsDias = [];
         let feriadosDoCalculo = []; // [{data, nome, emFimDeSemana}] — preenchido em calcularPrazo()
         let dataFinal = null;
-        let visualizacaoCalendario = 'mensal'; // 'mensal' (1 mês), 'bimestral' (2 meses) ou 'anual'
+        // 'mensal' (1 mês), 'bimestral' (2 meses) ou 'anual' — a escolha da pessoa fica guardada entre sessões
+        let visualizacaoCalendario = (() => { try { const v = localStorage.getItem('contaprazo_visualizacao'); return ['mensal', 'bimestral', 'anual'].includes(v) ? v : 'mensal'; } catch (e) { return 'mensal'; } })();
+        function escolherVisualizacao(tipo) {
+            try { localStorage.setItem('contaprazo_visualizacao', tipo); } catch (e) {}
+            alternarVisualizacao(tipo);
+        }
+        // Ao abrir o app, sincroniza os botões e a grade com a vista guardada
+        document.addEventListener('DOMContentLoaded', () => { if (visualizacaoCalendario !== 'mensal') setTimeout(() => alternarVisualizacao(visualizacaoCalendario), 0); });
         let usarDiasUteis = true; // true = dias úteis, false = dias corridos
         let infoCalculo = null; // regra usada e marcos do último cálculo (publicação, início adiado, prorrogação)
         let descricaoPrazo = '';
@@ -5790,7 +5791,7 @@
             document.getElementById('boasVindasSobrescritaView').style.display = '';
             document.getElementById('boasVindasBotoesSelecao').style.display = 'none';
             document.getElementById('boasVindasBotoesSobrescrita').style.display = '';
-            tocarSomToast('aviso');
+            tocarSom('atencao');
         }
 
         function voltarViewSelecaoBoasVindas() {
@@ -5835,7 +5836,7 @@
             document.getElementById('removerFeriadoConjuntoCorpo').innerHTML =
                 `<p style="margin:0 0 6px;">O dia ${descFeriado} faz parte do perfil de feriados <strong>${escapeHtml(nomeConjunto)}</strong>.</p>` +
                 `<p style="margin:0;">Você está prestes a remover manualmente um feriado definido pelo conjunto online. Tem certeza?</p>`;
-            tocarSomToast('aviso');
+            tocarSom('atencao');
             document.getElementById('modalConfirmarRemoverFeriadoConjunto').classList.add('active');
         }
 
@@ -6310,27 +6311,29 @@
             const visto = ico('<path d="m5 12 5 5 9-10"/>', 11, 3.4);
             let html;
             if (regraSubtela === 'pers') {
-                const seg = (chave, valor, rotulo, ativo) =>
-                    `<button type="button" class="rp-opcao${ativo ? ' ativa' : ''}" role="radio" aria-checked="${ativo}" onclick="definirOpcaoRegra('${chave}', ${typeof valor === 'string' ? `'${valor}'` : valor})">${rotulo}</button>`;
-                const sw = (chave, on, rotulo, nota) => `
-                    <button type="button" class="rp-switch${on ? ' ativa' : ''}" role="switch" aria-checked="${on}" onclick="definirOpcaoRegra('${chave}', ${!on})">
-                        <span class="rp-trilho" aria-hidden="true"><span class="rp-bola"></span></span>
-                        <span class="rp-switch-txt">${rotulo}<small>${nota}</small></span>
-                    </button>`;
+                // Cartões de escolha (como as opções do menu) e ajustes sempre visíveis:
+                // os que não se aplicam ficam apagados, com o motivo — o tamanho nunca muda.
+                const marca = on => `<span class="rp-marca" aria-hidden="true">${on ? visto : ''}</span>`;
+                const cartao = (chave, valor, titulo, sub, on) =>
+                    `<button type="button" class="rp-cartao${on ? ' on' : ''}" role="radio" aria-checked="${on}" onclick="definirOpcaoRegra('${chave}', ${typeof valor === 'string' ? `'${valor}'` : valor})"><strong>${titulo}</strong><small>${sub}</small>${marca(on)}</button>`;
+                const ajuste = (chave, on, titulo, ref, ativo, motivo) =>
+                    `<button type="button" class="rp-ajuste${on && ativo ? ' on' : ''}" role="checkbox" aria-checked="${on && ativo}" ${ativo ? `onclick="definirOpcaoRegra('${chave}', ${!on})"` : 'disabled'}><span class="rp-caixa" aria-hidden="true">${visto}</span><span class="rp-aj-txt">${titulo}<small>${ativo ? ref : motivo}</small></span></button>`;
                 let frase = `${u ? 'Dias úteis' : 'Dias corridos'}. ${MARCOS_INICIAIS[r.ini].ajuda(u)}`;
                 if (!u) frase += r.prorrogar ? ' Se o último dia não for útil, vai para o próximo dia útil.' : ' Não prorroga.';
                 if (!u && r.ini === 'pub' && r.s310) frase += ' Se o dia seguinte não for útil, a contagem começa no 1º dia útil (Súmula 310 do STF).';
                 html = `
                     <button type="button" class="rm-volta" onclick="mostrarListaRegras()">${ico('<path d="m15 18-6-6 6-6"/>', 15, 2.4)}Regra personalizada</button>
-                    <div class="regra-personal">
-                        <div class="rp-linha"><span class="rp-rotulo">Contagem</span>
-                            <div class="rp-seg" role="radiogroup" aria-label="Tipo de dias">${seg('uteis', true, 'Dias úteis', u)}${seg('uteis', false, 'Dias corridos', !u)}</div></div>
-                        <div class="rp-linha"><span class="rp-rotulo">Dia informado</span>
-                            <div class="rp-seg rp-seg-3" role="radiogroup" aria-label="O que é o dia informado">${seg('ini', 'pub', 'Publicação', r.ini === 'pub')}${seg('ini', 'disp', 'Disponib. DJe', r.ini === 'disp')}${seg('ini', 'inc', 'Conta como 1', r.ini === 'inc')}</div></div>
-                        ${!u ? `<div class="rp-linha rp-linha-top"><span class="rp-rotulo">Ajustes</span><div class="rp-switches">
-                            ${sw('prorrogar', r.prorrogar, 'Prorrogar se terminar em dia não útil', 'CPP, art. 798, § 3º · CC, art. 132, § 1º')}
-                            ${r.ini === 'pub' ? sw('s310', r.s310, 'Começar no 1º dia útil', 'Súmula 310 do STF') : ''}</div></div>` : ''}
-                        <p class="rp-resumo">${escapeHtml(frase)}</p>
+                    <div class="rp-corpo">
+                        <div class="rp-sec"><div class="rp-tit">Contagem</div>
+                            <div class="rp-cartoes" role="radiogroup" aria-label="Tipo de dias">${cartao('uteis', true, 'Dias úteis', 'pula fins de semana e feriados', u)}${cartao('uteis', false, 'Dias corridos', 'conta todos os dias', !u)}</div></div>
+                        <div class="rp-sec"><div class="rp-tit">O dia informado é</div>
+                            <div class="rp-cartoes rp-3" role="radiogroup" aria-label="O que é o dia informado">${cartao('ini', 'pub', 'Publicação', 'não conta', r.ini === 'pub')}${cartao('ini', 'disp', 'Disponib. no DJe', 'publica no dia útil seguinte', r.ini === 'disp')}${cartao('ini', 'inc', 'O 1º dia', 'já conta como dia 1', r.ini === 'inc')}</div></div>
+                        <div class="rp-sec"><div class="rp-tit">Ajustes</div>
+                            <div class="rp-ajustes">
+                                ${ajuste('prorrogar', r.prorrogar, 'Prorrogar se terminar em dia não útil', 'CPP, art. 798, § 3º · CC, art. 132, § 1º', !u, 'Só em dias corridos: em dias úteis o prazo já termina num dia útil')}
+                                ${ajuste('s310', r.s310, 'Começar no 1º dia útil', 'Súmula 310 do STF', !u && r.ini === 'pub', 'Só em dias corridos, contando da publicação')}
+                            </div></div>
+                        <p class="rp-resumo" aria-live="polite">${escapeHtml(frase)}</p>
                     </div>
                     <div class="rm-acao"><button type="button" class="rm-ok" onclick="escolherRegraContagem('pers'); alternarRegraPicker(false)">Usar esta regra</button></div>`;
             } else {
@@ -6369,29 +6372,45 @@
                 const host = document.getElementById('regraContagem');
                 if (menu.parentElement !== host) host.appendChild(menu);
             }
-            if (novo || menu.dataset.tela !== regraSubtela) menu.innerHTML = html.trim(); else _morphHTML(menu, html);
+            const trocouTela = novo || menu.dataset.tela !== regraSubtela;
+            if (trocouTela) menu.innerHTML = html.trim(); else _morphHTML(menu, html);
             menu.dataset.tela = regraSubtela;
+            // O rodapé reserva a altura da explicação mais longa: passar o mouse não muda o tamanho do menu
+            const nota = menu.querySelector('.rm-nota');
+            if (nota && trocouTela) {
+                const original = nota.textContent;
+                nota.style.height = 'auto';
+                let max = 0;
+                menu.querySelectorAll('.rm-op[data-aj]').forEach(op => { nota.textContent = op.dataset.aj; max = Math.max(max, nota.offsetHeight); });
+                nota.textContent = original;
+                nota.style.height = max + 'px';
+            }
             if (!celular) {
                 // Sem rolar a página: abre para baixo se couber; senão para cima se couber;
                 // senão para o lado com mais espaço, com a lista ajustada à altura visível.
-                menu.classList.remove('para-cima');
-                const lista = menu.querySelector('.rm-lista, .regra-personal');
+                // A direção é escolhida uma vez, ao abrir, já pensando na tela personalizada (a mais alta):
+                // trocar de tela ou de opção nunca faz o menu pular para o outro lado.
+                const lista = menu.querySelector('.rm-lista, .rp-corpo');
                 if (lista) lista.style.maxHeight = '';
                 const campo = document.getElementById('regraCampo').getBoundingClientRect();
-                const alto = menu.offsetHeight, margem = 12;
+                const margem = 12;
                 const abaixo = window.innerHeight - campo.bottom - 6 - margem;
                 const acima = campo.top - 6 - margem;
-                const paraCima = alto > abaixo && (acima >= alto || acima > abaixo);
+                if (novo || !menu.dataset.dir) {
+                    const alvoAltura = Math.max(menu.offsetHeight, 470);
+                    menu.dataset.dir = alvoAltura > abaixo && acima > abaixo ? 'cima' : 'baixo';
+                }
+                const paraCima = menu.dataset.dir === 'cima';
                 menu.classList.toggle('para-cima', paraCima);
-                const cabe = paraCima ? acima : abaixo;
+                const cabe = paraCima ? acima : abaixo, alto = menu.offsetHeight;
                 if (lista && alto > cabe) lista.style.maxHeight = Math.max(150, lista.offsetHeight - (alto - cabe)) + 'px';
             }
             if (novo) {
-                const alvo = menu.querySelector('.rm-op.on') || menu.querySelector('.rm-op, .rp-opcao');
+                const alvo = menu.querySelector('.rm-op.on') || menu.querySelector('.rm-op, .rp-cartao');
                 if (alvo) { alvo.classList.add('foco'); if (!celular) alvo.scrollIntoView({ block: 'nearest' }); }
             }
         }
-        function abrirRegraPersonalizada() { regraSubtela = 'pers'; renderizarRegraContagem(); const v = document.querySelector('#regraMenu .rp-opcao'); if (v) v.focus({ preventScroll: true }); }
+        function abrirRegraPersonalizada() { regraSubtela = 'pers'; renderizarRegraContagem(); const v = document.querySelector('#regraMenu .rp-cartao.on'); if (v) v.focus({ preventScroll: true }); }
         function mostrarListaRegras() { regraSubtela = 'lista'; renderizarRegraContagem(); const v = document.querySelector('#regraMenu .rm-op.on'); if (v) v.focus(); }
         // Fecha ao clicar fora; teclado: setas, Enter e Esc
         document.addEventListener('click', e => {
@@ -7259,10 +7278,12 @@
             renderizarRegraContagem();
             atualizarVisibilidadeFeriados();
 
-            // Resetar visualização do calendário para mensal
-            visualizacaoCalendario = 'mensal';
-            ['btnMensal', 'btnBimestral', 'btnAnual'].forEach((id, k) => { const b = document.getElementById(id); if (b) b.className = k === 0 ? 'active' : ''; });
-            atualizarTextoBotaoVisualizacao();
+            // Volta para a vista que a pessoa escolheu (guardada), não para a que o cálculo abriu
+            let vistaPreferida = 'mensal';
+            try { const v = localStorage.getItem('contaprazo_visualizacao'); if (['mensal', 'bimestral', 'anual'].includes(v)) vistaPreferida = v; } catch (e) {}
+            visualizacaoCalendario = vistaPreferida;
+            ['mensal', 'bimestral', 'anual'].forEach(v => { const b = document.getElementById({ mensal: 'btnMensal', bimestral: 'btnBimestral', anual: 'btnAnual' }[v]); if (b) { b.className = v === vistaPreferida ? 'active' : ''; b.setAttribute('aria-selected', v === vistaPreferida); } });
+            if (vistaPreferida !== 'anual') atualizarTextoBotaoVisualizacao(); else atualizarTitlesBotoesNav();
 
             renderizarCalendario();
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -7661,7 +7682,7 @@
         function _rotuloRegraCurto() {
             const p = regraContagemAtual();
             const nome = p ? ({ civ: 'CPC', dje: 'DJe', cpp: 'CPP', cp: 'CP, art. 10', sim: 'Simples' })[p.id] : 'Personalizada';
-            return `${nome} <em>· ${regraContagem.uteis ? 'dias úteis' : 'corridos'}</em>`;
+            return `${nome} <em>· ${regraContagem.uteis ? 'úteis' : 'corridos'}</em>`;
         }
         function atualizarPainelCalendario() {
             const elPrazo = document.getElementById('calPainelPrazo');
@@ -7685,7 +7706,11 @@
             const hoje = document.getElementById('calHojeTxt');
             if (hoje) hoje.innerHTML = _dataCurta(new Date()) + _SETA_IR;
             const regra = document.getElementById('calPainelRegra');
-            if (regra) regra.innerHTML = _rotuloRegraCurto();
+            if (regra) {
+                regra.innerHTML = _rotuloRegraCurto();
+                const atual = regraContagemAtual();
+                regra.title = `${atual ? atual.titulo : 'Regra personalizada'} · ${regraContagem.uteis ? 'dias úteis' : 'dias corridos'}`;
+            }
             // Feriados: os do cálculo (abre a lista) ou os da tela (só informa)
             const rot = document.getElementById('calPainelFerRot'), val = document.getElementById('calPainelFer');
             if (!rot || !val) return;
@@ -7972,6 +7997,7 @@
             btn.className = 'btn ' + (opcoes.classeBtn || 'btn-danger');
             _confirmacaoCallback = opcoes.onConfirmar || null;
             document.getElementById('modalConfirmacao').classList.add('active');
+            if (perigo) tocarSom('atencao');
         }
 
         function fecharModalConfirmacao() {
@@ -9227,37 +9253,33 @@
         }
         const _botoesNuvem = () => [...document.querySelectorAll('.btn-nuvem')];
         let _nuvemFixo = false, _nuvemTempo = null, _nuvemVerificando = false;
-        function _estadoNuvem(estado, texto, titulo) {
+        function _estadoNuvem(estado, titulo) {
             _botoesNuvem().forEach(btn => {
                 if (estado) btn.dataset.estado = estado; else delete btn.dataset.estado;
-                btn.querySelector('.bn-txt').textContent = texto || '';
                 btn.title = titulo || 'Conjuntos de feriados online: verificar atualizações';
             });
         }
         function atualizarBotaoNovidades() {
             if (_nuvemVerificando || _nuvemFixo) return;
             const { atualizacoes, novos } = _contarNovidades();
-            if (atualizacoes) _estadoNuvem('novidade', atualizacoes === 1 ? '1 atualização' : `${atualizacoes} atualizações`, 'Aplicar as datas novas aos perfis');
-            else if (novos) _estadoNuvem('novidade', novos === 1 ? '1 conjunto novo' : `${novos} conjuntos novos`, 'Ver os conjuntos de feriados novos');
+            if (atualizacoes) _estadoNuvem('novidade', atualizacoes === 1 ? '1 atualização disponível: clique para aplicar' : `${atualizacoes} atualizações disponíveis: clique para aplicar`);
+            else if (novos) _estadoNuvem('novidade', novos === 1 ? '1 conjunto novo: clique para ver' : `${novos} conjuntos novos: clique para ver`);
             else _estadoNuvem('');
         }
-        // Mostra um estado por alguns segundos (Tudo em dia / Sem conexão) e volta ao normal
-        function _estadoTemporarioNovidades(estado, texto) {
-            _nuvemFixo = true; _estadoNuvem(estado, texto);
-            clearTimeout(_nuvemTempo);
-            _nuvemTempo = setTimeout(() => { _nuvemFixo = false; atualizarBotaoNovidades(); }, 2600);
-        }
-        async function acaoBotaoNovidades() {
+        async function acaoBotaoNovidades(origem) {
+            const btn = origem instanceof Element ? origem : _botoesNuvem().find(b => b.offsetParent);
             const { atualizacoes, novos } = _contarNovidades();
             if (atualizacoes) return atualizarFeriadosAPartirDoBanner();
             if (novos || !_temConjuntosImportados()) return abrirModalImportarPerfisOnline();
             clearTimeout(_nuvemTempo); _nuvemFixo = false;
-            _nuvemVerificando = true; _estadoNuvem('verificando', 'Verificando…');
+            _nuvemVerificando = true; _estadoNuvem('verificando', 'Verificando atualizações…');
             const [r] = await Promise.all([verificarAtualizacoesFeriados(false), verificarNovosConjuntosOnline(), new Promise(ok => setTimeout(ok, 600))]);
             _nuvemVerificando = false;
             const depois = _contarNovidades();
-            if (r === 'erro') _estadoTemporarioNovidades('erro', 'Sem conexão');
-            else if (!depois.atualizacoes && !depois.novos) _estadoTemporarioNovidades('ok', 'Tudo em dia');
+            const avisar = (tipo, rotulo, msg) => criarToast({ tipo, rotulo, mensagem: msg, autoFechar: 3200, toastId: 'nuvem', ancora: btn && btn.offsetParent ? btn : false });
+            if (r === 'erro') { _nuvemFixo = true; _estadoNuvem('erro'); avisar('erro', 'Sem conexão', 'Não foi possível verificar agora. Tente de novo mais tarde.'); }
+            else if (!depois.atualizacoes && !depois.novos) { _nuvemFixo = true; _estadoNuvem('ok'); avisar('sucesso', 'Tudo em dia', 'Seus conjuntos de feriados estão atualizados.'); }
+            if (_nuvemFixo) _nuvemTempo = setTimeout(() => { _nuvemFixo = false; atualizarBotaoNovidades(); }, 2600);
             else atualizarBotaoNovidades();
         }
         // Os pontos do código que marcam/desmarcam novidades mexem na classe do botão: acompanha-os
@@ -10845,7 +10867,7 @@ ${_htmlRelatorio(D, completo, 'print')}
             icone.className = 'modal-header-icon modal-icon-amber';
             icone.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>';
             document.getElementById('modalSalvarTitulo').textContent = 'Salvar sem título?';
-            tocarSomToast('aviso');
+            tocarSom('atencao');
         }
 
         function confirmarUsarTituloPadrao() {
@@ -10952,58 +10974,61 @@ ${_htmlRelatorio(D, completo, 'print')}
         // Sistema de notificações — toasts empilháveis
 
         // Sons sintetizados via Web Audio API (zero dependências externas)
-        function tocarSomToast(tipo) {
+        // ── Sons do ContaPrazo ──
+        // Um contexto de áudio só, destravado no primeiro toque/tecla (o Firefox e o Safari deixam mudo
+        // um contexto criado fora de uma ação da pessoa, como num aviso que chega depois de alguns segundos).
+        // Timbre de marimba suave, todas as notas no mesmo tom (dó maior pentatônico).
+        let _audioCtx = null, _ultimoSom = { tipo: '', t: 0 };
+        function _contextoAudio() {
+            const C = window.AudioContext || window.webkitAudioContext;
+            if (!C) return null;
             try {
-                const Ctx = window.AudioContext || window.webkitAudioContext;
-                if (!Ctx) return;
-                const ctx = new Ctx();
-
-                // Notas: { freq em Hz, t = início relativo em s, dur = duração em s }
-                const sons = {
-                    sucesso: [
-                        { freq: 523.25, t: 0,    dur: 0.14 },  // C5
-                        { freq: 659.25, t: 0.09, dur: 0.20 },  // E5
-                    ],
-                    info: [
-                        { freq: 880,    t: 0,    dur: 0.18 },  // A5 — ping suave
-                    ],
-                    aviso: [
-                        { freq: 440,    t: 0,    dur: 0.11 },  // A4
-                        { freq: 440,    t: 0.15, dur: 0.11 },  // A4 (pulso duplo)
-                    ],
-                    erro: [
-                        { freq: 349.23, t: 0,    dur: 0.14 },  // F4
-                        { freq: 293.66, t: 0.10, dur: 0.20 },  // D4 — descende
-                    ],
-                };
-
-                const notas = sons[tipo] || sons.info;
-                const vol   = 0.10; // volume discreto
-
-                notas.forEach(({ freq, t, dur }) => {
-                    const osc  = ctx.createOscillator();
-                    const gain = ctx.createGain();
-                    osc.connect(gain);
-                    gain.connect(ctx.destination);
-
-                    osc.type = tipo === 'erro' ? 'triangle' : 'sine';
-                    osc.frequency.setValueAtTime(freq, ctx.currentTime + t);
-
-                    gain.gain.setValueAtTime(0, ctx.currentTime + t);
-                    gain.gain.linearRampToValueAtTime(vol, ctx.currentTime + t + 0.008); // attack rápido
-                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + t + dur); // decay suave
-
-                    osc.start(ctx.currentTime + t);
-                    osc.stop(ctx.currentTime + t + dur + 0.01);
-                });
-
-                // Libera o contexto após os sons terminarem
-                const totalDur = Math.max(...notas.map(n => n.t + n.dur));
-                setTimeout(() => ctx.close(), (totalDur + 0.2) * 1000);
-            } catch (_) {
-                // AudioContext bloqueado ou não suportado — silencioso
-            }
+                if (!_audioCtx) _audioCtx = new C();
+                if (_audioCtx.state === 'suspended') _audioCtx.resume().catch(() => {});
+            } catch (e) { return null; }
+            return _audioCtx;
         }
+        ['pointerdown', 'keydown', 'touchstart'].forEach(ev => document.addEventListener(ev, _contextoAudio, { capture: true, passive: true }));
+        const SONS = {
+            // [frequência Hz, início s, duração s, volume relativo]
+            sucesso: [[783.99, 0, 0.22, 1], [1046.5, 0.085, 0.34, 0.9]],           // sol → dó: "feito"
+            info:    [[1318.5, 0, 0.42, 0.7]],                                        // mi agudo: sino curto
+            aviso:   [[587.33, 0, 0.16, 0.85], [587.33, 0.13, 0.22, 0.7]],            // ré, ré: dois toques
+            erro:    [[440, 0, 0.2, 0.9], [349.23, 0.11, 0.34, 0.85]],                // lá → fá: desce
+            atencao: [[659.25, 0, 0.2, 0.8], [523.25, 0.12, 0.36, 0.75]]             // mi → dó: pede decisão
+        };
+        function tocarSom(tipo) {
+            const notas = SONS[tipo] || SONS.info;
+            const agora = Date.now();
+            if (_ultimoSom.tipo === tipo && agora - _ultimoSom.t < 150) return;  // sem eco quando dois avisos chegam juntos
+            _ultimoSom = { tipo, t: agora };
+            const ctx = _contextoAudio();
+            if (!ctx || ctx.state !== 'running') return;
+            try {
+                const saida = ctx.createGain();
+                saida.gain.value = 0.16;
+                const filtro = ctx.createBiquadFilter();
+                filtro.type = 'lowpass'; filtro.frequency.value = tipo === 'erro' ? 2200 : 4200;
+                saida.connect(filtro); filtro.connect(ctx.destination);
+                const t0 = ctx.currentTime + 0.01;
+                notas.forEach(([freq, t, dur, vol]) => {
+                    // fundamental + parcial de marimba (4x), que some mais rápido
+                    [[1, vol], [4, vol * 0.18]].forEach(([mult, v], k) => {
+                        const osc = ctx.createOscillator(), g = ctx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq * mult, t0 + t);
+                        const d = k ? dur * 0.35 : dur;
+                        g.gain.setValueAtTime(0.0001, t0 + t);
+                        g.gain.linearRampToValueAtTime(v, t0 + t + 0.005);
+                        g.gain.exponentialRampToValueAtTime(0.0001, t0 + t + d);
+                        osc.connect(g); g.connect(saida);
+                        osc.start(t0 + t); osc.stop(t0 + t + d + 0.02);
+                    });
+                });
+            } catch (e) { /* sem som, sem erro */ }
+        }
+        // Nome antigo, usado pelos avisos
+        function tocarSomToast(tipo) { tocarSom(tipo); }
 
         const TOAST_CONFIGS = {
             sucesso: { titulo: '' },
