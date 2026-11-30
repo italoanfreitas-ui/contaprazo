@@ -164,10 +164,12 @@
             }
         }
 
+        /* Cartão padrão do app (calculadora, calendário, resultado, telas): mesmo raio, contorno e sombra */
         .card {
             background: white;
-            border-radius: 12px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-radius: 16px;
+            border: 1px solid var(--cp-line);
+            box-shadow: var(--cp-shadow-card);
             padding: 22px 24px;
             margin-bottom: 20px;
         }
@@ -288,6 +290,8 @@
         /* ==================== REGRA DE CONTAGEM ==================== */
 
         /* Regra personalizada: seções com rótulo, cartões de escolha e ajustes sempre no lugar */
+        #modalRegraPers .modal-content { max-width: 560px; }
+        #modalRegraPers .rp-corpo { padding: 0; overflow: visible; }
         .rp-corpo { display: grid; gap: 14px; padding: 14px; overflow-y: auto; scrollbar-width: thin; }
         .rp-sec { display: grid; gap: 7px; }
         .rp-tit { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cp-faint); }
@@ -651,6 +655,8 @@
         .res-data {
             margin-top: 4px; font-size: 2.25rem; font-weight: 800; letter-spacing: -0.035em; line-height: 1.1;
             white-space: nowrap; overflow: hidden;
+            /* folga para letras que passam da caixa (perna do J, itálicos), sem mudar o alinhamento */
+            padding: 0 0.08em 0.16em; margin-left: -0.08em; margin-right: -0.08em; margin-bottom: -0.16em;
             color: #0b3b24;
             background: linear-gradient(90deg, #0b3b24, #14532d 60%, #1e3a8a);
             -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
@@ -1737,12 +1743,13 @@
             .card {
                 padding: 15px;
                 margin-bottom: 15px;
-                border-radius: 10px;
+                border-radius: 14px;
                 --tp: 15px; --tx: 15px;
             }
 
             .resultado {
                 margin-bottom: 15px;
+                border-radius: 14px;
             }
 
             .calendario-grid {
@@ -3256,8 +3263,8 @@
 
         /* ==================== CALENDÁRIO: CABEÇALHO ==================== */
         /* Topo do cartão: faixa suave com filete em degradê, de ponta a ponta do cartão */
-        .card.calendario { --cpt: 22px; --cpx: 24px; --cpr: 12px; }
-        @media (max-width: 640px) { .card.calendario { --cpt: 15px; --cpx: 15px; --cpr: 10px; } }
+        .card.calendario { --cpt: 22px; --cpx: 24px; --cpr: 16px; }
+        @media (max-width: 640px) { .card.calendario { --cpt: 15px; --cpx: 15px; --cpr: 14px; } }
         @media (max-width: 480px) { .card.calendario { --cpt: 12px; --cpx: 12px; } }
         .cal-cab {
             position: relative; container-type: inline-size;
@@ -3705,6 +3712,20 @@
             filter: brightness(1.05);
             box-shadow: 0 0 0 4px rgba(244, 63, 94, 0.18), 0 10px 22px -10px rgba(225, 29, 72, 0.8);
         }
+        /* Primário único do app: o mesmo gradiente azul→verde do "Calcular prazo", que desliza no hover.
+           (Nos detalhes da agenda, .btn-primary é um botão contornado e fica de fora.) */
+        :is(.btn-primary, .btn-success, .ed-btn-pri, .agenda-setup-btn-primario, .perfil-btn-save, .rm-ok):not(.modal-detalhes-acoes *) {
+            color: #fff; border-color: transparent; filter: none;
+            background: linear-gradient(100deg, #2563eb 0%, #1d4ed8 35%, #0d9488 80%, #16a34a 100%); background-size: 140% 100%; background-position: 0 0;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 8px 18px -10px rgba(37, 99, 235, 0.85);
+            transition: background-position 0.35s var(--cp-ease), box-shadow 0.2s var(--cp-ease), transform 0.08s var(--cp-ease);
+        }
+        :is(.btn-primary, .btn-success, .ed-btn-pri, .agenda-setup-btn-primario, .perfil-btn-save, .rm-ok):not(.modal-detalhes-acoes *):hover:not(:disabled) {
+            background-position: 100% 0; filter: none;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 10px 22px -10px rgba(22, 163, 74, 0.85), 0 0 0 4px rgba(59, 130, 246, 0.12);
+        }
+        :is(.btn-primary, .btn-success, .ed-btn-pri, .agenda-setup-btn-primario, .perfil-btn-save, .rm-ok):not(.modal-detalhes-acoes *):disabled { opacity: 0.5; box-shadow: none; cursor: default; }
+        :is(.btn-primary, .btn-success, .ed-btn-pri, .agenda-setup-btn-primario, .perfil-btn-save, .rm-ok):focus-visible { outline: none; box-shadow: 0 0 0 4px var(--cp-focus); }
         /* Contornados: borda e texto azuis, fundo azul-claro, halo leve */
         .res-btn:not(.res-btn-salvar):hover, .ed-btn:not(.ed-btn-pri):not(.ed-btn-perigo):hover, .perfil-btn:hover, .perfil-pill:hover, .agenda-toolbar-btn:hover, .agenda-filtro-btn:hover, .agenda-setup-btn-secundario:hover, .prazo-menu-btn:hover, .modal-option:hover {
             border-color: #bfd3fb; color: var(--color-blue-600); background: #f5f9ff; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
@@ -4869,6 +4890,22 @@
     </div>
 
     <!-- Modal para criar novo perfil -->
+    <div class="modal" id="modalRegraPers">
+        <div class="modal-content">
+            <div class="modal-header" data-rotulo="Regra de contagem">
+                <span class="modal-header-title">Regra personalizada</span>
+                <button class="modal-close-btn" aria-label="Fechar" onclick="fecharModalRegraPers()">
+                    <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="1" y1="1" x2="11" y2="11"/><line x1="11" y1="1" x2="1" y2="11"/></svg>
+                </button>
+            </div>
+            <div class="modal-body" id="regraPersCorpo"></div>
+            <div class="modal-buttons">
+                <button class="btn btn-secondary" onclick="fecharModalRegraPers()">Cancelar</button>
+                <button class="btn btn-primary" onclick="usarRegraPers()">Usar esta regra</button>
+            </div>
+        </div>
+    </div>
+
     <div class="modal" id="modalCriarPerfil">
         <div class="modal-content">
             <div class="modal-header" data-rotulo="Perfis">
@@ -6311,30 +6348,9 @@
             const visto = ico('<path d="m5 12 5 5 9-10"/>', 11, 3.4);
             let html;
             if (regraSubtela === 'pers') {
-                // Cartões de escolha (como as opções do menu) e ajustes sempre visíveis:
-                // os que não se aplicam ficam apagados, com o motivo — o tamanho nunca muda.
-                const marca = on => `<span class="rp-marca" aria-hidden="true">${on ? visto : ''}</span>`;
-                const cartao = (chave, valor, titulo, sub, on) =>
-                    `<button type="button" class="rp-cartao${on ? ' on' : ''}" role="radio" aria-checked="${on}" onclick="definirOpcaoRegra('${chave}', ${typeof valor === 'string' ? `'${valor}'` : valor})"><strong>${titulo}</strong><small>${sub}</small>${marca(on)}</button>`;
-                const ajuste = (chave, on, titulo, ref, ativo, motivo) =>
-                    `<button type="button" class="rp-ajuste${on && ativo ? ' on' : ''}" role="checkbox" aria-checked="${on && ativo}" ${ativo ? `onclick="definirOpcaoRegra('${chave}', ${!on})"` : 'disabled'}><span class="rp-caixa" aria-hidden="true">${visto}</span><span class="rp-aj-txt">${titulo}<small>${ativo ? ref : motivo}</small></span></button>`;
-                let frase = `${u ? 'Dias úteis' : 'Dias corridos'}. ${MARCOS_INICIAIS[r.ini].ajuda(u)}`;
-                if (!u) frase += r.prorrogar ? ' Se o último dia não for útil, vai para o próximo dia útil.' : ' Não prorroga.';
-                if (!u && r.ini === 'pub' && r.s310) frase += ' Se o dia seguinte não for útil, a contagem começa no 1º dia útil (Súmula 310 do STF).';
                 html = `
                     <button type="button" class="rm-volta" onclick="mostrarListaRegras()">${ico('<path d="m15 18-6-6 6-6"/>', 15, 2.4)}Regra personalizada</button>
-                    <div class="rp-corpo">
-                        <div class="rp-sec"><div class="rp-tit">Contagem</div>
-                            <div class="rp-cartoes" role="radiogroup" aria-label="Tipo de dias">${cartao('uteis', true, 'Dias úteis', 'pula fins de semana e feriados', u)}${cartao('uteis', false, 'Dias corridos', 'conta todos os dias', !u)}</div></div>
-                        <div class="rp-sec"><div class="rp-tit">O dia informado é</div>
-                            <div class="rp-cartoes rp-3" role="radiogroup" aria-label="O que é o dia informado">${cartao('ini', 'pub', 'Publicação', 'não conta', r.ini === 'pub')}${cartao('ini', 'disp', 'Disponib. no DJe', 'publica no dia útil seguinte', r.ini === 'disp')}${cartao('ini', 'inc', 'O 1º dia', 'já conta como dia 1', r.ini === 'inc')}</div></div>
-                        <div class="rp-sec"><div class="rp-tit">Ajustes</div>
-                            <div class="rp-ajustes">
-                                ${ajuste('prorrogar', r.prorrogar, 'Prorrogar se terminar em dia não útil', 'CPP, art. 798, § 3º · CC, art. 132, § 1º', !u, 'Só em dias corridos: em dias úteis o prazo já termina num dia útil')}
-                                ${ajuste('s310', r.s310, 'Começar no 1º dia útil', 'Súmula 310 do STF', !u && r.ini === 'pub', 'Só em dias corridos, contando da publicação')}
-                            </div></div>
-                        <p class="rp-resumo" aria-live="polite">${escapeHtml(frase)}</p>
-                    </div>
+                    ${_htmlCorpoRegraPers(r, 'definirOpcaoRegra')}
                     <div class="rm-acao"><button type="button" class="rm-ok" onclick="escolherRegraContagem('pers'); alternarRegraPicker(false)">Usar esta regra</button></div>`;
             } else {
                 // Uma linha por regra (título + referência); a explicação aparece só no rodapé,
@@ -6388,8 +6404,7 @@
             if (!celular) {
                 // Sem rolar a página: abre para baixo se couber; senão para cima se couber;
                 // senão para o lado com mais espaço, com a lista ajustada à altura visível.
-                // A direção é escolhida uma vez, ao abrir, já pensando na tela personalizada (a mais alta):
-                // trocar de tela ou de opção nunca faz o menu pular para o outro lado.
+                // A direção é escolhida uma vez, ao abrir: o menu nunca pula para o outro lado.
                 const lista = menu.querySelector('.rm-lista, .rp-corpo');
                 if (lista) lista.style.maxHeight = '';
                 const campo = document.getElementById('regraCampo').getBoundingClientRect();
@@ -6397,7 +6412,7 @@
                 const abaixo = window.innerHeight - campo.bottom - 6 - margem;
                 const acima = campo.top - 6 - margem;
                 if (novo || !menu.dataset.dir) {
-                    const alvoAltura = Math.max(menu.offsetHeight, 470);
+                    const alvoAltura = menu.offsetHeight;
                     menu.dataset.dir = alvoAltura > abaixo && acima > abaixo ? 'cima' : 'baixo';
                 }
                 const paraCima = menu.dataset.dir === 'cima';
@@ -6410,7 +6425,68 @@
                 if (alvo) { alvo.classList.add('foco'); if (!celular) alvo.scrollIntoView({ block: 'nearest' }); }
             }
         }
-        function abrirRegraPersonalizada() { regraSubtela = 'pers'; renderizarRegraContagem(); const v = document.querySelector('#regraMenu .rp-cartao.on'); if (v) v.focus({ preventScroll: true }); }
+        // Corpo da regra personalizada (usado na folha do celular e no modal do computador).
+        // fn: função chamada ao escolher uma opção (aplica direto ou mexe no rascunho do modal).
+        function _htmlCorpoRegraPers(r, fn) {
+            const u = r.uteis;
+            const visto = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
+            // Cartões de escolha (como as opções do menu) e ajustes sempre visíveis:
+            // os que não se aplicam ficam apagados, com o motivo — o tamanho nunca muda.
+            const marca = on => `<span class="rp-marca" aria-hidden="true">${on ? visto : ''}</span>`;
+            const cartao = (chave, valor, titulo, sub, on) =>
+                `<button type="button" class="rp-cartao${on ? ' on' : ''}" role="radio" aria-checked="${on}" onclick="${fn}('${chave}', ${typeof valor === 'string' ? `'${valor}'` : valor})"><strong>${titulo}</strong><small>${sub}</small>${marca(on)}</button>`;
+            const ajuste = (chave, on, titulo, ref, ativo, motivo) =>
+                `<button type="button" class="rp-ajuste${on && ativo ? ' on' : ''}" role="checkbox" aria-checked="${on && ativo}" ${ativo ? `onclick="${fn}('${chave}', ${!on})"` : 'disabled'}><span class="rp-caixa" aria-hidden="true">${visto}</span><span class="rp-aj-txt">${titulo}<small>${ativo ? ref : motivo}</small></span></button>`;
+            let frase = `${u ? 'Dias úteis' : 'Dias corridos'}. ${MARCOS_INICIAIS[r.ini].ajuda(u)}`;
+            if (!u) frase += r.prorrogar ? ' Se o último dia não for útil, vai para o próximo dia útil.' : ' Não prorroga.';
+            if (!u && r.ini === 'pub' && r.s310) frase += ' Se o dia seguinte não for útil, a contagem começa no 1º dia útil (Súmula 310 do STF).';
+            return `<div class="rp-corpo">
+                        <div class="rp-sec"><div class="rp-tit">Contagem</div>
+                            <div class="rp-cartoes" role="radiogroup" aria-label="Tipo de dias">${cartao('uteis', true, 'Dias úteis', 'pula fins de semana e feriados', u)}${cartao('uteis', false, 'Dias corridos', 'conta todos os dias', !u)}</div></div>
+                        <div class="rp-sec"><div class="rp-tit">O dia informado é</div>
+                            <div class="rp-cartoes rp-3" role="radiogroup" aria-label="O que é o dia informado">${cartao('ini', 'pub', 'Publicação', 'não conta', r.ini === 'pub')}${cartao('ini', 'disp', 'Disponib. no DJe', 'publica no dia útil seguinte', r.ini === 'disp')}${cartao('ini', 'inc', 'O 1º dia', 'já conta como dia 1', r.ini === 'inc')}</div></div>
+                        <div class="rp-sec"><div class="rp-tit">Ajustes</div>
+                            <div class="rp-ajustes">
+                                ${ajuste('prorrogar', r.prorrogar, 'Prorrogar se terminar em dia não útil', 'CPP, art. 798, § 3º · CC, art. 132, § 1º', !u, 'Só em dias corridos: em dias úteis o prazo já termina num dia útil')}
+                                ${ajuste('s310', r.s310, 'Começar no 1º dia útil', 'Súmula 310 do STF', !u && r.ini === 'pub', 'Só em dias corridos, contando da publicação')}
+                            </div></div>
+                        <p class="rp-resumo" aria-live="polite">${escapeHtml(frase)}</p>
+                    </div>`;
+        }
+
+        // ── Modal da regra personalizada (computador) ──
+        let _rascunhoPers = null;
+        function abrirModalRegraPers() {
+            _rascunhoPers = { ini: regraContagem.ini, uteis: regraContagem.uteis, prorrogar: regraContagem.prorrogar, s310: regraContagem.s310 };
+            regraPickerAberto = false; regraSubtela = 'lista';
+            renderizarRegraContagem();
+            _renderModalRegraPers();
+            document.getElementById('modalRegraPers').classList.add('active');
+            const v = document.querySelector('#modalRegraPers .rp-cartao.on'); if (v) v.focus({ preventScroll: true });
+        }
+        function _renderModalRegraPers() {
+            const host = document.getElementById('regraPersCorpo');
+            if (!host || !_rascunhoPers) return;
+            const html = _htmlCorpoRegraPers(_rascunhoPers, 'definirRascunhoPers');
+            if (!host.firstElementChild) host.innerHTML = html; else _morphHTML(host, html);
+        }
+        function definirRascunhoPers(chave, valor) {
+            if (!_rascunhoPers) return;
+            _rascunhoPers[chave] = valor;
+            _renderModalRegraPers();
+        }
+        function fecharModalRegraPers() {
+            document.getElementById('modalRegraPers').classList.remove('active');
+            _rascunhoPers = null;
+        }
+        function usarRegraPers() {
+            if (!_rascunhoPers) return fecharModalRegraPers();
+            regraContagem = { ..._rascunhoPers, personalizada: true };
+            fecharModalRegraPers();
+            aplicarMudancaRegra();
+        }
+
+        function abrirRegraPersonalizada() { if (!_ehCelular()) return abrirModalRegraPers(); regraSubtela = 'pers'; renderizarRegraContagem(); const v = document.querySelector('#regraMenu .rp-cartao.on'); if (v) v.focus({ preventScroll: true }); }
         function mostrarListaRegras() { regraSubtela = 'lista'; renderizarRegraContagem(); const v = document.querySelector('#regraMenu .rm-op.on'); if (v) v.focus(); }
         // Fecha ao clicar fora; teclado: setas, Enter e Esc
         document.addEventListener('click', e => {
@@ -10974,10 +11050,10 @@ ${_htmlRelatorio(D, completo, 'print')}
         // Sistema de notificações — toasts empilháveis
 
         // Sons sintetizados via Web Audio API (zero dependências externas)
-        // ── Sons do ContaPrazo ──
-        // Um contexto de áudio só, destravado no primeiro toque/tecla (o Firefox e o Safari deixam mudo
-        // um contexto criado fora de uma ação da pessoa, como num aviso que chega depois de alguns segundos).
-        // Timbre de marimba suave, todas as notas no mesmo tom (dó maior pentatônico).
+        // ── Sons dos avisos ──
+        // Um contexto de áudio só, destravado no primeiro toque/tecla: o Firefox e o Safari deixam mudo
+        // um contexto criado fora de uma ação da pessoa (como num aviso que chega alguns segundos depois).
+        // As notas são as originais do app.
         let _audioCtx = null, _ultimoSom = { tipo: '', t: 0 };
         function _contextoAudio() {
             const C = window.AudioContext || window.webkitAudioContext;
@@ -10990,13 +11066,13 @@ ${_htmlRelatorio(D, completo, 'print')}
         }
         ['pointerdown', 'keydown', 'touchstart'].forEach(ev => document.addEventListener(ev, _contextoAudio, { capture: true, passive: true }));
         const SONS = {
-            // [frequência Hz, início s, duração s, volume relativo]
-            sucesso: [[783.99, 0, 0.22, 1], [1046.5, 0.085, 0.34, 0.9]],           // sol → dó: "feito"
-            info:    [[1318.5, 0, 0.42, 0.7]],                                        // mi agudo: sino curto
-            aviso:   [[587.33, 0, 0.16, 0.85], [587.33, 0.13, 0.22, 0.7]],            // ré, ré: dois toques
-            erro:    [[440, 0, 0.2, 0.9], [349.23, 0.11, 0.34, 0.85]],                // lá → fá: desce
-            atencao: [[659.25, 0, 0.2, 0.8], [523.25, 0.12, 0.36, 0.75]]             // mi → dó: pede decisão
+            // [frequência Hz, início s, duração s]
+            sucesso: [[523.25, 0, 0.14], [659.25, 0.09, 0.20]],     // C5 → E5
+            info:    [[880, 0, 0.18]],                               // A5: ping suave
+            aviso:   [[440, 0, 0.11], [440, 0.15, 0.11]],            // A4, A4: pulso duplo
+            erro:    [[349.23, 0, 0.14], [293.66, 0.10, 0.20]]       // F4 → D4: desce
         };
+        SONS.atencao = SONS.aviso;
         function tocarSom(tipo) {
             const notas = SONS[tipo] || SONS.info;
             const agora = Date.now();
@@ -11005,25 +11081,16 @@ ${_htmlRelatorio(D, completo, 'print')}
             const ctx = _contextoAudio();
             if (!ctx || ctx.state !== 'running') return;
             try {
-                const saida = ctx.createGain();
-                saida.gain.value = 0.16;
-                const filtro = ctx.createBiquadFilter();
-                filtro.type = 'lowpass'; filtro.frequency.value = tipo === 'erro' ? 2200 : 4200;
-                saida.connect(filtro); filtro.connect(ctx.destination);
-                const t0 = ctx.currentTime + 0.01;
-                notas.forEach(([freq, t, dur, vol]) => {
-                    // fundamental + parcial de marimba (4x), que some mais rápido
-                    [[1, vol], [4, vol * 0.18]].forEach(([mult, v], k) => {
-                        const osc = ctx.createOscillator(), g = ctx.createGain();
-                        osc.type = 'sine';
-                        osc.frequency.setValueAtTime(freq * mult, t0 + t);
-                        const d = k ? dur * 0.35 : dur;
-                        g.gain.setValueAtTime(0.0001, t0 + t);
-                        g.gain.linearRampToValueAtTime(v, t0 + t + 0.005);
-                        g.gain.exponentialRampToValueAtTime(0.0001, t0 + t + d);
-                        osc.connect(g); g.connect(saida);
-                        osc.start(t0 + t); osc.stop(t0 + t + d + 0.02);
-                    });
+                const t0 = ctx.currentTime + 0.01, vol = 0.10;
+                notas.forEach(([freq, t, dur]) => {
+                    const osc = ctx.createOscillator(), gain = ctx.createGain();
+                    osc.connect(gain); gain.connect(ctx.destination);
+                    osc.type = tipo === 'erro' ? 'triangle' : 'sine';
+                    osc.frequency.setValueAtTime(freq, t0 + t);
+                    gain.gain.setValueAtTime(0, t0 + t);
+                    gain.gain.linearRampToValueAtTime(vol, t0 + t + 0.008);
+                    gain.gain.exponentialRampToValueAtTime(0.001, t0 + t + dur);
+                    osc.start(t0 + t); osc.stop(t0 + t + dur + 0.01);
                 });
             } catch (e) { /* sem som, sem erro */ }
         }
@@ -11202,9 +11269,8 @@ ${_htmlRelatorio(D, completo, 'print')}
                 const inp = campo.matches('input, select, textarea') ? campo : campo.querySelector('input, select, textarea');
                 if (inp) { inp.addEventListener('input', () => fecharToast(toast), { once: true }); try { inp.focus({ preventScroll: true }); } catch (e) {} }
             }
-            let quadro = 0;
+            let quadro = 0, ultimo = '';
             const posicionar = () => {
-                quadro = 0;
                 if (!toast.isConnected || toast.classList.contains('hiding')) return;
                 if (typeof ancora === 'function' || typeof ancora === 'string') { const n = _resolverAncora(ancora); if (n) el = n; }
                 if (!_ancoraVisivel(el)) {
@@ -11215,6 +11281,9 @@ ${_htmlRelatorio(D, completo, 'print')}
                 }
                 toast.classList.remove('oculto');
                 const r = el.getBoundingClientRect(), w = toast.offsetWidth, h = toast.offsetHeight, folga = 8;
+                const chave = [r.left, r.top, r.width, r.height, w, h, innerWidth, innerHeight].map(Math.round).join();
+                if (chave === ultimo) return;
+                ultimo = chave;
                 const acima = r.bottom + 10 + h > innerHeight - folga && r.top - 10 - h > folga;
                 let left = Math.min(Math.max(folga, r.left), innerWidth - w - folga);
                 toast.classList.toggle('acima', acima);
@@ -11223,20 +11292,24 @@ ${_htmlRelatorio(D, completo, 'print')}
                 const centro = Math.min(r.left + r.width / 2, r.left + 28);
                 toast.style.setProperty('--seta-x', Math.round(Math.max(12, Math.min(w - 22, centro - left - 5))) + 'px');
             };
-            const agendar = () => { if (!quadro) quadro = requestAnimationFrame(posicionar); };
+            // Acompanha o elemento a cada quadro enquanto o balão existe: rolagem, barra lateral que
+            // aparece, lista redesenhada, campo que cresce — qualquer rearranjo da página é seguido.
+            let ativo = true;
+            const laco = () => {
+                if (!ativo) return;
+                if (!toast.isConnected || toast.classList.contains('hiding')) { soltar(); return; }
+                posicionar();
+                quadro = requestAnimationFrame(laco);
+            };
             const soltar = () => {
-                window.removeEventListener('scroll', agendar, true); window.removeEventListener('resize', agendar);
+                ativo = false; if (quadro) cancelAnimationFrame(quadro);
                 if (campo) campo.classList.remove('campo-alerta');
             };
-            window.addEventListener('scroll', agendar, { passive: true, capture: true });
-            window.addEventListener('resize', agendar);
             toast._aoSair = soltar;
-            toast._reposicionar = agendar;
             posicionar();
+            quadro = requestAnimationFrame(laco);
         }
-        // Os balões acompanham mudanças de layout (lista redesenhada, campo que cresceu)
-        new MutationObserver(() => document.querySelectorAll('.aviso-ctx:not(.hiding)').forEach(t => t._reposicionar && t._reposicionar()))
-            .observe(document.documentElement, { childList: true, subtree: true });
+
 
         // Retrocompatibilidade — fecha o toast mais recente
         function fecharNotificacao() {
@@ -13952,6 +14025,7 @@ ${_htmlRelatorio(D, completo, 'print')}
                 ['fecharModalPredefinidos',         'modalPredefinidos'],
                 ['fecharModalExportPDF',            'modalExportPDF'],
                 ['fecharModalCriarPerfil',          'modalCriarPerfil'],
+                ['fecharModalRegraPers',            'modalRegraPers'],
                 ['fecharModalGerenciarPerfis',      'modalGerenciarPerfis'],
                 ['fecharModalRenomearPerfil',       'modalRenomearPerfil'],
                 ['fecharModalConfirmarTrocaPerfil', 'modalConfirmarTrocaPerfil'],
