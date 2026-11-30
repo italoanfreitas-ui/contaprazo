@@ -2467,7 +2467,8 @@
         .prazo-item-vencendo { background: linear-gradient(90deg, #fff8ec, #fff 45%); }
         .prazo-item-vencendo::before { background: #f59e0b; }
         .prazo-item-concluido::before { background: var(--color-green-600); }
-        .prazo-item-atrasado:hover, .prazo-item-vence-hoje:hover, .prazo-item-vencendo:hover { filter: brightness(0.99); }
+        /* sem filter no hover: filter cria bloco de contenção e prenderia menus fixos */
+        .prazo-item-atrasado:hover, .prazo-item-vence-hoje:hover, .prazo-item-vencendo:hover { box-shadow: inset 0 0 0 999px rgba(15, 23, 42, 0.018); }
 
         .prazo-item:hover .prazo-acoes {
             opacity: 1;
@@ -5500,6 +5501,11 @@
                 if (Date.now() - Number(m.dataset.abertoEm || 0) < 350) return;
                 m.classList.remove('show');
                 const seta = document.getElementById('perfilPillArrow'); if (seta) seta.classList.remove('open');
+            });
+            document.querySelectorAll('.prazo-menu-dropdown.active').forEach(m => {
+                if (e.target instanceof Node && m.contains(e.target)) return;
+                if (Date.now() - Number(m.dataset.abertoEm || 0) < 350) return;
+                fecharMenusPrazo();
             });
         }, { passive: true, capture: true });
 
@@ -11283,6 +11289,7 @@ ${_htmlRelatorio(D, completo, 'print')}
         }
 
         function renderizarPrazos() {
+            document.querySelectorAll('body > .prazo-menu-dropdown').forEach(m => m.remove());
             const container = document.getElementById('agendaLista');
             const vazio = document.getElementById('agendaVazia');
             const paginacao = document.getElementById('agendaPaginacao');
@@ -11452,7 +11459,7 @@ ${_htmlRelatorio(D, completo, 'print')}
                         ${countdownChip}
                     </div>
                     <div class="prazo-acoes">
-                        <button class="prazo-menu-btn" onclick="toggleMenuPrazo(event, '${prazo.id}')" title="Ações">
+                        <button class="prazo-menu-btn" onclick="toggleMenuPrazo(event, '${prazo.id}')" title="Ações" aria-haspopup="menu" aria-expanded="false">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <circle cx="12" cy="12" r="1"></circle>
                                 <circle cx="12" cy="5" r="1"></circle>
@@ -11521,66 +11528,42 @@ ${_htmlRelatorio(D, completo, 'print')}
         }
 
         // Toggle menu de ações do prazo
+        // O menu vai para o <body> ao abrir: dentro do cartão ele ficava preso a qualquer
+        // filtro/transformação do cartão (no hover) e cortado pelo overflow da lista.
         function toggleMenuPrazo(event, id) {
             event.stopPropagation();
-            const menu = document.getElementById(`menu-${id}`);
             const button = event.currentTarget;
-            const todosMenus = document.querySelectorAll('.prazo-menu-dropdown');
-
-            // Fechar outros menus
-            todosMenus.forEach(m => {
-                if (m !== menu) {
-                    m.classList.remove('active');
-                }
-            });
-
-            // Toggle menu atual
+            _limparMenusPrazoOrfaos();
+            const menu = button._menu || button.parentElement.querySelector('.prazo-menu-dropdown') || document.getElementById(`menu-${id}`);
+            if (!menu) return;
             const wasActive = menu.classList.contains('active');
-
-            if (wasActive) {
-                fecharMenuResultado();
-                return;
+            fecharMenusPrazo();
+            if (wasActive) return;
+            if (menu.parentElement !== document.body) {
+                document.body.appendChild(menu);
+                menu._botao = button;
+                button._menu = menu;
             }
-
-            // Abrir menu e posicionar
+            menu.style.left = '0px'; menu.style.top = '0px';
             menu.classList.add('active');
+            button.setAttribute('aria-expanded', 'true');
+            // Posição: abaixo do botão, alinhado à direita; acima se faltar espaço
+            const b = button.getBoundingClientRect();
+            const w = menu.offsetWidth, h = menu.offsetHeight;
+            const vw = window.innerWidth, vh = window.innerHeight, folga = 10;
+            let left = Math.min(Math.max(folga, b.right - w), vw - w - folga);
+            let top = b.bottom + 5;
+            if (top + h > vh - folga) top = Math.max(folga, b.top - h - 5);
+            menu.style.left = `${left}px`;
+            menu.style.top = `${top}px`;
+            menu.dataset.abertoEm = Date.now();
+        }
 
-            // Aguardar renderização para calcular posição exata
-            setTimeout(() => {
-                const buttonRect = button.getBoundingClientRect();
-                const menuRect = menu.getBoundingClientRect();
-                const viewportHeight = window.innerHeight;
-                const viewportWidth = window.innerWidth;
-
-                // Posição horizontal: alinhar à direita do botão
-                let left = buttonRect.right - menuRect.width;
-
-                // Se sair da tela pela esquerda, alinhar à esquerda do botão
-                if (left < 10) {
-                    left = buttonRect.left;
-                }
-
-                // Se ainda sair pela direita, ajustar
-                if (left + menuRect.width > viewportWidth - 10) {
-                    left = viewportWidth - menuRect.width - 10;
-                }
-
-                // Posição vertical: inicialmente abaixo do botão
-                let top = buttonRect.bottom + 5;
-
-                // Se sair da tela por baixo, mostrar acima do botão
-                if (top + menuRect.height > viewportHeight - 10) {
-                    top = buttonRect.top - menuRect.height - 5;
-                }
-
-                // Se ainda sair por cima, forçar dentro da viewport
-                if (top < 10) {
-                    top = 10;
-                }
-
-                menu.style.left = `${left}px`;
-                menu.style.top = `${top}px`;
-            }, 0);
+        // Remove do <body> menus cujo cartão já foi redesenhado
+        function _limparMenusPrazoOrfaos() {
+            document.querySelectorAll('body > .prazo-menu-dropdown').forEach(m => {
+                if (!m._botao || !document.contains(m._botao)) m.remove();
+            });
         }
 
         // Fechar todos os menus de prazo
@@ -11588,6 +11571,7 @@ ${_htmlRelatorio(D, completo, 'print')}
             document.querySelectorAll('.prazo-menu-dropdown').forEach(menu => {
                 menu.classList.remove('active');
             });
+            document.querySelectorAll('.prazo-menu-btn[aria-expanded="true"]').forEach(b => b.setAttribute('aria-expanded', 'false'));
         }
 
         // ── Menu de ações do resultado (salvar/exportar) ──
@@ -11643,7 +11627,7 @@ ${_htmlRelatorio(D, completo, 'print')}
 
         // Fechar menus ao clicar fora
         document.addEventListener('click', function(event) {
-            if (!event.target.closest('.prazo-acoes')) {
+            if (!event.target.closest('.prazo-acoes') && !event.target.closest('.prazo-menu-dropdown')) {
                 fecharMenusPrazo();
             }
             if (!event.target.closest('#btn-resultado-menu') && !event.target.closest('#menu-resultado')) {
