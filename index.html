@@ -172,17 +172,6 @@
             margin-bottom: 20px;
         }
 
-        .section-title {
-            color: #1f2937;
-            font-size: 1.25rem;
-            font-weight: 600;
-            margin-bottom: 8px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            min-width: 0; /* permite que o título encolha ao lado da badge */
-        }
-
         /* Dropdown — z-index alto para aparecer sobre qualquer container */
         .perfil-badge-dropdown {
             display: none;
@@ -222,16 +211,6 @@
         .perfil-badge-dropdown-item.none {
             color: #9ca3af;
             font-style: italic;
-        }
-
-        .section-title svg {
-            color: var(--color-blue-500);
-        }
-
-        .section-divider {
-            height: 2px;
-            background: linear-gradient(to right, var(--color-blue-500), transparent);
-            margin-bottom: 20px;
         }
 
         .brand-conta {
@@ -1071,8 +1050,8 @@
         }
 
         @keyframes modalContentSlideIn {
-            from { opacity: 0; transform: scale(0.96) translateY(14px); }
-            to   { opacity: 1; transform: scale(1)    translateY(0);    }
+            from { opacity: 0; transform: translateY(8px) scale(0.985); }
+            to   { opacity: 1; transform: none; }
         }
 
         @keyframes modalOverlayFadeOut {
@@ -1107,8 +1086,8 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(15, 25, 45, 0.65);
-            backdrop-filter: blur(8px);
+            background: rgba(15, 23, 42, 0.42);
+            backdrop-filter: blur(3px);
             z-index: 1000;
             align-items: center;
             justify-content: center;
@@ -1120,177 +1099,79 @@
             animation: modalOverlayFadeIn 0.25s ease;
         }
 
-        .modal-content {
-            background: rgba(255, 255, 255, 0.98);
-            border-radius: 2rem;
-            max-width: 500px;
-            width: 100%;
-            box-shadow: 0 35px 65px -20px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
-            overflow: hidden;
-            animation: modalContentSlideIn 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.2);
-        }
+        .modal-content { max-width: 520px; position: relative; width: 100%; background: #fff; border-radius: 18px; box-shadow: 0 30px 60px -20px rgba(15, 23, 42, 0.45), 0 2px 6px rgba(15, 23, 42, 0.08); overflow: hidden; animation: modalContentSlideIn 0.22s cubic-bezier(0.2, 0.8, 0.2, 1); }
 
-        .modal-header {
-            padding: 1.3rem 1.8rem 1rem;
-            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-            display: flex;
-            align-items: center;
-            gap: 0.55rem;
-        }
+        .modal-header { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "ic rot x" "ic tit x"; align-items: center; column-gap: 12px; padding: 22px 22px 16px; background: radial-gradient(120% 140% at 0% 0%, #eef5ff 0%, rgba(238, 245, 255, 0) 55%), radial-gradient(120% 140% at 100% 0%, #eafbf1 0%, rgba(234, 251, 241, 0) 55%), #fff; }
 
-        .modal-header-icon {
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
+        .modal-header-icon { grid-area: ic; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px; flex-shrink: 0; }
 
-        .modal-header-icon svg {
-            width: 14px;
-            height: 14px;
-            stroke-width: 2.5;
-        }
+        .modal-header-icon svg { width: 18px; height: 18px; stroke-width: 2; }
 
         .modal-icon-blue  { background: rgba(59, 130, 246, 0.12); color: var(--color-blue-500); }
         .modal-icon-green { background: rgba(22, 163, 74,  0.12); color: var(--color-green-600); }
         .modal-icon-amber { background: rgba(217, 119, 6,  0.12); color: #d97706; }
         .modal-icon-red   { background: rgba(220, 38,  38, 0.12); color: #dc2626; }
 
-        .modal-header-title {
-            font-size: 1.3rem;
-            font-weight: 700;
-            background: linear-gradient(125deg, #1e293b, #1e3a8a);
-            background-clip: text;
-            -webkit-background-clip: text;
-            color: transparent;
-            letter-spacing: -0.02em;
-            flex: 1;
-            min-width: 0;
-        }
+        .modal-header-title { grid-area: tit; min-width: 0; font-size: 1.12rem; font-weight: 750; letter-spacing: -0.02em; line-height: 1.25; color: var(--cp-ink); }
 
-        .modal-close-btn {
-            width: 30px;
-            height: 30px;
-            border: none;
-            background: rgba(0, 0, 0, 0.05);
-            border-radius: 50%;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #9ca3af;
-            transition: background 0.2s, color 0.2s, transform 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.3);
-            flex-shrink: 0;
-        }
+        .modal-close-btn { grid-area: x; align-self: start; display: grid; place-items: center; flex-shrink: 0; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 9px; background: none; color: #94a3b8; cursor: pointer; }
 
-        .modal-close-btn svg {
-            width: 12px;
-            height: 12px;
-            display: block;
-        }
+        .modal-close-btn svg { width: 12px; height: 12px; display: block; }
 
-        .modal-close-btn:hover {
-            background: rgba(0, 0, 0, 0.1);
-            color: #374151;
-        }
-
-        .modal-close-btn:active {
-            transform: rotate(90deg) scale(0.95);
-        }
+        .modal-close-btn:hover { background: rgba(15, 23, 42, 0.05); color: var(--cp-ink); }
 
         /* Variante absoluta para modal-aviso (centralizado) */
-        .modal-close-btn-abs {
-            position: absolute;
-            top: 1rem;
-            right: 1rem;
-        }
+        .modal-close-btn-abs { position: absolute; top: 16px; right: 16px; z-index: 2; grid-area: auto; }
 
-        /* Botões dentro de modais — estilo pill */
-        .modal-content .btn,
-        .modal-aviso-content .btn,
-        .modal-detalhes-acoes .btn,
-        .modal-input-footer .btn {
-            border-radius: 2rem;
-            font-size: 0.9rem;
-            padding: 0.6rem 1.4rem;
+        /* Botões dos modais: o principal com o degradê da marca; cancelar como texto; perigo em vermelho */
+        .modal-content .btn, .modal-aviso-content .btn, .modal-input-footer .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 40px; padding: 0 15px;
+            border: 0; border-radius: 11px; font-size: 0.86rem; font-weight: 650; box-shadow: none; transform: none;
+            transition: background-color 0.18s var(--cp-ease), color 0.18s var(--cp-ease), border-color 0.18s var(--cp-ease), box-shadow 0.2s var(--cp-ease), background-position 0.35s var(--cp-ease);
         }
+        .modal-content .btn-secondary, .modal-aviso-content .btn-secondary, .modal-input-footer .btn-secondary { background: none; color: #475569; }
+        .modal-content .btn-secondary:hover, .modal-aviso-content .btn-secondary:hover, .modal-input-footer .btn-secondary:hover { background: #f1f5f9; color: var(--cp-ink); box-shadow: none; }
+        .modal-content .btn-primary, .modal-content .btn-success, .modal-aviso-content .btn-primary, .modal-input-footer .btn-primary, .modal-input-footer .btn-success {
+            color: #fff; background: linear-gradient(100deg, #2563eb 0%, #1d4ed8 35%, #0d9488 80%, #16a34a 100%); background-size: 140% 100%; background-position: 0 0;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 8px 18px -10px rgba(37, 99, 235, 0.85);
+        }
+        .modal-content .btn-primary:hover, .modal-content .btn-success:hover, .modal-aviso-content .btn-primary:hover, .modal-input-footer .btn-primary:hover, .modal-input-footer .btn-success:hover {
+            background-position: 100% 0; filter: none; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 10px 22px -10px rgba(22, 163, 74, 0.85), 0 0 0 4px rgba(59, 130, 246, 0.12);
+        }
+        .modal-content .btn-danger, .modal-aviso-content .btn-danger { color: #fff; background: #e11d48; box-shadow: 0 8px 18px -10px rgba(225, 29, 72, 0.8); }
+        .modal-content .btn-danger:hover, .modal-aviso-content .btn-danger:hover { background: #be123c; filter: none; box-shadow: 0 0 0 4px rgba(225, 29, 72, 0.14); }
+        .modal-content .btn:disabled, .modal-input-footer .btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+        .modal-content .btn:focus-visible, .modal-aviso-content .btn:focus-visible, .modal-input-footer .btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--cp-focus); }
+        /* Rótulo do assunto acima do título (vem de data-rotulo) */
+        .modal-header::after { content: attr(data-rotulo); grid-area: rot; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-green-600); }
+        .modal-header:not([data-rotulo])::after { display: none; }
+        /* Filete em degradê no alto de toda caixa de modal */
+        .modal-content::before, .modal-aviso-content::before, .modal-input-content::before, .modal-detalhes-content::before {
+            content: ""; position: absolute; inset: 0 0 auto; height: 3px; z-index: 3; background: var(--gradient-border);
+        }
+        .modal-option-ic { grid-column: 1; grid-row: 1 / span 2; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: #eef4ff; color: var(--color-blue-600); }
+        .modal-option-ic.verde { background: #effcf4; color: var(--color-green-600); }
+        .modal-option-ic.ambar { background: #fff8eb; color: #d97706; }
+        .modal-option::after {
+            content: ""; grid-column: 3; grid-row: 1 / span 2; width: 16px; height: 16px; background: #94a3b8;
+            -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+                    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+            transition: transform 0.2s var(--cp-ease), background-color 0.18s var(--cp-ease);
+        }
+        .modal-option:hover::after { background: var(--color-blue-600); transform: translateX(2px); }
+        .modal-option:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--cp-focus); }
 
-        .modal-content .btn-secondary,
-        .modal-aviso-content .btn-secondary,
-        .modal-detalhes-acoes .btn-secondary,
-        .modal-input-footer .btn-secondary {
-            background: #f1f5f9;
-            color: #334155;
-        }
+        .modal-body { padding: 2px 22px 16px; font-size: 0.9rem; color: var(--cp-text); line-height: 1.55; }
 
-        .modal-content .btn-secondary:hover,
-        .modal-aviso-content .btn-secondary:hover,
-        .modal-detalhes-acoes .btn-secondary:hover,
-        .modal-input-footer .btn-secondary:hover {
-            background: #e2e8f0;
-            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 12px -6px rgba(15, 23, 42, 0.18);
-        }
+        .modal-options { display: grid; gap: 8px; padding: 0 22px 18px; }
 
-        /* Detalhe do prazo: só a ação principal é cheia; as demais são contornadas */
-        .modal-detalhes-acoes .btn-primary,
-        .modal-detalhes-acoes .btn-red {
-            background: #fff;
-            border: 1px solid var(--cp-line);
-            box-shadow: none;
-        }
-        .modal-detalhes-acoes .btn-primary { color: var(--color-blue-600); }
-        .modal-detalhes-acoes .btn-red { color: var(--cp-late); }
-        .modal-detalhes-acoes .btn-primary:hover { background: #f5f9ff; border-color: #c7d7fb; }
-        .modal-detalhes-acoes .btn-red:hover { background: #fff1f3; border-color: #fecdd3; }
+        .modal-option { position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr) 16px; align-items: center; gap: 2px 12px; padding: 12px 14px; border: 1px solid #e3e8ef; border-radius: 14px; background: #fff; cursor: pointer; transition: border-color 0.18s var(--cp-ease), box-shadow 0.2s var(--cp-ease), background-color 0.18s var(--cp-ease); }
 
-        .modal-content .btn:active,
-        .modal-aviso-content .btn:active,
-        .modal-detalhes-acoes .btn:active,
-        .modal-input-footer .btn:active {
-            transform: translateY(1px);
-            transition-duration: 0.05s;
-        }
+        .modal-option:hover { border-color: #bfd3fb; background: #fff; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1); }
 
-        .modal-body {
-            padding: 1rem 1.8rem;
-            color: #374151;
-            line-height: 1.6;
-        }
+        .modal-option-title { grid-column: 2; font-size: 0.88rem; font-weight: 700; color: var(--cp-ink); }
 
-        .modal-options {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            padding: 0.25rem 1.8rem 1rem;
-        }
-
-        .modal-option {
-            padding: 1rem 1.2rem;
-            border: 1.5px solid #e5e7eb;
-            border-radius: 1.2rem;
-            cursor: pointer;
-            transition: background-color 0.18s var(--cp-ease), border-color 0.18s var(--cp-ease), color 0.18s var(--cp-ease), box-shadow 0.18s var(--cp-ease), opacity 0.18s var(--cp-ease);
-        }
-
-        .modal-option:hover {
-            border-color: var(--color-blue-500);
-            background: #eff6ff;
-            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 12px -6px rgba(15, 23, 42, 0.18);
-        }
-
-        .modal-option-title {
-            font-weight: 600;
-            color: #1f2937;
-            margin-bottom: 4px;
-        }
-
-        .modal-option-desc {
-            font-size: 0.875rem;
-            color: #6b7280;
-        }
+        .modal-option-desc { grid-column: 2; font-size: 0.8rem; line-height: 1.45; color: var(--cp-muted); }
 
         /* Estilos para itens do dropdown de conjuntos pré-definidos */
         .item-predefinido {
@@ -1351,19 +1232,8 @@
             text-decoration-color: var(--color-blue-500);
         }
 
-        .modal-buttons {
-            display: flex;
-            gap: 0.75rem;
-            flex-wrap: wrap;
-            padding: 0.9rem 1.8rem 1.4rem;
-            border-top: 1px solid rgba(0, 0, 0, 0.05);
-            background: rgba(249, 250, 251, 0.6);
-            justify-content: flex-end;
-        }
-        .modal-buttons > .btn {
-            flex: 1 1 0;
-            min-width: fit-content;
-        }
+        .modal-buttons { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; padding: 12px 22px; border-top: 1px solid #e9edf3; background: #fbfcfd; }
+        .modal-buttons > .btn { flex: none; }
 
         .perfil-dropdown-menu {
             position: absolute;
@@ -1449,26 +1319,9 @@
         }
 
         /* Modal de Gerenciar Perfis */
-        .modal-perfis-list {
-            max-height: 320px;
-            overflow-y: auto;
-            overflow-x: hidden;
-            border: 1.5px solid #e5e7eb;
-            border-radius: 1rem;
-        }
+        .modal-perfis-list { display: grid; gap: 6px; max-height: 320px; overflow-y: auto; overflow-x: hidden; }
 
-        .modal-perfil-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            padding: 12px 16px;
-            border-bottom: 1px solid #f1f5f9;
-        }
-
-        .modal-perfil-item:last-child {
-            border-bottom: none;
-        }
+        .modal-perfil-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 8px 10px 14px; border: 1px solid #e9edf3; border-radius: 12px; background: #fff; }
 
         .modal-perfil-info {
             display: flex;
@@ -1478,65 +1331,25 @@
             flex: 1;
         }
 
-        .modal-perfil-name {
-            font-weight: 600;
-            color: #1f2937;
-            font-size: 0.9rem;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
+        .modal-perfil-name { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 0.88rem; font-weight: 650; color: var(--cp-ink); }
 
-        .modal-perfil-count {
-            font-size: 0.75rem;
-            color: #6b7280;
-        }
+        .modal-perfil-count { font-size: 0.76rem; color: var(--cp-muted); }
 
-        .modal-perfil-actions {
-            display: flex;
-            gap: 6px;
-            flex-shrink: 0;
-        }
+        .modal-perfil-actions { display: flex; gap: 2px; flex-shrink: 0; }
 
-        .modal-perfil-btn {
-            padding: 4px 10px;
-            border: 1.5px solid #e5e7eb;
-            border-radius: 2rem;
-            background: white;
-            color: #6b7280;
-            cursor: pointer;
-            font-size: 0.75rem;
-            transition: background-color 0.18s var(--cp-ease), border-color 0.18s var(--cp-ease), color 0.18s var(--cp-ease), box-shadow 0.18s var(--cp-ease), opacity 0.18s var(--cp-ease);
-        }
+        .modal-perfil-btn { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 9px; background: none; color: #64748b; cursor: pointer; transition: background-color 0.18s var(--cp-ease), color 0.18s var(--cp-ease); }
 
-        .modal-perfil-btn:hover {
-            background: #f3f4f6;
-        }
+        .modal-perfil-btn:hover { background: #f1f5f9; color: var(--color-blue-600); }
 
-        .modal-perfil-btn.delete {
-            color: #dc2626;
-            border-color: #fecaca;
-        }
+        .modal-perfil-btn.delete:hover { background: #fff1f3; color: #e11d48; }
 
-        .modal-perfil-btn.delete:hover {
-            background: #fef2f2;
-        }
+        .modal-perfil-item.ativo { border-color: #bbe8cc; background: #f7fdf9; }
+        .modal-perfil-name > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .modal-perfil-tag { flex: none; padding: 1px 6px; border-radius: 6px; background: #dcfce7; color: #15803d; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+        .modal-perfil-btn:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--cp-focus); }
+        .modal-perfis-empty { padding: 28px; border: 1px dashed #e3e8ef; border-radius: 12px; text-align: center; color: var(--cp-muted); font-size: 0.88rem; }
 
-        .modal-perfis-empty {
-            padding: 30px;
-            text-align: center;
-            color: #6b7280;
-            font-size: 0.9rem;
-        }
-
-        .modal-input-small {
-            width: 100%;
-            padding: 0.75rem 1rem;
-            border: 1.5px solid #e2e8f0;
-            border-radius: 1rem;
-            font-size: 0.9rem;
-            transition: background-color 0.18s var(--cp-ease), border-color 0.18s var(--cp-ease), color 0.18s var(--cp-ease), box-shadow 0.18s var(--cp-ease), opacity 0.18s var(--cp-ease);
-        }
+        .modal-input-small { width: 100%; height: 46px; padding: 0 13px; border: 1px solid #dde3ec; border-radius: 12px; font-size: 0.92rem; font-weight: 600; color: var(--cp-ink); background: #fff; transition: border-color 0.18s var(--cp-ease), box-shadow 0.18s var(--cp-ease); }
 
         .modal-input-small:focus {
             outline: none;
@@ -1552,8 +1365,8 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(15, 25, 45, 0.65);
-            backdrop-filter: blur(8px);
+            background: rgba(15, 23, 42, 0.42);
+            backdrop-filter: blur(3px);
             z-index: 1000;
             align-items: center;
             justify-content: center;
@@ -1565,74 +1378,35 @@
             animation: modalOverlayFadeIn 0.25s ease;
         }
 
-        .modal-aviso-content {
-            background: rgba(255, 255, 255, 0.98);
-            padding: 2rem 2rem 1.6rem;
-            border-radius: 2rem;
-            max-width: 450px;
-            width: 100%;
-            box-shadow: 0 35px 65px -20px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
-            text-align: center;
-            animation: modalContentSlideIn 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.2);
-            position: relative;
-        }
+        .modal-aviso-content { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 14px; align-content: start; max-width: 440px; padding: 22px 22px 0; text-align: left; position: relative; width: 100%; background: #fff; border-radius: 18px; box-shadow: 0 30px 60px -20px rgba(15, 23, 42, 0.45), 0 2px 6px rgba(15, 23, 42, 0.08); overflow: hidden; animation: modalContentSlideIn 0.22s cubic-bezier(0.2, 0.8, 0.2, 1); }
 
-        .modal-aviso-icon {
-            width: 52px;
-            height: 52px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 16px;
-        }
+        .modal-aviso-icon { grid-column: 1; grid-row: 1 / span 2; align-self: start; display: grid; place-items: center; width: 40px; height: 40px; margin: 0; border-radius: 12px; }
 
-        .modal-aviso-icon svg {
-            width: 24px;
-            height: 24px;
-        }
+        .modal-aviso-icon svg { width: 18px; height: 18px; }
 
-        .modal-aviso-content h3 {
-            font-size: 1.4rem;
-            font-weight: 700;
-            background: linear-gradient(125deg, #1e293b, #1e3a8a);
-            background-clip: text;
-            -webkit-background-clip: text;
-            color: transparent;
-            margin-bottom: 12px;
-            letter-spacing: -0.02em;
-        }
+        .modal-aviso-content h3 { grid-column: 2; margin: 1px 36px 4px 0; font-size: 1.12rem; font-weight: 750; letter-spacing: -0.02em; line-height: 1.25; color: var(--cp-ink); }
 
-        .modal-aviso-content p {
-            color: #374151;
-            line-height: 1.6;
-            margin-bottom: 16px;
-        }
+        .modal-aviso-content p { grid-column: 2; margin: 0 0 12px; font-size: 0.88rem; line-height: 1.55; color: var(--cp-text); text-align: left !important; }
 
-        .modal-aviso-checkbox {
-            margin: 16px 0;
-            text-align: left;
-            background: #f8fafc;
-            border-radius: 1rem;
-            padding: 0.75rem 1rem;
+        .modal-aviso-content > * { grid-column: 2; min-width: 0; }
+        .modal-aviso-content > .modal-close-btn-abs { grid-column: auto; }
+        .modal-aviso-content > .modal-aviso-icon { grid-column: 1; }
+        .modal-aviso-acoes {
+            grid-column: 1 / -1 !important; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px;
+            margin: 6px -22px 0; padding: 12px 22px; border-top: 1px solid #e9edf3; background: #fbfcfd;
         }
-
-        .modal-aviso-checkbox label {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.9rem;
-            color: #4b5563;
-            cursor: pointer;
-        }
-
-        .modal-aviso-checkbox input[type="checkbox"] {
-            width: 18px;
-            height: 18px;
-            cursor: pointer;
-        }
+        .modal-aviso-rot { display: block; margin-bottom: 7px; font-size: 0.8rem; font-weight: 650; color: var(--cp-text); }
+        .modal-aviso-lista { grid-column: 1 / -1 !important; display: grid; gap: 6px; margin-bottom: 16px; }
+        .modal-aviso-lista .btn { justify-content: flex-start; width: 100%; height: 42px; border: 1px solid #e3e8ef; background: #fff; color: var(--cp-text); }
+        .modal-aviso-lista .btn:hover { border-color: #bfd3fb; background: #f8fbff; color: var(--color-blue-600); }
+        .modal-aviso-lista .btn-danger, .modal-aviso-lista .btn-perigo { border-color: #fecdd3; background: #fff; color: #e11d48; box-shadow: none; }
+        .modal-aviso-lista .btn-danger:hover, .modal-aviso-lista .btn-perigo:hover { background: #fff1f3; border-color: #fda4af; color: #be123c; }
+        .modal-aviso-lista hr { border: 0; border-top: 1px solid #eef1f5; margin: 4px 0; }
 
         /* Página de Ajuda */
+        .help-section, .batch-editor { --tp: 24px; --tx: 26px; }
+        @media (max-width: 600px) { .batch-editor { --tp: 18px; --tx: 16px; } }
+        @media (max-width: 480px) { .help-section, .batch-editor { --tp: 15px; --tx: 15px; } }
         .help-section {
             background: white;
             border-radius: 16px;
@@ -1642,22 +1416,20 @@
             box-shadow: var(--cp-shadow-card);
         }
 
-        .help-section h3 {
-            color: var(--cp-ink);
-            font-size: 1.15rem;
-            font-weight: 700;
-            margin: 0 0 14px;
-            padding-bottom: 12px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            position: relative;
+        /* Topo dos cartões das telas (Editor, Agenda, Ajuda): a mesma faixa da calculadora e do calendário */
+        .help-section h3, .batch-editor h3, .pg-topo {
+            position: relative; display: flex; align-items: center; gap: 10px;
+            margin: calc(-1 * var(--tp)) calc(-1 * var(--tx)) 16px; padding: calc(var(--tp) + 2px) var(--tx) 14px;
+            border-radius: 16px 16px 0 0; border-bottom: 1px solid #eef1f5; background: radial-gradient(120% 140% at 0% 0%, #eef5ff 0%, rgba(238, 245, 255, 0) 55%), radial-gradient(120% 140% at 100% 0%, #eafbf1 0%, rgba(234, 251, 241, 0) 55%), #fff;
+            font-size: 1.12rem; font-weight: 750; letter-spacing: -0.02em; line-height: 1.25; color: var(--cp-ink);
         }
-        .help-section h3::after {
-            content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px;
-            background: linear-gradient(90deg, #3b82f6, rgba(59, 130, 246, 0.25) 70%, transparent);
+        .help-section h3::after, .batch-editor h3::after, .pg-topo::after {
+            content: ""; position: absolute; inset: 0 0 auto; height: 3px; border-radius: 16px 16px 0 0; background: var(--gradient-border);
         }
-        .help-section h3 svg { color: var(--color-blue-500); flex-shrink: 0; }
+        .card { --tp: 22px; --tx: 24px; }
+        .pg-topo-grande { display: block; padding-bottom: 16px; font-size: inherit; font-weight: inherit; letter-spacing: normal; line-height: inherit; }
+        .pg-topo-grande .calc-titulo { margin-top: 8px; }
+        .help-section h3 svg, .batch-editor h3 svg { flex-shrink: 0; width: 20px; height: 20px; color: var(--color-blue-600); }
 
         .help-section p {
             color: var(--cp-text);
@@ -1703,23 +1475,6 @@
             border: 1px solid var(--cp-line);
             box-shadow: var(--cp-shadow-card);
         }
-
-        .batch-editor h3 {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            color: var(--cp-ink);
-            font-size: 1.2rem;
-            font-weight: 700;
-            margin: 0 0 6px;
-            padding-bottom: 12px;
-            position: relative;
-        }
-        .batch-editor h3::after {
-            content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px;
-            background: linear-gradient(90deg, #3b82f6, rgba(59, 130, 246, 0.25) 70%, transparent);
-        }
-        .batch-editor h3 svg { color: var(--color-blue-500); flex-shrink: 0; }
 
         .batch-editor textarea {
             width: 100%;
@@ -1835,181 +1590,102 @@
         }
 
         /* ==================== TOASTS EMPILHÁVEIS ==================== */
+        /* Notificações: canto inferior direito, a mais nova embaixo; somem com uma linha de tempo */
         #toastContainer {
-            position: fixed;
-            top: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            z-index: 10000;
-            pointer-events: none;
-            width: 90%;
-            max-width: 520px;
+            position: fixed; right: 20px; bottom: 20px; z-index: 10000; pointer-events: none;
+            display: flex; flex-direction: column-reverse; gap: 8px; width: 380px; max-width: calc(100vw - 32px);
         }
-
         .toast-item {
-            pointer-events: all;
-            background: rgba(255, 255, 255, 0.78);
-            backdrop-filter: blur(20px) saturate(180%);
-            -webkit-backdrop-filter: blur(20px) saturate(180%);
-            border-radius: 14px;
-            padding: 14px 16px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.14), 0 2px 8px rgba(0, 0, 0, 0.08);
-            display: flex;
-            align-items: flex-start;
-            gap: 12px;
-            width: 100%;
-            border-left: 4px solid #e5e7eb;
-            animation: toastSlideIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+            pointer-events: all; position: relative; overflow: hidden; display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: start; gap: 2px 10px;
+            padding: 11px 10px 12px 12px; border-radius: 14px; background: #fff; border: 1px solid #e6eaf0;
+            box-shadow: 0 16px 32px -16px rgba(15, 23, 42, 0.35), 0 2px 6px rgba(15, 23, 42, 0.06);
+            animation: toastEntra 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
         }
-
-        .toast-item.hiding {
-            animation: toastSlideOut 0.26s ease forwards;
+        .toast-item.hiding { animation: toastSai 0.22s cubic-bezier(0.4, 0, 1, 1) forwards; pointer-events: none; }
+        @keyframes toastEntra { from { opacity: 0; transform: translateY(10px) scale(0.98); } }
+        @keyframes toastSai { to { opacity: 0; transform: translateX(16px); } }
+        .toast-icon-circle { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; }
+        .toast-icon-circle svg { width: 15px; height: 15px; stroke-width: 2.2; }
+        .toast-item[data-tipo="sucesso"] .toast-icon-circle { background: #effcf4; color: var(--color-green-600); }
+        .toast-item[data-tipo="erro"] .toast-icon-circle { background: #fff1f3; color: #e11d48; }
+        .toast-item[data-tipo="aviso"] .toast-icon-circle { background: #fff8eb; color: #d97706; }
+        .toast-item[data-tipo="info"] .toast-icon-circle { background: #eef4ff; color: var(--color-blue-600); }
+        .toast-body { min-width: 0; padding-top: 4px; }
+        .toast-titulo { display: block; margin-bottom: 2px; font-size: 0.84rem; font-weight: 700; color: var(--cp-ink); }
+        .toast-titulo:empty { display: none; }
+        .toast-mensagem { margin: 0; font-size: 0.82rem; line-height: 1.45; color: var(--cp-text); }
+        .toast-mensagem strong, .toast-mensagem b { color: var(--cp-ink); font-weight: 650; }
+        .toast-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+        .toast-btn-acao, .toast-btn-secundario {
+            height: 28px; padding: 0 10px; border-radius: 8px; cursor: pointer; font: inherit; font-size: 0.76rem; font-weight: 650;
+            transition: background-color 0.18s var(--cp-ease), border-color 0.18s var(--cp-ease), color 0.18s var(--cp-ease);
         }
-
-        @keyframes toastSlideIn {
-            from { opacity: 0; transform: translateY(-14px) scale(0.96); }
-            to   { opacity: 1; transform: translateY(0)     scale(1);    }
-        }
-
-        @keyframes toastSlideOut {
-            from { opacity: 1; transform: translateY(0) scale(1);    max-height: 160px; padding-top: 14px; padding-bottom: 14px; }
-            to   { opacity: 0; transform: translateY(-6px) scale(0.97); max-height: 0;   padding-top: 0;    padding-bottom: 0;    }
-        }
-
-        .toast-item[data-tipo="sucesso"] { border-left-color: var(--color-green-600); }
-        .toast-item[data-tipo="erro"]    { border-left-color: #ef4444; }
-        .toast-item[data-tipo="aviso"]   { border-left-color: #f59e0b; }
-        .toast-item[data-tipo="info"]    { border-left-color: var(--color-blue-500); }
-
-        .toast-icon-circle {
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .toast-icon-circle svg {
-            width: 14px;
-            height: 14px;
-            stroke-width: 2.5;
-        }
-
-        .toast-body {
-            flex: 1;
-            min-width: 0;
-        }
-
-        .toast-titulo {
-            font-size: 0.88rem;
-            font-weight: 700;
-            color: #111827;
-            display: block;
-            margin-bottom: 3px;
-        }
-
-        .toast-mensagem {
-            font-size: 0.83rem;
-            color: #6b7280;
-            line-height: 1.45;
-            margin: 0;
-        }
-
-        .toast-actions {
-            display: flex;
-            gap: 8px;
-            margin-top: 8px;
-        }
-
-        .toast-btn-acao {
-            padding: 5px 14px;
-            border-radius: 2rem;
-            border: none;
-            font-size: 0.78rem;
-            font-weight: 600;
-            cursor: pointer;
-            background: var(--color-blue-500);
-            color: white;
-            transition: background 0.15s, transform 0.1s;
-            font-family: system-ui, -apple-system, sans-serif;
-        }
-
-        .toast-btn-acao:hover {
-            background: var(--color-blue-600);
-        }
-
-        .toast-btn-acao:active {
-            transform: translateY(1px);
-            transition-duration: 0.05s;
-        }
-
-        .toast-btn-secundario {
-            padding: 5px 14px;
-            border-radius: 2rem;
-            border: 1.5px solid rgba(0, 0, 0, 0.12);
-            font-size: 0.78rem;
-            font-weight: 500;
-            cursor: pointer;
-            background: transparent;
-            color: #6b7280;
-            transition: background 0.15s, color 0.15s, transform 0.1s;
-            font-family: system-ui, -apple-system, sans-serif;
-        }
-
-        .toast-btn-secundario:hover {
-            background: rgba(0, 0, 0, 0.06);
-            color: #374151;
-        }
-
-        .toast-btn-secundario:active {
-            transform: translateY(1px);
-            transition-duration: 0.05s;
-        }
-
+        .toast-btn-acao { border: 1px solid transparent; background: #eef4ff; color: #1d4ed8; }
+        .toast-btn-acao:hover { background: #dbe8ff; }
+        .toast-btn-secundario { border: 1px solid #e3e8ef; background: #fff; color: #475569; }
+        .toast-btn-secundario:hover { border-color: #cbd5e1; color: var(--cp-ink); }
         .toast-close {
-            flex-shrink: 0;
-            width: 26px;
-            height: 26px;
-            border: none;
-            background: rgba(0, 0, 0, 0.05);
-            border-radius: 50%;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #9ca3af;
-            transition: background 0.2s, color 0.2s, transform 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.3);
-            align-self: flex-start;
-            margin-top: -1px;
+            display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 8px; background: none; color: #94a3b8; cursor: pointer;
         }
-
-        .toast-close svg {
-            width: 11px;
-            height: 11px;
-            stroke-width: 2;
-            display: block;
-        }
-
-        .toast-close:hover {
-            background: rgba(0, 0, 0, 0.1);
-            color: #374151;
-        }
-
-        .toast-close:active {
-            transform: rotate(90deg) scale(0.95);
-        }
-
+        .toast-close svg { width: 11px; height: 11px; stroke-width: 2; display: block; }
+        .toast-close:hover { background: #f1f5f9; color: var(--cp-ink); }
+        .toast-close:focus-visible, .toast-btn-acao:focus-visible, .toast-btn-secundario:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--cp-focus); }
+        /* Linha de tempo: ao terminar, a notificação fecha; passar o mouse pausa */
+        .toast-tempo { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; transform-origin: left; background: currentColor; opacity: 0.35; animation: toastTempo linear forwards; }
+        .toast-item[data-tipo="sucesso"] .toast-tempo { color: var(--color-green-600); }
+        .toast-item[data-tipo="erro"] .toast-tempo { color: #e11d48; }
+        .toast-item[data-tipo="aviso"] .toast-tempo { color: #d97706; }
+        .toast-item[data-tipo="info"] .toast-tempo { color: var(--color-blue-600); }
+        .toast-item:hover .toast-tempo, .toast-item:focus-within .toast-tempo { animation-play-state: paused; }
+        @keyframes toastTempo { from { transform: scaleX(1); } to { transform: scaleX(0); } }
         @media (max-width: 640px) {
-            #toastContainer {
-                top: 10px;
-                width: calc(100% - 20px);
-            }
+            #toastContainer { left: 8px; right: 8px; width: auto; max-width: none; bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
         }
+        @media (prefers-reduced-motion: reduce) { .toast-item, .toast-item.hiding { animation-duration: 0.01s; } }
+
+        /* Avisos que pedem decisão: ficam no lugar a que se referem até serem resolvidos */
+        .av-linha {
+            display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: start; gap: 2px 12px; padding: 12px 10px 12px 14px;
+            border: 1px solid #dbe6fb; border-radius: 14px; background: linear-gradient(90deg, #f3f7ff, #f5fbf7);
+            animation: avLinhaEntra 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+        }
+        .av-linha.saindo { animation: avLinhaSai 0.2s cubic-bezier(0.4, 0, 1, 1) forwards; }
+        @keyframes avLinhaEntra { from { opacity: 0; transform: translateY(-4px); } }
+        @keyframes avLinhaSai { to { opacity: 0; transform: translateY(-4px); } }
+        .av-linha.ambar { border-color: #fde7b0; background: #fffbf0; }
+        .av-linha-ic { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: #fff; color: var(--color-blue-600); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06); }
+        .av-linha.ambar .av-linha-ic { color: #d97706; }
+        .av-linha-t { padding-top: 5px; font-size: 0.83rem; font-weight: 700; color: var(--cp-ink); }
+        .av-linha-x { grid-column: 3; grid-row: 1; display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 8px; background: none; color: #94a3b8; cursor: pointer; }
+        .av-linha-x:hover { background: rgba(15, 23, 42, 0.05); color: var(--cp-ink); }
+        .av-linha-p { grid-column: 2 / -1; margin: 0; font-size: 0.79rem; line-height: 1.5; color: var(--cp-text); }
+        .av-linha-p strong { color: var(--cp-ink); font-weight: 650; }
+        .av-linha-acs { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+        .av-linha-acs button {
+            height: 30px; padding: 0 11px; border: 1px solid #e3e8ef; border-radius: 9px; background: #fff; color: #475569; cursor: pointer; font: inherit; font-size: 0.77rem; font-weight: 650;
+            transition: border-color 0.18s var(--cp-ease), color 0.18s var(--cp-ease), background-color 0.18s var(--cp-ease);
+        }
+        .av-linha-acs button:hover { border-color: #cbd5e1; color: var(--cp-ink); }
+        .av-linha-acs button.p { border-color: #bfd3fb; color: #1d4ed8; }
+        .av-linha-acs button.p:hover { background: #f5f9ff; }
+        .av-linha-acs button:focus-visible, .av-linha-x:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--cp-focus); }
+        .avisos-host { display: grid; gap: 8px; }
+        .avisos-host:empty { display: none; }
+        /* Resultado desatualizado: a data recua e um aviso pede o recálculo */
+        .res-desatualizado {
+            display: flex; align-items: center; gap: 10px; margin: 0 24px 4px; padding: 10px 10px 10px 12px; border-radius: 12px;
+            background: #fff8eb; border: 1px solid #fde7b0; font-size: 0.8rem; color: #92400e; animation: avLinhaEntra 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+        }
+        .res-desatualizado svg { flex: none; color: #d97706; }
+        .res-desatualizado span { flex: 1; min-width: 0; }
+        .res-desatualizado button {
+            flex: none; height: 32px; padding: 0 12px; border: 0; border-radius: 9px; background: #d97706; color: #fff; cursor: pointer; font: inherit; font-size: 0.78rem; font-weight: 700;
+            transition: background-color 0.18s var(--cp-ease), box-shadow 0.2s var(--cp-ease);
+        }
+        .res-desatualizado button:hover { background: #b45309; box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.16); }
+        .res-desatualizado button:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--cp-focus); }
+        .resultado.desatualizado .res-data, .resultado.desatualizado .res-regua { opacity: 0.45; transition: opacity 0.25s var(--cp-ease); }
+        @media (max-width: 640px) { .res-desatualizado { margin: 0 16px 4px; } }
 
         /* Responsividade mobile - densidade aumentada para evitar scroll horizontal */
         @media (max-width: 640px) {
@@ -2029,6 +1705,7 @@
                 padding: 15px;
                 margin-bottom: 15px;
                 border-radius: 10px;
+                --tp: 15px; --tx: 15px;
             }
 
             .resultado {
@@ -2063,10 +1740,6 @@
 
             .batch-editor h5 {
                 font-size: 0.95rem;
-            }
-
-            .help-section h3 {
-                font-size: 1.1rem;
             }
 
             .help-section h4 {
@@ -2136,10 +1809,6 @@
                 padding: 15px;
             }
 
-            .help-section h3 {
-                font-size: 1rem !important;
-            }
-
             .help-section h4 {
                 font-size: 0.9rem !important;
             }
@@ -2206,10 +1875,6 @@
 
             .batch-editor {
                 padding: 15px;
-            }
-
-            .batch-editor h3 {
-                font-size: 1rem;
             }
 
             .batch-editor h4 {
@@ -3110,8 +2775,8 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(15, 25, 45, 0.65);
-            backdrop-filter: blur(8px);
+            background: rgba(15, 23, 42, 0.42);
+            backdrop-filter: blur(3px);
             z-index: 2000;
             align-items: center;
             justify-content: center;
@@ -3123,42 +2788,11 @@
             animation: modalOverlayFadeIn 0.25s ease;
         }
 
-        .modal-detalhes-content {
-            background: rgba(255, 255, 255, 0.98);
-            border-radius: 2rem;
-            width: 100%;
-            max-width: 700px;
-            max-height: 90vh;
-            display: flex;
-            flex-direction: column;
-            box-shadow: 0 35px 65px -20px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
-            overflow: hidden;
-            animation: modalContentSlideIn 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.2);
-        }
+        .modal-detalhes-content { display: flex; flex-direction: column; max-width: 700px; max-height: 90vh; position: relative; width: 100%; background: #fff; border-radius: 18px; box-shadow: 0 30px 60px -20px rgba(15, 23, 42, 0.45), 0 2px 6px rgba(15, 23, 42, 0.08); overflow: hidden; animation: modalContentSlideIn 0.22s cubic-bezier(0.2, 0.8, 0.2, 1); }
 
-        .modal-detalhes-header {
-            padding: 1.2rem 1.6rem;
-            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-shrink: 0;
-        }
+        .modal-detalhes-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-shrink: 0; padding: 20px 22px 14px; background: radial-gradient(120% 140% at 0% 0%, #eef5ff 0%, rgba(238, 245, 255, 0) 55%), radial-gradient(120% 140% at 100% 0%, #eafbf1 0%, rgba(234, 251, 241, 0) 55%), #fff; }
 
-        .modal-detalhes-titulo {
-            font-size: 1.15rem;
-            font-weight: 700;
-            background: linear-gradient(125deg, #1e293b, #1e3a8a);
-            background-clip: text;
-            -webkit-background-clip: text;
-            color: transparent;
-            margin: 0;
-            letter-spacing: -0.02em;
-            flex: 1;
-            min-width: 0;
-            word-break: break-word;
-            overflow-wrap: break-word;
-        }
+        .modal-detalhes-titulo { flex: 1; min-width: 0; margin: 0; font-size: 1.12rem; font-weight: 750; letter-spacing: -0.02em; color: var(--cp-ink); overflow-wrap: break-word; }
 
         .modal-detalhes-fechar {
             width: 32px;
@@ -3301,81 +2935,25 @@
         }
 
         /* Toast de Undo */
+        /* Desfazer: faixa escura curta, centralizada na base */
         .toast-undo {
-            position: fixed;
-            bottom: 24px;
-            left: 50%;
-            transform: translateX(-50%) translateY(100px);
-            width: calc(100% - 32px);
-            max-width: 400px;
-            background: rgba(255, 255, 255, 0.88);
-            backdrop-filter: blur(20px) saturate(180%);
-            -webkit-backdrop-filter: blur(20px) saturate(180%);
-            color: #111827;
-            padding: 11px 14px 11px 16px;
-            border-radius: 14px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.13), 0 2px 8px rgba(0, 0, 0, 0.07);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            z-index: 3000;
-            opacity: 0;
-            transition: opacity 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-            border: 1px solid rgba(0, 0, 0, 0.06);
-            border-left: 4px solid var(--color-green-600);
+            position: fixed; left: 50%; bottom: 24px; z-index: 3000; display: flex; align-items: center; gap: 10px;
+            width: max-content; max-width: calc(100% - 32px); padding: 7px 8px 7px 14px; border-radius: 12px;
+            background: #0f172a; color: #e2e8f0; box-shadow: 0 16px 32px -12px rgba(15, 23, 42, 0.55);
+            opacity: 0; pointer-events: none; transform: translate(-50%, 12px);
+            transition: opacity 0.22s var(--cp-ease), transform 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
         }
-
-        .toast-undo.active {
-            opacity: 1;
-            transform: translateX(-50%) translateY(0);
-        }
-
-        .toast-undo-icon {
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            background: #dcfce7;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .toast-undo-icon svg {
-            width: 13px;
-            height: 13px;
-            stroke: var(--color-green-600);
-            stroke-width: 2.5;
-        }
-
-        .toast-undo-texto {
-            font-size: 0.85rem;
-            font-weight: 500;
-            color: #1f2937;
-            flex: 1;
-            min-width: 0;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
+        .toast-undo.active { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
+        .toast-undo-icon { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: rgba(74, 222, 128, 0.16); color: #4ade80; flex-shrink: 0; }
+        .toast-undo-icon svg { width: 12px; height: 12px; stroke-width: 3; }
+        .toast-undo-texto { min-width: 0; font-size: 0.82rem; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .toast-undo-btn {
-            background: var(--color-blue-500);
-            color: white;
-            border: none;
-            padding: 5px 14px;
-            border-radius: 2rem;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 0.78rem;
-            transition: background 0.15s, transform 0.1s;
-            white-space: nowrap;
-            flex-shrink: 0;
-            font-family: inherit;
+            flex-shrink: 0; height: 30px; padding: 0 11px; border: 0; border-radius: 8px; background: rgba(255, 255, 255, 0.1); color: #93c5fd; cursor: pointer;
+            font: inherit; font-size: 0.8rem; font-weight: 700; transition: background-color 0.18s var(--cp-ease);
         }
-
-        .toast-undo-btn:hover { background: var(--color-blue-600); }
-        .toast-undo-btn:active { transform: translateY(1px); transition-duration: 0.05s; }
+        .toast-undo-btn:hover { background: rgba(255, 255, 255, 0.18); }
+        .toast-undo-btn:focus-visible { outline: none; box-shadow: 0 0 0 2px #93c5fd; }
+        @media (max-width: 640px) { .toast-undo { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); } }
 
         /* Paginação da Agenda */
         .agenda-paginacao {
@@ -3459,8 +3037,8 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(15, 25, 45, 0.65);
-            backdrop-filter: blur(8px);
+            background: rgba(15, 23, 42, 0.42);
+            backdrop-filter: blur(3px);
             z-index: 2000;
             align-items: center;
             justify-content: center;
@@ -3472,72 +3050,35 @@
             animation: modalOverlayFadeIn 0.25s ease;
         }
 
-        .modal-input-content {
-            background: rgba(255, 255, 255, 0.98);
-            border-radius: 2rem;
-            width: 100%;
-            max-width: 500px;
-            box-shadow: 0 35px 65px -20px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
-            overflow: hidden;
-            animation: modalContentSlideIn 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.2);
-        }
+        .modal-input-content { max-width: 500px; position: relative; width: 100%; background: #fff; border-radius: 18px; box-shadow: 0 30px 60px -20px rgba(15, 23, 42, 0.45), 0 2px 6px rgba(15, 23, 42, 0.08); overflow: hidden; animation: modalContentSlideIn 0.22s cubic-bezier(0.2, 0.8, 0.2, 1); }
 
-        .modal-input-header {
-            padding: 1.3rem 1.8rem 1rem;
-            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.5rem;
-        }
+        .modal-input-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 22px 22px 14px; background: radial-gradient(120% 140% at 0% 0%, #eef5ff 0%, rgba(238, 245, 255, 0) 55%), radial-gradient(120% 140% at 100% 0%, #eafbf1 0%, rgba(234, 251, 241, 0) 55%), #fff; }
 
-        .modal-input-header h3 {
-            font-size: 1.3rem;
-            font-weight: 700;
-            background: linear-gradient(125deg, #1e293b, #1e3a8a);
-            background-clip: text;
-            -webkit-background-clip: text;
-            color: transparent;
-            margin: 0;
-            letter-spacing: -0.02em;
-            display: flex;
-            align-items: center;
-            gap: 0.55rem;
-        }
+        .modal-input-header h3 { display: flex; align-items: center; gap: 12px; margin: 0; font-size: 1.12rem; font-weight: 750; letter-spacing: -0.02em; color: var(--cp-ink); }
 
-        .modal-input-body {
-            padding: 1.2rem 1.8rem;
-        }
+        .modal-input-body { padding: 4px 22px 6px; }
 
         .modal-input-group {
             margin-bottom: 1.2rem;
         }
 
-        .modal-input-group label {
-            display: block;
-            margin-bottom: 6px;
-            font-weight: 600;
-            color: #374151;
-            font-size: 0.875rem;
-            text-transform: uppercase;
-            letter-spacing: 0.4px;
-        }
+        .modal-input-group label { display: block; margin-bottom: 7px; font-size: 0.8rem; font-weight: 650; color: var(--cp-text); }
 
         .modal-input-group input,
         .modal-input-group textarea {
             width: 100%;
-            padding: 0.75rem 1rem;
-            border: 1.5px solid #e2e8f0;
-            border-radius: 1rem;
-            font-size: 0.95rem;
+            padding: 0.7rem 0.85rem;
+            border: 1px solid #dde3ec;
+            border-radius: 12px;
+            font-size: 0.92rem;
             transition: background-color 0.18s var(--cp-ease), border-color 0.18s var(--cp-ease), color 0.18s var(--cp-ease), box-shadow 0.18s var(--cp-ease), opacity 0.18s var(--cp-ease);
         }
 
         .modal-input-group input:focus,
         .modal-input-group textarea:focus {
             outline: none;
-            border-color: var(--color-blue-500);
-            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+            border-color: #93b4f5;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
         }
 
         .modal-input-group textarea {
@@ -3546,14 +3087,7 @@
             font-family: inherit;
         }
 
-        .modal-input-footer {
-            padding: 1rem 1.8rem 1.5rem;
-            border-top: 1px solid rgba(0, 0, 0, 0.05);
-            display: flex;
-            gap: 10px;
-            justify-content: flex-end;
-            background: rgba(249, 250, 251, 0.6);
-        }
+        .modal-input-footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; padding: 12px 22px; border-top: 1px solid #e9edf3; background: #fbfcfd; }
 
         /* Responsividade Mobile */
         @media (max-width: 768px) {
@@ -3568,51 +3102,22 @@
                 visibility: visible;
             }
 
-            .modal-detalhes-content {
-                max-height: 90vh;
-                border-radius: 1.5rem;
+            .modal, .modal-aviso, .modal-detalhes, .modal-input-titulo { align-items: flex-end; padding: 0; }
+            .modal-content, .modal-aviso-content, .modal-detalhes-content, .modal-input-content {
+                max-width: none !important; max-height: 92vh; overflow-y: auto; border-radius: 20px 20px 0 0;
+                padding-bottom: env(safe-area-inset-bottom, 0px); animation: modalFolhaSobe 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
             }
-
-            .modal-content {
-                border-radius: 1.5rem;
+            .modal-content::after, .modal-aviso-content::after, .modal-detalhes-content::after, .modal-input-content::after {
+                content: ""; position: absolute; top: 8px; left: 50%; width: 38px; height: 4px; margin-left: -19px; border-radius: 2px; background: #d6dde7; z-index: 3;
             }
-
-            .modal-aviso-content {
-                border-radius: 1.5rem;
-            }
-
-            .modal-input-content {
-                border-radius: 1.5rem;
-            }
-
-            .modal-input-footer {
-                flex-wrap: wrap;
-                justify-content: stretch;
-            }
-
-            .modal-input-footer .btn {
-                flex: 1 1 auto;
-                text-align: center;
-                justify-content: center;
-                min-width: 0;
-            }
-
-            .modal-detalhes-header,
-            .modal-detalhes-body,
-            .modal-detalhes-acoes {
-                padding: 1rem 1.2rem;
-            }
-
-            .modal-buttons {
-                flex-direction: column;
-                align-items: stretch;
-            }
-            .modal-buttons > .btn {
-                text-align: center;
-                justify-content: center;
-            }
-
+            .modal-header, .modal-input-header, .modal-detalhes-header { padding-top: 26px; }
+            .modal-aviso-content { padding-top: 26px; }
+            .modal-close-btn-abs { top: 20px; }
+            .modal-buttons, .modal-input-footer, .modal-aviso-acoes { flex-wrap: nowrap; }
+            .modal-buttons > .btn, .modal-input-footer .btn, .modal-aviso-acoes .btn { flex: 1 1 0; min-width: 0; }
+            .modal-detalhes-header, .modal-detalhes-body, .modal-detalhes-acoes { padding-left: 16px; padding-right: 16px; }
         }
+        @keyframes modalFolhaSobe { from { transform: translateY(100%); } to { transform: none; } }
 
         /* Toolbar: icon-only below 660px so the single row never wraps */
         @media (max-width: 660px) {
@@ -4342,9 +3847,6 @@
 
         .ed-btn-perigo:hover, .modal-detalhes-acoes .btn-red:hover { border-color: #fda4af; background: #fff1f3; color: var(--cp-late); box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.12); filter: none; }
         .modal-detalhes-acoes .btn-primary:hover { background: #f5f9ff; border-color: #bfd3fb; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12); filter: none; }
-        .modal-content .btn-secondary:hover, .modal-aviso-content .btn-secondary:hover, .modal-detalhes-acoes .btn-secondary:hover, .modal-input-footer .btn-secondary:hover {
-            background: #e8f0ff; color: var(--color-blue-600); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
-        }
         /* Botões só de texto: fundo realçado para mostrar que são clicáveis */
         .dx-aba { padding: 0 9px; border-radius: 8px 8px 0 0; }
         .dx-aba::after { left: 6px !important; right: 6px !important; }
@@ -4541,6 +4043,8 @@
                             <div class="calc-inp calc-txt"><input type="text" id="descricaoPrazo" maxlength="200" placeholder="Ex.: contestação, recurso de apelação…" autocomplete="off"></div>
                         </div>
 
+                        <div class="avisos-host" id="avisosCalc" aria-live="polite"></div>
+
                         <div class="calc-mais" id="calcMais">
                             <button type="button" class="calc-mais-cab" onclick="alternarMaisOpcoes()" aria-expanded="false" aria-controls="calcMaisCorpo">
                                 <span class="calc-mais-t">Mais opções</span><span class="calc-mais-r" id="calcMaisResumo"></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
@@ -4630,6 +4134,7 @@
 
             <!-- Rodapé do card: perfil de feriados + configuração, como seção do próprio cartão -->
             <div class="card-cal-footer">
+                <div class="avisos-host" id="avisosCalendario" aria-live="polite"></div>
                 <div class="cal-painel-rotulo">Perfil de feriados
                     <span class="tooltip-icon" tabindex="0" aria-label="Ajuda sobre Perfil de Feriados">?<span class="tooltip-box">Salve e alterne entre diferentes conjuntos de feriados personalizados.<br><br>Útil para quem atua em múltiplas jurisdições (ex: TJBA, TJSP, TRF). Cada perfil armazena seus feriados importados e clicados no calendário.</span></span>
                 </div>
@@ -4788,7 +4293,7 @@
                         <line x1="8" y1="2" x2="8" y2="6"></line>
                         <line x1="3" y1="10" x2="21" y2="10"></line>
                     </svg>
-                    Como Usar a Calculadora
+                    Como usar a calculadora
                 </h3>
                 <ul>
                     <li><strong>Data informada:</strong> o nome do campo muda conforme a regra de contagem (data da publicação ou intimação, data de disponibilização ou data de início). O botão "Hoje" preenche a data atual.</li>
@@ -4845,7 +4350,7 @@
                         <circle cx="8.5" cy="8.5" r="1.5"></circle>
                         <polyline points="21 15 16 10 5 21"></polyline>
                     </svg>
-                    Exportando Resultados
+                    Exportar resultados
                 </h3>
                 <p>Você pode exportar os resultados em diferentes formatos:</p>
                 <ul>
@@ -4929,7 +4434,7 @@
             a1.65 1.65 0 0 0-1.51 1z
     "></path>
                     </svg>
-                    Configurando Feriados
+                    Configurar feriados
                 </h3>
                 <p>Existem três tipos de feriados na calculadora:</p>
                 <ul>
@@ -5034,7 +4539,7 @@
                         <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
                         <line x1="4" y1="22" x2="4" y2="15"></line>
                     </svg>
-                    Gerenciamento Avançado de Feriados
+                    Feriados: uso avançado
                 </h3>
                 <p>
                     Na aba <strong>"Editor de Feriados"</strong>, você pode editar feriados em modo batch (lote):
@@ -5115,16 +4620,11 @@
         <!-- Página Minha Agenda -->
         <div id="paginaAgenda" class="page-content">
             <div class="card">
-                <h3 class="section-title">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                        <line x1="16" y1="2" x2="16" y2="6"></line>
-                        <line x1="8" y1="2" x2="8" y2="6"></line>
-                        <line x1="3" y1="10" x2="21" y2="10"></line>
-                    </svg>
-                    Minha Agenda de Prazos
-                </h3>
-                <div class="section-divider"></div>
+                <div class="pg-topo pg-topo-grande">
+                    <div class="calc-rotulo"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h8M8 17h3"/></svg>Organizar</div>
+                    <h2 class="calc-titulo">Minha Agenda</h2>
+                    <p class="calc-sub">Os prazos que você salvou, com o que vence primeiro no topo.</p>
+                </div>
 
                 <div id="agendaSetup" style="display:none;"></div>
 
@@ -5349,11 +4849,11 @@
     <!-- Modal para selecionar fonte de importação -->
     <div class="modal" id="modalSelecionarFonte">
         <div class="modal-content">
-            <div class="modal-header">
+            <div class="modal-header" data-rotulo="Feriados">
                 <span class="modal-header-icon modal-icon-blue">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                 </span>
-                <span class="modal-header-title">Importar Feriados</span>
+                <span class="modal-header-title">Importar feriados</span>
                 <button class="modal-close-btn" aria-label="Fechar" onclick="fecharModalSelecionarFonte()">
                     <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="1" y1="1" x2="11" y2="11"/><line x1="11" y1="1" x2="1" y2="11"/></svg>
                 </button>
@@ -5362,13 +4862,13 @@
                 Escolha a origem dos feriados:
             </div>
             <div class="modal-options">
-                <div class="modal-option" onclick="abrirModalImportarPerfisOnline()">
-                    <div class="modal-option-title">☁️ Conjuntos de Feriados Online</div>
-                    <div class="modal-option-desc">Importe conjuntos de feriados online e crie perfis prontos para usar na calculadora.</div>
+                <div class="modal-option" role="button" tabindex="0" onclick="abrirModalImportarPerfisOnline()"><span class="modal-option-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 18.1A5 5 0 0 0 18 9h-1.3A8 8 0 1 0 3 16.3"/><path d="m8 17 4 4 4-4M12 12v9"/></svg></span>
+                    <div class="modal-option-title">Conjuntos online</div>
+                    <div class="modal-option-desc">Tribunais e prefeituras, prontos e atualizados pelos atos oficiais. Cada conjunto vira um perfil.</div>
                 </div>
-                <div class="modal-option" onclick="escolherArquivoLocal()">
-                    <div class="modal-option-title">📁 Arquivo Local</div>
-                    <div class="modal-option-desc">Importe um arquivo JSON personalizado do seu computador.</div>
+                <div class="modal-option" role="button" tabindex="0" onclick="escolherArquivoLocal()"><span class="modal-option-ic verde" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg></span>
+                    <div class="modal-option-title">Arquivo do computador</div>
+                    <div class="modal-option-desc">Um arquivo .json exportado do ContaPrazo.</div>
                 </div>
             </div>
             <div class="modal-buttons">
@@ -5380,11 +4880,11 @@
     <!-- Modal para escolher conjunto pré-definido -->
     <div class="modal" id="modalPredefinidos">
         <div class="modal-content" style="max-width: 600px;">
-            <div class="modal-header">
+            <div class="modal-header" data-rotulo="Feriados">
                 <span class="modal-header-icon modal-icon-blue">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
                 </span>
-                <span class="modal-header-title">Conjuntos Pré-definidos Online</span>
+                <span class="modal-header-title">Conjuntos de feriados online</span>
                 <button class="modal-close-btn" aria-label="Fechar" onclick="fecharModalPredefinidos()">
                     <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="1" y1="1" x2="11" y2="11"/><line x1="11" y1="1" x2="1" y2="11"/></svg>
                 </button>
@@ -5405,7 +4905,7 @@
     <!-- Modal de Boas-vindas / Conjuntos de Feriados Online -->
     <div class="modal" id="modalBoasVindas">
         <div class="modal-content" style="max-width: 560px; max-height: 90vh; display: flex; flex-direction: column; overflow: hidden;">
-            <div class="modal-header">
+            <div class="modal-header" data-rotulo="Feriados">
                 <span class="modal-header-icon modal-icon-blue" id="boasVindasIconeHeader">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
                 </span>
@@ -5457,7 +4957,7 @@
     <!-- Modal de migração: atualização para suporte a múltiplos atos normativos por conjunto -->
     <div class="modal" id="modalMigracaoLinks" data-no-backdrop-close="true">
         <div class="modal-content" style="max-width: 480px;">
-            <div class="modal-header">
+            <div class="modal-header" data-rotulo="Atualização">
                 <span class="modal-header-icon modal-icon-blue">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>
                 </span>
@@ -5478,7 +4978,7 @@
 
     <div class="modal" id="modalMigracaoDados" data-no-backdrop-close="true">
         <div class="modal-content" style="max-width: 460px;">
-            <div class="modal-header">
+            <div class="modal-header" data-rotulo="Atualização">
                 <span class="modal-header-icon modal-icon-blue">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>
                 </span>
@@ -5500,11 +5000,11 @@
     <!-- Modal para importar feriados -->
     <div class="modal" id="modalImportar">
         <div class="modal-content">
-            <div class="modal-header">
+            <div class="modal-header" data-rotulo="Feriados">
                 <span class="modal-header-icon modal-icon-blue">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/></svg>
                 </span>
-                <span class="modal-header-title">Importar Feriados</span>
+                <span class="modal-header-title">Importar feriados</span>
                 <button class="modal-close-btn" aria-label="Fechar" onclick="fecharModal()">
                     <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="1" y1="1" x2="11" y2="11"/><line x1="11" y1="1" x2="1" y2="11"/></svg>
                 </button>
@@ -5513,12 +5013,12 @@
                 Escolha como deseja importar os feriados:
             </div>
             <div class="modal-options">
-                <div class="modal-option" onclick="finalizarImportacao('substituir')">
-                    <div class="modal-option-title">🔄 Substituir</div>
+                <div class="modal-option" role="button" tabindex="0" onclick="finalizarImportacao('substituir')"><span class="modal-option-ic ambar" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/></svg></span>
+                    <div class="modal-option-title">Substituir</div>
                     <div class="modal-option-desc">Remove todos os feriados personalizados atuais e substitui pelos do arquivo.</div>
                 </div>
-                <div class="modal-option" onclick="finalizarImportacao('mesclar')">
-                    <div class="modal-option-title">➕ Mesclar</div>
+                <div class="modal-option" role="button" tabindex="0" onclick="finalizarImportacao('mesclar')"><span class="modal-option-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span>
+                    <div class="modal-option-title">Mesclar</div>
                     <div class="modal-option-desc">Mantém os feriados atuais e adiciona os do novo conjunto. <strong>Datas em conflito são substituídas pela descrição do novo conjunto.</strong> Os atos normativos de todas as fontes continuam visíveis abaixo do detalhamento.</div>
                 </div>
             </div>
@@ -5531,11 +5031,11 @@
     <!-- Modal para escolher tipo de export PDF -->
     <div class="modal" id="modalExportPDF">
         <div class="modal-content">
-            <div class="modal-header">
+            <div class="modal-header" data-rotulo="Exportar">
                 <span class="modal-header-icon modal-icon-blue">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
                 </span>
-                <span class="modal-header-title">Exportar PDF</span>
+                <span class="modal-header-title">Exportar em PDF</span>
                 <button class="modal-close-btn" aria-label="Fechar" onclick="fecharModalExportPDF()">
                     <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="1" y1="1" x2="11" y2="11"/><line x1="11" y1="1" x2="1" y2="11"/></svg>
                 </button>
@@ -5544,11 +5044,11 @@
                 Escolha o que entra no PDF:
             </div>
             <div class="modal-options">
-                <div class="modal-option" onclick="finalizarExportPDF('resumido')">
+                <div class="modal-option" role="button" tabindex="0" onclick="finalizarExportPDF('resumido')"><span class="modal-option-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span>
                     <div class="modal-option-title">Resumido</div>
-                    <div class="modal-option-desc">Uma página: data final, régua do período, resumo com a regra usada e a lista de feriados.</div>
+                    <div class="modal-option-desc">Uma página: data final, régua do período, o resumo com a regra usada e os dias em quadradinhos.</div>
                 </div>
-                <div class="modal-option" onclick="finalizarExportPDF('completo')">
+                <div class="modal-option" role="button" tabindex="0" onclick="finalizarExportPDF('completo')"><span class="modal-option-ic verde" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 12h8M8 15h8M8 18h8"/></svg></span>
                     <div class="modal-option-title">Completo</div>
                     <div class="modal-option-desc">Tudo do resumido, mais o detalhamento dia a dia do período.</div>
                 </div>
@@ -5562,11 +5062,11 @@
     <!-- Modal para criar novo perfil -->
     <div class="modal" id="modalCriarPerfil">
         <div class="modal-content" style="max-width: 400px;">
-            <div class="modal-header">
+            <div class="modal-header" data-rotulo="Perfis">
                 <span class="modal-header-icon modal-icon-green">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><line x1="12" y1="7" x2="12" y2="13"/><line x1="9" y1="10" x2="15" y2="10"/></svg>
                 </span>
-                <span class="modal-header-title">Criar Novo Perfil</span>
+                <span class="modal-header-title">Criar perfil de feriados</span>
                 <button class="modal-close-btn" aria-label="Fechar" onclick="fecharModalCriarPerfil()">
                     <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="1" y1="1" x2="11" y2="11"/><line x1="11" y1="1" x2="1" y2="11"/></svg>
                 </button>
@@ -5582,7 +5082,7 @@
             </div>
             <div class="modal-buttons">
                 <button class="btn btn-secondary" onclick="fecharModalCriarPerfil()">Cancelar</button>
-                <button class="btn btn-primary" onclick="confirmarCriarPerfil()">Criar Perfil</button>
+                <button class="btn btn-primary" onclick="confirmarCriarPerfil()">Criar perfil</button>
             </div>
         </div>
     </div>
@@ -5590,11 +5090,11 @@
     <!-- Modal para gerenciar perfis -->
     <div class="modal" id="modalGerenciarPerfis">
         <div class="modal-content" style="max-width: 540px;">
-            <div class="modal-header">
+            <div class="modal-header" data-rotulo="Perfis">
                 <span class="modal-header-icon modal-icon-green">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
                 </span>
-                <span class="modal-header-title">Gerenciar Perfis</span>
+                <span class="modal-header-title">Perfis de feriados</span>
                 <button class="modal-close-btn" aria-label="Fechar" onclick="fecharModalGerenciarPerfis()">
                     <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="1" y1="1" x2="11" y2="11"/><line x1="11" y1="1" x2="1" y2="11"/></svg>
                 </button>
@@ -5613,11 +5113,11 @@
     <!-- Modal para renomear perfil -->
     <div class="modal" id="modalRenomearPerfil">
         <div class="modal-content" style="max-width: 400px;">
-            <div class="modal-header">
+            <div class="modal-header" data-rotulo="Perfis">
                 <span class="modal-header-icon modal-icon-amber">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
                 </span>
-                <span class="modal-header-title">Renomear Perfil</span>
+                <span class="modal-header-title">Renomear perfil</span>
                 <button class="modal-close-btn" aria-label="Fechar" onclick="fecharModalRenomearPerfil()">
                     <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="1" y1="1" x2="11" y2="11"/><line x1="11" y1="1" x2="1" y2="11"/></svg>
                 </button>
@@ -5638,11 +5138,11 @@
     <!-- Modal de confirmação para trocar perfil com alterações não salvas -->
     <div class="modal" id="modalConfirmarTrocaPerfil">
         <div class="modal-content" style="max-width: 480px;">
-            <div class="modal-header">
+            <div class="modal-header" data-rotulo="Perfis">
                 <span class="modal-header-icon modal-icon-amber">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
                 </span>
-                <span class="modal-header-title">Alterações Não Salvas</span>
+                <span class="modal-header-title">Alterações não salvas</span>
                 <button class="modal-close-btn" aria-label="Fechar" onclick="fecharModalConfirmarTrocaPerfil()">
                     <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="1" y1="1" x2="11" y2="11"/><line x1="11" y1="1" x2="1" y2="11"/></svg>
                 </button>
@@ -5655,7 +5155,7 @@
             <div class="modal-buttons">
                 <button class="btn btn-secondary" onclick="descartarETrocarPerfil()">Descartar</button>
                 <button class="btn btn-secondary" onclick="fecharModalConfirmarTrocaPerfil()">Cancelar</button>
-                <button class="btn btn-primary" onclick="salvarETrocarPerfil()">Salvar e Trocar</button>
+                <button class="btn btn-primary" onclick="salvarETrocarPerfil()">Salvar e trocar</button>
             </div>
         </div>
     </div>
@@ -5663,7 +5163,7 @@
     <!-- Modal de confirmação para remover feriado originado de conjunto online -->
     <div class="modal" id="modalConfirmarRemoverFeriadoConjunto" data-no-backdrop-close="true">
         <div class="modal-content" style="max-width: 440px;">
-            <div class="modal-header">
+            <div class="modal-header" data-rotulo="Feriados">
                 <span class="modal-header-icon modal-icon-amber">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
                 </span>
@@ -5683,11 +5183,11 @@
     <!-- Modal para escolher tipo de export PNG -->
     <div class="modal" id="modalExportPNG">
         <div class="modal-content">
-            <div class="modal-header">
+            <div class="modal-header" data-rotulo="Exportar">
                 <span class="modal-header-icon modal-icon-blue">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
                 </span>
-                <span class="modal-header-title">Exportar PNG</span>
+                <span class="modal-header-title">Exportar como imagem</span>
                 <button class="modal-close-btn" aria-label="Fechar" onclick="fecharModalExportPNG()">
                     <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="1" y1="1" x2="11" y2="11"/><line x1="11" y1="1" x2="1" y2="11"/></svg>
                 </button>
@@ -5696,11 +5196,11 @@
                 Escolha o que entra na imagem:
             </div>
             <div class="modal-options">
-                <div class="modal-option" onclick="finalizarExportPNG('resumido')">
+                <div class="modal-option" role="button" tabindex="0" onclick="finalizarExportPNG('resumido')"><span class="modal-option-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span>
                     <div class="modal-option-title">Resumido</div>
                     <div class="modal-option-desc">Imagem com a data final, a régua do período, o resumo e a lista de feriados.</div>
                 </div>
-                <div class="modal-option" onclick="finalizarExportPNG('completo')">
+                <div class="modal-option" role="button" tabindex="0" onclick="finalizarExportPNG('completo')"><span class="modal-option-ic verde" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 12h8M8 15h8M8 18h8"/></svg></span>
                     <div class="modal-option-title">Completo</div>
                     <div class="modal-option-desc">Imagem com tudo do resumido, mais o detalhamento dia a dia.</div>
                 </div>
@@ -5713,11 +5213,11 @@
 
     <div class="modal" id="modalExportarFeriados">
         <div class="modal-content">
-            <div class="modal-header">
+            <div class="modal-header" data-rotulo="Feriados">
                 <span class="modal-header-icon modal-icon-green">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                 </span>
-                <span class="modal-header-title">Exportar Feriados</span>
+                <span class="modal-header-title">Exportar feriados</span>
                 <button class="modal-close-btn" aria-label="Fechar" onclick="fecharModalExportarFeriados()">
                     <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="1" y1="1" x2="11" y2="11"/><line x1="11" y1="1" x2="1" y2="11"/></svg>
                 </button>
@@ -5765,11 +5265,11 @@
     <!-- Modal de opções para importar agenda (substituir vs mesclar) -->
     <div class="modal" id="modalImportarPrazosOpcao">
         <div class="modal-content">
-            <div class="modal-header">
+            <div class="modal-header" data-rotulo="Agenda">
                 <span class="modal-header-icon modal-icon-blue">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                 </span>
-                <span class="modal-header-title">Importar Agenda</span>
+                <span class="modal-header-title">Importar agenda</span>
                 <button class="modal-close-btn" aria-label="Fechar" onclick="fecharModalImportarPrazosOpcao()">
                     <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="1" y1="1" x2="11" y2="11"/><line x1="11" y1="1" x2="1" y2="11"/></svg>
                 </button>
@@ -5779,11 +5279,11 @@
                 <p>Como deseja importar os dados?</p>
             </div>
             <div class="modal-options">
-                <div class="modal-option" onclick="confirmarImportarPrazosMesclar()">
+                <div class="modal-option" role="button" tabindex="0" onclick="confirmarImportarPrazosMesclar()"><span class="modal-option-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span>
                     <div class="modal-option-title">Mesclar</div>
                     <div class="modal-option-desc">Adiciona os prazos importados à agenda atual sem remover os existentes.</div>
                 </div>
-                <div class="modal-option" onclick="confirmarImportarPrazosSubstituir()">
+                <div class="modal-option" role="button" tabindex="0" onclick="confirmarImportarPrazosSubstituir()"><span class="modal-option-ic ambar" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/></svg></span>
                     <div class="modal-option-title">Substituir</div>
                     <div class="modal-option-desc">Substitui toda a agenda atual pelos prazos importados. Esta ação não pode ser desfeita.</div>
                 </div>
@@ -6331,14 +5831,17 @@
             perfisData.forEach(perfil => {
                 const qtdFeriados = perfil.feriados ? perfil.feriados.length : 0;
                 const ehAtivo = perfil.id === perfilAtivoId;
-                html += '<div class="modal-perfil-item">';
+                const icoLapis = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/></svg>';
+                const icoLixo = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>';
+                const nomeSeg = escapeHtml(perfil.nome);
+                html += '<div class="modal-perfil-item' + (ehAtivo ? ' ativo' : '') + '">';
                 html += '  <div class="modal-perfil-info">';
-                html += '    <span class="modal-perfil-name">' + escapeHtml(perfil.nome) + (ehAtivo ? ' <span style="color: #3b82f6; font-size: 0.75rem;">(ativo)</span>' : '') + '</span>';
+                html += '    <span class="modal-perfil-name"><span>' + nomeSeg + '</span>' + (ehAtivo ? '<span class="modal-perfil-tag">Em uso</span>' : '') + '</span>';
                 html += '    <span class="modal-perfil-count">' + qtdFeriados + ' feriado' + (qtdFeriados !== 1 ? 's' : '') + '</span>';
                 html += '  </div>';
                 html += '  <div class="modal-perfil-actions">';
-                html += '    <button class="modal-perfil-btn" onclick="abrirModalRenomearPerfil(\'' + perfil.id + '\')">Renomear</button>';
-                html += '    <button class="modal-perfil-btn delete" onclick="excluirPerfil(\'' + perfil.id + '\')">Excluir</button>';
+                html += '    <button class="modal-perfil-btn" onclick="abrirModalRenomearPerfil(\'' + perfil.id + '\')" title="Renomear ' + nomeSeg + '" aria-label="Renomear ' + nomeSeg + '">' + icoLapis + '</button>';
+                html += '    <button class="modal-perfil-btn delete" onclick="excluirPerfil(\'' + perfil.id + '\')" title="Excluir ' + nomeSeg + '" aria-label="Excluir ' + nomeSeg + '">' + icoLixo + '</button>';
                 html += '  </div>';
                 html += '</div>';
             });
@@ -6351,7 +5854,7 @@
             if (!perfil) return;
 
             mostrarConfirmacao({
-                titulo: 'Excluir Perfil',
+                titulo: 'Excluir perfil',
                 mensagemHTML: 'Excluir o perfil <strong>"' + perfil.nome.replace(/</g, '&lt;') + '"</strong>?<br><br>Os feriados carregados atualmente não serão afetados.',
                 icone: 'modal-icon-red',
                 labelConfirmar: 'Excluir',
@@ -6753,31 +6256,21 @@
 
         // Controle de avisos (com debounce)
         let avisoRecalculoTimeout = null;
+        // Dados mudaram depois do cálculo: o resultado recua e um aviso no próprio cartão pede o recálculo
         function mostrarAvisoRecalculo() {
-            // Verifica se o usuário optou por não mostrar o aviso
-            const naoMostrar = localStorage.getItem('naoMostrarAvisoRecalculo') === 'true';
-            if (naoMostrar || !calculoRealizado) return;
-
-            // Debounce: aguarda 300ms antes de mostrar para evitar múltiplos avisos
+            if (!calculoRealizado) return;
             clearTimeout(avisoRecalculoTimeout);
             avisoRecalculoTimeout = setTimeout(() => {
-                const modal = document.getElementById('modalAvisoRecalculo');
-                modal.classList.add('active');
+                const card = document.querySelector('#resultado .resultado');
+                if (!card || card.querySelector('.res-desatualizado')) return;
+                const topo = card.querySelector('.res-topo');
+                const av = document.createElement('div');
+                av.className = 'res-desatualizado';
+                av.setAttribute('role', 'status');
+                av.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span>Os dados mudaram depois do cálculo. Este resultado pode não valer mais.</span><button type="button" onclick="calcularPrazo()">Recalcular</button>';
+                if (topo) topo.after(av); else card.prepend(av);
+                card.classList.add('desatualizado');
             }, TEMPOS.DEBOUNCE_AVISO);
-        }
-
-        function fecharAvisoRecalculo() {
-            const modal = document.getElementById('modalAvisoRecalculo');
-            const checkbox = document.getElementById('naoMostrarAvisoNovamente');
-
-            // Se o checkbox estiver marcado, salva a preferência
-            if (checkbox.checked) {
-                localStorage.setItem('naoMostrarAvisoRecalculo', 'true');
-            }
-
-            modal.classList.remove('active');
-            // Desmarca o checkbox para a próxima vez
-            checkbox.checked = false;
         }
 
         // Controle de reset completo
@@ -7962,12 +7455,14 @@
             salvarTiposFeriadoAtivos();
             atualizarPillsTiposFeriado();
             if (houveMudanca) {
-                criarToast({
-                    tipo: 'info',
-                    titulo: 'Feriados fixos e móveis desativados',
-                    mensagem: 'Ao usar feriados personalizados ou um perfil, os feriados fixos e móveis são desativados automaticamente para evitar duplicações. Você pode reativá-los pelos controles de tipos de feriado (Fixos / Móveis / Personalizados), se necessário — e o app lembrará da sua escolha.',
-                    autoFechar: false,
-                    botaoTexto: 'Entendi'
+                const perfil = perfilAtivoId ? perfisData.find(p => p.id === perfilAtivoId) : null;
+                mostrarAvisoLinha('avisosCalc', {
+                    id: 'fixos-desativados', tipo: 'ambar', titulo: 'Fixos e móveis desativados',
+                    mensagemHTML: `${perfil ? `Com o perfil <strong>${escapeHtml(perfil.nome)}</strong>, os` : 'Com feriados personalizados, os'} feriados fixos e móveis foram desligados para não contar duas vezes. O app lembra da sua escolha.`,
+                    botoes: [
+                        { texto: 'Reativar', primario: true, acao: () => { if (!feriadosFixosAtivos) toggleFeriados('fixos'); if (!feriadosMoveisAtivos) toggleFeriados('moveis'); } },
+                        { texto: 'Entendi' }
+                    ]
                 });
             }
         }
@@ -7987,14 +7482,14 @@
                 if (perfilAtivoId || feriadosPersonalizados.size > 0) {
                     localStorage.setItem('contaprazo_fixos_moveis_com_perfil', 'true');
                     if (localStorage.getItem('contaprazo_aviso_duplicidade_dispensado') !== 'true') {
-                        criarToast({
-                            tipo: 'aviso',
-                            titulo: 'Atenção: possível duplicidade de feriados',
-                            mensagem: 'Conjuntos personalizados frequentemente incluem suspensões em datas de feriados nacionais ou feriados remanejados. Manter fixos e/ou móveis ativos simultaneamente pode resultar na contagem duplicada dessas datas.',
-                            autoFechar: false,
-                            botaoTexto: 'Entendi',
-                            botaoSecundarioTexto: 'Não mostrar novamente',
-                            botaoSecundarioCallback: () => localStorage.setItem('contaprazo_aviso_duplicidade_dispensado', 'true')
+                        fecharAvisoLinha('fixos-desativados');
+                        mostrarAvisoLinha('avisosCalc', {
+                            id: 'duplicidade', tipo: 'ambar', titulo: 'Atenção à contagem duplicada',
+                            mensagemHTML: 'Conjuntos de feriados costumam já incluir suspensões em datas de feriados nacionais. Com fixos e móveis ligados, uma mesma data pode entrar duas vezes.',
+                            botoes: [
+                                { texto: 'Entendi', primario: true },
+                                { texto: 'Não mostrar de novo', acao: () => localStorage.setItem('contaprazo_aviso_duplicidade_dispensado', 'true') }
+                            ]
                         });
                     }
                 }
@@ -8272,7 +7767,7 @@
 
             const quantidade = feriadosPersonalizados.size;
             mostrarConfirmacao({
-                titulo: 'Limpar Feriados Personalizados',
+                titulo: 'Apagar os feriados personalizados?',
                 mensagem: `Deseja realmente limpar ${quantidade} feriado(s) personalizado(s)?\n\nEsta ação não pode ser desfeita. A página será recarregada para aplicar as mudanças.`,
                 icone: 'modal-icon-red',
                 labelConfirmar: 'Limpar',
@@ -8970,7 +8465,7 @@
                 btnFechar.style.display = 'none';
             } else {
                 textoEl.style.display = 'none';
-                headerEl.textContent = 'Conjuntos de Feriados Online';
+                headerEl.textContent = 'Conjuntos de feriados online';
                 btnNaoMostrar.style.display = 'none';
                 btnAdiar.style.display = 'none';
                 btnFechar.style.display = '';
@@ -9043,14 +8538,14 @@
                     ? `${nomesExibidos} e mais ${resto}`
                     : nomesExibidos;
 
-                criarToast({
-                    tipo: 'info',
-                    titulo: plural ? `${novos.length} novos conjuntos de feriados online` : 'Novo conjunto de feriados online',
-                    mensagemHTML: `Adicionado${plural ? 's' : ''} desde sua última visita: ${nomesHTML}.`,
-                    autoFechar: 12000,
-                    botaoTexto: 'Ver agora',
-                    botaoCallback: () => abrirModalImportarPerfisOnline(),
-                    botaoSecundarioTexto: 'Ignorar'
+                mostrarAvisoLinha('avisosCalendario', {
+                    id: 'conjuntos-novos', tipo: 'info',
+                    titulo: plural ? `${novos.length} conjuntos novos disponíveis` : 'Conjunto novo disponível',
+                    mensagemHTML: `Desde a sua última visita: ${nomesHTML}.`,
+                    botoes: [
+                        { texto: 'Ver conjuntos', primario: true, acao: () => abrirModalImportarPerfisOnline() },
+                        { texto: 'Agora não' }
+                    ]
                 });
             } catch (e) {
                 // Silencia erros de rede — verificação em segundo plano
@@ -11182,7 +10677,7 @@ ${_htmlRelatorio(D, completo, 'print')}
             if (agendaModoIDB) {
                 const fsDisp = 'showOpenFilePicker' in window;
                 const trocarParaArquivoBtnHTML = fsDisp
-                    ? `<button class="btn btn-secondary" style="justify-content:flex-start;gap:10px;" onclick="mudarParaModoArquivo();${closeModal};"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>Mudar para arquivo no computador</button>`
+                    ? `<button class="btn btn-secondary" onclick="mudarParaModoArquivo();${closeModal};"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>Mudar para arquivo no computador</button>`
                     : '';
                 modal.innerHTML = `<div class="modal-aviso-content" style="max-width:420px;">
                     <button class="modal-close-btn modal-close-btn-abs" onclick="${closeModal}"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="1" y1="1" x2="11" y2="11"/><line x1="11" y1="1" x2="1" y2="11"/></svg></button>
@@ -11190,12 +10685,12 @@ ${_htmlRelatorio(D, completo, 'print')}
                     <h3 style="margin-bottom:4px;">Armazenamento no navegador</h3>
                     <p style="color:#6b7280;font-size:0.82rem;margin-bottom:6px;text-align:center;">Os dados da agenda estão guardados <strong>neste navegador</strong>.</p>
                     <p style="color:#92400e;font-size:0.78rem;margin-bottom:18px;text-align:center;background:#fef3c7;padding:8px 12px;border-radius:6px;line-height:1.5;">⚠️ Dados ficam vinculados a este navegador e podem ser perdidos se o histórico/dados do site forem apagados. Faça backups regulares.</p>
-                    <div style="display:flex;flex-direction:column;gap:8px;">
-                        <button class="btn btn-secondary" style="justify-content:flex-start;gap:10px;" onclick="exportarCopiaArquivoAgenda();${closeModal};"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Baixar cópia dos dados (JSON)</button>
-                        <button class="btn btn-secondary" style="justify-content:flex-start;gap:10px;" onclick="importarBackupParaIDB();${closeModal};"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>Restaurar de backup (JSON)</button>
+                    <div class="modal-aviso-lista">
+                        <button class="btn btn-secondary" onclick="exportarCopiaArquivoAgenda();${closeModal};"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Baixar cópia dos dados (JSON)</button>
+                        <button class="btn btn-secondary" onclick="importarBackupParaIDB();${closeModal};"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>Restaurar de backup (JSON)</button>
                         ${trocarParaArquivoBtnHTML}
-                        <hr style="border:none;border-top:1px solid #f3f4f6;margin:4px 0;">
-                        <button class="btn btn-danger" style="justify-content:flex-start;gap:10px;" onclick="limparDadosIDB();${closeModal};"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Limpar todos os dados</button>
+                        <hr>
+                        <button class="btn btn-danger" onclick="limparDadosIDB();${closeModal};"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Limpar todos os dados</button>
                     </div>
                 </div>`;
             } else {
@@ -11204,13 +10699,13 @@ ${_htmlRelatorio(D, completo, 'print')}
                     <div class="modal-aviso-icon" style="background:#f0fdf4;"><svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/></svg></div>
                     <h3 style="margin-bottom:4px;">Arquivo da Agenda</h3>
                     <p style="color:#6b7280;font-size:0.85rem;margin-bottom:20px;word-break:break-all;text-align:center;">${escapeHtml(agendaFileName)}</p>
-                    <div style="display:flex;flex-direction:column;gap:8px;">
-                        <button class="btn btn-secondary" style="justify-content:flex-start;gap:10px;" onclick="trocarArquivoAgenda('existente');${closeModal};"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>Selecionar outro arquivo</button>
-                        <button class="btn btn-secondary" style="justify-content:flex-start;gap:10px;" onclick="trocarArquivoAgenda('novo');${closeModal};"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>Criar novo arquivo (copia dados atuais)</button>
-                        <button class="btn btn-secondary" style="justify-content:flex-start;gap:10px;" onclick="exportarCopiaArquivoAgenda();${closeModal};"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Baixar cópia dos dados</button>
-                        <button class="btn btn-secondary" style="justify-content:flex-start;gap:10px;" onclick="mudarParaModoIDB();${closeModal};"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>Mudar para armazenamento no navegador</button>
-                        <hr style="border:none;border-top:1px solid #f3f4f6;margin:4px 0;">
-                        <button class="btn" style="justify-content:flex-start;gap:10px;background:#fff5f5;color:#dc2626;border:1px solid #fecaca;" onclick="desconectarArquivoAgenda();${closeModal};"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Desconectar arquivo</button>
+                    <div class="modal-aviso-lista">
+                        <button class="btn btn-secondary" onclick="trocarArquivoAgenda('existente');${closeModal};"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>Selecionar outro arquivo</button>
+                        <button class="btn btn-secondary" onclick="trocarArquivoAgenda('novo');${closeModal};"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>Criar novo arquivo (copia dados atuais)</button>
+                        <button class="btn btn-secondary" onclick="exportarCopiaArquivoAgenda();${closeModal};"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Baixar cópia dos dados</button>
+                        <button class="btn btn-secondary" onclick="mudarParaModoIDB();${closeModal};"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>Mudar para armazenamento no navegador</button>
+                        <hr>
+                        <button class="btn btn-perigo" onclick="desconectarArquivoAgenda();${closeModal};"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Desconectar arquivo</button>
                     </div>
                     <p style="font-size:0.75rem;color:#9ca3af;margin-top:14px;line-height:1.5;text-align:center;">Para renomear ou mover o arquivo, use o explorador de arquivos do seu SO e selecione-o novamente aqui.</p>
                 </div>`;
@@ -11423,7 +10918,7 @@ ${_htmlRelatorio(D, completo, 'print')}
             const icone = document.getElementById('modalSalvarIcone');
             icone.className = 'modal-header-icon modal-icon-green';
             icone.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>';
-            document.getElementById('modalSalvarTitulo').textContent = 'Salvar Prazo na Agenda';
+            document.getElementById('modalSalvarTitulo').textContent = 'Salvar na Minha Agenda';
         }
 
         // Morfa o modal para a view de título padrão
@@ -11525,7 +11020,7 @@ ${_htmlRelatorio(D, completo, 'print')}
         function mostrarBannerPrazoSalvo() {
             criarToast({
                 tipo: 'sucesso',
-                titulo: 'Prazo salvo com sucesso!',
+                titulo: 'Prazo salvo na Minha Agenda',
                 mensagem: 'O prazo foi adicionado à sua agenda.',
                 botaoTexto: 'Ver Agenda',
                 botaoCallback: irParaAgenda
@@ -11603,10 +11098,10 @@ ${_htmlRelatorio(D, completo, 'print')}
         const _SVG_BELL     = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>';
 
         const TOAST_CONFIGS = {
-            sucesso: { titulo: 'Sucesso!',    icone: _SVG_CHECK,    corIcone: 'modal-icon-green' },
-            erro:    { titulo: 'Erro',        icone: _SVG_X_CIRCLE, corIcone: 'modal-icon-red'   },
-            aviso:   { titulo: 'Atenção',     icone: _SVG_WARN,     corIcone: 'modal-icon-amber' },
-            info:    { titulo: 'Informação',  icone: _SVG_INFO,     corIcone: 'modal-icon-blue'  }
+            sucesso: { titulo: '', icone: _SVG_CHECK },
+            erro:    { titulo: '', icone: _SVG_X_CIRCLE },
+            aviso:   { titulo: '', icone: _SVG_WARN },
+            info:    { titulo: '', icone: _SVG_INFO }
         };
 
         /**
@@ -11651,9 +11146,9 @@ ${_htmlRelatorio(D, completo, 'print')}
                 : '';
 
             toast.innerHTML = `
-                <span class="toast-icon-circle ${cfg.corIcone}">${iconeDisplay}</span>
+                <span class="toast-icon-circle" aria-hidden="true">${iconeDisplay}</span>
                 <div class="toast-body">
-                    <strong class="toast-titulo">${escapeHtml(tituloDisplay)}</strong>
+                    ${tituloDisplay ? `<strong class="toast-titulo">${escapeHtml(tituloDisplay)}</strong>` : ''}
                     <p class="toast-mensagem">${bodyContent}</p>
                     ${botoesHTML}
                 </div>
@@ -11685,12 +11180,15 @@ ${_htmlRelatorio(D, completo, 'print')}
             const dismiss = () => { if (aoFechar) aoFechar(); fecharToast(toast); };
             toast.querySelector('.toast-close').addEventListener('click', dismiss);
 
-            // Auto-fechar com pausa no hover
+            // Fecha quando a linha de tempo termina (ela pausa com o mouse ou o foco em cima)
             if (autoFechar !== false) {
-                let timer = setTimeout(dismiss, autoFechar);
-                toast.addEventListener('mouseenter', () => clearTimeout(timer));
-                toast.addEventListener('mouseleave', () => { timer = setTimeout(dismiss, autoFechar); });
+                const tempo = document.createElement('span');
+                tempo.className = 'toast-tempo';
+                tempo.style.animationDuration = autoFechar + 'ms';
+                tempo.addEventListener('animationend', dismiss);
+                toast.appendChild(tempo);
             }
+            toast.setAttribute('role', tipo === 'erro' ? 'alert' : 'status');
 
             return toast;
         }
@@ -11698,13 +11196,44 @@ ${_htmlRelatorio(D, completo, 'print')}
         function fecharToast(toast) {
             if (!toast || !toast.parentNode) return;
             toast.classList.add('hiding');
-            setTimeout(() => toast.remove(), 280);
+            setTimeout(() => toast.remove(), 230);
         }
 
         // Retrocompatibilidade — fecha o toast mais recente
         function fecharNotificacao() {
             const container = document.getElementById('toastContainer');
             if (container && container.firstElementChild) fecharToast(container.firstElementChild);
+        }
+
+        // Avisos que pedem decisão: ficam no lugar a que se referem (hostId) até serem resolvidos
+        const _AV_IC = {
+            info: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 18.1A5 5 0 0 0 18 9h-1.3A8 8 0 1 0 3 16.3"/><path d="m8 17 4 4 4-4M12 12v9"/></svg>',
+            ambar: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>'
+        };
+        function mostrarAvisoLinha(hostId, { id, tipo = 'info', titulo, mensagemHTML, botoes = [] }) {
+            const host = document.getElementById(hostId);
+            if (!host) return null;
+            let av = id ? host.querySelector(`[data-aviso="${id}"]`) : null;
+            const novo = !av;
+            if (novo) { av = document.createElement('div'); if (id) av.dataset.aviso = id; }
+            av.className = 'av-linha' + (tipo === 'ambar' ? ' ambar' : '');
+            av.setAttribute('role', 'status');
+            av.innerHTML = `<span class="av-linha-ic" aria-hidden="true">${_AV_IC[tipo] || _AV_IC.info}</span>
+                <strong class="av-linha-t">${escapeHtml(titulo)}</strong>
+                <button type="button" class="av-linha-x" aria-label="Dispensar aviso"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 1l10 10M11 1 1 11"/></svg></button>
+                <p class="av-linha-p">${mensagemHTML}</p>
+                ${botoes.length ? `<div class="av-linha-acs">${botoes.map((b, i) => `<button type="button" class="${b.primario ? 'p' : ''}" data-i="${i}">${escapeHtml(b.texto)}</button>`).join('')}</div>` : ''}`;
+            const fechar = () => fecharAvisoLinha(av);
+            av.querySelector('.av-linha-x').onclick = () => { const d = botoes.find(b => b.aoDispensar); if (d && d.aoDispensar) d.aoDispensar(); fechar(); };
+            av.querySelectorAll('.av-linha-acs button').forEach(btn => { btn.onclick = () => { const b = botoes[+btn.dataset.i]; if (b.acao) b.acao(); if (b.fecha !== false) fechar(); }; });
+            if (novo) host.prepend(av);
+            return av;
+        }
+        function fecharAvisoLinha(av) {
+            if (typeof av === 'string') av = document.querySelector(`[data-aviso="${av}"]`);
+            if (!av || !av.parentNode || av.classList.contains('saindo')) return;
+            av.classList.add('saindo');
+            setTimeout(() => av.remove(), 200);
         }
 
         // API pública — interface simples para o caso mais comum
@@ -12305,12 +11834,7 @@ ${_htmlRelatorio(D, completo, 'print')}
 
             const isConcluido = tipo === 'concluido';
             texto.textContent = isConcluido ? 'Marcado como concluído' : 'Conclusão desfeita';
-            if (icon) {
-                icon.style.background = isConcluido ? '#dcfce7' : '#eff6ff';
-                icon.querySelector('svg').style.stroke = isConcluido
-                    ? 'var(--color-green-600)' : 'var(--color-blue-500)';
-            }
-            toast.style.borderLeftColor = isConcluido ? 'var(--color-green-600)' : 'var(--color-blue-500)';
+            if (icon) icon.hidden = !isConcluido;
             toast.classList.add('active');
 
             // Limpar timeout anterior
@@ -12578,7 +12102,7 @@ ${_htmlRelatorio(D, completo, 'print')}
         // Excluir prazo
         function excluirPrazo(id) {
             mostrarConfirmacao({
-                titulo: 'Excluir Prazo',
+                titulo: 'Excluir prazo',
                 mensagem: 'Tem certeza que deseja excluir este prazo? Esta ação não pode ser desfeita.',
                 icone: 'modal-icon-red',
                 labelConfirmar: 'Excluir',
@@ -12636,7 +12160,7 @@ ${_htmlRelatorio(D, completo, 'print')}
 
             const idParaExcluir = prazoEmEdicao;
             mostrarConfirmacao({
-                titulo: 'Excluir Permanentemente',
+                titulo: 'Excluir permanentemente',
                 mensagem: 'Tem certeza que deseja excluir este prazo permanentemente? Esta ação não pode ser desfeita.',
                 icone: 'modal-icon-red',
                 labelConfirmar: 'Excluir',
@@ -13678,7 +13202,7 @@ ${_htmlRelatorio(D, completo, 'print')}
 
                 const feriadosParaSalvar = novosFeriados;
                 mostrarConfirmacao({
-                    titulo: 'Salvar Feriados Personalizados',
+                    titulo: 'Salvar feriados personalizados',
                     mensagem: `Deseja salvar ${feriadosParaSalvar.size} feriado(s) personalizado(s)?\n\nIsso substituirá todos os feriados personalizados atuais.`,
                     icone: 'modal-icon-green',
                     classeBtn: 'btn-success',
@@ -13792,7 +13316,7 @@ ${_htmlRelatorio(D, completo, 'print')}
                 const fixosParaSalvar = novosFeriadosFixos;
                 const moveisParaSalvar = novosFeriadosMoveis;
                 mostrarConfirmacao({
-                    titulo: 'Salvar Configurações',
+                    titulo: 'Salvar configurações',
                     mensagem: `Deseja salvar as configurações?\n\n✓ ${totalFixos} feriado(s) fixo(s)\n✓ ${totalMoveis} feriado(s) móvel(is)\n\nIsso substituirá as configurações atuais.`,
                     icone: 'modal-icon-green',
                     classeBtn: 'btn-success',
@@ -13828,7 +13352,7 @@ ${_htmlRelatorio(D, completo, 'print')}
         // Resetar feriados para padrão
         function resetarFeriadosPadrao() {
             mostrarConfirmacao({
-                titulo: 'Restaurar Feriados Padrão',
+                titulo: 'Restaurar feriados padrão',
                 mensagem: 'Isso irá substituir todas as configurações atuais de feriados fixos e móveis pelos valores padrão do Brasil.\n\nA página será recarregada para aplicar as mudanças.',
                 icone: 'modal-icon-amber',
                 classeBtn: 'btn-danger',
@@ -14166,30 +13690,6 @@ ${_htmlRelatorio(D, completo, 'print')}
         })();
     </script>
 
-    <!-- Modal de Aviso de Recálculo -->
-    <div id="modalAvisoRecalculo" class="modal-aviso">
-        <div class="modal-aviso-content">
-            <button class="modal-close-btn modal-close-btn-abs" aria-label="Fechar" onclick="fecharAvisoRecalculo()">
-                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="1" y1="1" x2="11" y2="11"/><line x1="11" y1="1" x2="1" y2="11"/></svg>
-            </button>
-            <div class="modal-aviso-icon modal-icon-blue">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-            </div>
-            <h3>Recálculo Necessário</h3>
-            <p>Você modificou os parâmetros do cálculo. Recalcule para ver o resultado atualizado.</p>
-            <div class="modal-aviso-checkbox">
-                <label>
-                    <input type="checkbox" id="naoMostrarAvisoNovamente">
-                    Não mostrar este aviso novamente
-                </label>
-            </div>
-            <div style="display: flex; gap: 10px; justify-content: center;">
-                <button class="btn btn-secondary" onclick="fecharAvisoRecalculo()">Fechar</button>
-                <button class="btn btn-primary" onclick="fecharAvisoRecalculo(); calcularPrazo();">Recalcular Agora</button>
-            </div>
-        </div>
-    </div>
-
     <!-- Modal de Confirmação de Reset -->
     <div id="modalResetCompleto" class="modal-aviso">
         <div class="modal-aviso-content" style="max-width: 500px;">
@@ -14209,7 +13709,7 @@ ${_htmlRelatorio(D, completo, 'print')}
                     <li>Todas as <strong>preferências e avisos</strong> dispensados</li>
                 </ul>
             </div>
-            <div style="display: flex; gap: 10px; justify-content: flex-end;">
+            <div class="modal-aviso-acoes">
                 <button class="btn btn-secondary" onclick="fecharModalReset()">Cancelar</button>
                 <button class="btn btn-danger" onclick="executarResetCompleto()">Resetar tudo</button>
             </div>
@@ -14268,23 +13768,23 @@ ${_htmlRelatorio(D, completo, 'print')}
             <div class="modal-aviso-icon modal-icon-blue">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
             </div>
-            <h3>Editar Prazo</h3>
+            <h3>Editar prazo</h3>
             <p style="margin-bottom: 15px; color: #6b7280; font-size: 0.9rem;">
                 Edite o título e a descrição do prazo. As datas e cálculos são mantidos para auditoria.
             </p>
             <div style="margin: 16px 0;">
-                <label for="editTitulo" style="display: block; margin-bottom: 6px; font-weight: 600; color: #374151; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.4px;">Título:</label>
+                <label for="editTitulo" class="modal-aviso-rot">Título</label>
                 <input type="text" id="editTitulo" placeholder="Ex: Recurso Processo 12345"
                     style="width: 100%; padding: 0.75rem 1rem; border: 1.5px solid #e2e8f0; border-radius: 1rem; font-size: 0.95rem; font-family: inherit; transition: border-color 0.18s, box-shadow 0.18s;">
             </div>
             <div style="margin: 16px 0;">
-                <label for="editDescricao" style="display: block; margin-bottom: 6px; font-weight: 600; color: #374151; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.4px;">Descrição (opcional):</label>
+                <label for="editDescricao" class="modal-aviso-rot">Descrição <span style="font-weight:500;color:var(--cp-faint)">(opcional)</span></label>
                 <textarea id="editDescricao" placeholder="Detalhes adicionais..." rows="3"
                     style="width: 100%; padding: 0.75rem 1rem; border: 1.5px solid #e2e8f0; border-radius: 1rem; font-size: 0.95rem; font-family: inherit; resize: vertical; transition: border-color 0.18s, box-shadow 0.18s;"></textarea>
             </div>
-            <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px;">
+            <div class="modal-aviso-acoes">
                 <button class="btn btn-secondary" onclick="fecharModalEditar()">Cancelar</button>
-                <button class="btn btn-primary" onclick="salvarEdicao()">Salvar Alterações</button>
+                <button class="btn btn-primary" onclick="salvarEdicao()">Salvar alterações</button>
             </div>
         </div>
     </div>
@@ -14306,7 +13806,7 @@ ${_htmlRelatorio(D, completo, 'print')}
                     <span class="modal-header-icon modal-icon-green" id="modalSalvarIcone">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
                     </span>
-                    <span id="modalSalvarTitulo">Salvar Prazo na Agenda</span>
+                    <span id="modalSalvarTitulo">Salvar na Minha Agenda</span>
                 </h3>
                 <button class="modal-close-btn" aria-label="Fechar" onclick="fecharModalInputTitulo()">
                     <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="1" y1="1" x2="11" y2="11"/><line x1="11" y1="1" x2="1" y2="11"/></svg>
@@ -14317,7 +13817,7 @@ ${_htmlRelatorio(D, completo, 'print')}
             <div id="modalSalvarViewForm">
                 <div class="modal-input-body">
                     <div class="modal-input-group">
-                        <label for="inputTituloPrazo">Título do Prazo *</label>
+                        <label for="inputTituloPrazo">Título do prazo</label>
                         <input type="text" id="inputTituloPrazo" placeholder="Ex: Recurso Processo 12345" autocomplete="off" required>
                     </div>
                     <div class="modal-input-group">
@@ -14434,7 +13934,6 @@ ${_htmlRelatorio(D, completo, 'print')}
                 ['fecharModalRenomearPerfil',       'modalRenomearPerfil'],
                 ['fecharModalConfirmarTrocaPerfil', 'modalConfirmarTrocaPerfil'],
                 ['fecharModalExportPNG',            'modalExportPNG'],
-                ['fecharAvisoRecalculo',            'modalAvisoRecalculo'],
                 ['fecharModalReset',                'modalResetCompleto'],
                 ['fecharModalDetalhes',             'modalDetalhesPrazo'],
                 ['fecharModalEditar',               'modalEditarPrazo'],
