@@ -336,9 +336,23 @@
             .rp-opcao { font-size: 0.74rem; padding: 0 4px; }
         }
 
+        /* ==================== MOVIMENTO (nível "Equilibrado") ====================
+           Entrar sobe, sair some; tempo proporcional ao tamanho; uma curva só; cascata curta. */
+        :root {
+            --mv-xs: 140ms; --mv-s: 200ms; --mv-m: 260ms; --mv-l: 320ms;
+            --mv-dist: 8px; --mv-esc: 0.985; --mv-stag: 40ms;
+            --mv-ease: cubic-bezier(0.2, 0.8, 0.2, 1); --mv-sai: cubic-bezier(0.4, 0, 1, 1);
+        }
+        @keyframes mvSobe { from { opacity: 0; transform: translateY(var(--mv-dist)); } }
+        @keyframes mvSurge { from { opacity: 0; transform: translateY(calc(var(--mv-dist) / 2)); } }
+        @keyframes mvCartao { from { opacity: 0; transform: translateY(var(--mv-dist)) scale(var(--mv-esc)); } }
+        @keyframes mvEsmaece { from { opacity: 0; } }
+        /* A régua do resultado é revelada inteira, da esquerda para a direita, como uma fita */
+        @keyframes mvVarre { from { clip-path: inset(0 100% 0 0 round 6px); } to { clip-path: inset(0 0 0 0 round 6px); } }
         @keyframes cpAbrir { from { opacity: 0; transform: translateY(-4px) scale(0.99); } to { opacity: 1; transform: none; } }
         @keyframes cpSurgir { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
-        @keyframes cpPonto { from { transform: scale(0); } to { transform: scale(1); } }
+        /* Botões afundam 2% ao clicar */
+        :is(.btn, .res-btn, .btn-calcular, .btn-limpar-calc, .perfil-btn, .calc-at, .calc-stp, .ed-btn, .agenda-toolbar-btn, .toast-btn-acao, .rm-ok):active:not(:disabled) { transform: scale(0.98); }
 
         /* ================================================
            SIDEBAR DE NAVEGAÇÃO (desktop ≥ 1025px)
@@ -608,9 +622,20 @@
             background: #fff;
             border: 1px solid var(--cp-line);
             box-shadow: var(--cp-shadow-card);
-            animation: resEntrada 0.35s ease backwards;
+            animation: mvCartao var(--mv-l) var(--mv-ease) backwards;
         }
-        @keyframes resEntrada { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+        /* Guia o olho: rótulo, data e linha de apoio; depois a régua se desenha; por fim o resumo e as ações */
+        .resultado .res-topo > :is(.res-rotulo, .res-descricao, .res-data, .res-sub) { animation: mvSurge var(--mv-m) var(--mv-ease) backwards; }
+        .resultado .res-topo > .res-rotulo { animation-delay: 80ms; }
+        .resultado .res-topo > .res-descricao { animation-delay: 110ms; }
+        .resultado .res-topo > .res-data { animation-delay: 140ms; }
+        .resultado .res-topo > .res-sub { animation-delay: 200ms; }
+        .resultado .res-regua-barra { animation: mvVarre 560ms cubic-bezier(0.45, 0, 0.25, 1) 230ms backwards; }
+        .resultado .res-resumo > * { animation: mvSurge var(--mv-m) var(--mv-ease) backwards; animation-delay: 360ms; }
+        .resultado .res-resumo > :nth-child(2) { animation-delay: 400ms; }
+        .resultado .res-resumo > :nth-child(3) { animation-delay: 440ms; }
+        .resultado .res-resumo > :nth-child(n+4) { animation-delay: 480ms; }
+        .resultado .res-acoes { animation: mvEsmaece var(--mv-m) var(--mv-ease) 460ms backwards; }
         .res-topo {
             position: relative;
             padding: 22px 24px 18px;
@@ -662,14 +687,13 @@
         .res-regua-barra.densa { gap: 0; }
         .res-regua-barra i {
             flex: 1; min-width: 0; background: var(--cp-cnt-strong);
-            transform-origin: left; animation: reguaCresce 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+            transform-origin: left;
         }
         .res-regua-barra i.w { background: var(--cp-wk); }
         .res-regua-barra i.x { background: #fb7185; }
         .res-regua-barra i.p { background: #c084fc; }
         .res-regua-barra i.z { background: repeating-linear-gradient(135deg, var(--cp-ext) 0 3px, #fcd34d 3px 6px); }
         .res-regua-barra i.e { background: linear-gradient(180deg, #3b82f6, #16a34a); }
-        @keyframes reguaCresce { from { transform: scaleX(0); opacity: 0; } to { transform: none; opacity: 1; } }
         .res-regua-meses {
             position: relative; height: 16px; margin-top: 5px;
             font-size: 0.65rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cp-muted);
@@ -984,17 +1008,6 @@
             }
         }
 
-        @keyframes radar-pulse-hoje {
-            0%   { transform: scale(0.9); opacity: 0.7; }
-            100% { transform: scale(1.45); opacity: 0; }
-        }
-        @media (max-width: 600px) {
-
-            @keyframes radar-pulse-hoje {
-                0%   { transform: scale(0.92); opacity: 0.65; }
-                100% { transform: scale(1.28); opacity: 0; }
-            }
-        }
 
         /* Chip dropdown de tipos de feriado */
 
@@ -1062,14 +1075,14 @@
 
         @keyframes modalContentSlideOut {
             from { opacity: 1; transform: scale(1)    translateY(0);  }
-            to   { opacity: 0; transform: scale(0.95) translateY(8px);}
+            to   { opacity: 0; transform: translateY(4px) scale(0.985); }
         }
 
         .modal.closing,
         .modal-aviso.closing,
         .modal-detalhes.closing,
         .modal-input-titulo.closing {
-            animation: modalOverlayFadeOut 0.18s ease forwards;
+            animation: modalOverlayFadeOut var(--mv-s) var(--mv-sai) forwards;
             pointer-events: none;
         }
 
@@ -1077,7 +1090,7 @@
         .modal-aviso.closing .modal-aviso-content,
         .modal-detalhes.closing .modal-detalhes-content,
         .modal-input-titulo.closing .modal-input-content {
-            animation: modalContentSlideOut 0.18s cubic-bezier(0.4, 0, 1, 1) forwards;
+            animation: modalContentSlideOut var(--mv-s) var(--mv-sai) forwards;
         }
 
         .modal {
@@ -1287,23 +1300,6 @@
             position: relative;
         }
 
-        .btn-novos-conjuntos::after {
-            content: '';
-            position: absolute;
-            top: -4px;
-            right: -4px;
-            width: 9px;
-            height: 9px;
-            background: #3b82f6;
-            border-radius: 50%;
-            border: 2px solid white;
-            animation: novos-conjuntos-pulse 1.8s ease-in-out infinite;
-        }
-
-        @keyframes novos-conjuntos-pulse {
-            0%, 100% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.4); opacity: 0.7; }
-        }
 
         .conjunto-badge-novo {
             display: inline-flex;
@@ -1643,63 +1639,91 @@
             height: 20px;
         }
 
-        /* ==================== TOASTS EMPILHÁVEIS ==================== */
-        /* Notificações: canto inferior direito, a mais nova embaixo; somem com uma linha de tempo */
-        #toastContainer {
-            position: fixed; right: 20px; bottom: 20px; z-index: 10000; pointer-events: none;
-            display: flex; flex-direction: column-reverse; gap: 8px; width: 380px; max-width: calc(100vw - 32px);
-        }
+        /* ==================== NOTIFICAÇÕES ==================== */
+        /* Dois lugares: (1) "fita" que desce de dentro da barra superior, para avisos gerais;
+           (2) balão "no contexto", que nasce do botão ou campo que causou o aviso.
+           Cada tipo tinge o fundo e o contorno de leve, para não sumir no branco da página. */
         .toast-item {
-            pointer-events: all; position: relative; overflow: hidden; display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: start; gap: 2px 10px;
-            padding: 11px 10px 12px 12px; border-radius: 14px; background: #fff; border: 1px solid #e6eaf0;
-            box-shadow: 0 16px 32px -16px rgba(15, 23, 42, 0.35), 0 2px 6px rgba(15, 23, 42, 0.06);
-            animation: toastEntra 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+            --tom: var(--color-blue-600); --tom-forte: #1d4ed8; --tom-fundo: #f4f8ff; --tom-borda: #c6d8fb;
+            pointer-events: all; position: relative; overflow: hidden;
+            background: var(--tom-fundo); border: 1px solid var(--tom-borda);
+            box-shadow: 0 18px 36px -20px rgba(15, 23, 42, 0.45), 0 2px 6px rgba(15, 23, 42, 0.06);
         }
-        .toast-item.hiding { animation: toastSai 0.22s cubic-bezier(0.4, 0, 1, 1) forwards; pointer-events: none; }
-        @keyframes toastEntra { from { opacity: 0; transform: translateY(10px) scale(0.98); } }
-        @keyframes toastSai { to { opacity: 0; transform: translateX(16px); } }
-        .toast-icon-circle { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; }
-        .toast-icon-circle svg { width: 15px; height: 15px; stroke-width: 2.2; }
-        .toast-item[data-tipo="sucesso"] .toast-icon-circle { background: #effcf4; color: var(--color-green-600); }
-        .toast-item[data-tipo="erro"] .toast-icon-circle { background: #fff1f3; color: #e11d48; }
-        .toast-item[data-tipo="aviso"] .toast-icon-circle { background: #fff8eb; color: #d97706; }
-        .toast-item[data-tipo="info"] .toast-icon-circle { background: #eef4ff; color: var(--color-blue-600); }
-        .toast-body { min-width: 0; padding-top: 4px; }
-        .toast-titulo { display: block; margin-bottom: 2px; font-size: 0.84rem; font-weight: 700; color: var(--cp-ink); }
+        .toast-item[data-tipo="sucesso"] { --tom: var(--color-green-600); --tom-forte: #15803d; --tom-fundo: #f3fcf6; --tom-borda: #b4e8c6; }
+        .toast-item[data-tipo="erro"] { --tom: #e11d48; --tom-forte: #be123c; --tom-fundo: #fff5f7; --tom-borda: #fbc5d0; }
+        .toast-item[data-tipo="aviso"] { --tom: #d97706; --tom-forte: #b45309; --tom-fundo: #fffaf1; --tom-borda: #f4d6a0; }
+        .toast-rotulo { font-size: 0.6rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--tom); white-space: nowrap; }
+        .toast-titulo { font-weight: 700; color: var(--cp-ink); }
         .toast-titulo:empty { display: none; }
         .toast-mensagem { margin: 0; font-size: 0.82rem; line-height: 1.45; color: var(--cp-text); }
         .toast-mensagem strong, .toast-mensagem b { color: var(--cp-ink); font-weight: 650; }
-        .toast-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+        .toast-actions { display: flex; flex-wrap: wrap; gap: 6px; }
         .toast-btn-acao, .toast-btn-secundario {
-            height: 28px; padding: 0 10px; border-radius: 8px; cursor: pointer; font: inherit; font-size: 0.76rem; font-weight: 650;
-            transition: background-color 0.18s var(--cp-ease), border-color 0.18s var(--cp-ease), color 0.18s var(--cp-ease);
+            height: 28px; padding: 0 11px; border-radius: 8px; cursor: pointer; font: inherit; font-size: 0.76rem; font-weight: 650; white-space: nowrap;
+            transition: background-color 0.18s var(--cp-ease), border-color 0.18s var(--cp-ease), color 0.18s var(--cp-ease), box-shadow 0.18s var(--cp-ease);
         }
-        .toast-btn-acao { border: 1px solid transparent; background: #eef4ff; color: #1d4ed8; }
-        .toast-btn-acao:hover { background: #dbe8ff; }
-        .toast-btn-secundario { border: 1px solid #e3e8ef; background: #fff; color: #475569; }
-        .toast-btn-secundario:hover { border-color: #cbd5e1; color: var(--cp-ink); }
-        .toast-close {
-            display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 8px; background: none; color: #94a3b8; cursor: pointer;
-        }
+        .toast-btn-acao { border: 1px solid var(--tom-borda); background: #fff; color: var(--tom-forte); }
+        .toast-btn-acao:hover { border-color: var(--tom); box-shadow: 0 0 0 3px color-mix(in srgb, var(--tom) 14%, transparent); }
+        .toast-btn-secundario { border: 1px solid transparent; background: none; color: #475569; }
+        .toast-btn-secundario:hover { background: rgba(15, 23, 42, 0.05); color: var(--cp-ink); }
+        .toast-close { display: grid; place-items: center; width: 26px; height: 26px; flex: none; padding: 0; border: 0; border-radius: 8px; background: none; color: #94a3b8; cursor: pointer; }
         .toast-close svg { width: 11px; height: 11px; stroke-width: 2; display: block; }
-        .toast-close:hover { background: #f1f5f9; color: var(--cp-ink); }
+        .toast-close:hover { background: rgba(15, 23, 42, 0.06); color: var(--cp-ink); }
         .toast-close:focus-visible, .toast-btn-acao:focus-visible, .toast-btn-secundario:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--cp-focus); }
-        /* Linha de tempo: ao terminar, a notificação fecha; passar o mouse pausa */
-        .toast-tempo { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; transform-origin: left; background: currentColor; opacity: 0.35; animation: toastTempo linear forwards; }
-        .toast-item[data-tipo="sucesso"] .toast-tempo { color: var(--color-green-600); }
-        .toast-item[data-tipo="erro"] .toast-tempo { color: #e11d48; }
-        .toast-item[data-tipo="aviso"] .toast-tempo { color: #d97706; }
-        .toast-item[data-tipo="info"] .toast-tempo { color: var(--color-blue-600); }
+        /* Linha de tempo: ao terminar, o aviso fecha; passar o mouse pausa */
+        .toast-tempo { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; transform-origin: left; background: var(--tom); opacity: 0.55; animation: toastTempo linear forwards; }
         .toast-item:hover .toast-tempo, .toast-item:focus-within .toast-tempo { animation-play-state: paused; }
         @keyframes toastTempo { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+
+        /* (1) Fita: presa à base da barra superior (ou ao topo da janela, quando a barra rolou) */
+        #toastContainer {
+            position: fixed; top: var(--fita-top, 0px); left: 50%; transform: translateX(-50%); z-index: 10000; pointer-events: none;
+            display: flex; flex-direction: column; gap: 6px; width: min(640px, calc(100vw - 16px));
+            clip-path: inset(0 -60px -90px -60px); transition: top 0.12s linear;
+        }
+        #toastContainer .toast-item {
+            display: flex; align-items: center; gap: 12px; padding: 9px 8px 9px 14px; border-radius: 14px;
+            animation: fitaEntra var(--mv-m, 260ms) var(--mv-ease, cubic-bezier(0.2, 0.8, 0.2, 1)) backwards;
+        }
+        #toastContainer .toast-item:first-child { border-top-color: transparent; border-radius: 0 0 14px 14px; animation-name: fitaDesce; }
+        #toastContainer .toast-rotulo { align-self: stretch; display: flex; align-items: center; padding-right: 12px; border-right: 1px solid var(--tom-borda); }
+        #toastContainer .toast-body { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+        #toastContainer .toast-mensagem { flex: 1 1 220px; }
+        .toast-item.hiding { animation: toastSai var(--mv-s, 200ms) var(--mv-sai, cubic-bezier(0.4, 0, 1, 1)) forwards !important; pointer-events: none; }
+        @keyframes fitaDesce { from { transform: translateY(-100%); } }
+        @keyframes fitaEntra { from { opacity: 0; transform: translateY(-8px); } }
+        @keyframes toastSai { to { opacity: 0; } }
         @media (max-width: 640px) {
-            #toastContainer { left: 8px; right: 8px; width: auto; max-width: none; bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+            #toastContainer { width: calc(100vw - 12px); }
+            #toastContainer .toast-item { flex-wrap: wrap; row-gap: 4px; padding: 9px 8px 10px 12px; }
+            #toastContainer .toast-rotulo { align-self: center; }
+            #toastContainer .toast-body { order: 3; flex-basis: 100%; }
+            #toastContainer .toast-close { margin-left: auto; }
         }
-        @media (prefers-reduced-motion: reduce) { .toast-item, .toast-item.hiding { animation-duration: 0.01s; } }
-        /* Com um modal aberto: a notificação vai para o topo, centralizada, e o modal desce para não ser coberto */
-        body:has(.modal.active, .modal-aviso.active, .modal-detalhes.active, .modal-input-titulo.active) #toastContainer {
-            top: 12px; bottom: auto; left: 50%; right: auto; width: min(420px, calc(100vw - 24px)); transform: translateX(-50%); flex-direction: column;
+
+        /* (2) No contexto: balão com seta, junto do botão ou campo */
+        .aviso-ctx {
+            position: fixed; z-index: 10001; width: max-content; max-width: min(330px, calc(100vw - 16px)); overflow: visible;
+            display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; padding: 9px 6px 11px 12px; border-radius: 12px;
+            animation: ctxEntra var(--mv-s, 200ms) var(--mv-ease, cubic-bezier(0.2, 0.8, 0.2, 1)) backwards;
         }
+        .aviso-ctx.acima { animation-name: ctxEntraAcima; }
+        .aviso-ctx::before {
+            content: ""; position: absolute; top: -6px; left: var(--seta-x, 20px); width: 10px; height: 10px;
+            background: var(--tom-fundo); border-left: 1px solid var(--tom-borda); border-top: 1px solid var(--tom-borda); transform: rotate(45deg);
+        }
+        .aviso-ctx.acima::before { top: auto; bottom: -6px; transform: rotate(225deg); }
+        .aviso-ctx .toast-rotulo { grid-column: 1; align-self: center; padding-top: 2px; }
+        .aviso-ctx .toast-close { grid-column: 2; grid-row: 1; width: 22px; height: 22px; margin: -3px 0 -4px; }
+        .aviso-ctx .toast-body { grid-column: 1 / -1; padding-right: 6px; display: grid; gap: 8px; }
+        .aviso-ctx .toast-tempo { border-radius: 0 0 12px 12px; }
+        .aviso-ctx.oculto { visibility: hidden; }
+        @keyframes ctxEntra { from { opacity: 0; transform: translateY(-6px); } }
+        @keyframes ctxEntraAcima { from { opacity: 0; transform: translateY(6px); } }
+        /* Campo que precisa de atenção (o balão de erro nasce dele) */
+        .campo-alerta { border-color: #f43f5e !important; box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.12) !important; }
+        @media (prefers-reduced-motion: reduce) { .toast-item, .toast-item.hiding, .aviso-ctx { animation-duration: 0.01s !important; } #toastContainer { transition: none; } }
+        /* Com a fita aparecendo sobre um modal, o modal desce para não ser coberto */
         body:has(#toastContainer .toast-item:not(.hiding)) :is(.modal, .modal-aviso, .modal-detalhes, .modal-input-titulo).active { padding-top: 92px; }
         body:has(#toastContainer .toast-item:not(.hiding)) :is(.modal, .modal-aviso, .modal-detalhes, .modal-input-titulo).active > * { max-height: calc(100vh - 110px); overflow-y: auto; }
         :is(.modal, .modal-aviso, .modal-detalhes, .modal-input-titulo).active { transition: padding-top 0.22s var(--cp-ease); }
@@ -1911,181 +1935,6 @@
                 box-shadow: none;
             }
 
-        }
-
-        /* ==================== BANNER DE ATUALIZAÇÃO DE FERIADOS (ESTILO iOS) ==================== */
-        .update-banner {
-            display: none;
-            position: fixed;
-            top: 20px;
-            left: 50%;
-            transform: translateX(-50%) translateY(-120%);
-            width: 90%;
-            max-width: 600px;
-            z-index: 10000;
-            background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
-            border: 1px solid rgba(59, 130, 246, 0.2);
-            border-radius: 16px;
-            padding: 18px 24px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15),
-                        0 4px 12px rgba(59, 130, 246, 0.1);
-            backdrop-filter: blur(10px);
-            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
-                        opacity 0.4s ease-out;
-            opacity: 0;
-        }
-
-        .update-banner.active {
-            display: block;
-            animation: slideDownBounce 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-        }
-
-        .update-banner.hiding {
-            animation: slideUpFade 0.4s cubic-bezier(0.4, 0, 0.6, 1) forwards;
-        }
-
-        @keyframes slideDownBounce {
-            0% {
-                opacity: 0;
-                transform: translateX(-50%) translateY(-120%);
-            }
-            100% {
-                opacity: 1;
-                transform: translateX(-50%) translateY(0);
-            }
-        }
-
-        @keyframes slideUpFade {
-            0% {
-                opacity: 1;
-                transform: translateX(-50%) translateY(0);
-            }
-            100% {
-                opacity: 0;
-                transform: translateX(-50%) translateY(-120%);
-            }
-        }
-
-        .update-banner-content {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-
-        .update-banner-icon {
-            font-size: 1.5rem;
-            flex-shrink: 0;
-        }
-
-        .update-banner-text {
-            flex: 1;
-            min-width: 250px;
-        }
-
-        .update-banner-title {
-            font-weight: 600;
-            color: #1f2937;
-            margin-bottom: 4px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .update-banner-description {
-            font-size: 0.875rem;
-            color: #6b7280;
-            line-height: 1.4;
-        }
-
-        .update-banner-actions {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .update-banner-btn {
-            padding: 8px 16px;
-            border: none;
-            border-radius: 6px;
-            font-size: 0.875rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background-color 0.18s var(--cp-ease), border-color 0.18s var(--cp-ease), color 0.18s var(--cp-ease), box-shadow 0.18s var(--cp-ease), opacity 0.18s var(--cp-ease);
-            white-space: nowrap;
-        }
-
-        .update-banner-btn-primary {
-            background: linear-gradient(135deg, var(--color-blue-500), var(--color-blue-600));
-            color: white;
-            box-shadow: 0 2px 4px rgba(59, 130, 246, 0.3);
-        }
-
-        .update-banner-btn-primary:hover {
-            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 12px -6px rgba(15, 23, 42, 0.18);
-        }
-
-        .update-banner-btn-secondary {
-            background: white;
-            color: #6b7280;
-            border: 1px solid #e5e7eb;
-        }
-
-        .update-banner-btn-secondary:hover {
-            background: #f9fafb;
-            color: #1f2937;
-        }
-
-        .update-banner-btn-close {
-            background: transparent;
-            color: #9ca3af;
-            padding: 4px 8px;
-            font-size: 1.2rem;
-            line-height: 1;
-        }
-
-        .update-banner-btn-close:hover {
-            color: #6b7280;
-            background: rgba(0, 0, 0, 0.05);
-        }
-
-        @media (max-width: 768px) {
-            .update-banner {
-                top: 10px;
-                width: 95%;
-                max-width: calc(100% - 20px);
-                padding: 16px 20px;
-                border-radius: 12px;
-            }
-
-            .update-banner-content {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 12px;
-            }
-
-            .update-banner-icon {
-                font-size: 1.25rem;
-            }
-
-            .update-banner-title {
-                font-size: 0.95rem;
-            }
-
-            .update-banner-description {
-                font-size: 0.8rem;
-            }
-
-            .update-banner-actions {
-                width: 100%;
-            }
-
-            .update-banner-btn {
-                flex: 1;
-                text-align: center;
-                font-size: 0.8rem;
-                padding: 8px 12px;
-            }
         }
 
         /* ── Agenda Toolbar ── */
@@ -2428,6 +2277,7 @@
 
         /* Lista de Prazos Linear */
         .agenda-lista {
+            position: relative;
             display: flex;
             flex-direction: column;
             gap: 0;
@@ -2467,7 +2317,8 @@
         .prazo-item-vencendo { background: linear-gradient(90deg, #fff8ec, #fff 45%); }
         .prazo-item-vencendo::before { background: #f59e0b; }
         .prazo-item-concluido::before { background: var(--color-green-600); }
-        .prazo-item-atrasado:hover, .prazo-item-vence-hoje:hover, .prazo-item-vencendo:hover { filter: brightness(0.99); }
+        /* sem filter no hover: filter cria bloco de contenção e prenderia menus fixos */
+        .prazo-item-atrasado:hover, .prazo-item-vence-hoje:hover, .prazo-item-vencendo:hover { box-shadow: inset 0 0 0 999px rgba(15, 23, 42, 0.018); }
 
         .prazo-item:hover .prazo-acoes {
             opacity: 1;
@@ -2951,26 +2802,6 @@
             box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 12px -6px rgba(15, 23, 42, 0.18);
         }
 
-        /* Toast de Undo */
-        /* Desfazer: faixa escura curta, centralizada na base */
-        .toast-undo {
-            position: fixed; left: 50%; bottom: 24px; z-index: 3000; display: flex; align-items: center; gap: 10px;
-            width: max-content; max-width: calc(100% - 32px); padding: 7px 8px 7px 14px; border-radius: 12px;
-            background: #0f172a; color: #e2e8f0; box-shadow: 0 16px 32px -12px rgba(15, 23, 42, 0.55);
-            opacity: 0; pointer-events: none; transform: translate(-50%, 12px);
-            transition: opacity 0.22s var(--cp-ease), transform 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
-        }
-        .toast-undo.active { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
-        .toast-undo-icon { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: rgba(74, 222, 128, 0.16); color: #4ade80; flex-shrink: 0; }
-        .toast-undo-icon svg { width: 12px; height: 12px; stroke-width: 3; }
-        .toast-undo-texto { min-width: 0; font-size: 0.82rem; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .toast-undo-btn {
-            flex-shrink: 0; height: 30px; padding: 0 11px; border: 0; border-radius: 8px; background: rgba(255, 255, 255, 0.1); color: #93c5fd; cursor: pointer;
-            font: inherit; font-size: 0.8rem; font-weight: 700; transition: background-color 0.18s var(--cp-ease);
-        }
-        .toast-undo-btn:hover { background: rgba(255, 255, 255, 0.18); }
-        .toast-undo-btn:focus-visible { outline: none; box-shadow: 0 0 0 2px #93c5fd; }
-        @media (max-width: 640px) { .toast-undo { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); } }
 
         /* Paginação da Agenda */
         .agenda-paginacao {
@@ -3259,7 +3090,7 @@
         .calc-dica b { color: var(--cp-ink); font-weight: 650; }
         /* Prazo: − [ número + sufixo, digitável ] + */
         .calc-dias { padding: 0 6px; gap: 0; }
-        .calc-num { margin: 0; flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: text; }
+        .calc-num { margin: 0; flex: 1; min-width: 0; height: 100%; overflow: hidden; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: text; }
         .calc-num input { flex: none; height: 24px; padding: 0; line-height: 24px; width: 3ch; text-align: right; font-size: 1rem; font-weight: 700; -moz-appearance: textfield; appearance: textfield; }
         .calc-num input::-webkit-outer-spin-button, .calc-num input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
         .calc-suf { display: block; height: 24px; padding-top: 2px; line-height: 24px; font-size: 0.8rem; font-weight: 500; color: var(--cp-faint); white-space: nowrap; }
@@ -3377,29 +3208,26 @@
             position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 60; overflow: hidden;
             background: #fff; border: 1px solid #e3e8ef; border-radius: 14px;
             box-shadow: 0 18px 40px -16px rgba(15, 23, 42, 0.35), 0 2px 6px rgba(15, 23, 42, 0.06);
-            animation: regraMenuEntra 0.16s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; transform-origin: top center;
+            animation: regraMenuEntra var(--mv-s) var(--mv-ease) backwards; transform-origin: top center;
         }
         .regra-menu.para-cima { top: auto; bottom: calc(100% + 6px); transform-origin: bottom center; }
         @keyframes regraMenuEntra { from { opacity: 0; transform: translateY(-4px) scale(0.985); } }
-        .rm-lista { max-height: 380px; overflow-y: auto; padding: 6px; scrollbar-width: thin; scrollbar-color: #cbd5e1 transparent; }
-        .rm-grupo { padding: 10px 10px 4px; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cp-faint); }
+        .rm-lista { max-height: 320px; overflow-y: auto; padding: 5px; scrollbar-width: thin; scrollbar-color: #cbd5e1 transparent; }
         .rm-op {
-            display: grid; grid-template-columns: minmax(0, 1fr) 20px; gap: 2px 10px; width: 100%; padding: 9px 10px; border: 0; border-radius: 10px; background: none; cursor: pointer; text-align: left; font: inherit;
+            display: grid; grid-template-columns: minmax(0, 1fr) 18px; gap: 1px 10px; width: 100%; padding: 7px 10px; border: 0; border-radius: 9px; background: none; cursor: pointer; text-align: left; font: inherit;
             transition: background-color 0.14s var(--cp-ease);
         }
         .rm-op:hover, .rm-op.foco { background: #f4f7fb; }
         .rm-op:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--cp-focus); }
-        .rm-op strong { font-size: 0.83rem; font-weight: 650; color: var(--cp-ink); }
-        .rm-ref { grid-column: 1; font-size: 0.71rem; color: var(--cp-muted); }
-        .rm-aj { grid-column: 1; font-size: 0.72rem; line-height: 1.4; color: var(--cp-faint); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-        .rm-vs { grid-column: 2; grid-row: 1 / span 3; align-self: center; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; color: transparent; }
+        .rm-op strong { grid-column: 1; font-size: 0.82rem; font-weight: 650; line-height: 1.3; color: var(--cp-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .rm-ref { grid-column: 1; font-size: 0.7rem; line-height: 1.3; color: var(--cp-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .rm-vs { grid-column: 2; grid-row: 1 / span 2; align-self: center; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; color: transparent; }
+        .rm-nota { margin: 0; padding: 9px 14px 10px; border-top: 1px solid #eef1f5; background: #fbfcfd; font-size: 0.72rem; line-height: 1.45; color: var(--cp-muted); min-height: calc(2 * 1.45em + 19px); }
         .rm-op.on { background: #eef4ff; }
         .rm-op.on strong { color: #1d4ed8; }
         .rm-op.on .rm-vs { background: var(--color-blue-600); color: #fff; }
         .rm-op.rm-pers:not(.on) .rm-vs { color: #94a3b8; }
-        .rm-sep { height: 1px; margin: 6px 8px; background: #eef1f5; }
-        .rm-pe { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 14px; border-top: 1px solid #eef1f5; background: #fbfcfd; font-size: 0.7rem; color: var(--cp-faint); }
-        .rm-pe kbd { font: inherit; font-size: 0.66rem; font-weight: 650; padding: 1px 6px; border-radius: 5px; border: 1px solid #e3e8ef; background: #fff; color: var(--cp-muted); }
+        .rm-sep { height: 1px; margin: 4px 8px; background: #eef1f5; }
         .rm-volta {
             display: flex; align-items: center; gap: 6px; width: 100%; padding: 12px 14px; border: 0; border-bottom: 1px solid #eef1f5; background: none; cursor: pointer; text-align: left;
             font: inherit; font-size: 0.82rem; font-weight: 650; color: var(--cp-ink);
@@ -3426,8 +3254,9 @@
         .folha-cab b { font-size: 0.95rem; font-weight: 700; color: var(--cp-ink); }
         .folha-x { display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 9px; background: #f4f7fb; color: #64748b; cursor: pointer; }
         .regra-menu.folha .rm-lista { max-height: none; flex: 1; padding: 4px 8px 16px; }
-        .regra-menu.folha .rm-op { padding: 11px 10px; }
-        .regra-menu.folha .rm-pe { display: none; }
+        .regra-menu.folha .rm-op { padding: 10px 10px; }
+        .regra-menu.folha .rm-op strong { white-space: normal; }
+        .regra-menu.folha .rm-nota { flex: none; padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
         .regra-menu.folha .regra-personal { overflow-y: auto; }
         @media (prefers-reduced-motion: reduce) { .regra-menu, .regra-fundo { animation: none; } }
 
@@ -3721,6 +3550,30 @@
         .perfil-btn:hover { border-color: #cbd5e1; background: #fafbfc; color: var(--cp-ink); }
         .perfil-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--cp-focus); }
         .perfil-btn svg { width: 16px; height: 16px; }
+        /* Botão de nuvem (atualizações dos conjuntos): discreto, só ícone; mostra texto quando tem algo a dizer */
+        .btn-nuvem { position: relative; gap: 7px; white-space: nowrap; font-family: inherit; }
+        .btn-nuvem .bn-ic { position: relative; display: inline-grid; flex: none; }
+        .btn-nuvem .bn-ic svg { grid-area: 1 / 1; width: 16px; height: 16px; }
+        .btn-nuvem .bn-giro, .btn-nuvem .bn-ok { display: none; }
+        .btn-nuvem .bn-txt { font-size: 0.78rem; font-weight: 650; }
+        .btn-nuvem .bn-txt:empty { display: none; }
+        .btn-nuvem[data-estado] { display: inline-flex; align-items: center; width: auto; padding: 0 12px 0 11px; }
+        .btn-nuvem[data-estado="verificando"] { pointer-events: none; color: var(--cp-muted); }
+        .btn-nuvem[data-estado="verificando"] .bn-nuvem { display: none; }
+        .btn-nuvem[data-estado="verificando"] .bn-giro { display: block; animation: bnGiro 0.8s linear infinite; }
+        .btn-nuvem[data-estado="ok"], .btn-nuvem[data-estado="ok"]:hover { border-color: #bbf7d0; background: #f3fdf6; color: var(--color-green-600); }
+        .btn-nuvem[data-estado="ok"] .bn-nuvem { display: none; }
+        .btn-nuvem[data-estado="ok"] .bn-ok { display: block; }
+        .btn-nuvem[data-estado="erro"], .btn-nuvem[data-estado="erro"]:hover { border-color: #fecdd3; background: #fff5f6; color: #be123c; }
+        .btn-nuvem[data-estado="novidade"] { border-color: #bfd3fb; background: #eef4ff; color: #1d4ed8; }
+        .btn-nuvem[data-estado="novidade"]:hover { border-color: #93b4f5; background: #e5eeff; color: #1d4ed8; }
+        .btn-nuvem[data-estado="novidade"] .bn-ic::after { content: ""; position: absolute; top: -2px; right: -3px; width: 7px; height: 7px; border-radius: 50%; background: var(--color-blue-600); box-shadow: 0 0 0 2px #eef4ff; }
+        .calc-nv { display: inline-grid; place-items: center; width: 30px; height: 30px; margin-right: auto; margin-left: -4px; padding: 0; border: 1px solid transparent; border-radius: 8px; background: none; color: #94a3b8; cursor: pointer; transition: color 0.18s var(--cp-ease), background-color 0.18s var(--cp-ease), border-color 0.18s var(--cp-ease); }
+        .calc-nv:hover { color: var(--color-blue-600); background: rgba(37, 99, 235, 0.06); }
+        .calc-nv:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--cp-focus); }
+        .calc-nv[data-estado] { height: 30px; padding: 0 10px 0 9px; }
+        @keyframes bnGiro { to { transform: rotate(360deg); } }
+        @media (prefers-reduced-motion: reduce) { .btn-nuvem[data-estado="verificando"] .bn-giro { animation-duration: 2s; } }
         .perfil-unsaved-indicator {
             display: none; align-items: center; gap: 8px; padding: 7px 8px 7px 12px;
             border: 1px solid #fde68a; border-radius: 10px; background: #fffbeb; font-size: 0.78rem; font-weight: 600; color: #92400e;
@@ -3744,7 +3597,7 @@
         .config-feriados-toggle { margin-left: auto; display: grid; color: var(--cp-faint); transition: transform 0.2s; }
         .config-feriados-toggle.aberto { transform: rotate(180deg); }
         .config-feriados-content { display: none; }
-        .config-feriados-content.aberto { display: grid; animation: resEntrada 0.2s ease backwards; }
+        .config-feriados-content.aberto { display: grid; animation: mvSurge var(--mv-s) var(--mv-ease) backwards; }
         .config-item {
             display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 10px; align-items: center;
             width: 100%; padding: 8px 4px; border: 0; border-radius: 10px; background: none; cursor: pointer; text-align: left; font: inherit;
@@ -3784,8 +3637,10 @@
         }
     
         /* Entrada sutil ao trocar de página (sem efeito preso no fim) */
-        .page-content.active { animation: cpPagina 0.3s var(--cp-ease) backwards; }
-        @keyframes cpPagina { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+        .page-content.active > * { animation: mvSobe var(--mv-l) var(--mv-ease) backwards; }
+        .page-content.active > :nth-child(2) { animation-delay: 40ms; }
+        .page-content.active > :nth-child(3) { animation-delay: 80ms; }
+        .page-content.active > :nth-child(n+4) { animation-delay: 120ms; }
         .config-feriados-content.aberto .config-item { animation: cpSurgir 0.22s var(--cp-ease) backwards; }
         .config-feriados-content.aberto .config-item:nth-child(2) { animation-delay: 30ms; }
         .config-feriados-content.aberto .config-item:nth-child(3) { animation-delay: 60ms; }
@@ -3888,7 +3743,7 @@
         .menu-flutuante .perfil-dropdown-item, .menu-flutuante .perfil-badge-dropdown-item { border-radius: 8px; transition: background-color 0.15s var(--cp-ease), color 0.15s var(--cp-ease); }
         .agenda-filtro-menu, .agenda-ordenacao-menu, .agenda-mais-menu { animation: cpMenu 0.16s var(--cp-ease) backwards; transform-origin: top right; }
         .agenda-filtro-menu { transform-origin: top left; }
-        .resultado-hero-dropdown.active, .prazo-menu-dropdown.active { animation: cpMenu 0.16s var(--cp-ease) backwards; }
+        .resultado-hero-dropdown.active, .prazo-menu-dropdown.active { animation: cpMenu var(--mv-s) var(--mv-ease) backwards; }
     </style>
     <!-- Biblioteca html-to-image para exportação de PNG -->
     <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.min.js"></script>
@@ -3914,31 +3769,6 @@
     </header>
 
     <!-- Banner de Atualização de Feriados -->
-    <div id="updateBanner" class="update-banner" style="display:none!important;">
-        <div class="update-banner-content">
-            <div class="update-banner-icon">🔔</div>
-            <div class="update-banner-text">
-                <div class="update-banner-title" id="updateBannerTitle">
-                    Atualizações disponíveis
-                </div>
-                <div class="update-banner-description" id="updateBannerDescription">
-                    Verificando atualizações...
-                </div>
-            </div>
-            <div class="update-banner-actions">
-                <button class="update-banner-btn update-banner-btn-primary" onclick="atualizarFeriadosAPartirDoBanner()">
-                    Atualizar
-                </button>
-                <button class="update-banner-btn update-banner-btn-secondary" onclick="fecharBannerAtualizacao()">
-                    Agora não
-                </button>
-                <button class="update-banner-btn update-banner-btn-close" onclick="fecharBannerAtualizacao()" title="Fechar">
-                    ✕
-                </button>
-            </div>
-        </div>
-    </div>
-
     <!-- Sidebar de navegação lateral (desktop, ativada ao rolar) -->
     <nav id="sidebarNav" aria-label="Navegação lateral">
         <div class="sidebar-brand-area">
@@ -4069,6 +3899,7 @@
                                     <span class="calc-lb">Feriados considerados <span class="tooltip-icon" tabindex="0" aria-label="Ajuda sobre feriados">?<span class="tooltip-box">Defina quais tipos de feriado devem ser considerados no cálculo e no calendário.<br><br><strong>Fixos:</strong> feriados nacionais de data fixa (Natal, Independência etc.).<br><strong>Móveis:</strong> Carnaval, Páscoa, Corpus Christi.<br><strong>Personalizados:</strong> feriados locais e conjuntos importados.</span></span></span>
                                     <div class="calc-fer-linha">
                                         <button type="button" class="calc-pf" id="perfilCalculoBtn" onclick="toggleBadgeDropdown(this)" title="Trocar o perfil de feriados"><span class="k">Perfil</span><span class="calc-pf-nome" id="perfilCalculoNome">Nenhum</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+                                        <button type="button" id="btnImportarOnlineCalculo" class="calc-nv btn-nuvem" onclick="acaoBotaoNovidades()" title="Conjuntos de feriados online: verificar atualizações" aria-label="Verificar atualizações dos conjuntos de feriados"><span class="bn-ic" aria-hidden="true"><svg class="bn-nuvem" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 18.1A5 5 0 0 0 18 9h-1.3A8 8 0 1 0 3 16.3"/><path d="m8 17 4 4 4-4M12 12v9"/></svg><svg class="bn-giro" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-6.2-8.6"/></svg><svg class="bn-ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="bn-txt" aria-live="polite"></span></button>
                                         <div class="calc-tipos">
                                             <button type="button" class="calc-tog" id="rowFixos" onclick="toggleFeriados('fixos')" aria-pressed="true" title="Feriados nacionais fixos (Natal, Independência etc.)"><span class="calc-ck" id="switchFixos"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>Fixos</button>
                                             <button type="button" class="calc-tog" id="rowMoveis" onclick="toggleFeriados('moveis')" aria-pressed="true" title="Feriados móveis (Carnaval, Paixão de Cristo, Corpus Christi)"><span class="calc-ck" id="switchMoveis"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>Móveis</button>
@@ -4166,9 +3997,7 @@
                     <button class="perfil-btn" onclick="abrirModalCriarPerfil()" title="Criar novo perfil" aria-label="Criar novo perfil">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
                     </button>
-                    <button id="btnImportarOnlinePerfis" class="perfil-btn" onclick="abrirModalImportarPerfisOnline()" title="Importar conjuntos de feriados online" aria-label="Importar conjuntos de feriados online">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="8 17 12 21 16 17"></polyline><line x1="12" y1="12" x2="12" y2="21"></line><path d="M20.88 18.09A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.29"></path></svg>
-                    </button>
+                    <button type="button" id="btnImportarOnlinePerfis" class="perfil-btn btn-nuvem" onclick="acaoBotaoNovidades()" title="Conjuntos de feriados online: verificar atualizações" aria-label="Verificar atualizações dos conjuntos de feriados"><span class="bn-ic" aria-hidden="true"><svg class="bn-nuvem" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 18.1A5 5 0 0 0 18 9h-1.3A8 8 0 1 0 3 16.3"/><path d="m8 17 4 4 4-4M12 12v9"/></svg><svg class="bn-giro" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-6.2-8.6"/></svg><svg class="bn-ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="bn-txt" aria-live="polite"></span></button>
                     <button class="perfil-btn" onclick="abrirModalGerenciarPerfis()" title="Gerenciar perfis" aria-label="Gerenciar perfis">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
                     </button>
@@ -5716,17 +5545,17 @@
         function confirmarCriarPerfil() {
             const nome = document.getElementById('inputNomePerfil').value.trim();
             if (!nome) {
-                mostrarNotificacao('Digite um nome para o perfil.', 'erro');
+                mostrarNotificacao('Digite um nome para o perfil.', 'erro', null, null, '#inputNomePerfil');
                 return;
             }
             if (nome.length > MAX_NOME_PERFIL) {
-                mostrarNotificacao('O nome do perfil deve ter no máximo ' + MAX_NOME_PERFIL + ' caracteres.', 'erro');
+                mostrarNotificacao('O nome do perfil deve ter no máximo ' + MAX_NOME_PERFIL + ' caracteres.', 'erro', null, null, '#inputNomePerfil');
                 return;
             }
 
             // Verifica duplicatas
             if (perfisData.some(p => p.nome.toLowerCase() === nome.toLowerCase())) {
-                mostrarNotificacao('Já existe um perfil com esse nome.', 'erro');
+                mostrarNotificacao('Já existe um perfil com esse nome.', 'erro', null, null, '#inputNomePerfil');
                 return;
             }
 
@@ -5844,17 +5673,17 @@
         function confirmarRenomearPerfil() {
             const novoNome = document.getElementById('inputRenomearPerfil').value.trim();
             if (!novoNome) {
-                mostrarNotificacao('Digite um nome para o perfil.', 'erro');
+                mostrarNotificacao('Digite um nome para o perfil.', 'erro', null, null, '#inputRenomearPerfil');
                 return;
             }
             if (novoNome.length > MAX_NOME_PERFIL) {
-                mostrarNotificacao('O nome do perfil deve ter no máximo ' + MAX_NOME_PERFIL + ' caracteres.', 'erro');
+                mostrarNotificacao('O nome do perfil deve ter no máximo ' + MAX_NOME_PERFIL + ' caracteres.', 'erro', null, null, '#inputRenomearPerfil');
                 return;
             }
 
             // Verifica duplicatas (excluindo o próprio perfil)
             if (perfisData.some(p => p.id !== perfilRenomeandoId && p.nome.toLowerCase() === novoNome.toLowerCase())) {
-                mostrarNotificacao('Já existe um perfil com esse nome.', 'erro');
+                mostrarNotificacao('Já existe um perfil com esse nome.', 'erro', null, null, '#inputRenomearPerfil');
                 return;
             }
 
@@ -6050,7 +5879,6 @@
         let filtroAtual = 'todos'; // Filtro ativo
         let prazoEmEdicao = null; // ID do prazo sendo editado
         let undoState = null; // Estado para desfazer ações
-        let undoTimeout = null; // Timeout para limpar undo
         let paginaAtual = 1; // Página atual na lista
         const ITENS_POR_PAGINA = 20; // Limite de itens por página
         const DIAS_PARA_ARQUIVAR = 90; // Dias após conclusão para arquivar automaticamente
@@ -6210,7 +6038,7 @@
             clearTimeout(avisoRecalculoTimeout);
             avisoRecalculoTimeout = setTimeout(() => {
                 mostrarAvisoLinha(null, {
-                    id: 'recalculo', tipo: 'ambar', titulo: 'Os dados mudaram',
+                    id: 'recalculo', tipo: 'ambar', rotulo: 'Os dados mudaram', ancora: '.btn-calcular',
                     mensagemHTML: 'O resultado na tela é do cálculo anterior. Recalcule para atualizar.',
                     botoes: [
                         { texto: 'Recalcular', acao: () => calcularPrazo() },
@@ -6506,19 +6334,23 @@
                     </div>
                     <div class="rm-acao"><button type="button" class="rm-ok" onclick="escolherRegraContagem('pers'); alternarRegraPicker(false)">Usar esta regra</button></div>`;
             } else {
-                const grupos = { civ: 'Processo civil e trabalhista', dje: 'Processo civil e trabalhista', cpp: 'Penal', cp: 'Penal', sim: 'Outras' };
+                // Uma linha por regra (título + referência); a explicação aparece só no rodapé,
+                // para a regra sob o mouse/teclado — o menu fica curto e não empurra a página.
+                const grupos = { civ: 'civ', dje: 'civ', cpp: 'pen', cp: 'pen', sim: 'out' };
                 let g = '', lista = '';
                 REGRAS_CONTAGEM.forEach(p => {
-                    if (grupos[p.id] !== g) { g = grupos[p.id]; lista += `<div class="rm-grupo" role="presentation">${g}</div>`; }
+                    if (g && grupos[p.id] !== g) lista += `<div class="rm-sep" role="presentation"></div>`;
+                    g = grupos[p.id];
                     const on = idAtual === p.id;
-                    lista += `<button type="button" class="rm-op${on ? ' on' : ''}" role="option" aria-selected="${on}" onclick="escolherRegraContagem('${p.id}'); alternarRegraPicker(false)">
-                        <strong>${escapeHtml(p.titulo)}</strong><span class="rm-vs">${visto}</span><span class="rm-ref">${escapeHtml(p.ref)}</span><span class="rm-aj">${escapeHtml(p.ajuda)}</span></button>`;
+                    lista += `<button type="button" class="rm-op${on ? ' on' : ''}" role="option" aria-selected="${on}" data-aj="${escapeHtml(p.ajuda)}" onclick="escolherRegraContagem('${p.id}'); alternarRegraPicker(false)">
+                        <strong>${escapeHtml(p.titulo)}</strong><span class="rm-ref">${escapeHtml(p.ref)}</span><span class="rm-vs">${visto}</span></button>`;
                 });
                 const persOn = idAtual === 'pers';
-                lista += `<div class="rm-sep" role="presentation"></div><button type="button" class="rm-op rm-pers${persOn ? ' on' : ''}" role="option" aria-selected="${persOn}" onclick="abrirRegraPersonalizada()">
-                    <strong>Personalizada</strong><span class="rm-vs">${persOn ? visto : ico('<path d="m9 18 6-6-6-6"/>', 13, 2.4)}</span><span class="rm-ref">Monte a regra: dias úteis ou corridos, marco inicial e prorrogação</span></button>`;
+                lista += `<div class="rm-sep" role="presentation"></div><button type="button" class="rm-op rm-pers${persOn ? ' on' : ''}" role="option" aria-selected="${persOn}" data-aj="Monte a regra: dias úteis ou corridos, o que é o dia informado e se prorroga." onclick="abrirRegraPersonalizada()">
+                    <strong>Personalizada</strong><span class="rm-ref">monte a sua</span><span class="rm-vs">${persOn ? visto : ico('<path d="m9 18 6-6-6-6"/>', 13, 2.4)}</span></button>`;
+                const sel = REGRAS_CONTAGEM.find(p => p.id === idAtual);
                 html = `<div class="rm-lista" role="listbox" aria-label="Regras de contagem">${lista}</div>
-                    <div class="rm-pe"><span><kbd>↑</kbd> <kbd>↓</kbd> navegar · <kbd>Enter</kbd> escolher</span><span><kbd>Esc</kbd> fechar</span></div>`;
+                    <p class="rm-nota" aria-live="polite">${escapeHtml(sel ? sel.ajuda : 'Monte a regra: dias úteis ou corridos, o que é o dia informado e se prorroga.')}</p>`;
             }
             if (celular) html = `<div class="folha-alca" aria-hidden="true"></div>${regraSubtela === 'pers' ? '' : `<div class="folha-cab"><b>Regra de contagem</b><button type="button" class="folha-x" onclick="alternarRegraPicker(false)" aria-label="Fechar">${ico('<path d="M18 6 6 18M6 6l12 12"/>', 15, 2.4)}</button></div>`}` + html;
             const novo = !menu;
@@ -6540,18 +6372,19 @@
             if (novo || menu.dataset.tela !== regraSubtela) menu.innerHTML = html.trim(); else _morphHTML(menu, html);
             menu.dataset.tela = regraSubtela;
             if (!celular) {
-                // Abre sempre para baixo; se faltar espaço, a página rola e a lista se ajusta à altura visível
+                // Sem rolar a página: abre para baixo se couber; senão para cima se couber;
+                // senão para o lado com mais espaço, com a lista ajustada à altura visível.
                 menu.classList.remove('para-cima');
                 const lista = menu.querySelector('.rm-lista, .regra-personal');
                 if (lista) lista.style.maxHeight = '';
                 const campo = document.getElementById('regraCampo').getBoundingClientRect();
-                const alto = menu.offsetHeight, margem = 16;
-                let abaixo = window.innerHeight - campo.bottom - 6 - margem;
-                if (alto > abaixo && novo) {
-                    const sobe = Math.min(alto - abaixo, Math.max(0, campo.top - 12));
-                    if (sobe > 0) { window.scrollBy({ top: sobe, behavior: _reduzirMovimento() ? 'auto' : 'smooth' }); abaixo += sobe; }
-                }
-                if (lista && alto > abaixo) lista.style.maxHeight = Math.max(160, lista.offsetHeight - (alto - abaixo)) + 'px';
+                const alto = menu.offsetHeight, margem = 12;
+                const abaixo = window.innerHeight - campo.bottom - 6 - margem;
+                const acima = campo.top - 6 - margem;
+                const paraCima = alto > abaixo && (acima >= alto || acima > abaixo);
+                menu.classList.toggle('para-cima', paraCima);
+                const cabe = paraCima ? acima : abaixo;
+                if (lista && alto > cabe) lista.style.maxHeight = Math.max(150, lista.offsetHeight - (alto - cabe)) + 'px';
             }
             if (novo) {
                 const alvo = menu.querySelector('.rm-op.on') || menu.querySelector('.rm-op, .rp-opcao');
@@ -6578,10 +6411,25 @@
             e.preventDefault();
             i = i < 0 ? 0 : (i + (e.key === 'ArrowDown' ? 1 : -1) + ops.length) % ops.length;
             ops.forEach((o, k) => o.classList.toggle('foco', k === i));
+            _notaRegra(ops[i]);
             ops[i].focus({ preventScroll: true });
             ops[i].scrollIntoView({ block: 'nearest' });
         });
         window.addEventListener('resize', () => { if (regraPickerAberto) renderizarMenuRegra(); });
+        function _notaRegra(op) {
+            const nota = document.querySelector('#regraMenu .rm-nota');
+            if (nota && op && op.dataset.aj && nota.textContent !== op.dataset.aj) nota.textContent = op.dataset.aj;
+        }
+        ['mouseover', 'focusin'].forEach(tipo => document.addEventListener(tipo, e => {
+            const op = e.target instanceof Element && e.target.closest('#regraMenu .rm-op');
+            if (op) _notaRegra(op);
+        }));
+        document.addEventListener('mouseout', e => {
+            const m = document.getElementById('regraMenu');
+            if (!m || !(e.target instanceof Element) || !e.target.closest('#regraMenu .rm-lista')) return;
+            if (e.relatedTarget instanceof Node && m.querySelector('.rm-lista').contains(e.relatedTarget)) return;
+            _notaRegra(m.querySelector('.rm-op.foco') || m.querySelector('.rm-op.on'));
+        });
 
         // Atualiza o DOM no lugar (sem recriar o que já existe): mantém foco, deixa as
         // transições de classe acontecerem e só anima o que de fato entrou na tela.
@@ -6798,7 +6646,10 @@
         function passoDias(delta) {
             const el = document.getElementById('diasUteis');
             const atual = parseInt(el.value, 10);
-            el.value = Math.min(9999, Math.max(1, (Number.isFinite(atual) ? atual : 0) + delta));
+            const novo = Math.min(9999, Math.max(1, (Number.isFinite(atual) ? atual : 0) + delta));
+            if (novo !== atual && el.animate && !_reduzirMovimento())
+                el.animate([{ opacity: 0, transform: `translateY(${delta > 0 ? 60 : -60}%)` }, { opacity: 1, transform: 'none' }], { duration: 200, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' });
+            el.value = novo;
             atualizarCamposCalculo();
             mostrarAvisoRecalculo();
         }
@@ -6879,19 +6730,19 @@
             descricaoPrazo = document.getElementById('descricaoPrazo').value.trim();
 
             if (!dataInicio || !diasUteis) {
-                mostrarNotificacao('Por favor, preencha a data de início e a quantidade de dias.', 'aviso');
+                mostrarNotificacao(!dataInicio ? 'Informe a data para calcular.' : 'Informe a quantidade de dias.', 'aviso', null, null, !dataInicio ? '.calc-data' : '.calc-dias');
                 return;
             }
 
             const inicio = new Date(dataInicio + 'T00:00:00');
             if (isNaN(inicio.getTime())) {
-                mostrarNotificacao('A data de início informada é inválida.', 'erro');
+                mostrarNotificacao('A data informada é inválida.', 'erro', null, null, '.calc-data');
                 return;
             }
 
             const diasNum = parseInt(diasUteis, 10);
             if (!Number.isFinite(diasNum) || diasNum < 1 || diasNum > 9999) {
-                mostrarNotificacao('A quantidade de dias deve ser um número entre 1 e 9999.', 'erro');
+                mostrarNotificacao('Use um número de 1 a 9999.', 'erro', null, null, '.calc-dias');
                 return;
             }
             let diasContados = 0;
@@ -7025,6 +6876,17 @@
                     const folga = lado ? (parseFloat(cs.top) || 20) : 10;
                     const y = resultadoElement.getBoundingClientRect().top + window.pageYOffset - folga;
                     window.scrollTo({ top: y, behavior: 'smooth' });
+                    // O layout acima ainda pode assentar (fontes, textos que quebram de linha):
+                    // ao fim da rolagem, confere e acerta os pixels que faltarem.
+                    let conferido = false;
+                    const conferir = () => {
+                        if (conferido) return; conferido = true;
+                        window.removeEventListener('scrollend', conferir);
+                        const d = resultadoElement.getBoundingClientRect().top - folga;
+                        if (Math.abs(d) > 1 && Math.abs(d) < 120) window.scrollBy({ top: d, behavior: 'smooth' });
+                    };
+                    window.addEventListener('scrollend', conferir);
+                    setTimeout(conferir, 1200);
                 }
             }, 100);
         }
@@ -7301,8 +7163,10 @@
             });
             ajustarConectores(lista);
             lista.scrollTop = 0;
+            // Os itens que ficam entram em cascata curta (sem piscar a lista inteira)
             if (lista.animate && !_reduzirMovimento()) {
-                lista.animate([{ opacity: 0.35, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'cubic-bezier(0.2, 0, 0, 1)' });
+                [...lista.querySelectorAll('.dx-item:not([hidden])')].slice(0, 8).forEach((it, i) =>
+                    it.animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 200, delay: i * 20, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)', fill: 'backwards' }));
             }
         }
 
@@ -7415,7 +7279,7 @@
             if (houveMudanca) {
                 const perfil = perfilAtivoId ? perfisData.find(p => p.id === perfilAtivoId) : null;
                 mostrarAvisoLinha('avisosCalc', {
-                    id: 'fixos-desativados', tipo: 'ambar', titulo: 'Fixos e móveis desativados',
+                    id: 'fixos-desativados', tipo: 'ambar', titulo: 'Fixos e móveis desativados', ancora: '.calc-tipos',
                     mensagemHTML: `${perfil ? `Com o perfil <strong>${escapeHtml(perfil.nome)}</strong>, os` : 'Com feriados personalizados, os'} feriados fixos e móveis foram desligados para não contar duas vezes. O app lembra da sua escolha.`,
                     botoes: [
                         { texto: 'Reativar', primario: true, acao: () => { if (!feriadosFixosAtivos) toggleFeriados('fixos'); if (!feriadosMoveisAtivos) toggleFeriados('moveis'); } },
@@ -7442,7 +7306,7 @@
                     if (localStorage.getItem('contaprazo_aviso_duplicidade_dispensado') !== 'true') {
                         fecharAvisoLinha('fixos-desativados');
                         mostrarAvisoLinha('avisosCalc', {
-                            id: 'duplicidade', tipo: 'ambar', titulo: 'Atenção à contagem duplicada',
+                            id: 'duplicidade', tipo: 'ambar', titulo: 'Atenção à contagem duplicada', ancora: '.calc-tipos',
                             mensagemHTML: 'Conjuntos de feriados costumam já incluir suspensões em datas de feriados nacionais. Com fixos e móveis ligados, uma mesma data pode entrar duas vezes.',
                             botoes: [
                                 { texto: 'Entendi', primario: true },
@@ -7539,19 +7403,45 @@
         function animarCalendario(direcao) {
             if (_reduzirMovimento()) return;
             const grid = document.getElementById('calendarioGrid');
-            const dx = direcao > 0 ? 14 : direcao < 0 ? -14 : 0;
-            if (grid && grid.animate) grid.animate([{ opacity: 0, transform: `translateX(${dx}px)` }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(0.2, 0, 0, 1)' });
+            const dx = direcao > 0 ? 12 : direcao < 0 ? -12 : 0;
+            if (grid && grid.animate) grid.animate([{ opacity: 0, transform: `translateX(${dx}px)` }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' });
             const t = document.querySelector('.cal-st');
             if (t) { t.classList.remove('troca'); void t.offsetWidth; t.classList.add('troca'); }
         }
-        // Faixa do prazo aparece em sequência depois de calcular
+        // Faixa do prazo: uma fita só, que se desenha da esquerda para a direita, linha a linha,
+        // em velocidade constante (cada célula pinta só o fundo, os números não se mexem);
+        // o dia final chega por último.
         function animarFaixaCalendario() {
             if (_reduzirMovimento()) return;
-            document.querySelectorAll('#calendarioGrid .na-faixa, #calendarioGrid .dia-final, #calendarioGrid .dia-inicio').forEach((el, i) => {
-                if (el.animate) el.animate([{ opacity: 0.2, transform: 'scale(0.92)' }, { opacity: 1, transform: 'none' }], { duration: 260, delay: Math.min(i * 10, 320), easing: 'cubic-bezier(0.2, 0, 0, 1)', fill: 'backwards' });
+            const grid = document.getElementById('calendarioGrid');
+            if (!grid || !grid.animate) return;
+            const linhas = [];
+            grid.querySelectorAll('.na-faixa').forEach(el => {
+                const r = el.getBoundingClientRect();
+                if (!r.width) return;
+                const ult = linhas[linhas.length - 1];
+                if (ult && ult.pai === el.parentElement && Math.abs(ult.top - r.top) < 2) { ult.itens.push({ el, w: r.width }); ult.w += r.width; }
+                else linhas.push({ pai: el.parentElement, top: r.top, itens: [{ el, w: r.width }], w: r.width });
             });
+            if (!linhas.length) return;
+            const total = linhas.reduce((a, l) => a + l.w, 0);
+            const dur = Math.min(820, Math.max(380, linhas.length * 120));
+            let acum = 0;
+            linhas.forEach(l => l.itens.forEach(({ el, w }) => {
+                const cor = getComputedStyle(el).backgroundColor;
+                const tinta = { backgroundImage: `linear-gradient(90deg, ${cor} 50%, transparent 50%)`, backgroundColor: 'transparent', backgroundSize: '200% 100%' };
+                el.animate([{ ...tinta, backgroundPosition: '100% 0' }, { ...tinta, backgroundPosition: '0% 0' }],
+                    { duration: w / total * dur, delay: acum / total * dur, easing: 'linear', fill: 'backwards' });
+                acum += w;
+            }));
+            const ini = grid.querySelector('.dia-inicio .dia-numero');
+            if (ini) ini.animate([{ opacity: 0, transform: 'scale(0.8)' }, { opacity: 1, transform: 'none' }], { duration: 200, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)', fill: 'backwards' });
+            const fim = grid.querySelector('.dia-final .dia-numero');
+            if (fim) fim.animate([{ opacity: 0, transform: 'scale(0.6)' }, { opacity: 1, transform: 'none' }], { duration: 260, delay: Math.max(0, dur - 60), easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)', fill: 'backwards' });
         }
 
+        // Trocar de mês: o atual sai para um lado, o novo entra do outro (sem cruzar os dois)
+        let _saidaGrade = null;
         function mudarMes(direcao) {
             if (visualizacaoCalendario !== 'anual') {
                 const mesesVisiveis = calcularMesesVisiveis();
@@ -7560,8 +7450,13 @@
             } else {
                 mesAtual = new Date(mesAtual.getFullYear() + direcao, 0, 1);
             }
-            renderizarCalendario();
-            animarCalendario(direcao);
+            const grid = document.getElementById('calendarioGrid');
+            const trocar = () => { renderizarCalendario(); animarCalendario(direcao); };
+            if (_reduzirMovimento() || !grid || !grid.animate) { trocar(); return; }
+            if (_saidaGrade) _saidaGrade.cancel();
+            const saida = grid.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${-direcao * 12}px)` }], { duration: 140, easing: 'cubic-bezier(0.4, 0, 1, 1)', fill: 'forwards' });
+            _saidaGrade = saida;
+            saida.finished.then(() => { if (_saidaGrade !== saida) return; _saidaGrade = null; trocar(); saida.cancel(); }, () => {});
         }
 
         // Leva o calendário até uma data (trocando de mês, ou de ano na vista Ano) e chama o olho para ela
@@ -8500,7 +8395,7 @@
                     : nomesExibidos;
 
                 mostrarAvisoLinha('avisosCalendario', {
-                    id: 'conjuntos-novos', tipo: 'info',
+                    id: 'conjuntos-novos', tipo: 'info', rotulo: 'Novidade',
                     titulo: plural ? `${novos.length} conjuntos novos disponíveis` : 'Conjunto novo disponível',
                     mensagemHTML: `Desde a sua última visita: ${nomesHTML}.`,
                     botoes: [
@@ -9187,6 +9082,7 @@
                 // Armazena as atualizações disponíveis globalmente
                 atualizacoesDisponiveis = conjuntosAtualizados;
 
+                atualizarBotaoNovidades();
                 // Mostra feedback
                 if (conjuntosAtualizados.length > 0) {
                     mostrarBannerAtualizacao(conjuntosAtualizados);
@@ -9198,8 +9094,10 @@
                     );
                 }
 
+                return conjuntosAtualizados.length ? 'atualizacoes' : 'ok';
             } catch (error) {
                 console.error('Erro ao verificar atualizações de feriados:', error);
+                if (!mostrarFeedback) return 'erro';
                 if (mostrarFeedback) {
                     mostrarBannerInformativo(
                         'Erro ao verificar atualizações',
@@ -9248,7 +9146,7 @@
 
             criarToast({
                 tipo: 'info',
-                icone: _SVG_BELL,
+                rotulo: 'Atualização',
                 titulo,
                 mensagemHTML,
                 botaoTexto: 'Atualizar',
@@ -9312,10 +9210,62 @@
                 const c = globalUpdates[0];
                 importarFeriadoPredefinido(c.url, c.nome, c.arquivo, c.dataAtualizacaoNova, c.descricao, c.links);
             } else if (globalUpdates.length > 1) {
-                atualizacoesDisponiveis = globalUpdates;
                 abrirModalPredefinidosComAtualizacoes();
             }
+            atualizacoesDisponiveis = globalUpdates;
+            atualizarBotaoNovidades();
         }
+
+        // ── Botão "Verificar atualizações" do cartão de cálculo ──
+        function _contarNovidades() {
+            let novos = [];
+            try { novos = JSON.parse(localStorage.getItem('contaprazo_conjuntos_novos_pendentes') || '[]'); } catch (e) {}
+            return { atualizacoes: atualizacoesDisponiveis.length, novos: novos.length };
+        }
+        function _temConjuntosImportados() {
+            return perfisData.some(p => p.conjuntosImportados && p.conjuntosImportados.length) || obterMetadataConjuntos().length > 0;
+        }
+        const _botoesNuvem = () => [...document.querySelectorAll('.btn-nuvem')];
+        let _nuvemFixo = false, _nuvemTempo = null, _nuvemVerificando = false;
+        function _estadoNuvem(estado, texto, titulo) {
+            _botoesNuvem().forEach(btn => {
+                if (estado) btn.dataset.estado = estado; else delete btn.dataset.estado;
+                btn.querySelector('.bn-txt').textContent = texto || '';
+                btn.title = titulo || 'Conjuntos de feriados online: verificar atualizações';
+            });
+        }
+        function atualizarBotaoNovidades() {
+            if (_nuvemVerificando || _nuvemFixo) return;
+            const { atualizacoes, novos } = _contarNovidades();
+            if (atualizacoes) _estadoNuvem('novidade', atualizacoes === 1 ? '1 atualização' : `${atualizacoes} atualizações`, 'Aplicar as datas novas aos perfis');
+            else if (novos) _estadoNuvem('novidade', novos === 1 ? '1 conjunto novo' : `${novos} conjuntos novos`, 'Ver os conjuntos de feriados novos');
+            else _estadoNuvem('');
+        }
+        // Mostra um estado por alguns segundos (Tudo em dia / Sem conexão) e volta ao normal
+        function _estadoTemporarioNovidades(estado, texto) {
+            _nuvemFixo = true; _estadoNuvem(estado, texto);
+            clearTimeout(_nuvemTempo);
+            _nuvemTempo = setTimeout(() => { _nuvemFixo = false; atualizarBotaoNovidades(); }, 2600);
+        }
+        async function acaoBotaoNovidades() {
+            const { atualizacoes, novos } = _contarNovidades();
+            if (atualizacoes) return atualizarFeriadosAPartirDoBanner();
+            if (novos || !_temConjuntosImportados()) return abrirModalImportarPerfisOnline();
+            clearTimeout(_nuvemTempo); _nuvemFixo = false;
+            _nuvemVerificando = true; _estadoNuvem('verificando', 'Verificando…');
+            const [r] = await Promise.all([verificarAtualizacoesFeriados(false), verificarNovosConjuntosOnline(), new Promise(ok => setTimeout(ok, 600))]);
+            _nuvemVerificando = false;
+            const depois = _contarNovidades();
+            if (r === 'erro') _estadoTemporarioNovidades('erro', 'Sem conexão');
+            else if (!depois.atualizacoes && !depois.novos) _estadoTemporarioNovidades('ok', 'Tudo em dia');
+            else atualizarBotaoNovidades();
+        }
+        // Os pontos do código que marcam/desmarcam novidades mexem na classe do botão: acompanha-os
+        document.addEventListener('DOMContentLoaded', () => {
+            const obs = new MutationObserver(atualizarBotaoNovidades);
+            _botoesNuvem().forEach(btn => obs.observe(btn, { attributes: true, attributeFilter: ['class'] }));
+            atualizarBotaoNovidades();
+        });
 
         // Atualiza o perfil buscando o JSON online e substituindo os feriados diretamente
         async function atualizarPerfilComConjunto(perfilId, arquivo, dataAtualizacaoNova, linksNovos, nomeNovo, descricaoNova) {
@@ -10993,7 +10943,6 @@ ${_htmlRelatorio(D, completo, 'print')}
         }
 
         // Retrocompatibilidade (não é mais necessário fechar manualmente)
-        function fecharBannerPrazoSalvo() {}
 
         function irParaAgenda() {
             trocarPagina('agenda');
@@ -11056,25 +11005,20 @@ ${_htmlRelatorio(D, completo, 'print')}
             }
         }
 
-        const _SVG_CHECK    = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
-        const _SVG_X_CIRCLE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>';
-        const _SVG_WARN     = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
-        const _SVG_INFO     = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>';
-        const _SVG_BELL     = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>';
-
         const TOAST_CONFIGS = {
-            sucesso: { titulo: '', icone: _SVG_CHECK },
-            erro:    { titulo: '', icone: _SVG_X_CIRCLE },
-            aviso:   { titulo: '', icone: _SVG_WARN },
-            info:    { titulo: '', icone: _SVG_INFO }
+            sucesso: { titulo: '' },
+            erro:    { titulo: '' },
+            aviso:   { titulo: '' },
+            info:    { titulo: '' }
         };
 
         /**
          * Função central de toasts — todas as notificações passam por aqui.
          * opts:
          *   tipo        – 'sucesso'|'erro'|'aviso'|'info'
-         *   icone       – override do ícone padrão do tipo
-         *   titulo      – override do título padrão do tipo
+                 *   titulo      – texto em negrito antes da mensagem
+ *   rotulo      – palavra curta em maiúsculas (padrão pelo tipo)
+ *   ancora      – elemento/seletor/função: o aviso nasce junto dele (false = sempre na fita)
          *   mensagem    – texto simples (escapado automaticamente)
          *   mensagemHTML– HTML literal (para rich text)
          *   botaoTexto  – rótulo do botão de ação principal
@@ -11084,20 +11028,20 @@ ${_htmlRelatorio(D, completo, 'print')}
          *   toastId     – data-toast-id para localizar o toast depois
          */
         function criarToast({
-            tipo = 'info', icone, titulo, mensagem, mensagemHTML,
+            tipo = 'info', titulo, mensagem, mensagemHTML,
             botaoTexto, botaoCallback,
             botaoSecundarioTexto, botaoSecundarioCallback,
-            autoFechar = 5000, aoFechar = null, toastId = null
+            autoFechar = 5000, aoFechar = null, toastId = null, rotulo, ancora
         } = {}) {
             const container = document.getElementById('toastContainer');
             const cfg = TOAST_CONFIGS[tipo] || TOAST_CONFIGS.info;
+            if (toastId) document.querySelectorAll(`.toast-item[data-toast-id="${toastId}"]:not(.hiding)`).forEach(t => t.remove());
 
             const toast = document.createElement('div');
             toast.className = 'toast-item';
             toast.dataset.tipo = tipo;
             if (toastId) toast.dataset.toastId = toastId;
 
-            const iconeDisplay  = icone  !== undefined ? icone  : cfg.icone;
             const tituloDisplay = titulo !== undefined ? titulo : cfg.titulo;
             const bodyContent   = mensagemHTML !== undefined
                 ? mensagemHTML
@@ -11110,19 +11054,19 @@ ${_htmlRelatorio(D, completo, 'print')}
                    </div>`
                 : '';
 
+            const rotuloDisplay = rotulo || ROTULOS_TOAST[tipo] || 'Aviso';
             toast.innerHTML = `
-                <span class="toast-icon-circle" aria-hidden="true">${iconeDisplay}</span>
+                <span class="toast-rotulo">${escapeHtml(rotuloDisplay)}</span>
                 <div class="toast-body">
-                    ${tituloDisplay ? `<strong class="toast-titulo">${escapeHtml(tituloDisplay)}</strong>` : ''}
-                    <p class="toast-mensagem">${bodyContent}</p>
+                    <p class="toast-mensagem">${tituloDisplay ? `<strong class="toast-titulo">${escapeHtml(tituloDisplay)}.</strong> ` : ''}${bodyContent}</p>
                     ${botoesHTML}
                 </div>
                 <button class="toast-close" aria-label="Fechar"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="1" y1="1" x2="11" y2="11"/><line x1="11" y1="1" x2="1" y2="11"/></svg></button>`;
 
-            container.prepend(toast);
-            // No máximo 3 avisos visíveis: os mais antigos saem para não cobrir a tela
-            const visiveis = [...container.querySelectorAll('.toast-item:not(.hiding)')];
-            visiveis.slice(3).forEach(t => fecharToast(t));
+            // No contexto (junto do botão/campo que causou) ou na fita da barra superior
+            const alvo = _escolherAncora(ancora, autoFechar, bodyContent);
+            if (alvo) _mostrarNoContexto(toast, alvo, ancora, tipo);
+            else _mostrarNaFita(toast);
             tocarSomToast(tipo);
 
             // Botão primário: executa callback (opcional) e fecha sem disparar aoFechar
@@ -11159,10 +11103,115 @@ ${_htmlRelatorio(D, completo, 'print')}
         }
 
         function fecharToast(toast) {
-            if (!toast || !toast.parentNode) return;
+            if (!toast || !toast.parentNode || toast.classList.contains('hiding')) return;
             toast.classList.add('hiding');
+            if (toast._aoSair) toast._aoSair();
             setTimeout(() => toast.remove(), 230);
         }
+
+        const ROTULOS_TOAST = { sucesso: 'Pronto', erro: 'Erro', aviso: 'Atenção', info: 'Aviso' };
+
+        // ── Fita: acompanha a barra superior; quando ela rola para fora, prende no topo ──
+        function _posicionarFita() {
+            const cont = document.getElementById('toastContainer');
+            if (!cont) return;
+            const barra = document.querySelector('.topbar');
+            let topo = 0;
+            if (barra && !_modalAberto()) topo = Math.max(0, Math.round(barra.getBoundingClientRect().bottom));
+            cont.style.setProperty('--fita-top', topo + 'px');
+        }
+        window.addEventListener('scroll', _posicionarFita, { passive: true });
+        window.addEventListener('resize', _posicionarFita);
+        function _mostrarNaFita(toast) {
+            const cont = document.getElementById('toastContainer');
+            toast.classList.remove('aviso-ctx', 'acima', 'oculto');
+            toast.style.left = toast.style.top = '';
+            _posicionarFita();
+            cont.prepend(toast);
+            // No máximo 3 na fita: os mais antigos saem
+            [...cont.querySelectorAll('.toast-item:not(.hiding)')].slice(3).forEach(t => fecharToast(t));
+        }
+
+        // ── No contexto ──
+        // O que a pessoa acabou de tocar: um aviso que chega logo depois nasce dali
+        let _ultimoToque = { el: null, t: 0 };
+        ['pointerdown', 'keydown'].forEach(tp => document.addEventListener(tp, e => {
+            if (tp === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+            const el = e.target instanceof Element && e.target.closest('button, [role="button"], a[href], input, select, textarea');
+            if (!el || el.closest('.toast-item')) return;
+            _ultimoToque = { el: el.closest('.calc-inp') || el, t: Date.now() };
+        }, true));
+        function _resolverAncora(a) {
+            if (!a) return null;
+            if (typeof a === 'function') { try { return a(); } catch (e) { return null; } }
+            if (typeof a === 'string') return document.querySelector(a);
+            return a instanceof Element ? a : null;
+        }
+        function _ancoraVisivel(el) {
+            if (!el || !el.isConnected) return false;
+            const modal = el.closest('.modal, .modal-aviso, .modal-detalhes, .modal-input-titulo');
+            if (modal && !modal.classList.contains('active')) return false;
+            if (!modal && _modalAberto()) return false;
+            const r = el.getBoundingClientRect();
+            if (r.width < 2 || r.height < 2 || r.bottom < 4 || r.top > innerHeight - 4) return false;
+            const cs = getComputedStyle(el);
+            return cs.visibility !== 'hidden' && (el.offsetParent !== null || cs.position === 'fixed');
+        }
+        function _escolherAncora(ancora, autoFechar, texto) {
+            if (ancora === false) return null;
+            if (ancora) { const el = _resolverAncora(ancora); return _ancoraVisivel(el) ? el : null; }
+            // Sem âncora indicada: só avisos curtos e passageiros, logo depois de um toque
+            if (autoFechar === false || Date.now() - _ultimoToque.t > 1500) return null;
+            if (String(texto).replace(/<[^>]+>/g, '').length > 150) return null;
+            return _ancoraVisivel(_ultimoToque.el) ? _ultimoToque.el : null;
+        }
+        const _ehCampo = el => el && (el.matches('input, select, textarea, .calc-inp') || !!el.querySelector(':scope > input'));
+        function _mostrarNoContexto(toast, alvo, ancora, tipo) {
+            const nascimento = Date.now();
+            toast.classList.add('aviso-ctx');
+            document.body.appendChild(toast);
+            let el = alvo;
+            const campo = (tipo === 'erro' || tipo === 'aviso') && _ehCampo(el) ? el : null;
+            if (campo) {
+                campo.classList.add('campo-alerta');
+                const inp = campo.matches('input, select, textarea') ? campo : campo.querySelector('input, select, textarea');
+                if (inp) { inp.addEventListener('input', () => fecharToast(toast), { once: true }); try { inp.focus({ preventScroll: true }); } catch (e) {} }
+            }
+            let quadro = 0;
+            const posicionar = () => {
+                quadro = 0;
+                if (!toast.isConnected || toast.classList.contains('hiding')) return;
+                if (typeof ancora === 'function' || typeof ancora === 'string') { const n = _resolverAncora(ancora); if (n) el = n; }
+                if (!_ancoraVisivel(el)) {
+                    // Sumiu logo de cara (modal fechou, lista redesenhou): vai para a fita
+                    if (!el || !el.isConnected || Date.now() - nascimento < 900) { soltar(); _mostrarNaFita(toast); return; }
+                    if (toast.querySelector('.toast-tempo')) { fecharToast(toast); return; }
+                    toast.classList.add('oculto'); return;
+                }
+                toast.classList.remove('oculto');
+                const r = el.getBoundingClientRect(), w = toast.offsetWidth, h = toast.offsetHeight, folga = 8;
+                const acima = r.bottom + 10 + h > innerHeight - folga && r.top - 10 - h > folga;
+                let left = Math.min(Math.max(folga, r.left), innerWidth - w - folga);
+                toast.classList.toggle('acima', acima);
+                toast.style.left = left + 'px';
+                toast.style.top = (acima ? r.top - 10 - h : r.bottom + 10) + 'px';
+                const centro = Math.min(r.left + r.width / 2, r.left + 28);
+                toast.style.setProperty('--seta-x', Math.round(Math.max(12, Math.min(w - 22, centro - left - 5))) + 'px');
+            };
+            const agendar = () => { if (!quadro) quadro = requestAnimationFrame(posicionar); };
+            const soltar = () => {
+                window.removeEventListener('scroll', agendar, true); window.removeEventListener('resize', agendar);
+                if (campo) campo.classList.remove('campo-alerta');
+            };
+            window.addEventListener('scroll', agendar, { passive: true, capture: true });
+            window.addEventListener('resize', agendar);
+            toast._aoSair = soltar;
+            toast._reposicionar = agendar;
+            posicionar();
+        }
+        // Os balões acompanham mudanças de layout (lista redesenhada, campo que cresceu)
+        new MutationObserver(() => document.querySelectorAll('.aviso-ctx:not(.hiding)').forEach(t => t._reposicionar && t._reposicionar()))
+            .observe(document.documentElement, { childList: true, subtree: true });
 
         // Retrocompatibilidade — fecha o toast mais recente
         function fecharNotificacao() {
@@ -11170,11 +11219,6 @@ ${_htmlRelatorio(D, completo, 'print')}
             if (container && container.firstElementChild) fecharToast(container.firstElementChild);
         }
 
-        // Avisos que pedem decisão: ficam no lugar a que se referem (hostId) até serem resolvidos
-        const _AV_IC = {
-            info: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 18.1A5 5 0 0 0 18 9h-1.3A8 8 0 1 0 3 16.3"/><path d="m8 17 4 4 4-4M12 12v9"/></svg>',
-            ambar: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>'
-        };
         // Avisos que pedem decisão: notificação flutuante que fica até ser resolvida ou dispensada
         function _modalAberto() { return !!document.querySelector('.modal.active, .modal-aviso.active, .modal-detalhes.active, .modal-input-titulo.active'); }
         function mostrarAvisoLinha(_host, opcoes) {
@@ -11183,26 +11227,25 @@ ${_htmlRelatorio(D, completo, 'print')}
                 const espera = setInterval(() => { if (!_modalAberto()) { clearInterval(espera); setTimeout(() => mostrarAvisoLinha(_host, opcoes), 300); } }, 400);
                 return null;
             }
-            const { id, tipo = 'info', titulo, mensagemHTML, botoes = [] } = opcoes;
-            const cont = document.getElementById('toastContainer');
-            if (id && cont && cont.querySelector(`[data-toast-id="${id}"]:not(.hiding)`)) return null;
+            const { id, tipo = 'info', titulo, mensagemHTML, botoes = [], ancora, rotulo } = opcoes;
+            if (id && document.querySelector(`.toast-item[data-toast-id="${id}"]:not(.hiding)`)) return null;
             const [b1, b2] = botoes;
             const dispensa = botoes.find(b => b.aoDispensar);
             return criarToast({
-                tipo: tipo === 'ambar' ? 'aviso' : 'info', titulo, mensagemHTML, toastId: id || null, autoFechar: false,
+                tipo: tipo === 'ambar' ? 'aviso' : 'info', titulo, mensagemHTML, toastId: id || null, autoFechar: false, ancora, rotulo,
                 botaoTexto: b1 && b1.texto, botaoCallback: b1 && b1.acao,
                 botaoSecundarioTexto: b2 && b2.texto, botaoSecundarioCallback: b2 && b2.acao,
                 aoFechar: dispensa ? dispensa.aoDispensar : null
             });
         }
         function fecharAvisoLinha(av) {
-            if (typeof av === 'string') av = document.querySelector(`#toastContainer [data-toast-id="${av}"]`);
+            if (typeof av === 'string') av = document.querySelector(`.toast-item[data-toast-id="${av}"]:not(.hiding)`);
             if (av) fecharToast(av);
         }
 
         // API pública — interface simples para o caso mais comum
-        function mostrarNotificacao(mensagem, tipo = 'sucesso', botaoTexto = null, botaoCallback = null) {
-            criarToast({ tipo, mensagem, botaoTexto, botaoCallback });
+        function mostrarNotificacao(mensagem, tipo = 'sucesso', botaoTexto = null, botaoCallback = null, ancora) {
+            return criarToast({ tipo, mensagem, botaoTexto, botaoCallback, ancora });
         }
 
         // Carregar e renderizar agenda
@@ -11219,6 +11262,7 @@ ${_htmlRelatorio(D, completo, 'print')}
                 return;
             }
             _ocultarTelaSetupAgenda();
+            _animarAgenda = true;
             renderizarPrazos();
             verificarPrazosVencendo();
         }
@@ -11282,7 +11326,47 @@ ${_htmlRelatorio(D, completo, 'print')}
             }
         }
 
+        // Agenda com movimento: ao abrir ou trocar filtro/ordem/página, os prazos entram em cascata
+        // (no máximo 8 em fila); nas demais mudanças, quem sai esmaece no lugar e os outros
+        // deslizam para a nova posição; quem volta (desfazer) surge no lugar.
+        let _animarAgenda = false, _chaveAgenda = '';
         function renderizarPrazos() {
+            const cont = document.getElementById('agendaLista');
+            const chave = [modoVisualizacao, filtroAtual, ordenacaoAtual.modo, ordenacaoAtual.direcao, paginaAtual].join('|');
+            const cascata = _animarAgenda || chave !== _chaveAgenda;
+            _animarAgenda = false; _chaveAgenda = chave;
+            const animar = cont && cont.animate && !_reduzirMovimento() && cont.offsetParent !== null;
+            const antes = new Map();
+            const cAntes = cont ? cont.getBoundingClientRect() : null;
+            if (animar && !cascata) cont.querySelectorAll('.prazo-item[data-id]').forEach(el => antes.set(el.dataset.id, { el, r: el.getBoundingClientRect() }));
+            _renderizarPrazosAgora();
+            if (!animar) return;
+            const itens = [...cont.querySelectorAll('.prazo-item[data-id]')];
+            if (cascata) {
+                itens.forEach((el, i) => el.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 260, delay: Math.min(i, 7) * 40, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)', fill: 'backwards' }));
+                return;
+            }
+            if (!antes.size) return;
+            const ficaram = new Set();
+            itens.forEach(el => {
+                const a = antes.get(el.dataset.id);
+                ficaram.add(el.dataset.id);
+                if (!a) { el.animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 260, delay: 60, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)', fill: 'backwards' }); return; }
+                const dy = a.r.top - el.getBoundingClientRect().top;
+                if (Math.abs(dy) > 1) el.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 260, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' });
+            });
+            antes.forEach((a, id) => {
+                if (ficaram.has(id)) return;
+                const g = a.el;
+                g.classList.add('prazo-fantasma'); g.removeAttribute('data-id'); g.setAttribute('aria-hidden', 'true');
+                Object.assign(g.style, { position: 'absolute', left: (a.r.left - cAntes.left) + 'px', top: (a.r.top - cAntes.top) + 'px', width: a.r.width + 'px', height: a.r.height + 'px', margin: '0', pointerEvents: 'none', zIndex: '0' });
+                cont.appendChild(g);
+                g.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateX(12px)' }], { duration: 200, easing: 'cubic-bezier(0.4, 0, 1, 1)', fill: 'forwards' }).finished.then(() => g.remove(), () => g.remove());
+            });
+        }
+
+        function _renderizarPrazosAgora() {
+            document.querySelectorAll('body > .prazo-menu-dropdown').forEach(m => m.remove());
             const container = document.getElementById('agendaLista');
             const vazio = document.getElementById('agendaVazia');
             const paginacao = document.getElementById('agendaPaginacao');
@@ -11452,7 +11536,7 @@ ${_htmlRelatorio(D, completo, 'print')}
                         ${countdownChip}
                     </div>
                     <div class="prazo-acoes">
-                        <button class="prazo-menu-btn" onclick="toggleMenuPrazo(event, '${prazo.id}')" title="Ações">
+                        <button class="prazo-menu-btn" onclick="toggleMenuPrazo(event, '${prazo.id}')" title="Ações" aria-haspopup="menu" aria-expanded="false">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <circle cx="12" cy="12" r="1"></circle>
                                 <circle cx="12" cy="5" r="1"></circle>
@@ -11521,66 +11605,42 @@ ${_htmlRelatorio(D, completo, 'print')}
         }
 
         // Toggle menu de ações do prazo
+        // O menu vai para o <body> ao abrir: dentro do cartão ele ficava preso a qualquer
+        // filtro/transformação do cartão (no hover) e cortado pelo overflow da lista.
         function toggleMenuPrazo(event, id) {
             event.stopPropagation();
-            const menu = document.getElementById(`menu-${id}`);
             const button = event.currentTarget;
-            const todosMenus = document.querySelectorAll('.prazo-menu-dropdown');
-
-            // Fechar outros menus
-            todosMenus.forEach(m => {
-                if (m !== menu) {
-                    m.classList.remove('active');
-                }
-            });
-
-            // Toggle menu atual
+            _limparMenusPrazoOrfaos();
+            const menu = button._menu || button.parentElement.querySelector('.prazo-menu-dropdown') || document.getElementById(`menu-${id}`);
+            if (!menu) return;
             const wasActive = menu.classList.contains('active');
-
-            if (wasActive) {
-                fecharMenuResultado();
-                return;
+            fecharMenusPrazo();
+            if (wasActive) return;
+            if (menu.parentElement !== document.body) {
+                document.body.appendChild(menu);
+                menu._botao = button;
+                button._menu = menu;
             }
-
-            // Abrir menu e posicionar
+            menu.style.left = '0px'; menu.style.top = '0px';
             menu.classList.add('active');
+            button.setAttribute('aria-expanded', 'true');
+            // Posição: abaixo do botão, alinhado à direita; acima se faltar espaço
+            const b = button.getBoundingClientRect();
+            const w = menu.offsetWidth, h = menu.offsetHeight;
+            const vw = window.innerWidth, vh = window.innerHeight, folga = 10;
+            let left = Math.min(Math.max(folga, b.right - w), vw - w - folga);
+            let top = b.bottom + 5;
+            if (top + h > vh - folga) top = Math.max(folga, b.top - h - 5);
+            menu.style.left = `${left}px`;
+            menu.style.top = `${top}px`;
+            menu.dataset.abertoEm = Date.now();
+        }
 
-            // Aguardar renderização para calcular posição exata
-            setTimeout(() => {
-                const buttonRect = button.getBoundingClientRect();
-                const menuRect = menu.getBoundingClientRect();
-                const viewportHeight = window.innerHeight;
-                const viewportWidth = window.innerWidth;
-
-                // Posição horizontal: alinhar à direita do botão
-                let left = buttonRect.right - menuRect.width;
-
-                // Se sair da tela pela esquerda, alinhar à esquerda do botão
-                if (left < 10) {
-                    left = buttonRect.left;
-                }
-
-                // Se ainda sair pela direita, ajustar
-                if (left + menuRect.width > viewportWidth - 10) {
-                    left = viewportWidth - menuRect.width - 10;
-                }
-
-                // Posição vertical: inicialmente abaixo do botão
-                let top = buttonRect.bottom + 5;
-
-                // Se sair da tela por baixo, mostrar acima do botão
-                if (top + menuRect.height > viewportHeight - 10) {
-                    top = buttonRect.top - menuRect.height - 5;
-                }
-
-                // Se ainda sair por cima, forçar dentro da viewport
-                if (top < 10) {
-                    top = 10;
-                }
-
-                menu.style.left = `${left}px`;
-                menu.style.top = `${top}px`;
-            }, 0);
+        // Remove do <body> menus cujo cartão já foi redesenhado
+        function _limparMenusPrazoOrfaos() {
+            document.querySelectorAll('body > .prazo-menu-dropdown').forEach(m => {
+                if (!m._botao || !document.contains(m._botao)) m.remove();
+            });
         }
 
         // Fechar todos os menus de prazo
@@ -11588,6 +11648,7 @@ ${_htmlRelatorio(D, completo, 'print')}
             document.querySelectorAll('.prazo-menu-dropdown').forEach(menu => {
                 menu.classList.remove('active');
             });
+            document.querySelectorAll('.prazo-menu-btn[aria-expanded="true"]').forEach(b => b.setAttribute('aria-expanded', 'false'));
         }
 
         // ── Menu de ações do resultado (salvar/exportar) ──
@@ -11643,7 +11704,7 @@ ${_htmlRelatorio(D, completo, 'print')}
 
         // Fechar menus ao clicar fora
         document.addEventListener('click', function(event) {
-            if (!event.target.closest('.prazo-acoes')) {
+            if (!event.target.closest('.prazo-acoes') && !event.target.closest('.prazo-menu-dropdown')) {
                 fecharMenusPrazo();
             }
             if (!event.target.closest('#btn-resultado-menu') && !event.target.closest('#menu-resultado')) {
@@ -11796,28 +11857,20 @@ ${_htmlRelatorio(D, completo, 'print')}
 
         // Mostrar toast de undo
         function mostrarToastUndo(tipo) {
-            const toast = document.getElementById('toastUndo');
-            const texto = document.getElementById('toastUndoTexto');
-            const icon = document.getElementById('toastUndoIcon');
-
             const isConcluido = tipo === 'concluido';
-            texto.textContent = isConcluido ? 'Marcado como concluído' : 'Conclusão desfeita';
-            if (icon) icon.hidden = !isConcluido;
-            toast.classList.add('active');
-
-            // Limpar timeout anterior
-            if (undoTimeout) clearTimeout(undoTimeout);
-
-            // Auto-esconder após 5 segundos
-            undoTimeout = setTimeout(() => {
-                esconderToastUndo();
-            }, 5000);
+            const id = undoState && undoState.prazoId;
+            criarToast({
+                tipo: isConcluido ? 'sucesso' : 'info', rotulo: isConcluido ? 'Concluído' : 'Desfeito', toastId: 'desfazer',
+                mensagem: isConcluido ? 'Prazo marcado como concluído.' : 'Conclusão desfeita.',
+                botaoTexto: 'Desfazer', botaoCallback: () => desfazerAcao(), autoFechar: 5000,
+                aoFechar: () => { undoState = null; },
+                ancora: id ? () => document.querySelector(`.prazo-item[data-id="${id}"] .prazo-checkbox-wrapper`) : undefined
+            });
         }
 
         // Esconder toast de undo
         function esconderToastUndo() {
-            const toast = document.getElementById('toastUndo');
-            toast.classList.remove('active');
+            fecharAvisoLinha('desfazer');
             undoState = null;
         }
 
@@ -12053,7 +12106,7 @@ ${_htmlRelatorio(D, completo, 'print')}
             const novaDescricao = document.getElementById('editDescricao').value.trim();
 
             if (!novoTitulo) {
-                mostrarNotificacao('O título não pode estar vazio.', 'aviso');
+                mostrarNotificacao('O título não pode estar vazio.', 'aviso', null, null, '#editTitulo');
                 return;
             }
 
@@ -13748,13 +13801,6 @@ ${_htmlRelatorio(D, completo, 'print')}
     </div>
 
     <!-- Toast de Undo -->
-    <div id="toastUndo" class="toast-undo">
-        <div class="toast-undo-icon" id="toastUndoIcon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg>
-        </div>
-        <span class="toast-undo-texto" id="toastUndoTexto">Marcado como concluído</span>
-        <button class="toast-undo-btn" onclick="desfazerAcao()">Desfazer</button>
-    </div>
 
     <!-- Modal de Input de Título -->
     <div id="modalInputTitulo" class="modal-input-titulo">
@@ -13990,47 +14036,8 @@ ${_htmlRelatorio(D, completo, 'print')}
         })();
     </script>
 
-    <!-- Banner de Notificação de Prazo Salvo -->
-    <div id="bannerPrazoSalvo" class="update-banner" style="display:none!important;">
-        <div class="update-banner-content">
-            <div class="update-banner-icon">✅</div>
-            <div class="update-banner-text">
-                <div class="update-banner-title">Prazo salvo com sucesso!</div>
-                <div class="update-banner-description">O prazo foi adicionado à sua agenda.</div>
-            </div>
-            <div class="update-banner-actions">
-                <button class="update-banner-btn update-banner-btn-primary" onclick="irParaAgenda()">
-                    Ver Agenda
-                </button>
-                <button class="update-banner-btn update-banner-btn-secondary" onclick="fecharBannerPrazoSalvo()">
-                    OK
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Banner de Notificação Genérico -->
-    <!-- Container de toasts empilháveis (substitui o bannerNotificacao) -->
+    <!-- Notificações em fita (as que ficam no contexto vão direto para o body) -->
     <div id="toastContainer"></div>
-
-    <!-- bannerNotificacao mantido para retrocompatibilidade de IDs, mas não é mais exibido -->
-    <div id="bannerNotificacao" class="update-banner" style="display:none!important;">
-        <div class="update-banner-content">
-            <div class="update-banner-icon" id="notificacaoIcone">✅</div>
-            <div class="update-banner-text">
-                <div class="update-banner-title" id="notificacaoTitulo">Sucesso!</div>
-                <div class="update-banner-description" id="notificacaoDescricao">Operação realizada com sucesso.</div>
-            </div>
-            <div class="update-banner-actions">
-                <button class="update-banner-btn update-banner-btn-primary" id="notificacaoBtnPrimario" style="display:none;">
-                    Ação
-                </button>
-                <button class="update-banner-btn update-banner-btn-secondary" id="notificacaoBtnSecundario" onclick="fecharNotificacao()">
-                    OK
-                </button>
-            </div>
-        </div>
-    </div>
 
     <!-- Modal de Arquivamento -->
     <div id="modalArquivamento" class="modal-detalhes">
