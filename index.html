@@ -215,6 +215,11 @@
             color: #9ca3af;
             font-style: italic;
         }
+        .perfil-badge-dropdown-item:not(.none) { display: flex; align-items: center; gap: 14px; min-height: 40px; }
+        .pbd-nome { flex: 1; min-width: 0; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .pbd-traco { min-width: 40px; text-align: right; color: var(--cp-faint); }
+        .perfil-badge-dropdown-item .vg { min-width: 40px; }
+        .calc-pf .vg { margin-left: 4px; padding-left: 9px; border-left: 1px solid #e6eaf0; }
 
         .brand-conta {
             background: linear-gradient(135deg, var(--color-blue-500), var(--color-blue-600));
@@ -733,6 +738,17 @@
         .res-regua-barra i.p { background: #c084fc; }
         .res-regua-barra i.z { background: repeating-linear-gradient(135deg, var(--cp-ext) 0 3px, #fcd34d 3px 6px); }
         .res-regua-barra i.e { background: linear-gradient(180deg, #3b82f6, #16a34a); }
+        .res-regua-barra i.r { background: repeating-linear-gradient(135deg, #f59e0b 0 2px, #fef3c7 2px 5px); }
+        .res-regua-barra i.fo { position: relative; }
+        .res-regua-barra i.fo::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.82) 0 2px, rgba(255, 255, 255, 0.25) 2px 4px); }
+        .res-regua-fora { position: relative; height: 15px; margin-top: 1px; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #b45309; }
+        .rg-fim { position: absolute; top: 0; padding-left: 5px; border-left: 2px solid #d97706; line-height: 15px; white-space: nowrap; transform: translateX(-1px); }
+        .rg-fim.esq { padding: 0 5px 0 0; border-left: 0; border-right: 2px solid #d97706; transform: translateX(1px); }
+        .rg-fora { background: repeating-linear-gradient(135deg, #cbd5e1 0 2px, #fff 2px 4px); box-shadow: inset 0 0 0 1px #e2e8f0; }
+        .cju-st { display: flex; align-items: baseline; gap: 8px; margin: -4px 0 12px; font-size: 0.76rem; line-height: 1.45; color: var(--cp-muted); }
+        .cju-st i { flex: none; width: 6px; height: 6px; border-radius: 50%; background: #d97706; box-shadow: 0 0 0 3px #fef3c7; transform: translateY(-1px); }
+        .cju-st b { color: #b45309; font-weight: 650; }
+        .cju-cab .vg { padding-left: 12px; border-left: 1px solid #edf0f4; }
         .res-regua-meses {
             position: relative; height: 16px; margin-top: 5px;
             font-size: 0.65rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cp-muted);
@@ -748,12 +764,13 @@
         .rg-per { background: #c084fc; }
         .rg-fer { background: linear-gradient(90deg, #fb7185 50%, #c084fc 50%); }
         .rg-ext { background: repeating-linear-gradient(135deg, var(--cp-ext) 0 2px, #fcd34d 2px 4px); }
+        .rg-rec { background: repeating-linear-gradient(135deg, #f59e0b 0 2px, #fef3c7 2px 4px); box-shadow: inset 0 0 0 1px rgba(217, 119, 6, .35); }
         .rg-fin { background: linear-gradient(135deg, #3b82f6, #16a34a); }
 
         /* Resumo em linha */
         .res-topo { container-type: inline-size; }
         .res-resumo {
-            display: grid; grid-template-columns: repeat(4, auto); justify-content: start;
+            display: grid; grid-template-columns: repeat(4, auto); justify-content: stretch;
             margin-top: 16px; padding: 10px 0; border-top: 1px solid #e9edf3; border-bottom: 1px solid #e9edf3;
         }
         .res-resumo > div { display: grid; gap: 1px; padding: 0 12px; border-left: 1px solid #e9edf3; min-width: 0; }
@@ -777,11 +794,9 @@
         }
         .res-resumo-fer {
             display: grid; gap: 1px; align-content: start; min-width: 0; margin: -6px 0 -6px 0; padding: 6px 10px 6px 12px;
-            border: 0; border-left: 1px solid #e9edf3; border-radius: 0 10px 10px 0; background: none; cursor: pointer; text-align: left; font: inherit;
-            transition: background-color 0.2s var(--cp-ease), box-shadow 0.2s var(--cp-ease);
+            border: 0; border-left: 1px solid #e9edf3; border-radius: 0; background: none; cursor: pointer; text-align: left; font: inherit;
         }
-        .res-resumo-fer:hover { background: #f1f6ff; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1); }
-        .res-resumo-fer:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--cp-focus); }
+        .res-resumo-fer:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--cp-focus); border-radius: 8px; }
         .res-resumo-fer-valor { display: inline-flex; align-items: baseline; gap: 8px; }
         .res-resumo-link {
             font-size: 0.86rem; font-weight: 700; color: var(--color-blue-600);
@@ -794,6 +809,7 @@
         }
         .res-resumo-fer-ver svg { transition: transform 0.22s var(--cp-ease); }
         .res-resumo-fer:hover .res-resumo-fer-ver { opacity: 1; }
+        .res-resumo-fer:hover .res-resumo-fer-ver svg { transform: translateX(2px); }
 
         .res-nota { margin: 10px 0 0; font-size: 0.7rem; line-height: 1.5; color: var(--cp-faint); }
         .res-nota strong { color: var(--cp-muted); font-weight: 600; }
@@ -893,6 +909,9 @@
         .dx-nac .dx-badge { background: linear-gradient(145deg, #f43f5e, #be123c); --dx-sombra: rgba(225, 29, 72, 0.6); }
         .dx-per .dx-badge { background: linear-gradient(145deg, #a855f7, #7e22ce); --dx-sombra: rgba(147, 51, 234, 0.6); }
         .dx-ext .dx-badge { background: linear-gradient(145deg, #f59e0b, #b45309); --dx-sombra: rgba(245, 158, 11, 0.6); }
+        .dx-rec .dx-badge { color: #92400e; text-shadow: none; background: repeating-linear-gradient(135deg, #fcd34d 0 3px, #fef3c7 3px 6px); box-shadow: inset 0 0 0 1.5px #f59e0b; }
+        .dx-rotulo-rec { color: #b45309; }
+        .dx-rec .dx-desc { color: #92400e; }
         .dx-ms .dx-badge { border-radius: 8px; background: linear-gradient(145deg, #3b82f6, #1d4ed8); --dx-sombra: rgba(37, 99, 235, 0.6); }
         .dx-fin { background: linear-gradient(90deg, #eef5ff, #ecfbf2); box-shadow: inset 0 0 0 1px #d6f0e1; }
         .dx-fin .dx-badge {
@@ -917,6 +936,7 @@
         .dx-link { color: inherit; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; white-space: nowrap; }
         .dx-link:hover { text-decoration-thickness: 2px; }
         .dx-ato { display: block; margin-top: 3px; }
+        .dx-alt { display: block; margin-top: 2px; font-size: 0.72rem; line-height: 1.45; color: var(--cp-muted); }
         .dx-ato .dx-link { display: inline-flex; align-items: center; gap: 4px; font-size: 0.72rem; }
 
         @media (max-width: 600px) {
@@ -995,23 +1015,31 @@
         }
 
         /* Conjuntos online usados no cálculo: mesma linguagem do rodapé do calendário */
-        .cj-usados { display: grid; gap: 4px; margin-top: 14px; padding-top: 14px; border-top: 1px solid #e9edf3; }
-        .cj-usados .cal-painel-rotulo { margin-bottom: 4px; }
-        .cj-uso { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 8px 12px; align-items: start; padding: 6px 0; }
-        .cj-uso .config-item-ic { background: #eef4ff; color: var(--color-blue-600); }
-        .cj-uso .config-item-txt { min-width: 0; }
-        .cj-uso .config-item-txt strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .cj-uso .config-item-txt small { display: block; line-height: 1.45; margin-top: 1px; }
-        .cj-atos { grid-column: 2; display: flex; flex-wrap: wrap; gap: 6px; }
-        .cj-ato {
-            display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 10px; border: 1px solid var(--cp-line); border-radius: 8px;
-            font-size: 0.74rem; font-weight: 600; color: var(--cp-text); text-decoration: none; white-space: nowrap; background: #fff;
-            transition: border-color 0.18s var(--cp-ease), color 0.18s var(--cp-ease), background-color 0.18s var(--cp-ease), box-shadow 0.18s var(--cp-ease);
+        .cju { margin-top: 12px; border-top: 1px solid #e9edf3; }
+        /* Rótulo em cima (título da seção) e o nome embaixo, inteiro — como as células do resumo */
+        .cju-cab {
+            display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 0; border: 0; background: none; cursor: pointer;
+            text-align: left; font: inherit; border-radius: 8px;
         }
-        .cj-ato svg { color: var(--cp-faint); transition: color 0.18s var(--cp-ease); }
-        .cj-ato:hover { border-color: #bfd3fb; color: var(--color-blue-600); background: #f5f9ff; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12); }
-        .cj-ato:hover svg { color: var(--color-blue-600); }
-        .cj-ato:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--cp-focus); }
+        .cju-tit { flex: 1; min-width: 0; display: grid; gap: 2px; }
+        .cju-cab small { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cp-muted); }
+        .cju-cab strong { font-size: 0.86rem; font-weight: 650; line-height: 1.35; color: var(--cp-ink); text-wrap: pretty; transition: color 0.18s var(--cp-ease); }
+        .cju-cab strong em { font-style: normal; font-weight: 500; color: var(--cp-muted); }
+        .cju-cab svg { flex: none; color: #94a3b8; transition: transform 0.25s var(--cp-ease), color 0.18s var(--cp-ease); }
+        .cju-cab:hover svg { color: var(--color-blue-600); }
+        .cju-cab:hover strong { color: var(--color-blue-600); }
+        .cju-cab[aria-expanded="true"] svg { transform: rotate(180deg); }
+        .cju-cab:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--cp-focus); }
+        .cju-corpo { display: grid; gap: 12px; padding: 0 28px 4px 0; animation: mvSurge var(--mv-s) var(--mv-ease) backwards; }
+        .cju-corpo[hidden] { display: none; }
+        .cju-item { display: grid; gap: 4px; }
+        .cju-item strong { font-size: 0.82rem; font-weight: 650; color: var(--cp-ink); }
+        .cju-item p { margin: 0; font-size: 0.76rem; line-height: 1.5; color: var(--cp-muted); }
+        .cju-data { font-size: 0.72rem; color: var(--cp-faint); }
+        .cju-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; margin-top: 2px; font-size: 0.74rem; }
+        .cju-meta a { display: inline-flex; align-items: center; gap: 3px; font-weight: 600; color: var(--color-blue-600); text-decoration: underline; text-decoration-color: #bcd0fa; text-underline-offset: 3px; }
+        .cju-meta a:hover { text-decoration-color: currentColor; }
+        .cju-meta a:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--cp-focus); border-radius: 3px; }
 
         /* Removido margin-top para alinhar com o formulário no layout de duas colunas */
         @media (max-width: 1024px) {
@@ -1204,64 +1232,6 @@
         .modal-option-desc { grid-column: 2; font-size: 0.8rem; line-height: 1.45; color: var(--cp-muted); }
 
         /* Estilos para itens do dropdown de conjuntos pré-definidos */
-        .item-predefinido {
-            padding: 1rem 1.2rem;
-            border: 1.5px solid #e5e7eb;
-            border-radius: 1.2rem;
-            cursor: pointer;
-            transition: background-color 0.18s var(--cp-ease), border-color 0.18s var(--cp-ease), color 0.18s var(--cp-ease), box-shadow 0.18s var(--cp-ease), opacity 0.18s var(--cp-ease);
-            margin-bottom: 10px;
-            background: white;
-        }
-
-        .item-predefinido:hover {
-            border-color: var(--color-blue-500);
-            background: #eff6ff;
-            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 12px -6px rgba(15, 23, 42, 0.18);
-        }
-
-        .item-predefinido-nome {
-            font-weight: 600;
-            color: #1f2937;
-            margin-bottom: 6px;
-            font-size: 0.95rem;
-        }
-
-        .item-predefinido-desc {
-            font-size: 0.875rem;
-            color: #6b7280;
-            margin-bottom: 6px;
-            line-height: 1.4;
-        }
-
-        .item-predefinido-data {
-            font-size: 0.8rem;
-            color: #9ca3af;
-            font-style: italic;
-        }
-
-        .item-predefinido-footer {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-top: 4px;
-        }
-
-        .item-predefinido-link {
-            font-size: 0.78rem;
-            color: #9ca3af;
-            text-decoration: underline;
-            text-underline-offset: 2px;
-            text-decoration-color: #d1d5db;
-            transition: color 0.15s, text-decoration-color 0.15s;
-        }
-
-        .item-predefinido-link:hover {
-            color: var(--color-blue-500);
-            text-decoration-color: var(--color-blue-500);
-        }
-
         .modal-buttons { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; padding: 14px 22px; border-top: 1px solid #e9edf3; background: #fbfcfd; }
         .modal-buttons > .btn { flex: none; }
 
@@ -1315,22 +1285,6 @@
         }
 
 
-        .conjunto-badge-novo {
-            display: inline-flex;
-            align-items: center;
-            font-size: 10px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            color: #1d4ed8;
-            background: #dbeafe;
-            border-radius: 4px;
-            padding: 1px 5px;
-            margin-left: 5px;
-            vertical-align: middle;
-            white-space: nowrap;
-        }
-
         /* Modal de Gerenciar Perfis */
 
         /* ===== Modais: tamanhos, campos, listas e rodapés ===== */
@@ -1365,26 +1319,75 @@
         .cj-cab small { font-size: 0.64rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cp-muted); }
         .cj-todos { padding: 4px 6px; margin: -4px -6px; border: 0; border-radius: 7px; background: none; cursor: pointer; font: inherit; font-size: 0.8rem; font-weight: 650; color: var(--color-blue-600); }
         .cj-todos:hover { background: #eef4ff; }
-        .cj-lista { display: grid; border: 1px solid #e9edf3; border-radius: 14px; overflow: hidden; background: #fff; }
-        .cj-item { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 2px 12px; padding: 12px 14px; border-top: 1px solid #f0f3f7; cursor: pointer; transition: background-color 0.15s var(--cp-ease); }
-        .cj-item:first-child { border-top: 0; }
+        .cj-lista { display: grid; gap: 2px; }
+        .cj-busca { display: flex; align-items: center; gap: 9px; height: 40px; margin: 12px 0 0; padding: 0 12px; border: 1px solid #dde3ec; border-radius: 12px; background: #fff; color: var(--cp-faint); transition: border-color 0.18s var(--cp-ease), box-shadow 0.18s var(--cp-ease); }
+        .cj-busca:focus-within { border-color: #93b4f5; box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12); }
+        .cj-busca:has(input[hidden]) { display: none; }
+        .cj-busca input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; font: inherit; font-size: 0.86rem; color: var(--cp-ink); box-shadow: none; padding: 0; }
+        .cj-aviso { display: flex; align-items: baseline; gap: 8px; margin: 12px 0 0; font-size: 0.76rem; line-height: 1.45; color: var(--cp-muted); }
+        .cj-aviso[hidden] { display: none; }
+        .cj-aviso i { flex: none; width: 6px; height: 6px; border-radius: 50%; background: #d97706; box-shadow: 0 0 0 3px #fef3c7; transform: translateY(-1px); }
+        .cj-aviso b { color: var(--cp-ink); font-weight: 650; }
+        .cj-grupo[hidden], .cj-item[hidden] { display: none; }
+        .cj-gr { display: flex; justify-content: space-between; padding: 12px 10px 5px; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cp-faint); }
+        .cj-gr span:last-child { letter-spacing: 0.04em; }
+        .cj-item { position: relative; display: grid; grid-template-columns: 42px minmax(0, 1fr) auto 22px; grid-template-areas: "tl tx vg ck" "at at at at"; align-items: center; column-gap: 12px;
+            padding: 10px; border-radius: 12px; cursor: pointer; transition: background-color 0.15s var(--cp-ease), box-shadow 0.15s var(--cp-ease); }
         .cj-item:hover { background: #f8fafc; }
-        .cj-item:has(input:checked) { background: #f6f9ff; }
-        .cj-item.indisponivel { cursor: default; opacity: 0.6; }
-        .cj-item input {
-            grid-row: 1 / span 3; appearance: none; -webkit-appearance: none; margin: 1px 0 0; width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid #cbd5e1; background: #fff; cursor: pointer;
-            display: grid; place-items: center; transition: background-color 0.15s var(--cp-ease), border-color 0.15s var(--cp-ease), box-shadow 0.15s var(--cp-ease);
+        .cj-item:has(input:checked) { background: #f5f8ff; box-shadow: inset 0 0 0 1px #dbe6fd; }
+        .cj-item:has(input:focus-visible) { box-shadow: inset 0 0 0 2px var(--cp-focus); }
+        .cj-item.indisponivel { cursor: default; }
+        .cj-item.indisponivel .cj-tl, .cj-item.indisponivel .cj-tx, .cj-item.indisponivel .vg { opacity: 0.5; }
+        .cj-item input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+        .cj-tl { grid-area: tl; width: 42px; height: 42px; border-radius: 11px; display: grid; place-items: center; background: #f1f5f9; color: #334155; font-size: 0.6rem; font-weight: 800; letter-spacing: 0.02em; text-align: center; line-height: 1; transition: background-color 0.15s var(--cp-ease), color 0.15s var(--cp-ease); }
+        .cj-item:has(input:checked) .cj-tl { background: #eaf1ff; color: #1d4ed8; }
+        .cj-tx { grid-area: tx; min-width: 0; display: grid; gap: 2px; }
+        .cj-nome { display: flex; align-items: baseline; gap: 8px; min-width: 0; font-size: 0.86rem; font-weight: 650; line-height: 1.3; color: var(--cp-ink); }
+        .cj-nome > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .cj-novo { flex: none; display: inline-flex; align-items: center; gap: 5px; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-blue-600); }
+        .cj-novo::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--color-blue-600); box-shadow: 0 0 0 3px #dbeafe; }
+        .cj-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 6px; font-size: 0.72rem; color: var(--cp-muted); }
+        .cj-pt { width: 3px; height: 3px; border-radius: 50%; background: #cbd5e1; }
+        .cj-ja { color: #15803d; font-weight: 600; }
+        .cj-atos-btn { display: inline-flex; align-items: center; gap: 3px; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; font-weight: 650; color: var(--color-blue-600); }
+        .cj-atos-btn svg { transition: transform 0.2s var(--cp-ease); }
+        .cj-atos-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+        .cj-atos-btn:focus-visible { outline: none; border-radius: 4px; box-shadow: 0 0 0 2px var(--cp-focus); }
+        .cj-item > .vg { grid-area: vg; padding-left: 12px; border-left: 1px solid #edf0f4; min-width: 64px; }
+        .cj-ck { grid-area: ck; width: 20px; height: 20px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #cbd5e1; display: grid; place-items: center; color: transparent; transition: background-color 0.15s var(--cp-ease), box-shadow 0.15s var(--cp-ease), color 0.15s var(--cp-ease); }
+        .cj-item:has(input:checked) .cj-ck { background: var(--color-blue-600); box-shadow: none; color: #fff; }
+        .cj-item.indisponivel .cj-ck { box-shadow: inset 0 0 0 1.5px #e2e8f0; }
+        .cj-imp:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--cp-focus); }
+        .cj-ir { grid-area: ck; display: grid; place-items: center; color: #94a3b8; transition: color 0.15s var(--cp-ease), transform 0.15s var(--cp-ease); }
+        .cj-imp:hover .cj-ir { color: var(--color-blue-600); transform: translateX(2px); }
+        .cj-atu { color: #15803d; }
+        .cj-atu::before { background: #16a34a; box-shadow: 0 0 0 3px #dcfce7; }
+        .cj-atos { grid-area: at; display: grid; gap: 8px; margin: 10px 0 2px 54px; padding-top: 10px; border-top: 1px dashed #e2e8f0; cursor: default; }
+        .cj-atos[hidden] { display: none; }
+        .cj-ato { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 12px; font-size: 0.74rem; }
+        .cj-ato a { display: inline-flex; align-items: center; gap: 4px; width: fit-content; color: var(--cp-ink); font-weight: 600; text-decoration: none; }
+        .cj-ato a svg { color: var(--color-blue-600); }
+        .cj-ato a:hover { color: #1d4ed8; text-decoration: underline; text-underline-offset: 3px; }
+        .cj-ato small { grid-column: 1; font-size: 0.68rem; color: var(--cp-muted); }
+        .cj-ato-al { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-size: 0.68rem; color: var(--cp-faint); font-variant-numeric: tabular-nums; text-align: right; }
+        .cj-ult { margin: 0; font-size: 0.72rem; line-height: 1.45; color: var(--cp-muted); }
+        .cj-ult b { color: var(--cp-ink); font-weight: 650; }
+        .cj-ult span { color: var(--cp-faint); }
+        @media (max-width: 560px) {
+            .cj-item { grid-template-columns: 38px minmax(0, 1fr) 22px; grid-template-areas: "tl tx ck" "tl vg ck" "at at at"; row-gap: 6px; }
+            .cj-tl { width: 38px; height: 38px; align-self: start; }
+            .cj-item > .vg { justify-self: start; display: flex; align-items: baseline; gap: 6px; border-left: 0; padding-left: 0; min-width: 0; }
+            .cj-dt, .cj-dt + .cj-pt { display: none; }
+            .cj-nome > span:first-child { white-space: normal; }
+            .cj-atos { margin-left: 0; }
         }
-        .cj-item input::after { content: ""; width: 9px; height: 5px; margin-top: -2px; border: solid #fff; border-width: 0 0 2px 2px; transform: rotate(-45deg) scale(0); transition: transform 0.15s var(--cp-ease); }
-        .cj-item input:checked { background: var(--color-blue-600); border-color: var(--color-blue-600); }
-        .cj-item input:checked::after { transform: rotate(-45deg) scale(1); }
-        .cj-item input:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--cp-focus); }
-        .cj-nome { font-size: 0.86rem; font-weight: 650; color: var(--cp-ink); }
-        .cj-novo { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 6px; background: #effcf4; color: #15803d; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; vertical-align: 1px; }
-        .cj-desc { grid-column: 2; font-size: 0.78rem; line-height: 1.45; color: var(--cp-muted); }
-        .cj-meta { grid-column: 2; display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 0.72rem; color: var(--cp-faint); }
-        .cj-meta a { color: var(--color-blue-600); text-decoration: none; }
-        .cj-meta a:hover { text-decoration: underline; }
+        /* Vigência do conjunto: rótulo pequeno e os anos com o degradê da data do resultado */
+        .vg { display: grid; justify-items: end; gap: 2px; line-height: 1.05; font-variant-numeric: tabular-nums; white-space: nowrap; }
+        .vg small { font-size: 0.5rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cp-faint); }
+        .vg b { padding: 0 1px; font-size: 0.92rem; font-weight: 800; letter-spacing: -0.01em; background: linear-gradient(100deg, #2563eb, #0d9488 70%, #16a34a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .vg b span { margin: 0 1px; font-weight: 500; -webkit-text-fill-color: #a3adbd; }
+        .vg.vg-p b { font-size: 0.8rem; }
+        .vg.vg-p small { font-size: 0.46rem; }
         .cj-vazio { padding: 22px; text-align: center; font-size: 0.86rem; color: var(--cp-muted); }
         @media (max-width: 640px) {
             .modal-buttons, .modal-aviso-acoes, .modal-input-footer { flex-wrap: wrap; }
@@ -3067,7 +3070,7 @@
         .calc-sub { margin: 0; font-size: 0.82rem; color: var(--cp-muted); }
         .calc-corpo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 20px 24px 6px; }
         .calc-par { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 14px; }
-        .calc-campo { display: grid; gap: 7px; min-width: 0; align-content: start; }
+        .calc-campo { position: relative; display: grid; gap: 7px; min-width: 0; align-content: start; }
         .calc-lb { display: flex; align-items: center; gap: 6px; margin: 0; min-height: 18px; line-height: 18px; font-size: 0.8rem; font-weight: 650; color: var(--cp-text); }
         .calc-opc { font-weight: 500; color: var(--cp-faint); }
         /* Campo: a caixa inteira é o campo (o foco acende a borda toda; nada de caixa dentro de caixa) */
@@ -3239,6 +3242,24 @@
         .rm-op.on .rm-vs { background: var(--color-blue-600); color: #fff; }
         .rm-op.rm-pers:not(.on) .rm-vs { color: #94a3b8; }
         .rm-sep { height: 1px; margin: 4px 8px; background: #eef1f5; }
+        .rm-grupo { padding: 8px 10px 3px; font-size: 0.58rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cp-faint); }
+        .rm-rec { margin-left: 8px; font-style: normal; font-size: 0.56rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #b45309; }
+        /* Rótulo da data: a palavra que muda é o botão (publicação ou disponibilização) */
+        .di-troca { display: inline-flex; align-items: center; gap: 3px; margin: 0 -4px; padding: 0 4px; border: 0; border-radius: 6px; background: none; cursor: pointer;
+            font: inherit; font-weight: 650; color: #1d4ed8; text-decoration: underline dotted rgba(37, 99, 235, 0.45); text-underline-offset: 4px; transition: background-color 0.15s var(--cp-ease); }
+        .di-troca:hover { background: #eef4ff; }
+        .di-troca:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--cp-focus); }
+        .di-troca svg { transition: transform 0.2s var(--cp-ease); }
+        .di-troca[aria-expanded="true"] svg { transform: rotate(180deg); }
+        .di-menu { position: absolute; z-index: 40; top: 26px; left: 0; width: 300px; max-width: calc(100vw - 32px); padding: 4px; background: #fff; border: 1px solid #e3e8ef; border-radius: 12px;
+            box-shadow: 0 18px 40px -16px rgba(15, 23, 42, 0.35), 0 2px 6px rgba(15, 23, 42, 0.06); }
+        .di-op { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 2px 10px; width: 100%; padding: 8px 10px; border: 0; border-radius: 8px; background: none; text-align: left; cursor: pointer; font: inherit; }
+        .di-op:hover, .di-op:focus-visible { background: #f6f8fb; outline: none; }
+        .di-rd { grid-row: span 2; width: 14px; height: 14px; margin-top: 2px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #cbd5e1; transition: box-shadow 0.15s var(--cp-ease); }
+        .di-op.on .di-rd { box-shadow: inset 0 0 0 4.5px var(--color-blue-600); }
+        .di-op b { font-size: 0.8rem; font-weight: 650; color: var(--cp-ink); }
+        .di-op.on b { color: #1d4ed8; }
+        .di-op small { font-size: 0.7rem; line-height: 1.4; color: var(--cp-muted); }
         .rm-volta {
             display: flex; align-items: center; gap: 6px; width: 100%; padding: 12px 14px; border: 0; border-bottom: 1px solid #eef1f5; background: none; cursor: pointer; text-align: left;
             font: inherit; font-size: 0.82rem; font-weight: 650; color: var(--cp-ink);
@@ -3861,7 +3882,7 @@
                                 </label>
                                 <div class="calc-inp calc-data">
                                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-                                    <input type="date" id="dataInicio">
+                                    <input type="date" id="dataInicio" autocomplete="off">
                                     <span class="calc-sem" id="dataSemana"></span>
                                     <button type="button" class="calc-hoje" onclick="setDataHoje()" title="Usar a data de hoje">Hoje</button>
                                 </div>
@@ -3915,6 +3936,10 @@
                                 <div class="calc-sw-linha">
                                     <span id="lblNavegarPeriodo">Mostrar o período no calendário depois de calcular</span>
                                     <button type="button" class="calc-sw" id="switchNavegarPeriodo" role="switch" aria-checked="false" aria-labelledby="lblNavegarPeriodo" onclick="toggleNavegarPeriodo()"></button>
+                                </div>
+                                <div class="calc-sw-linha">
+                                    <span id="lblExplicarAlteracoes">Explicar alterações de atos no detalhamento <span class="tooltip-icon" tabindex="0" aria-label="Ajuda sobre alterações de atos">?<span class="tooltip-box">Quando um decreto ou portaria muda uma data do conjunto, o cálculo usa a versão em vigor na data informada. Ligado, o detalhamento diz qual ato mudou cada data e desde quando.</span></span></span>
+                                    <button type="button" class="calc-sw" id="switchExplicarAlteracoes" role="switch" aria-checked="false" aria-labelledby="lblExplicarAlteracoes" onclick="toggleExplicarAlteracoes()"></button>
                                 </div>
                             </div></div>
                         </div>
@@ -4142,7 +4167,7 @@
                     Como usar a calculadora
                 </h3>
                 <ul>
-                    <li><strong>Data informada:</strong> o nome do campo muda conforme a regra de contagem (data da publicação ou intimação, data de disponibilização ou data de início). O botão "Hoje" preenche a data atual.</li>
+                    <li><strong>Data informada:</strong> o nome do campo muda conforme a regra de contagem (data da publicação ou intimação, data de disponibilização ou data de início). Nas regras processuais, a palavra sublinhada troca entre publicação e disponibilização no DJe. O botão "Hoje" preenche a data atual.</li>
                     <li><strong>Quantidade de dias:</strong> quantos dias contar. Os atalhos 5, 10, 15 e 30 preenchem o campo.</li>
                     <li><strong>Regra de contagem:</strong> diz se os dias são úteis ou corridos, se o dia informado conta e o que acontece quando o último dia não é útil. Fica recolhida mostrando a regra ativa; clique em "Alterar" para escolher outra. Veja a seção abaixo.</li>
                     <li><strong>Descrição:</strong> opcional, para identificar o cálculo (ex.: "Contestação · Proc. 0001234-56").</li>
@@ -4159,17 +4184,20 @@
                 <p>Escolha a regra pela lei aplicável. Em todas, exceto no prazo penal material, <strong>o dia informado não conta</strong>: o dia 1 é o dia seguinte (ou o próximo dia útil, em dias úteis).</p>
                 <div class="help-tabela-wrap">
                     <table class="help-tabela">
-                        <thead><tr><th>Regra</th><th>Dias</th><th>O dia informado</th><th>Último dia não útil</th></tr></thead>
+                        <thead><tr><th>Regra</th><th>Dias</th><th>O dia informado</th><th>Recesso (20/12 a 20/01)</th></tr></thead>
                         <tbody>
-                            <tr><td><strong>Processo civil, trabalhista e juizados</strong><br><small>CPC, arts. 219 e 224 · CLT, art. 775</small></td><td>Úteis</td><td>Não conta</td><td>Não ocorre: o último dia é sempre útil</td></tr>
-                            <tr><td><strong>Processo civil, pela disponibilização no DJe</strong><br><small>Lei 11.419/2006, art. 4º</small></td><td>Úteis</td><td>Não conta; a publicação é o 1º dia útil seguinte e o dia 1 é o dia útil depois dela</td><td>Não ocorre</td></tr>
-                            <tr><td><strong>Processo penal</strong><br><small>CPP, art. 798 · Súmula 310 do STF</small></td><td>Corridos</td><td>Não conta; o dia 1 é o 1º dia útil seguinte (intimação na sexta: começa na segunda)</td><td>Prorroga para o próximo dia útil</td></tr>
-                            <tr><td><strong>Prazo penal material</strong><br><small>Código Penal, art. 10</small></td><td>Corridos</td><td>Conta como dia 1</td><td>Não prorroga</td></tr>
-                            <tr><td><strong>Contagem simples em dias corridos</strong><br><small>sem regra processual</small></td><td>Corridos</td><td>Não conta</td><td>Não prorroga</td></tr>
+                            <tr><td><strong>Dias úteis comuns</strong><br><small>sem regra processual</small></td><td>Úteis</td><td>Não conta</td><td>Não suspende</td></tr>
+                            <tr><td><strong>Dias corridos comuns</strong><br><small>sem regra processual</small></td><td>Corridos, sem prorrogar</td><td>Não conta</td><td>Não suspende</td></tr>
+                            <tr><td><strong>Processo civil, trabalhista e juizados</strong><br><small>CPC, arts. 219, 220 e 224 · CLT, arts. 775 e 775-A</small></td><td>Úteis</td><td>Não conta</td><td>Suspende</td></tr>
+                            <tr><td><strong>Processo penal</strong><br><small>CPP, arts. 798 e 798-A · Súmula 310 do STF</small></td><td>Corridos, prorroga</td><td>Não conta; o dia 1 é o 1º dia útil seguinte (intimação na sexta: começa na segunda)</td><td>Suspende</td></tr>
+                            <tr><td><strong>Processo penal, réu preso ou urgente</strong><br><small>CPP, art. 798-A, parágrafo único</small></td><td>Corridos, prorroga</td><td>Como no processo penal</td><td>Não suspende</td></tr>
+                            <tr><td><strong>Prazo penal material</strong><br><small>Código Penal, art. 10</small></td><td>Corridos, sem prorrogar</td><td>Conta como dia 1</td><td>Não suspende</td></tr>
                         </tbody>
                     </table>
                 </div>
-                <p><strong>Personalizada:</strong> monte a sua combinação: o que é o dia informado (e se ele conta), dias úteis ou corridos e, nos corridos, se prorroga e se começa no 1º dia útil. A regra escolhida fica salva e é gravada junto com o prazo na Minha Agenda.</p>
+                <p><strong>Publicação ou disponibilização:</strong> nas regras de processo civil e penal, toque na palavra sublinhada do campo de data (“Data da <u>publicação</u>”) para informar a data de disponibilização no DJe. A publicação passa a ser o 1º dia útil seguinte, e o prazo começa no dia útil depois dela (Lei 11.419/2006, art. 4º, §§ 3º e 4º). A escolha fica salva.</p>
+                <p><strong>Recesso forense:</strong> nas regras que suspendem, os dias de 20 de dezembro a 20 de janeiro não contam, mesmo sem perfil de feriados. Se o conjunto do tribunal também marca esses dias, o detalhamento mostra o recesso (a lei) no lugar do nome do feriado.</p>
+                <p><strong>Personalizada:</strong> monte a sua combinação: o que é o dia informado (e se ele conta), dias úteis ou corridos, se suspende no recesso e, nos corridos, se prorroga e se começa no 1º dia útil. A regra escolhida fica salva e é gravada junto com o prazo na Minha Agenda.</p>
             </div>
 
             <div class="help-section">
@@ -4759,6 +4787,8 @@
                         <p>O <strong>ContaPrazo</strong> conta prazos considerando os feriados e as suspensões de cada tribunal ou cidade.</p>
                         <p>Escolha abaixo os conjuntos que você usa. Cada um vira um <strong>perfil</strong> pronto na calculadora.</p>
                     </div>
+                    <label class="cj-busca" id="cjBuscaCampo"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="cjBusca" placeholder="Buscar tribunal, cidade ou sigla" autocomplete="off" oninput="filtrarConjuntos(this.value)" aria-label="Buscar conjunto"></label>
+                    <div class="cj-aviso" id="cjAviso" hidden></div>
                     <div class="cj-cab"><small id="cjContagem">Conjuntos disponíveis</small><button type="button" class="cj-todos" id="cjTodos" onclick="alternarTodosConjuntos()">Selecionar todos</button></div>
                     <div id="listaConjuntosWelcome" class="cj-lista">
                         <div class="cj-vazio">Carregando os conjuntos disponíveis…</div>
@@ -5299,9 +5329,28 @@
             if (!nome) return;
             const perfil = perfilAtivoId ? perfisData.find(p => p.id === perfilAtivoId) : null;
             nome.textContent = perfil ? perfil.nome : 'Nenhum';
+            // Vigência do conjunto à direita do nome, depois de um filete
+            const btn = document.getElementById('perfilCalculoBtn');
+            if (btn) {
+                let vg = btn.querySelector('.vg');
+                const html = _htmlVigenciaPerfil(perfil);
+                if (vg) vg.remove();
+                if (html) btn.querySelector('svg').insertAdjacentHTML('beforebegin', html);
+            }
             atualizarResumoMaisOpcoes();
         }
 
+
+        // Vigência de um perfil: a do seu conjunto online (com vários, até o fim do que acaba antes)
+        function _coberturaPerfil(perfil) {
+            const cobs = ((perfil && perfil.conjuntosImportados) || []).map(coberturaDoConjunto).filter(Boolean);
+            if (!cobs.length) return null;
+            return { de: cobs.map(c => c.de).sort()[0], ate: cobs.map(c => c.ate).sort()[0] };
+        }
+        function _htmlVigenciaPerfil(perfil) {
+            const cob = _coberturaPerfil(perfil);
+            return cob ? _htmlVigencia({ cobertura: cob }, true) : '';
+        }
 
         function atualizarBadgePerfil() {
             const badge = document.getElementById('perfilBadge');
@@ -5310,7 +5359,9 @@
             const perfil = perfilAtivoId ? perfisData.find(p => p.id === perfilAtivoId) : null;
             nome.textContent = perfil ? perfil.nome : 'Nenhum';
             badge.classList.toggle('sem-perfil', !perfil);
-            badge.title = perfil ? `${perfil.nome}: clique para trocar` : 'Clique para escolher um perfil de feriados';
+            const cob = _coberturaPerfil(perfil);
+            const anos = cob ? (cob.de.slice(0, 4) === cob.ate.slice(0, 4) ? cob.ate.slice(0, 4) : `${cob.de.slice(0, 4)} a ${cob.ate.slice(0, 4)}`) : '';
+            badge.title = perfil ? `${perfil.nome}${anos ? ` · cobre ${anos}` : ''}: clique para trocar` : 'Clique para escolher um perfil de feriados';
             badge.onclick = toggleBadgeDropdown;
         }
 
@@ -5320,8 +5371,8 @@
             let html = '<div class="perfil-badge-dropdown-item none' + (!perfilAtivoId ? ' selected' : '') + '" onclick="selecionarPerfilDaBadge(null)">Nenhum</div>';
             perfisData.forEach(perfil => {
                 const selected = perfil.id === perfilAtivoId ? ' selected' : '';
-                const nomeDisplay = escapeHtml(perfil.nome.length > 22 ? perfil.nome.substring(0, 22) + '...' : perfil.nome);
-                html += '<div class="perfil-badge-dropdown-item' + selected + '" onclick="selecionarPerfilDaBadge(\'' + perfil.id + '\')" title="' + escapeHtml(perfil.nome) + '">' + nomeDisplay + '</div>';
+                const vg = _htmlVigenciaPerfil(perfil) || '<span class="pbd-traco" aria-hidden="true">—</span>';
+                html += '<div class="perfil-badge-dropdown-item' + selected + '" onclick="selecionarPerfilDaBadge(\'' + perfil.id + '\')" title="' + escapeHtml(perfil.nome) + '"><span class="pbd-nome">' + escapeHtml(perfil.nome) + '</span>' + vg + '</div>';
             });
             menu.innerHTML = html;
         }
@@ -5509,6 +5560,7 @@
         }
 
         function carregarFeriadosDoPerfil(perfil) {
+            _versaoAto = null;
             feriadosPersonalizados.clear();
             feriadosArquivoMap.clear();
             if (perfil.feriados && Array.isArray(perfil.feriados)) {
@@ -5545,6 +5597,7 @@
         }
 
         function salvarPerfisNoLocalStorage() {
+            _cobVersao++;
             try {
                 localStorage.setItem(PERFIS_STORAGE_KEY, JSON.stringify(perfisData));
             } catch (e) {
@@ -5955,6 +6008,61 @@
 
         // Retorna o link do ato normativo associado ao feriado personalizado, se disponível
         // Normaliza: retorna sempre um array [{url, rotulo, ate?}] independente do formato armazenado
+        // Entradas do manifest por arquivo (preenchido a cada leitura do manifest)
+        const _manifestPorArquivo = {};
+        function _guardarManifest(m) { ((m && m.conjuntos) || []).forEach(c => { _manifestPorArquivo[c.arquivo] = c; }); }
+        // Textos e vigência do conjunto mudam sem "atualização" de datas: copia do manifest para os perfis
+        function _sincronizarTextosConjuntos(manifest) {
+            _guardarManifest(manifest);
+            let mudou = false;
+            const ajustar = m => {
+                const e = _manifestPorArquivo[m.arquivo];
+                if (!e || e.dataAtualizacao !== m.dataAtualizacao) return m;
+                const novo = { ...m, nome: e.nome, descricao: e.descricao || '', links: obterLinksDoConjunto(e), ..._extrasConjunto(e) };
+                if (JSON.stringify(novo) !== JSON.stringify(m)) mudou = true;
+                return novo;
+            };
+            perfisData.forEach(p => { if (p.conjuntosImportados) p.conjuntosImportados = p.conjuntosImportados.map(ajustar); });
+            const glob = obterMetadataConjuntos().map(ajustar);
+            if (mudou) {
+                salvarPerfisNoLocalStorage();
+                localStorage.setItem('conjuntosPredefinidosImportados', JSON.stringify(glob));
+                if (typeof atualizarUIPerfilAtivo === 'function') atualizarUIPerfilAtivo();
+            }
+        }
+
+        // ── Histórico e cobertura dos conjuntos ──
+        // Histórico do arquivo do conjunto: cada item diz que um ato incluiu ou retirou uma data,
+        // a partir da vigência. Datas em AAAA-MM-DD; o arquivo fica junto para achar o link do ato.
+        function _lerAlteracoes(json, arquivo) {
+            if (!json || !Array.isArray(json.alteracoes)) return [];
+            return json.alteracoes.map(a => {
+                const m = a && /^(\d{2})-(\d{2})-(\d{4})$/.exec(a.data || '');
+                if (!m || (a.tipo !== 'incluida' && a.tipo !== 'removida') || !/^\d{4}-\d{2}-\d{2}$/.test(a.vigencia || '')) return null;
+                return { data: `${m[3]}-${m[2]}-${m[1]}`, tipo: a.tipo, nome: a.nome || '', ato: a.ato || '', vigencia: a.vigencia, arquivo };
+            }).filter(Boolean);
+        }
+        // Cobertura pelos atos (a mesma regra do gerador do manifest): até o maior "ate";
+        // desde 1º de janeiro do ano do primeiro "ate" (ou o "desde" mais antigo)
+        function coberturaDoConjunto(c) {
+            if (!c) return null;
+            if (c.cobertura && c.cobertura.de && c.cobertura.ate) return c.cobertura;
+            const links = obterLinksDoConjunto(c);
+            const ates = links.map(l => l.ate).filter(x => /^\d{4}-\d{2}-\d{2}$/.test(x || '')).sort();
+            if (!ates.length) return null;
+            const desdes = links.map(l => l.desde).filter(x => /^\d{4}-\d{2}-\d{2}$/.test(x || '')).sort();
+            const base = `${ates[0].slice(0, 4)}-01-01`;
+            return { de: desdes.length && desdes[0] < base ? desdes[0] : base, ate: ates[ates.length - 1] };
+        }
+        // Campos do manifest e do arquivo que acompanham o conjunto no perfil
+        function _extrasConjunto(c, alteracoes) {
+            const o = {};
+            ['sigla', 'esfera', 'ultimaAlteracao', 'totalDatas'].forEach(k => { if (c && c[k] !== undefined) o[k] = c[k]; });
+            const cob = coberturaDoConjunto(c); if (cob) o.cobertura = cob;
+            if (Array.isArray(alteracoes)) o.alteracoes = alteracoes;
+            return o;
+        }
+
         function obterLinksDoConjunto(c) {
             if (Array.isArray(c.links) && c.links.length > 0) return c.links;
             if (c.link) return [{ url: c.link, rotulo: 'Ver ato normativo' }];
@@ -6000,6 +6108,73 @@
             return _selecionarLink(links, dataStr);
         }
 
+        // ── Versão dos conjuntos em vigor numa data ──
+        // O perfil guarda a versão atual (consolidada) e o histórico de cada conjunto. Um cálculo usa
+        // a versão em vigor na data informada: alteração com vigência posterior ainda não vale.
+        let _versaoAto = null;
+        function _versaoDoCalculo(refISO) {
+            if (!refISO) return null;
+            const ativos = new Set(feriadosArquivoMap.values());
+            const extras = new Map(), fora = new Set(), notas = new Map();
+            obterMetadataConjuntos().forEach(c => {
+                if (!Array.isArray(c.alteracoes) || !c.alteracoes.length) return;
+                if (ativos.size && !ativos.has(c.arquivo)) return;
+                // Da mais recente para a mais antiga: a primeira que vale para a data decide
+                [...c.alteracoes].sort((a, b) => b.vigencia.localeCompare(a.vigencia)).forEach(a => {
+                    const vale = a.vigencia <= refISO;
+                    if (!notas.has(a.data)) notas.set(a.data, { ...a, vale, ref: refISO });
+                    if (vale) return;
+                    // Ainda não vigorava: desfaz a alteração
+                    if (a.tipo === 'incluida') { fora.add(a.data); extras.delete(a.data); }
+                    else { extras.set(a.data, { nome: a.nome, arquivo: a.arquivo }); fora.delete(a.data); }
+                });
+            });
+            return (extras.size || fora.size || notas.size) ? { ref: refISO, extras, fora, notas } : null;
+        }
+        // Cobertura do perfil ativo (conjunto online). Fora dela, o arquivo do tribunal não tem as
+        // datas; por isso os feriados nacionais passam a valer mesmo com Fixos/Móveis desligados
+        // (eles ficam desligados nos perfis de conjunto só porque o arquivo já os traz).
+        let _cobMemo = { chave: null, cob: null };
+        function _coberturaAtiva() {
+            const chave = (perfilAtivoId || '') + '|' + _cobVersao + '|' + feriadosPersonalizadosAtivos;
+            if (_cobMemo.chave !== chave) {
+                const perfil = perfilAtivoId ? perfisData.find(p => p.id === perfilAtivoId) : null;
+                _cobMemo = { chave, cob: feriadosPersonalizadosAtivos ? _coberturaPerfil(perfil) : null };
+            }
+            return _cobMemo.cob;
+        }
+        let _cobVersao = 0;
+        function _foraCobertura(ds) {
+            const c = _coberturaAtiva();
+            return !!c && (ds > c.ate || ds < c.de);
+        }
+        function _temPersonalizado(ds) {
+            const v = _versaoAto;
+            if (v && v.extras.has(ds)) return true;
+            return feriadosPersonalizados.has(ds) && !(v && v.fora.has(ds));
+        }
+        function _nomePersonalizado(ds) {
+            const v = _versaoAto;
+            if (v && v.extras.has(ds)) return v.extras.get(ds).nome;
+            return feriadosPersonalizados.get(ds);
+        }
+        function _explicarAlteracoes() { try { return localStorage.getItem('contaprazo_explicar_alteracoes') === '1'; } catch (e) { return false; } }
+        function toggleExplicarAlteracoes() {
+            const on = !_explicarAlteracoes();
+            try { localStorage.setItem('contaprazo_explicar_alteracoes', on ? '1' : '0'); } catch (e) { /* sem armazenamento */ }
+            const sw = document.getElementById('switchExplicarAlteracoes'); if (sw) sw.setAttribute('aria-checked', on);
+            if (calculoRealizado) mostrarResultado();
+        }
+        // Frase do detalhamento sobre uma data mexida por um ato (só com a opção ligada)
+        function _textoAlteracao(a, r) {
+            if (!a) return '';
+            const br = iso => iso.split('-').reverse().join('/');
+            const naData = r && r.ini === 'disp' ? 'na data da disponibilização' : (_ehIntimacao(r) ? 'na data da intimação' : 'na data informada');
+            const acao = a.tipo === 'incluida' ? 'incluiu' : 'retirou';
+            if (!a.vale) return `Pelo calendário em vigor ${naData} (${br(a.ref)}); o ${a.ato} ${acao} esta data a partir de ${br(a.vigencia)}.`;
+            return `O ${a.ato} ${acao} esta data a partir de ${br(a.vigencia)}${a.tipo === 'removida' && a.nome ? ` (antes: ${a.nome})` : ''}.`;
+        }
+
         // Obtém nome de feriado de todas as fontes possíveis
         function obterNomeFeriado(data) {
             const dataStr = formatarData(data);
@@ -6007,9 +6182,10 @@
             const ano = data.getFullYear();
 
             // Personalizados têm prioridade de nomeação sobre fixos e móveis
-            if (feriadosPersonalizadosAtivos && feriadosPersonalizados.has(dataCompleta)) return feriadosPersonalizados.get(dataCompleta) || null;
-            if (feriadosFixosAtivos && feriadosFixos[dataStr]) return feriadosFixos[dataStr];
-            if (feriadosMoveisAtivos && moveisDoAno(ano)[dataStr]) return moveisDoAno(ano)[dataStr];
+            if (feriadosPersonalizadosAtivos && _temPersonalizado(dataCompleta)) return _nomePersonalizado(dataCompleta) || null;
+            const nac = _foraCobertura(dataCompleta);
+            if ((feriadosFixosAtivos || nac) && feriadosFixos[dataStr]) return feriadosFixos[dataStr];
+            if ((feriadosMoveisAtivos || nac) && moveisDoAno(ano)[dataStr]) return moveisDoAno(ano)[dataStr];
 
             return null;
         }
@@ -6160,23 +6336,43 @@
         // ==================== REGRAS DE CONTAGEM ====================
         // Cada regra define: o que é o dia informado (ini), se conta dias úteis,
         // se prorroga quando o último dia não é útil e se aplica a Súmula 310 do STF.
+        // recesso: suspende a contagem de 20/12 a 20/01 (CPC, art. 220; CLT, art. 775-A; CPP, art. 798-A).
+        // disp: a data informada pode ser a da disponibilização no DJe (escolha no rótulo do campo de data).
         const REGRAS_CONTAGEM = [
-            { id: 'civ', titulo: 'Processo civil, trabalhista e juizados', ref: 'CPC, arts. 219 e 224 · CLT, art. 775',
-              ini: 'pub', uteis: true, prorrogar: true, s310: false, rotuloData: 'Data da publicação ou intimação',
-              ajuda: 'Dias úteis. O dia da intimação ou publicação não conta: o dia 1 é o próximo dia útil.' },
-            { id: 'dje', titulo: 'Processo civil, pela disponibilização no DJe', ref: 'Lei 11.419/2006, art. 4º',
-              ini: 'disp', uteis: true, prorrogar: true, s310: false, rotuloData: 'Data de disponibilização',
-              ajuda: 'Considera-se publicado no 1º dia útil após a disponibilização; a contagem começa no dia útil seguinte.' },
-            { id: 'cpp', titulo: 'Processo penal', ref: 'CPP, art. 798 · Súmula 310 do STF',
-              ini: 'pub', uteis: false, prorrogar: true, s310: true, rotuloData: 'Data da intimação',
-              ajuda: 'Dias corridos. O dia da intimação não conta: o dia 1 é o 1º dia útil seguinte. Se o último dia não for útil, prorroga.' },
-            { id: 'cp', titulo: 'Prazo penal material', ref: 'Código Penal, art. 10',
-              ini: 'inc', uteis: false, prorrogar: false, s310: false, rotuloData: 'Data de início',
-              ajuda: 'Dias corridos. O dia informado já é o dia 1; em regra, não se prorroga.' },
-            { id: 'sim', titulo: 'Contagem simples em dias corridos', ref: 'sem regra processual',
-              ini: 'pub', uteis: false, prorrogar: false, s310: false, rotuloData: 'Data de início',
-              ajuda: 'Conta todos os dias do calendário, sem pular nada e sem prorrogar. O dia informado não conta: o dia 1 é o dia seguinte. Útil para medir um intervalo.' }
+            { id: 'uc', grupo: 'Sem regra processual', titulo: 'Dias úteis comuns', ref: 'pula fins de semana e feriados', curto: 'Comum',
+              ini: 'pub', uteis: true, prorrogar: true, s310: false, recesso: false, rotuloData: 'Data de início',
+              ajuda: 'Dias úteis, sem regra processual: pula fins de semana e feriados, sem recesso. O dia informado não conta: o dia 1 é o próximo dia útil.' },
+            { id: 'sim', grupo: 'Sem regra processual', titulo: 'Dias corridos comuns', ref: 'conta todos os dias', curto: 'Comum',
+              ini: 'pub', uteis: false, prorrogar: false, s310: false, recesso: false, rotuloData: 'Data de início',
+              ajuda: 'Conta todos os dias do calendário, sem pular nada e sem prorrogar. O dia informado não conta: o dia 1 é o dia seguinte. Útil para medir um intervalo.' },
+            { id: 'civ', grupo: 'Processo civil e trabalhista', titulo: 'Processo civil, trabalhista e juizados', ref: 'CPC, arts. 219, 220 e 224 · CLT, arts. 775 e 775-A', curto: 'CPC',
+              ini: 'pub', uteis: true, prorrogar: true, s310: false, recesso: true, disp: true, rotuloData: 'Data da publicação ou intimação',
+              ajuda: 'Dias úteis. O dia da intimação ou publicação não conta: o dia 1 é o próximo dia útil. Suspende de 20/12 a 20/01 (recesso forense).' },
+            { id: 'cpp', grupo: 'Penal', titulo: 'Processo penal', ref: 'CPP, arts. 798 e 798-A · Súmula 310 do STF', curto: 'CPP',
+              ini: 'pub', uteis: false, prorrogar: true, s310: true, recesso: true, disp: true, rotuloData: 'Data da intimação',
+              ajuda: 'Dias corridos. O dia da intimação não conta: o dia 1 é o 1º dia útil seguinte. Se o último dia não for útil, prorroga. Suspende de 20/12 a 20/01 (CPP, art. 798-A).' },
+            { id: 'cpr', grupo: 'Penal', titulo: 'Processo penal, réu preso ou urgente', ref: 'CPP, art. 798-A, parágrafo único', curto: 'CPP, preso',
+              ini: 'pub', uteis: false, prorrogar: true, s310: true, recesso: false, disp: true, rotuloData: 'Data da intimação',
+              ajuda: 'Como o processo penal, mas sem a suspensão de 20/12 a 20/01: vale para réu preso, medidas protetivas (Lei Maria da Penha) e medidas urgentes.' },
+            { id: 'cp', grupo: 'Penal', titulo: 'Prazo penal material', ref: 'Código Penal, art. 10', curto: 'CP, art. 10',
+              ini: 'inc', uteis: false, prorrogar: false, s310: false, recesso: false, rotuloData: 'Data de início',
+              ajuda: 'Dias corridos. O dia informado já é o dia 1; em regra, não se prorroga nem se suspende no recesso.' }
         ];
+        const RECESSO_REF = 'CPC, art. 220 · CLT, art. 775-A · CPP, art. 798-A';
+        // Recesso forense: de 20 de dezembro a 20 de janeiro, inclusive
+        function _ehRecesso(d) { const m = d.getMonth(), dia = d.getDate(); return (m === 11 && dia >= 20) || (m === 0 && dia <= 20); }
+        // Regra pronta que corresponde a um conjunto de opções. Prazos salvos antes do recesso
+        // (sem o campo) continuam com o nome que tinham: processo civil, processo penal...
+        function _regraPorOpcoes(r) {
+            if (!r || r.personalizada) return null;
+            const legado = r.recesso === undefined;
+            const cand = REGRAS_CONTAGEM.filter(p => p.uteis === !!r.uteis &&
+                (p.ini === r.ini || (p.disp && r.ini === 'disp')) &&
+                (legado || !!p.recesso === !!r.recesso) &&
+                (p.uteis || (p.prorrogar === !!r.prorrogar && p.s310 === !!r.s310)));
+            if (!cand.length) return null;
+            return legado ? (cand.find(p => p.recesso) || cand[0]) : cand[0];
+        }
         const MARCOS_INICIAIS = {
             pub:  { titulo: 'Intimação ou publicação', conta: 'não conta', rotuloData: 'Data da publicação ou intimação',
                     ajuda: u => `O dia informado não entra na contagem: o dia 1 é o ${u ? 'próximo dia útil' : 'dia seguinte'} (CPC, art. 224; CPP, art. 798, § 1º).` },
@@ -6186,17 +6382,24 @@
                     ajuda: u => `O dia informado já é o dia 1 do prazo${u ? ', se for dia útil' : ''} (Código Penal, art. 10).` }
         };
         const REGRA_STORAGE_KEY = 'contaprazo_regra_contagem';
-        let regraContagem = { ini: 'pub', uteis: true, prorrogar: true, s310: false, personalizada: false };
+        let regraContagem = { ini: 'pub', uteis: true, prorrogar: true, s310: false, recesso: false, personalizada: false };
         let regraPickerAberto = false;
 
         function carregarRegraContagem() {
             try {
                 const r = JSON.parse(localStorage.getItem(REGRA_STORAGE_KEY) || 'null');
-                if (r && MARCOS_INICIAIS[r.ini]) {
+                // Versão 2 das regras: todos começam uma vez em "Dias úteis comuns";
+                // daí em diante, vale a última escolha de cada um.
+                const migrado = localStorage.getItem('contaprazo_regras_v2') === '1';
+                if (r && MARCOS_INICIAIS[r.ini] && migrado) {
                     regraContagem = {
                         ini: r.ini, uteis: r.uteis !== false, prorrogar: r.prorrogar !== false,
-                        s310: !!r.s310, personalizada: !!r.personalizada
+                        s310: !!r.s310, recesso: !!r.recesso, personalizada: !!r.personalizada
                     };
+                } else if (!migrado) {
+                    if (r && r.ini === 'disp') localStorage.setItem('contaprazo_data_disp', '1');
+                    localStorage.setItem('contaprazo_regras_v2', '1');
+                    salvarRegraContagem();
                 }
             } catch (e) { /* mantém o padrão */ }
             usarDiasUteis = regraContagem.uteis;
@@ -6207,12 +6410,9 @@
         }
 
         // Regra pronta que corresponde às opções atuais, ou null (personalizada)
-        function regraContagemAtual() {
-            if (regraContagem.personalizada) return null;
-            const r = regraContagem;
-            return REGRAS_CONTAGEM.find(p => p.ini === r.ini && p.uteis === r.uteis &&
-                (p.uteis || (p.prorrogar === r.prorrogar && p.s310 === r.s310))) || null;
-        }
+        function regraContagemAtual() { return _regraPorOpcoes(regraContagem); }
+        // A data informada é a da publicação ou a da disponibilização no DJe (regras processuais)
+        function _prefereDisp() { try { return localStorage.getItem('contaprazo_data_disp') === '1'; } catch (e) { return false; } }
 
         // Nas regras em dias corridos sem prorrogação nem Súmula 310, os feriados não alteram o resultado
         function regraUsaFeriados() {
@@ -6221,6 +6421,7 @@
 
         function rotuloDataInformada() {
             const p = regraContagemAtual();
+            if (regraContagem.ini === 'disp') return MARCOS_INICIAIS.disp.rotuloData;
             return p ? p.rotuloData : MARCOS_INICIAIS[regraContagem.ini].rotuloData;
         }
 
@@ -6231,10 +6432,48 @@
             } else {
                 const p = REGRAS_CONTAGEM.find(x => x.id === id);
                 if (!p) return;
-                regraContagem = { ini: p.ini, uteis: p.uteis, prorrogar: p.prorrogar, s310: p.s310, personalizada: false };
+                regraContagem = { ini: p.disp && _prefereDisp() ? 'disp' : p.ini, uteis: p.uteis, prorrogar: p.prorrogar, s310: p.s310, recesso: !!p.recesso, personalizada: false };
             }
             aplicarMudancaRegra();
         }
+
+        // Escolha no rótulo do campo de data: publicação (ou intimação) ou disponibilização no DJe
+        function definirDataInformada(tipo) {
+            const p = regraContagemAtual();
+            if (!p || !p.disp) return;
+            regraContagem.ini = tipo === 'disp' ? 'disp' : 'pub';
+            try { localStorage.setItem('contaprazo_data_disp', tipo === 'disp' ? '1' : '0'); } catch (e) { /* sem armazenamento */ }
+            fecharMenuDataInformada();
+            aplicarMudancaRegra();
+        }
+        function alternarMenuDataInformada(ev) {
+            if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+            const aberto = document.getElementById('diMenu');
+            if (aberto) return fecharMenuDataInformada();
+            const btn = document.getElementById('diTroca');
+            if (!btn) return;
+            const ico = '<span class="di-rd" aria-hidden="true"></span>';
+            const op = (v, t, sub) => `<button type="button" role="menuitemradio" aria-checked="${regraContagem.ini === v}" class="di-op${regraContagem.ini === v ? ' on' : ''}" onclick="definirDataInformada('${v}')">${ico}<b>${t}</b><small>${sub}</small></button>`;
+            const p = regraContagemAtual();
+            const menu = document.createElement('div');
+            menu.id = 'diMenu'; menu.className = 'di-menu'; menu.setAttribute('role', 'menu');
+            menu.innerHTML = op('pub', p && p.id === 'civ' ? 'Publicação ou intimação' : 'Intimação ou publicação', 'O prazo começa no dia útil seguinte.') +
+                op('disp', 'Disponibilização no DJe', 'A publicação é o 1º dia útil seguinte; o prazo começa no dia útil depois dela.');
+            btn.closest('.calc-campo').appendChild(menu);
+            btn.setAttribute('aria-expanded', 'true');
+            if (menu.animate && !_reduzirMovimento()) menu.animate([{ opacity: 0, transform: 'translateY(-4px) scale(.985)' }, { opacity: 1, transform: 'none' }], { duration: 160, easing: 'cubic-bezier(.2,.8,.2,1)' });
+            const atual = menu.querySelector('.di-op.on'); if (atual) atual.focus({ preventScroll: true });
+        }
+        function fecharMenuDataInformada() {
+            const m = document.getElementById('diMenu'); if (m) m.remove();
+            const b = document.getElementById('diTroca'); if (b) b.setAttribute('aria-expanded', 'false');
+        }
+        document.addEventListener('click', e => { if (document.getElementById('diMenu') && e.target instanceof Element && !e.target.closest('#diMenu, #diTroca')) fecharMenuDataInformada(); });
+        document.addEventListener('keydown', e => {
+            const m = document.getElementById('diMenu'); if (!m) return;
+            if (e.key === 'Escape') { fecharMenuDataInformada(); const b = document.getElementById('diTroca'); if (b) b.focus(); }
+            else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); const ops = [...m.querySelectorAll('.di-op')]; const i = ops.indexOf(document.activeElement); ops[(i + (e.key === 'ArrowDown' ? 1 : -1) + ops.length) % ops.length].focus(); }
+        });
 
         function definirOpcaoRegra(chave, valor) {
             regraContagem[chave] = valor;
@@ -6268,7 +6507,16 @@
 
             // Rótulo e ajuda do campo de data acompanham a regra
             const lbl = document.getElementById('lblDataInicio');
-            if (lbl) lbl.textContent = rotuloDataInformada();
+            if (lbl) {
+                // Nas regras processuais, a palavra que muda é o próprio botão: publicação ou disponibilização
+                const chevDi = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+                const pDi = atual && atual.disp;
+                const html = pDi
+                    ? `Data da <button type="button" class="di-troca" id="diTroca" aria-haspopup="menu" aria-expanded="false" onclick="alternarMenuDataInformada(event)" title="A data informada é a da publicação ou a da disponibilização no DJe?"><span>${r.ini === 'disp' ? 'disponibilização' : (atual.id === 'civ' ? 'publicação' : 'intimação')}</span>${chevDi}</button>`
+                    : escapeHtml(rotuloDataInformada());
+                if (lbl.innerHTML !== html) lbl.innerHTML = html;
+                if (!pDi) fecharMenuDataInformada();
+            }
             // A caixa de ajuda vira data-tooltip-html quando o sistema de dicas inicia; atualiza os dois
             const textoAjuda = MARCOS_INICIAIS[r.ini].ajuda(u);
             const ajuda = document.getElementById('ajudaDataInicio');
@@ -6282,7 +6530,8 @@
                 u ? 'Dias úteis' : 'Dias corridos',
                 MARCOS_INICIAIS[r.ini].titulo.toLowerCase(),
                 'dia informado ' + MARCOS_INICIAIS[r.ini].conta,
-                !u ? (r.prorrogar ? 'prorroga' : 'não prorroga') : null
+                !u ? (r.prorrogar ? 'prorroga' : 'não prorroga') : null,
+                r.recesso && r.ini !== 'inc' ? 'recesso' : null
             ].filter(Boolean).join(' · ');
             const campo = `
                 <button type="button" class="regra-campo" id="regraCampo" onclick="alternarRegraPicker()" aria-haspopup="listbox" aria-expanded="${regraPickerAberto}" aria-labelledby="lblRegra regraCampoNome">
@@ -6323,14 +6572,13 @@
             } else {
                 // Uma linha por regra (título + referência); a explicação aparece só no rodapé,
                 // para a regra sob o mouse/teclado — o menu fica curto e não empurra a página.
-                const grupos = { civ: 'civ', dje: 'civ', cpp: 'pen', cp: 'pen', sim: 'out' };
                 let g = '', lista = '';
                 REGRAS_CONTAGEM.forEach(p => {
-                    if (g && grupos[p.id] !== g) lista += `<div class="rm-sep" role="presentation"></div>`;
-                    g = grupos[p.id];
+                    if (p.grupo !== g) lista += `${g ? '<div class="rm-sep" role="presentation"></div>' : ''}<div class="rm-grupo" role="presentation">${escapeHtml(p.grupo)}</div>`;
+                    g = p.grupo;
                     const on = idAtual === p.id;
                     lista += `<button type="button" class="rm-op${on ? ' on' : ''}" role="option" aria-selected="${on}" data-aj="${escapeHtml(p.ajuda)}" onclick="escolherRegraContagem('${p.id}'); alternarRegraPicker(false)">
-                        <strong>${escapeHtml(p.titulo)}</strong><span class="rm-ref">${escapeHtml(p.ref)}</span><span class="rm-vs">${visto}</span></button>`;
+                        <strong>${escapeHtml(p.titulo)}</strong><span class="rm-ref">${escapeHtml(p.ref)}${p.recesso ? '<em class="rm-rec">Recesso</em>' : ''}</span><span class="rm-vs">${visto}</span></button>`;
                 });
                 const persOn = idAtual === 'pers';
                 lista += `<div class="rm-sep" role="presentation"></div><button type="button" class="rm-op rm-pers${persOn ? ' on' : ''}" role="option" aria-selected="${persOn}" data-aj="Monte a regra: dias úteis ou corridos, o que é o dia informado e se prorroga." onclick="abrirRegraPersonalizada()">
@@ -6408,6 +6656,7 @@
             let frase = `${u ? 'Dias úteis' : 'Dias corridos'}. ${MARCOS_INICIAIS[r.ini].ajuda(u)}`;
             if (!u) frase += r.prorrogar ? ' Se o último dia não for útil, vai para o próximo dia útil.' : ' Não prorroga.';
             if (!u && r.ini === 'pub' && r.s310) frase += ' Se o dia seguinte não for útil, a contagem começa no 1º dia útil (Súmula 310 do STF).';
+            if (r.recesso && r.ini !== 'inc') frase += ' Suspende de 20/12 a 20/01.';
             return `<div class="rp-corpo">
                         <div class="rp-sec"><div class="rp-tit">Contagem</div>
                             <div class="rp-cartoes" role="radiogroup" aria-label="Tipo de dias">${cartao('uteis', true, 'Dias úteis', 'pula fins de semana e feriados', u)}${cartao('uteis', false, 'Dias corridos', 'conta todos os dias', !u)}</div></div>
@@ -6417,6 +6666,7 @@
                             <div class="rp-ajustes">
                                 ${ajuste('prorrogar', r.prorrogar, 'Prorrogar se terminar em dia não útil', 'CPP, art. 798, § 3º · CC, art. 132, § 1º', !u, 'Só em dias corridos: em dias úteis o prazo já termina num dia útil')}
                                 ${ajuste('s310', r.s310, 'Começar no 1º dia útil', 'Súmula 310 do STF', !u && r.ini === 'pub', 'Só em dias corridos, contando da publicação')}
+                                ${ajuste('recesso', r.recesso, 'Suspender no recesso forense (20/12 a 20/01)', RECESSO_REF, r.ini !== 'inc', 'Não se aplica quando o dia informado já é o dia 1')}
                             </div></div>
                         <p class="rp-resumo" aria-live="polite">${escapeHtml(frase)}</p>
                     </div>`;
@@ -6425,7 +6675,7 @@
         // ── Modal da regra personalizada (computador) ──
         let _rascunhoPers = null;
         function abrirModalRegraPers() {
-            _rascunhoPers = { ini: regraContagem.ini, uteis: regraContagem.uteis, prorrogar: regraContagem.prorrogar, s310: regraContagem.s310 };
+            _rascunhoPers = { ini: regraContagem.ini, uteis: regraContagem.uteis, prorrogar: regraContagem.prorrogar, s310: regraContagem.s310, recesso: !!regraContagem.recesso };
             regraPickerAberto = false; regraSubtela = 'lista';
             renderizarRegraContagem();
             _renderModalRegraPers();
@@ -6598,9 +6848,10 @@
             const dataCompleta = formatarDataCompleta(data);
             const ano = data.getFullYear();
 
-            if (feriadosFixosAtivos && feriadosFixos[dataStr]) return true;
-            if (feriadosMoveisAtivos && moveisDoAno(ano)[dataStr]) return true;
-            if (feriadosPersonalizadosAtivos && feriadosPersonalizados.has(dataCompleta)) return true;
+            const nac = _foraCobertura(dataCompleta);
+            if ((feriadosFixosAtivos || nac) && feriadosFixos[dataStr]) return true;
+            if ((feriadosMoveisAtivos || nac) && moveisDoAno(ano)[dataStr]) return true;
+            if (feriadosPersonalizadosAtivos && _temPersonalizado(dataCompleta)) return true;
 
             return false;
         }
@@ -6610,9 +6861,10 @@
             const dataCompleta = formatarDataCompleta(data);
             const ano = data.getFullYear();
 
-            if (feriadosFixosAtivos && feriadosFixos[dataStr]) return 'fixo';
-            if (feriadosMoveisAtivos && moveisDoAno(ano)[dataStr]) return 'movel';
-            if (feriadosPersonalizadosAtivos && feriadosPersonalizados.has(dataCompleta)) return 'personalizado';
+            const nac = _foraCobertura(dataCompleta);
+            if ((feriadosFixosAtivos || nac) && feriadosFixos[dataStr]) return 'fixo';
+            if ((feriadosMoveisAtivos || nac) && moveisDoAno(ano)[dataStr]) return 'movel';
+            if (feriadosPersonalizadosAtivos && _temPersonalizado(dataCompleta)) return 'personalizado';
 
             return null;
         }
@@ -6690,6 +6942,7 @@
             else if (dentro) {
                 const dia = todosOsDias.find(d => formatarDataCompleta(d.data) === dataStr);
                 if (dia && dia.contado) partes.push(`${dia.numero}º dia do prazo`);
+                else if (dia && dia.rec) partes.push('Recesso forense, prazo suspenso');
                 else if (dia && dia.prorrogacao) partes.push('Prorrogação');
                 else if (ehFds && !tipoFeriado) partes.push('Fim de semana, não contado');
             }
@@ -6719,6 +6972,12 @@
 
         // Primeiro dia contado pela regra atual (mesma lógica do cálculo)
         function primeiroDiaContado(inicio) {
+            const antes = _versaoAto;
+            _versaoAto = _versaoDoCalculo(formatarDataCompleta(inicio));
+            try { return _primeiroDiaContado(inicio); } finally { _versaoAto = antes; }
+        }
+        document.addEventListener('DOMContentLoaded', () => { const sw = document.getElementById('switchExplicarAlteracoes'); if (sw) sw.setAttribute('aria-checked', _explicarAlteracoes()); });
+        function _primeiroDiaContado(inicio) {
             const r = regraContagem;
             const util = d => !ehFimDeSemana(d) && !ehFeriado(d);
             const proxUtil = d => { const x = new Date(d); do { x.setDate(x.getDate() + 1); } while (!util(x)); return x; };
@@ -6729,9 +6988,15 @@
                 const p = proxUtil(inicio), seg = new Date(inicio); seg.setDate(seg.getDate() + 1);
                 if (formatarDataCompleta(p) !== formatarDataCompleta(seg)) { d = new Date(p); d.setDate(d.getDate() - 1); }
             }
+            const rec = r.recesso && r.ini !== 'inc';
             let guarda = 0;
-            do { d.setDate(d.getDate() + 1); } while (r.uteis && !util(d) && ++guarda < 400);
+            do { d.setDate(d.getDate() + 1); } while (((r.uteis && !util(d)) || (rec && _ehRecesso(d))) && ++guarda < 400);
             return d;
+        }
+        function _publicacaoDaDisp(inicio) {
+            const x = new Date(inicio);
+            do { x.setDate(x.getDate() + 1); } while (ehFimDeSemana(x) || ehFeriado(x));
+            return x;
         }
 
         // Dia da semana ao lado da data, dica do dia 1, sufixo do prazo e atalho marcado
@@ -6745,8 +7010,10 @@
             if (dica && txt) {
                 if (ok) {
                     const p = primeiroDiaContado(d);
-                    const semana = p.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', '');
-                    txt.innerHTML = `Dia 1 da contagem: <b>${semana}, ${diaExt(p)} ${MESES_PT[p.getMonth()].slice(0, 3).toLowerCase()}</b>`;
+                    const fmt = x => `${DIAS_CURTOS[x.getDay()]}, ${diaExt(x)} ${MESES_ABREV[x.getMonth()]}`;
+                    txt.innerHTML = regraContagem.ini === 'disp'
+                        ? `Publicação: <b>${fmt(_publicacaoDaDisp(d))}</b> · dia 1: <b>${fmt(p)}</b>`
+                        : `Dia 1 da contagem: <b>${fmt(p)}</b>`;
                     dica.hidden = false;
                 } else dica.hidden = true;
             }
@@ -6808,9 +7075,14 @@
                 mostrarNotificacao('Use um número de 1 a 9999.', 'erro', null, null, '.calc-dias');
                 return;
             }
+            // Versão dos conjuntos em vigor na data informada (vale também para o calendário enquanto houver resultado)
+            _versaoAto = _versaoDoCalculo(dataInicio);
             let diasContados = 0;
             // Ponto de partida conforme a regra de contagem: o laço avança um dia antes de contar
             const regraCalc = { ...regraContagem };
+            // Recesso forense (20/12 a 20/01): os dias ficam suspensos, em dias úteis ou corridos
+            const comRecesso = !!regraCalc.recesso && regraCalc.ini !== 'inc';
+            const suspenso = d => comRecesso && _ehRecesso(d);
             const ehDiaUtil = d => !ehFimDeSemana(d) && !ehFeriado(d);
             const proximoDiaUtil = d => { const x = new Date(d); do { x.setDate(x.getDate() + 1); } while (!ehDiaUtil(x)); return x; };
             infoCalculo = { regra: regraCalc, regraId: (regraContagemAtual() || { id: 'pers' }).id,
@@ -6818,7 +7090,7 @@
             let dataAtual = new Date(inicio);
             if (regraCalc.ini === 'disp') {
                 // Lei 11.419/2006, art. 4º, §§ 3º e 4º
-                infoCalculo.publicacao = proximoDiaUtil(inicio);
+                infoCalculo.publicacao = _publicacaoDaDisp(inicio);
                 dataAtual = new Date(infoCalculo.publicacao);
             } else if (regraCalc.ini === 'inc') {
                 // Código Penal, art. 10: o dia do começo é computado
@@ -6852,8 +7124,12 @@
 
                 let motivo = '';
                 let contado = false;
+                const rec = suspenso(dataAtual);
 
-                if (usarDiasUteis) {
+                if (rec) {
+                    // Suspenso pelo recesso: não conta, mesmo que seja dia útil (a lei prevalece no rótulo)
+                    motivo = 'Recesso forense';
+                } else if (usarDiasUteis) {
                     // Modo dias úteis: só conta se não for fim de semana nem feriado
                     if (!ehFds && !ehFer) {
                         diasContados++;
@@ -6896,27 +7172,32 @@
                     data: new Date(dataAtual),
                     contado: contado,
                     motivo: motivo,
-                    numero: contado ? contador : null
+                    numero: contado ? contador : null,
+                    rec: rec || undefined,
+                    alt: (_versaoAto && _versaoAto.notas.get(formatarDataCompleta(dataAtual))) || undefined
                 });
             }
 
             // Prorrogação: em dias corridos, se o último dia não for útil, vai ao próximo dia útil
+            // (no recesso, o prazo também não vence: vai ao 1º dia útil depois dele)
             if (!regraCalc.uteis && regraCalc.prorrogar && !ehDiaUtil(dataAtual)) {
                 infoCalculo.prorrogadoDe = new Date(dataAtual);
                 do {
                     dataAtual.setDate(dataAtual.getDate() + 1);
                     const ehFds = ehFimDeSemana(dataAtual), ehFer = ehFeriado(dataAtual);
-                    const util = !ehFds && !ehFer;
+                    const rec = suspenso(dataAtual);
+                    const util = !ehFds && !ehFer && !rec;
                     const nomeFeriado = ehFer ? obterNomeFeriado(dataAtual) : null;
                     if (ehFer) feriadosDoCalculo.push({ data: new Date(dataAtual), nome: nomeFeriado || 'Feriado/Ponto Facultativo', emFimDeSemana: ehFds });
                     todosOsDias.push({
                         data: new Date(dataAtual),
                         contado: util,           // o dia útil de destino é o novo último dia
                         prorrogacao: true,
-                        motivo: util ? 'Prorrogação' : (ehFds && ehFer ? `Final de Semana e ${nomeFeriado || 'Feriado'}` : ehFds ? 'Final de Semana' : (nomeFeriado || 'Feriado/Ponto Facultativo')),
-                        numero: util ? contador : null
+                        motivo: util ? 'Prorrogação' : rec ? 'Recesso forense' : (ehFds && ehFer ? `Final de Semana e ${nomeFeriado || 'Feriado'}` : ehFds ? 'Final de Semana' : (nomeFeriado || 'Feriado/Ponto Facultativo')),
+                        numero: util ? contador : null,
+                        rec: rec || undefined
                     });
-                } while (!ehDiaUtil(dataAtual));
+                } while (!ehDiaUtil(dataAtual) || suspenso(dataAtual));
             }
 
             dataFinal = dataAtual;
@@ -6976,7 +7257,7 @@
 
         function _linkAtoNormativo(data) {
             const dataStr = formatarDataCompleta(data);
-            const arquivo = feriadosArquivoMap.get(dataStr);
+            const arquivo = feriadosArquivoMap.get(dataStr) || (_versaoAto && _versaoAto.extras.has(dataStr) ? _versaoAto.extras.get(dataStr).arquivo : null);
             if (!arquivo) return null;
             const conjunto = obterMetadataConjuntos().find(c => c.arquivo === arquivo);
             if (!conjunto) return null;
@@ -7008,22 +7289,25 @@
 
         function _renderReguaD(D, navegavel) {
             const N = D.dias.length;
-            let nNac = 0, nPer = 0;
+            let nNac = 0, nPer = 0, nRec = 0;
             const barras = D.dias.map((d, i) => {
                 const c = _classeDiaD(d, i, N);
                 let k = '';
                 if (c === 'fin') k = 'e';
                 else if (c === 'ext') k = 'z';
+                else if (d.kind === 'rec') { k = 'r'; nRec++; }
                 else if (d.kind && (!D.uteis || !d.contado)) { k = d.kind === 'per' ? 'p' : 'x'; d.kind === 'per' ? nPer++ : nNac++; }
                 else if (c === 'fds') k = 'w';
                 // Texto da lupa/dica de cada dia
                 let t;
                 if (c === 'fin') t = d.prorrogacao ? 'Prazo final (prorrogado)' : `Prazo final · ${d.numero}º dia ${D.uteis ? 'útil' : 'contado'}`;
                 else if (c === 'ext') t = `Prorrogação · ${d.kind ? d.nome : 'dia não útil'}`;
+                else if (d.kind === 'rec') t = 'Recesso forense · prazo suspenso';
                 else if (d.kind && !d.contado) t = d.nome;
                 else if (c === 'fds') t = 'Fim de semana';
                 else t = `${d.numero}º dia ${D.uteis ? 'útil' : 'contado'}${d.kind ? ' · ' + d.nome : ''}`;
                 const dt = d.data;
+                if (d.fora) { k += (k ? ' ' : '') + 'fo'; t += ' · fora do conjunto'; }
                 return `<i class="${k}" data-t="${escapeHtml(t).replace(/"/g, '&quot;')}" data-d="${DIAS_CURTOS[dt.getDay()]}, ${dt.getDate()} ${MESES_ABREV[dt.getMonth()]} ${dt.getFullYear()}" data-n="${dt.getDate()}"></i>`;
             }).join('');
             let meses = '';
@@ -7033,12 +7317,22 @@
                     if (left < 92) meses += `<span style="left:${left.toFixed(2)}%">${MESES_ABREV[d.data.getMonth()]}</span>`;
                 }
             });
+            // Onde o conjunto acaba (ou começa) dentro do período: um filete e a marca embaixo
+            let marcaFora = '';
+            const iDepois = D.dias.findIndex(d => d.fora === 'depois');
+            const iAntes = D.dias.map(d => d.fora === 'antes').lastIndexOf(true);
+            // Perto da ponta direita, o texto fica à esquerda do filete
+            const marca = (i, txt, lado) => { const l = Math.min(100, Math.max(0, i / N * 100)); return l > 55 ? `<span class="rg-fim esq${lado}" style="right:${(100 - l).toFixed(2)}%">${txt}</span>` : `<span class="rg-fim${lado}" style="left:${l.toFixed(2)}%">${txt}</span>`; };
+            if (iDepois >= 0) marcaFora += marca(iDepois, `fim do conjunto · ${ddmm(new Date(D.cobertura.ate + 'T00:00:00'))}`, '');
+            if (iAntes >= 0) marcaFora += marca(iAntes + 1, `início do conjunto · ${ddmm(new Date(D.cobertura.de + 'T00:00:00'))}`, ' ini');
             const legenda = [
                 `<span><i class="rg-cnt"></i>${D.uteis ? 'Contado' : 'Corrido'}</span>`,
                 D.uteis ? '<span><i class="rg-wk"></i>Fim de semana</span>' : '',
                 nNac ? `<span><i class="rg-nac"></i>Feriado nacional (${nNac})</span>` : '',
                 nPer ? `<span><i class="rg-per"></i>Feriado do perfil (${nPer})</span>` : '',
+                nRec ? `<span><i class="rg-rec"></i>Recesso forense (${nRec})</span>` : '',
                 D.prorrogadoDe ? '<span><i class="rg-ext"></i>Prorrogação</span>' : '',
+                marcaFora ? '<span><i class="rg-fora"></i>Fora do conjunto</span>' : '',
                 '<span><i class="rg-fin"></i>Prazo final</span>'
             ].join('');
             // No resultado, as pontas são atalhos: levam o calendário até a data e a destacam
@@ -7054,6 +7348,7 @@
                     </div>
                     <div class="res-regua-barra${N > 60 ? ' densa' : ''}" aria-hidden="true">${barras}</div>
                     <div class="res-regua-meses" aria-hidden="true">${meses}</div>
+                    ${marcaFora ? `<div class="res-regua-fora" aria-hidden="true">${marcaFora}</div>` : ''}
                     <div class="res-legenda">${legenda}</div>
                 </div>`;
         }
@@ -7062,8 +7357,8 @@
             const r = D.regra || {};
             const rotuloIni = r.ini === 'disp' ? 'Disponibilização'
                 : r.ini === 'inc' ? '1º dia do prazo'
-                : (r.uteis || r.s310) ? 'Intimação' : 'Data de início';
-            const nFer = D.dias.filter(d => d.kind && !d.prorrogacao && (D.uteis ? !d.contado : true)).length;
+                : _ehIntimacao(r) ? 'Intimação' : 'Data de início';
+            const nFer = D.dias.filter(d => d.kind && d.kind !== 'rec' && !d.prorrogacao && (D.uteis ? !d.contado : true)).length;
             const rotuloFer = D.uteis ? 'Feriados pulados' : 'Feriados';
             // A área inteira de feriados é clicável e abre a lista
             const blocoFer = nFer > 0 && feriadosClicaveis
@@ -7081,12 +7376,19 @@
                 </div>`;
         }
 
+        // A data informada é uma intimação/publicação (regras processuais) ou só uma data de início
+        function _ehIntimacao(r) {
+            if (!r || r.ini !== 'pub') return false;
+            const p = _regraPorOpcoes(r);
+            if (p) return p.id !== 'uc' && p.id !== 'sim';
+            return !!(r.uteis || r.s310);
+        }
         // Nome curto da regra (resumo do app e dos relatórios)
         function regraNomeCurto(r) {
             const nr = _nomeRegraRelatorio(r);
             if (!nr) return '';
             const p = REGRAS_CONTAGEM.find(x => x.titulo === nr.titulo);
-            return p ? ({ civ: 'CPC', dje: 'DJe', cpp: 'CPP', cp: 'CP, art. 10', sim: 'Simples' })[p.id] : 'Personalizada';
+            return p ? p.curto : 'Personalizada';
         }
         // Coluna "Regra" do resumo: nome curto; ao passar o mouse (ou tocar), a dica explica a contagem
         function _renderRegraResumoD(D) {
@@ -7094,13 +7396,14 @@
             const nr = _nomeRegraRelatorio(r);
             if (!nr) return '';
             const p = REGRAS_CONTAGEM.find(x => x.titulo === nr.titulo);
-            const curto = p ? ({ civ: 'CPC', dje: 'DJe', cpp: 'CPP', cp: 'CP, art. 10', sim: 'Simples' })[p.id] : 'Personalizada';
+            const curto = p ? p.curto : 'Personalizada';
             let como;
-            if (p) como = p.ajuda;
+            if (p) como = p.ajuda + (r.ini === 'disp' ? ' ' + MARCOS_INICIAIS.disp.ajuda() : '');
             else {
                 como = `${r.uteis ? 'Dias úteis' : 'Dias corridos'}. ${MARCOS_INICIAIS[r.ini].ajuda(r.uteis)}`;
                 if (!r.uteis) como += r.prorrogar ? ' Se o último dia não for útil, vai para o próximo dia útil.' : ' Não prorroga.';
                 if (!r.uteis && r.ini === 'pub' && r.s310) como += ' Se o dia seguinte não for útil, a contagem começa no 1º dia útil (Súmula 310 do STF).';
+                if (r.recesso && r.ini !== 'inc') como += ` Suspende de 20/12 a 20/01 (${RECESSO_REF}).`;
             }
             const dica = `<strong>${escapeHtml(p ? p.titulo : 'Regra personalizada')}</strong><br><span class="tip-sub">${escapeHtml(p ? p.ref : nr.ref)}</span><span class="tip-par">${escapeHtml(como)}</span>`;
             return `<div class="res-resumo-regra" tabindex="0" data-tooltip-html="${escapeHtml(dica).replace(/"/g, '&quot;')}" aria-label="Regra: ${escapeHtml(p ? p.titulo : 'personalizada')}"><small>Regra</small><strong>${escapeHtml(curto)} <span>· ${r.uteis ? 'úteis' : 'corridos'}</span></strong></div>`;
@@ -7118,11 +7421,13 @@
             } else if (D.inicioAdiado) {
                 t = `Intimação em ${dia(D.ini)}; a contagem começa no 1º dia útil seguinte, ${dia(D.inicioAdiado)} (Súmula 310 do STF).`;
             } else if (D.uteis) {
-                t = 'O dia da intimação/publicação não conta: o dia 1 é o próximo dia útil.';
+                t = (_regraPorOpcoes(r) || {}).id === 'uc' ? 'O dia informado não conta: o dia 1 é o próximo dia útil.' : 'O dia da intimação/publicação não conta: o dia 1 é o próximo dia útil.';
             } else {
                 t = 'O dia informado não conta: o dia 1 é o dia seguinte.';
             }
             if (D.prorrogadoDe) t += ` O prazo terminaria em ${dia(D.prorrogadoDe)}, dia não útil, e foi prorrogado para o próximo dia útil.`;
+            const recs = D.dias.filter(d => d.kind === 'rec');
+            if (recs.length) t += ` A contagem ficou suspensa de ${dia(recs[0].data)} a ${dia(recs[recs.length - 1].data)}, no recesso forense (${RECESSO_REF}).`;
             if (extra) t += ' ' + extra;
             return `<p class="res-nota"><sup>*</sup> ${t}</p>`;
         }
@@ -7136,7 +7441,7 @@
                 marcos.push({ data: D.ini, titulo: 'Disponibilizado no DJe', desc: 'Data informada', icone: '◆' });
                 marcos.push({ data: D.publicacao, titulo: 'Considera-se publicado', desc: '1º dia útil após a disponibilização', icone: '◆' });
             } else if (r.ini !== 'inc') {
-                marcos.push({ data: D.ini, titulo: (r.uteis || r.s310) ? 'Intimação / publicação' : 'Data de início', desc: 'Não conta na contagem', icone: '◆' });
+                marcos.push({ data: D.ini, titulo: _ehIntimacao(r) ? 'Intimação / publicação' : 'Data de início', desc: 'Não conta na contagem', icone: '◆' });
                 if (D.inicioAdiado) marcos.push({ data: D.inicioAdiado, titulo: 'Início adiado', desc: 'Súmula 310 do STF: o prazo começa no 1º dia útil', icone: '↷' });
             }
 
@@ -7164,27 +7469,45 @@
             grupos.forEach(g => {
                 const contados = g.itens.filter(x => x.d.contado && !x.d.prorrogacao).length;
                 html += `<section class="dx-grupo"><h4 class="dx-mes">${MESES_PT[g.data.getMonth()]} ${g.data.getFullYear()}<em>${g.itens.length} ${g.itens.length === 1 ? 'dia' : 'dias'} · ${contados} ${D.uteis ? 'contados' : 'corridos'}</em></h4>`;
-                g.itens.forEach(({ d, i }) => {
+                g.itens.forEach(({ d, i }, k) => {
                     const c = _classeDiaD(d, i, N);
+                    if (c === 'rec') {
+                        // Dias seguidos de recesso viram uma linha só ("20 a 31 de dezembro")
+                        if (k > 0 && g.itens[k - 1].d.kind === 'rec' && _classeDiaD(g.itens[k - 1].d, g.itens[k - 1].i, N) === 'rec') return;
+                        let fimK = k; while (fimK + 1 < g.itens.length && _classeDiaD(g.itens[fimK + 1].d, g.itens[fimK + 1].i, N) === 'rec') fimK++;
+                        const ultimo = g.itens[fimK].d.data, qtd = fimK - k + 1;
+                        const quando = qtd === 1 ? dataExtenso(d.data) : `${diaExt(d.data)} a ${dataExtenso(ultimo)}`;
+                        html += `
+                <div class="dx-item dx-rec" data-filtro="recesso">
+                    <span class="dx-badge" aria-hidden="true">${qtd}</span>
+                    <div class="dx-corpo">
+                        <div class="dx-data">${quando} <span>· ${qtd} ${qtd === 1 ? 'dia' : 'dias'}</span></div>
+                        <div class="dx-rotulo dx-rotulo-rec">Recesso forense</div>
+                        <div class="dx-desc">Prazo suspenso (${escapeHtml(RECESSO_REF)})</div>
+                    </div>
+                </div>`;
+                        return;
+                    }
                     const nome = d.nome || 'Feriado/Ponto Facultativo';
                     const linkHTML = d.link ? `<span class="dx-ato"><a class="dx-link" href="${escapeHtml(d.link.url)}" target="_blank" rel="noopener">${escapeHtml(d.link.rotulo)} ↗</a></span>` : '';
                     const rotuloKind = d.kind === 'per' ? 'Feriado do perfil' : 'Feriado nacional';
                     const num = d.numero != null ? String(d.numero).padStart(2, '0') : '';
+                    const notaAlt = d.alt && _explicarAlteracoes() ? `<span class="dx-alt">${escapeHtml(_textoAlteracao(d.alt, r))}</span>` : '';
                     if (c === 'fin') {
                         html += linha('fin', d.prorrogacao ? '→' : num, d.data, 'Prazo final',
                             d.prorrogacao ? 'Primeiro dia útil após o vencimento.' : 'Último dia do prazo.', 'contado');
                     } else if (c === 'ext') {
                         html += linha('ext', '→', d.data, 'Prorrogação', `${d.kind ? escapeHtml(nome) + ' · ' : ''}dia não útil`, d.kind ? 'prorrogacao feriado' : 'prorrogacao fds');
                     } else if (c === 'nac' || c === 'per') {
-                        html += linha(c, '✕', d.data, rotuloKind, `${escapeHtml(nome)} — suspensão de prazo${linkHTML}`, 'feriado');
+                        html += linha(c, '✕', d.data, rotuloKind, `${escapeHtml(nome)} — suspensão de prazo${notaAlt}${linkHTML}`, 'feriado');
                     } else if (c === 'fds') {
                         html += linha('fds', '', d.data, '', '', 'fds');
                     } else {
                         const desc = d.numero === 1 ? (r.ini === 'inc' ? 'Dia informado, computado.' : 'Início da contagem.') : '';
                         if (d.kind) {
-                            html += linha('cnt', num, d.data, rotuloKind, `${escapeHtml(nome)} · contado (dias corridos)${desc ? ' · ' + desc : ''}${linkHTML}`, 'contado feriado', d.kind);
+                            html += linha('cnt', num, d.data, rotuloKind, `${escapeHtml(nome)} · contado (dias corridos)${desc ? ' · ' + desc : ''}${notaAlt}${linkHTML}`, 'contado feriado', d.kind);
                         } else {
-                            html += linha('cnt', num, d.data, '', desc, 'contado');
+                            html += linha('cnt', num, d.data, '', desc + notaAlt, 'contado');
                         }
                     }
                 });
@@ -7193,7 +7516,8 @@
 
             const nCont = D.dias.filter(d => d.contado && !d.prorrogacao).length;
             const nFds = D.dias.filter(d => !d.contado && !d.kind).length;
-            const nFer = D.dias.filter(d => d.kind).length;
+            const nFer = D.dias.filter(d => d.kind && d.kind !== 'rec').length;
+            const nRec = D.dias.filter(d => d.kind === 'rec').length;
             const aba = (f, rotulo, n, cor) => `<button type="button" class="dx-aba${f === 'todos' ? ' ativa' : ''}" role="tab" aria-selected="${f === 'todos'}" data-f="${f}" onclick="filtrarDetalhamento(this)">${cor ? `<i class="${cor}"></i>` : ''}${rotulo} <em>${n}</em></button>`;
             return `
                 <div class="dx">
@@ -7203,23 +7527,46 @@
                         ${aba('contado', D.uteis ? 'Contados' : 'Corridos', nCont, 'rg-cnt')}
                         ${D.uteis ? aba('fds', 'Fim de semana', nFds, 'rg-wk') : ''}
                         ${aba('feriado', 'Feriados', nFer, 'rg-fer')}
+                        ${nRec ? aba('recesso', 'Recesso', nRec, 'rg-rec') : ''}
                     </div>
                     <div class="dx-lista" data-filtro="todos">${html}</div>
                 </div>`;
         }
 
+        function alternarConjuntosUsados(botao) {
+            const abre = botao.getAttribute('aria-expanded') !== 'true';
+            botao.setAttribute('aria-expanded', abre);
+            const corpo = botao.nextElementSibling;
+            if (corpo) corpo.hidden = !abre;
+        }
+        // Data de atualização de um conjunto (aceita AAAA-MM-DD e DD-MM-AAAA)
+        function _dataConjunto(d) { let m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ''); if (m) return `${m[3]}/${m[2]}/${m[1]}`; m = /^(\d{2})-(\d{2})-(\d{4})/.exec(d || ''); return m ? `${m[1]}/${m[2]}/${m[3]}` : (d || ''); }
+        // Conjuntos online usados: uma linha recolhível, no mesmo padrão de "Mais opções"
+        // (rótulo · nome · setinha). Aberto, tudo alinhado à margem do cartão:
+        // descrição, e numa linha só a data de atualização e os atos normativos como links.
         function _renderConjuntosNotaD(D) {
             if (!D.conjuntos || !D.conjuntos.length) return '';
-            const ic = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 1 0 6 16.9"/><path d="M8 19h9.5"/></svg>';
-            const fora = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
-            const quando = d => { let m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ''); if (m) return `${m[3]}/${m[2]}/${m[1]}`; m = /^(\d{2})-(\d{2})-(\d{4})/.exec(d || ''); return m ? `${m[1]}/${m[2]}/${m[3]}` : (d || ''); };
+            const fora = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+            const varios = D.conjuntos.length > 1;
             const itens = D.conjuntos.map(c => {
                 const links = obterLinksDoConjunto(c);
-                const sub = [c.descricao, c.dataAtualizacao ? `atualizado em ${quando(c.dataAtualizacao)}` : ''].filter(Boolean).map(escapeHtml).join(' · ');
-                const atos = links.map(l => `<a class="cj-ato" href="${escapeHtml(l.url)}" target="_blank" rel="noopener">${escapeHtml(l.rotulo || 'Ato normativo')}${fora}</a>`).join('');
-                return `<div class="cj-uso"><span class="config-item-ic">${ic}</span><span class="config-item-txt"><strong title="${escapeHtml(c.nome)}">${escapeHtml(c.nome)}</strong>${sub ? `<small>${sub}</small>` : ''}</span>${atos ? `<span class="cj-atos">${atos}</span>` : ''}</div>`;
+                const data = c.dataAtualizacao ? `<span class="cju-data">Atualizado em ${escapeHtml(_dataConjunto(c.dataAtualizacao))}</span>` : '';
+                const atos = links.map(l => `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener">${escapeHtml(l.rotulo || 'Ato normativo')}${fora}</a>`).join('');
+                return `<div class="cju-item">${varios ? `<strong>${escapeHtml(c.nome)}</strong>` : ''}${c.descricao ? `<p>${escapeHtml(c.descricao)}</p>` : ''}${data}${atos ? `<div class="cju-meta">${atos}</div>` : ''}</div>`;
             }).join('');
-            return `<section class="cj-usados" aria-label="Conjuntos online usados"><div class="cal-painel-rotulo">Conjuntos online usados</div>${itens}</section>`;
+            const nomes = D.conjuntos.map(c => c.nome);
+            const resumo = varios ? `${escapeHtml(nomes[0])} <em>e mais ${nomes.length - 1}</em>` : escapeHtml(nomes[0]);
+            const vig = D.cobertura ? _htmlVigencia({ cobertura: D.cobertura }) : '';
+            const avisoFora = _textoForaCobertura(D);
+            return `<section class="cju">
+                <button type="button" class="cju-cab" aria-expanded="false" onclick="alternarConjuntosUsados(this)" title="${escapeHtml(nomes.join(' · '))}">
+                    <span class="cju-tit"><small>${varios ? 'Conjuntos online usados' : 'Conjunto online usado'}</small><strong>${resumo}</strong></span>
+                    ${vig}
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                ${avisoFora ? `<p class="cju-st"><i aria-hidden="true"></i><span>${avisoFora}</span></p>` : ''}
+                <div class="cju-corpo" hidden>${itens}</div>
+            </section>`;
         }
 
         // Marca, em cada bloco (mês, marcos ou lista do modal), o 1º e o último item visível,
@@ -7235,6 +7582,13 @@
                 });
             });
         }
+        // O navegador (Firefox, sobretudo) devolve ao recarregar o que estava nos campos; sem o resultado
+        // junto, isso confunde. A calculadora sempre abre limpa.
+        window.addEventListener('pageshow', () => {
+            if (calculoRealizado) return;
+            ['dataInicio', 'diasUteis', 'descricaoPrazo'].forEach(id => { const el = document.getElementById(id); if (el && el.value) el.value = ''; });
+            if (typeof atualizarCamposCalculo === 'function') atualizarCamposCalculo();
+        });
         // Esmaecido do fim da lista: some quando não há mais o que rolar
         function _fimDaLista(l) { l.classList.toggle('no-fim', l.scrollHeight - l.scrollTop - l.clientHeight < 4); }
         document.addEventListener('scroll', e => { if (e.target instanceof Element && e.target.classList.contains('dx-lista')) _fimDaLista(e.target); }, { capture: true, passive: true });
@@ -7364,6 +7718,7 @@
 
             // A regra de contagem é uma preferência e é mantida; só recolhe o seletor
             infoCalculo = null;
+            _versaoAto = null;
             regraPickerAberto = false;
             renderizarRegraContagem();
             atualizarVisibilidadeFeriados();
@@ -8273,7 +8628,8 @@
                         descricao: conjuntoPendenteMetadata.descricao || '',
                         links: conjuntoPendenteMetadata.links || [],
                         dataAtualizacao: conjuntoPendenteMetadata.dataAtualizacao,
-                        dataImportacao: new Date().toISOString()
+                        dataImportacao: new Date().toISOString(),
+                        ...(conjuntoPendenteMetadata.extras || {})
                     }]));
                 } else {
                     // Mesclagem: mantém os anteriores e adiciona/atualiza o novo
@@ -8282,7 +8638,8 @@
                         conjuntoPendenteMetadata.arquivo,
                         conjuntoPendenteMetadata.descricao || '',
                         conjuntoPendenteMetadata.links || [],
-                        conjuntoPendenteMetadata.dataAtualizacao
+                        conjuntoPendenteMetadata.dataAtualizacao,
+                        conjuntoPendenteMetadata.extras
                     );
                 }
             }
@@ -8365,58 +8722,14 @@
                     throw new Error(`HTTP ${response.status}: ${response.statusText}`);
                 }
 
-                const manifest = await response.json();
+                const manifest = await response.json(); _guardarManifest(manifest);
 
                 if (!manifest.conjuntos || manifest.conjuntos.length === 0) {
                     mostrarMensagemLoading(listaPredefinidos, 'Nenhum conjunto disponível no momento.');
                     return;
                 }
 
-                // Ordena alfabeticamente por nome (normaliza acentos)
-                const conjuntosOrdenados = [...manifest.conjuntos].sort((a, b) => {
-                    const nA = a.nome.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-                    const nB = b.nome.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-                    return nA < nB ? -1 : nA > nB ? 1 : 0;
-                });
-                const html = conjuntosOrdenados.map(conjunto => {
-                    const urlArquivo = `${GITHUB_RAW_BASE_URL}/${conjunto.arquivo}`;
-                    const linksConj = obterLinksDoConjunto(conjunto);
-                    const linksHTML = linksConj.map(l =>
-                        `<a class="item-predefinido-link" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">${escapeHtml(l.rotulo || 'Ver ato normativo')} ↗</a>`
-                    ).join('');
-                    return `
-                        <div class="item-predefinido"
-                             data-url="${escapeHtml(urlArquivo)}"
-                             data-nome="${escapeHtml(conjunto.nome)}"
-                             data-arquivo="${escapeHtml(conjunto.arquivo)}"
-                             data-data-atualizacao="${escapeHtml(conjunto.dataAtualizacao)}"
-                             data-descricao="${escapeHtml(conjunto.descricao || '')}"
-                             data-links="${escapeHtml(JSON.stringify(linksConj)).replace(/"/g, '&quot;')}">
-                            <div class="item-predefinido-nome">${escapeHtml(conjunto.nome)}</div>
-                            <div class="item-predefinido-desc">${escapeHtml(conjunto.descricao)}</div>
-                            <div class="item-predefinido-footer">
-                                <span class="item-predefinido-data">Atualizado em: ${escapeHtml(conjunto.dataAtualizacao)}</span>
-                                ${linksHTML}
-                            </div>
-                        </div>
-                    `;
-                }).join('');
-
-                listaPredefinidos.innerHTML = html;
-
-                // Event delegation: adiciona listener único no container
-                listaPredefinidos.querySelectorAll('.item-predefinido').forEach(item => {
-                    item.addEventListener('click', function() {
-                        importarFeriadoPredefinido(
-                            this.dataset.url,
-                            this.dataset.nome,
-                            this.dataset.arquivo,
-                            this.dataset.dataAtualizacao,
-                            this.dataset.descricao || '',
-                            JSON.parse(this.dataset.links || '[]')
-                        );
-                    });
-                });
+                _renderListaImportar(listaPredefinidos, manifest.conjuntos, new Set());
 
             } catch (error) {
                 console.error('Erro ao carregar conjuntos pré-definidos:', error);
@@ -8483,7 +8796,7 @@
                 const manifestUrl = adicionarCacheBusting(`${GITHUB_RAW_BASE_URL}/manifest.json`);
                 const resp = await fetch(manifestUrl, { signal: AbortSignal.timeout(12000) });
                 if (!resp.ok) return;
-                const manifest = await resp.json();
+                const manifest = await resp.json(); _guardarManifest(manifest);
                 if (!manifest.conjuntos || !Array.isArray(manifest.conjuntos)) return;
 
                 const arquivosManifest = manifest.conjuntos.map(c => c.arquivo);
@@ -8605,7 +8918,7 @@
                 const manifestUrl = adicionarCacheBusting(`${GITHUB_RAW_BASE_URL}/manifest.json`);
                 const manifestResp = await fetch(manifestUrl, { signal: AbortSignal.timeout(12000) });
                 if (!manifestResp.ok) throw new Error(`HTTP ${manifestResp.status}`);
-                const manifest = await manifestResp.json();
+                const manifest = await manifestResp.json(); _guardarManifest(manifest);
 
                 if (!manifest.conjuntos || manifest.conjuntos.length === 0) {
                     container.innerHTML = '<div style="text-align:center;padding:20px;color:#6b7280;">Nenhum conjunto disponível no momento.</div>';
@@ -8648,36 +8961,17 @@
                             }
                         });
 
-                        if (feriados.length > 0) _feriadosCarregados[c.arquivo] = { feriados, conjunto: c };
+                        if (feriados.length > 0) _feriadosCarregados[c.arquivo] = { feriados, conjunto: c, alteracoes: _lerAlteracoes(json, c.arquivo) };
                     } catch (e) {
                         console.error('Falha ao baixar', c.arquivo, e);
                     }
                 }));
 
-                // 4. Renderiza a lista
-                container.innerHTML = conjuntos.map(c => {
-                    const ok = !!_feriadosCarregados[c.arquivo];
-                    const isNovo = _arquivosNovosNoModal.has(c.arquivo);
-                    const linksConj = obterLinksDoConjunto(c);
-                    const linksWelcomeHTML = linksConj.map(l =>
-                        `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">${escapeHtml(l.texto || 'Ver ato')} ↗</a>`
-                    ).join('');
-                    return `
-                        <label class="cj-item${ok ? '' : ' indisponivel'}" data-arquivo="${escapeHtml(c.arquivo)}">
-                            <input type="checkbox" class="welcome-conjunto-cb"
-                                data-id2="${escapeHtml(c.id2)}"
-                                data-arquivo="${escapeHtml(c.arquivo)}"
-                                data-nome="${escapeHtml(c.nome)}"
-                                data-data-atualizacao="${escapeHtml(c.dataAtualizacao)}"
-                                data-descricao="${escapeHtml(c.descricao || '')}"
-                                data-links="${escapeHtml(JSON.stringify(linksConj)).replace(/"/g, '&quot;')}"
-                                ${ok ? '' : 'disabled'}>
-                            <span class="cj-nome">${escapeHtml(c.nome)}${isNovo ? '<span class="cj-novo">Novo</span>' : ''}</span>
-                            <span class="cj-desc">${escapeHtml(c.descricao || '')}${!ok ? ' · indisponível no momento' : ''}</span>
-                            <span class="cj-meta"><span>Atualizado em ${escapeHtml(c.dataAtualizacao)}</span>${linksWelcomeHTML}</span>
-                        </label>
-                    `;
-                }).join('');
+                // 4. Renderiza a lista: grupos por esfera, sigla, nome, dados, vigência e seleção
+                container.innerHTML = _htmlListaConjuntos(conjuntos);
+                _atualizarAvisoCobertura(conjuntos);
+                const busca = document.getElementById('cjBusca');
+                if (busca) { busca.value = ''; busca.hidden = conjuntos.length < 6; }
 
                 container.querySelectorAll('.welcome-conjunto-cb:not([disabled])').forEach(cb => {
                     cb.addEventListener('change', atualizarSelecaoConjuntos);
@@ -8692,7 +8986,7 @@
                         hoverTimer = setTimeout(() => {
                             const arquivo = label.dataset.arquivo;
                             _arquivosNovosNoModal.delete(arquivo);
-                            const badge = label.querySelector('.conjunto-badge-novo');
+                            const badge = label.querySelector('.cj-novo');
                             if (badge) badge.remove();
                             if (_arquivosNovosNoModal.size > 0) {
                                 localStorage.setItem('contaprazo_conjuntos_novos_pendentes', JSON.stringify([..._arquivosNovosNoModal]));
@@ -8709,20 +9003,165 @@
             }
         }
 
+        // ── Lista de conjuntos online ──
+        const ESFERAS_GRUPO = [
+            ['Tribunais superiores', ['superior']],
+            ['Justiça federal e do trabalho', ['federal', 'trabalho']],
+            ['Justiças eleitoral e militar', ['eleitoral', 'militar']],
+            ['Justiça estadual', ['estadual']],
+            ['Municípios', ['municipal']]
+        ];
+        // Sigla e nome por extenso a partir do conjunto ("TJBA - Tribunal..." → TJBA / Tribunal...)
+        function _siglaConjunto(c) { return (c.sigla || String(c.id2 || c.nome || '').split(/\s+-\s+|\s/)[0] || '').slice(0, 8); }
+        function _nomeExtensoConjunto(c) {
+            const sig = _siglaConjunto(c);
+            const n = String(c.nome || '').replace(/\s*\(\d{4}(-\d{4})?\)\s*$/, '');
+            return n.startsWith(sig + ' - ') ? n.slice(sig.length + 3) : n;
+        }
+        // Vigência no estilo do resumo: rótulo pequeno "Cobre" e os anos com o degradê da data
+        function _anosCobertura(cob) {
+            if (!cob) return '';
+            const a = cob.de.slice(0, 4), b = cob.ate.slice(0, 4);
+            return a === b ? a : `${a}<span>–</span>${b.slice(2)}`;
+        }
+        function _htmlVigencia(c, compacta) {
+            const cob = coberturaDoConjunto(c);
+            if (!cob) return '';
+            const br = iso => iso.split('-').reverse().join('/');
+            return `<span class="vg${compacta ? ' vg-p' : ''}" title="Cobre de ${br(cob.de)} a ${br(cob.ate)}"><small>Cobre</small><b>${_anosCobertura(cob)}</b></span>`;
+        }
+        function _htmlAtosConjunto(c) {
+            const br = iso => String(iso).split('-').reverse().join('/');
+            const fora = '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+            const alcance = l => Array.isArray(l.datas) && l.datas.length
+                ? l.datas.map(d => typeof d === 'string' ? br(d).slice(0, 5) : `${br(d.de).slice(0, 5)} a ${br(d.ate).slice(0, 5)}`).join(', ') + (typeof l.datas[0] === 'string' ? '/' + l.datas[0].slice(0, 4) : '')
+                : l.ate ? `até ${br(l.ate)}` : '';
+            const atos = obterLinksDoConjunto(c).map(l => `<div class="cj-ato"><a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">${escapeHtml(l.rotulo || 'Ato normativo')}${fora}</a>${l.assunto ? `<small>${escapeHtml(l.assunto)}</small>` : ''}<span class="cj-ato-al">${escapeHtml(alcance(l))}</span></div>`).join('');
+            const u = c.ultimaAlteracao;
+            const ult = u && u.resumo ? `<p class="cj-ult"><b>Última alteração:</b> ${escapeHtml(u.ato ? u.ato + ': ' : '')}${escapeHtml(u.resumo)}${u.vigencia ? ` <span>Vigência: ${br(u.vigencia)}.</span>` : ''}</p>` : '';
+            return atos + ult;
+        }
+        function _htmlListaConjuntos(conjuntos, opcoes) {
+            const importar = !!(opcoes && opcoes.importar);
+            const atualizados = (opcoes && opcoes.atualizados) || new Set();
+            const chk = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
+            const chev = '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+            const jaPerfil = arq => perfisData.some(p => (p.conjuntosImportados || []).some(ci => ci.arquivo === arq));
+            const linha = c => {
+                const ok = importar || !!_feriadosCarregados[c.arquivo];
+                const isNovo = !importar && _arquivosNovosNoModal.has(c.arquivo);
+                const isAtualizado = importar && atualizados.has(c.arquivo);
+                const links = obterLinksDoConjunto(c);
+                const carregado = _feriadosCarregados[c.arquivo];
+                const nDatas = c.totalDatas || (carregado ? carregado.feriados.length : 0);
+                const nAtos = links.length;
+                const meta = !ok ? '<span>Indisponível no momento · tente mais tarde</span>'
+                    : [!importar && jaPerfil(c.arquivo) ? '<span class="cj-ja">✓ Já é perfil</span>' : (nDatas ? `<span class="cj-dt">${nDatas} datas</span>` : ''),
+                       c.dataAtualizacao ? `<span>Atualizado em ${escapeHtml(_dataConjunto(c.dataAtualizacao))}</span>` : '',
+                       nAtos ? `<button type="button" class="cj-atos-btn" aria-expanded="false" onclick="alternarAtosConjunto(event, this)">${nAtos} ${nAtos === 1 ? 'ato' : 'atos'} ${chev}</button>` : ''
+                      ].filter(Boolean).join('<i class="cj-pt" aria-hidden="true"></i>');
+                const busca = [_siglaConjunto(c), c.nome, c.descricao, ...links.map(l => l.rotulo)].join(' ').toLowerCase();
+                if (importar) return `
+                    <div class="cj-item cj-imp" role="button" tabindex="0" data-arquivo="${escapeHtml(c.arquivo)}"
+                        data-url="${escapeHtml(`${GITHUB_RAW_BASE_URL}/${c.arquivo}`)}" data-nome="${escapeHtml(c.nome)}"
+                        data-data-atualizacao="${escapeHtml(c.dataAtualizacao)}" data-descricao="${escapeHtml(c.descricao || '')}"
+                        data-links="${escapeHtml(JSON.stringify(links)).replace(/"/g, '&quot;')}">
+                        <span class="cj-tl" aria-hidden="true">${escapeHtml(_siglaConjunto(c))}</span>
+                        <span class="cj-tx">
+                            <span class="cj-nome"><span>${escapeHtml(_nomeExtensoConjunto(c))}</span>${isAtualizado ? '<span class="cj-novo cj-atu">Atualizado</span>' : ''}</span>
+                            <span class="cj-meta">${meta}</span>
+                        </span>
+                        ${_htmlVigencia(c)}
+                        <span class="cj-ir" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
+                        <span class="cj-atos" hidden>${_htmlAtosConjunto(c)}</span>
+                    </div>`;
+                return `
+                    <label class="cj-item${ok ? '' : ' indisponivel'}" data-arquivo="${escapeHtml(c.arquivo)}" data-busca="${escapeHtml(busca).replace(/"/g, '&quot;')}">
+                        <input type="checkbox" class="welcome-conjunto-cb"
+                            data-id2="${escapeHtml(c.id2)}"
+                            data-arquivo="${escapeHtml(c.arquivo)}"
+                            data-nome="${escapeHtml(c.nome)}"
+                            data-data-atualizacao="${escapeHtml(c.dataAtualizacao)}"
+                            data-descricao="${escapeHtml(c.descricao || '')}"
+                            data-links="${escapeHtml(JSON.stringify(links)).replace(/"/g, '&quot;')}"
+                            aria-label="${escapeHtml(c.nome)}"
+                            ${ok ? '' : 'disabled'}>
+                        <span class="cj-tl" aria-hidden="true">${escapeHtml(_siglaConjunto(c))}</span>
+                        <span class="cj-tx">
+                            <span class="cj-nome"><span>${escapeHtml(_nomeExtensoConjunto(c))}</span>${isNovo ? '<span class="cj-novo">Novo</span>' : ''}</span>
+                            <span class="cj-meta">${meta}</span>
+                        </span>
+                        ${_htmlVigencia(c)}
+                        <span class="cj-ck" aria-hidden="true">${chk}</span>
+                        <span class="cj-atos" hidden>${_htmlAtosConjunto(c)}</span>
+                    </label>`;
+            };
+            const usados = new Set();
+            let html = '';
+            ESFERAS_GRUPO.concat([['Outros', null]]).forEach(([titulo, esferas]) => {
+                const doGrupo = conjuntos.filter(c => !usados.has(c.arquivo) && (esferas ? esferas.includes(c.esfera) : true));
+                if (!doGrupo.length) return;
+                doGrupo.forEach(c => usados.add(c.arquivo));
+                doGrupo.sort((a, b) => _siglaConjunto(a).localeCompare(_siglaConjunto(b)));
+                html += `<div class="cj-grupo"><div class="cj-gr"><span>${titulo}</span><span>${doGrupo.length}</span></div>${doGrupo.map(linha).join('')}</div>`;
+            });
+            return html + (importar ? '' : '<div class="cj-vazio" id="cjNada" hidden>Nenhum conjunto com esse nome.</div>');
+        }
+        // Lista do Editor de Feriados: um clique (ou Enter) importa o conjunto
+        function _renderListaImportar(container, conjuntos, atualizados) {
+            container.innerHTML = `<div class="cj-lista cj-lista-imp">${_htmlListaConjuntos(conjuntos, { importar: true, atualizados })}</div>`;
+            container.querySelectorAll('.cj-imp').forEach(item => {
+                const ir = () => importarFeriadoPredefinido(item.dataset.url, item.dataset.nome, item.dataset.arquivo, item.dataset.dataAtualizacao, item.dataset.descricao || '', JSON.parse(item.dataset.links || '[]'));
+                item.addEventListener('click', e => { if (!(e.target instanceof Element) || !e.target.closest('.cj-atos, .cj-atos-btn')) ir(); });
+                item.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target === item) { e.preventDefault(); ir(); } });
+            });
+        }
+        function alternarAtosConjunto(ev, btn) {
+            ev.preventDefault(); ev.stopPropagation();
+            const item = btn.closest('.cj-item');
+            const corpo = item && item.querySelector('.cj-atos');
+            if (!corpo) return;
+            const abre = corpo.hidden;
+            corpo.hidden = !abre;
+            btn.setAttribute('aria-expanded', abre);
+            item.classList.toggle('aberto', abre);
+        }
+        function filtrarConjuntos(texto) {
+            const t = String(texto || '').trim().toLowerCase();
+            let algum = false;
+            document.querySelectorAll('#listaConjuntosWelcome .cj-grupo').forEach(g => {
+                let n = 0;
+                g.querySelectorAll('.cj-item').forEach(it => { const v = !t || it.dataset.busca.includes(t); it.hidden = !v; if (v) n++; });
+                g.hidden = !n; if (n) algum = true;
+            });
+            const nada = document.getElementById('cjNada'); if (nada) nada.hidden = algum;
+        }
+        // Uma linha no alto da lista quando conjuntos estão perto do fim da cobertura
+        function _atualizarAvisoCobertura(conjuntos) {
+            const el = document.getElementById('cjAviso');
+            if (!el) return;
+            const hoje = formatarDataCompleta(new Date());
+            const limite = new Date(); limite.setDate(limite.getDate() + 60);
+            const lim = formatarDataCompleta(limite);
+            const acabando = conjuntos.map(c => ({ c, cob: coberturaDoConjunto(c) })).filter(x => x.cob && x.cob.ate >= hoje && x.cob.ate <= lim);
+            if (!acabando.length) { el.hidden = true; return; }
+            const fins = [...new Set(acabando.map(x => x.cob.ate))];
+            const um = fins.length === 1 ? new Date(fins[0] + 'T00:00:00') : null;
+            const quando = um ? `${MESES_PT[um.getMonth()]} de ${um.getFullYear()}` : 'os próximos dois meses';
+            const n = acabando.length;
+            const ano = um ? um.getFullYear() + 1 : '';
+            el.innerHTML = `<i aria-hidden="true"></i><span><b>${n === 1 ? `${escapeHtml(_siglaConjunto(acabando[0].c))} vai` : `${n} conjuntos vão`} só até ${um ? quando : 'o fim de ' + quando}.</b> ${ano ? `Os de ${ano}` : 'As datas seguintes'} entram assim que os atos forem publicados; o app avisa.</span>`;
+            el.hidden = false;
+        }
+
         // forceOverwrite=true: sobrescreve perfis existentes com dados do cache (buscado online ao abrir o modal)
         function criarPerfisDosConjuntos(forceOverwrite = false) {
             const checkboxes = [...document.querySelectorAll('#listaConjuntosWelcome .welcome-conjunto-cb:checked')];
             if (checkboxes.length === 0) return;
 
             // Categoriza: novos vs existentes
-            const novos = checkboxes.filter(cb => {
-                const nome = cb.dataset.id2.substring(0, MAX_NOME_PERFIL);
-                return !perfisData.some(p => p.nome.toLowerCase() === nome.toLowerCase());
-            });
-            const existentes = checkboxes.filter(cb => {
-                const nome = cb.dataset.id2.substring(0, MAX_NOME_PERFIL);
-                return perfisData.some(p => p.nome.toLowerCase() === nome.toLowerCase());
-            });
+            const novos = checkboxes.filter(cb => _perfilDoConjunto(cb) < 0);
+            const existentes = checkboxes.filter(cb => _perfilDoConjunto(cb) >= 0);
 
             if (existentes.length > 0 && !forceOverwrite) {
                 // Guarda novos para criar junto após o usuário confirmar a sobrescrita
@@ -8737,6 +9176,12 @@
             _executarCriacaoPerfis(forceOverwrite ? checkboxes : novos, forceOverwrite);
         }
 
+        // Perfil que já veio deste conjunto (pelo arquivo) ou que tem o mesmo nome
+        function _perfilDoConjunto(cb) {
+            const nome = (cb.dataset.id2 || '').substring(0, MAX_NOME_PERFIL).toLowerCase();
+            const porArquivo = perfisData.findIndex(p => (p.conjuntosImportados || []).length === 1 && p.conjuntosImportados[0].arquivo === cb.dataset.arquivo);
+            return porArquivo >= 0 ? porArquivo : perfisData.findIndex(p => p.nome.toLowerCase() === nome);
+        }
         function _executarCriacaoPerfis(checkboxes, sobrescrever) {
             if (!checkboxes || checkboxes.length === 0) return;
 
@@ -8751,12 +9196,13 @@
                 let perfilAtivoFoiSobrescrito = false;
 
                 for (const cb of checkboxes) {
-                    const nomePerfil = (cb.dataset.id2 || '').substring(0, MAX_NOME_PERFIL);
+                    let nomePerfil = (cb.dataset.id2 || '').substring(0, MAX_NOME_PERFIL);
                     const dados = _feriadosCarregados[cb.dataset.arquivo];
                     if (!dados || !Array.isArray(dados.feriados) || dados.feriados.length === 0) { semDados++; continue; }
 
-                    const existingIdx = perfisData.findIndex(p => p.nome.toLowerCase() === nomePerfil.toLowerCase());
+                    const existingIdx = _perfilDoConjunto(cb);
                     if (existingIdx >= 0) {
+                        nomePerfil = perfisData[existingIdx].nome; // mantém o nome que a pessoa conhece
                         if (perfilAtivoId && perfisData[existingIdx].id === perfilAtivoId) {
                             perfilAtivoFoiSobrescrito = true;
                         }
@@ -8780,7 +9226,8 @@
                             descricao: cb.dataset.descricao || '',
                             links,
                             dataAtualizacao: cb.dataset.dataAtualizacao,
-                            dataImportacao: new Date().toISOString()
+                            dataImportacao: new Date().toISOString(),
+                            ..._extrasConjunto(conjCache && conjCache.conjunto, conjCache ? conjCache.alteracoes : [])
                         }],
                         criadoEm: new Date().toISOString()
                     });
@@ -8814,7 +9261,8 @@
                             descricao: conjCache.conjunto.descricao || '',
                             links,
                             dataAtualizacao: conjCache.conjunto.dataAtualizacao,
-                            dataImportacao: new Date().toISOString()
+                            dataImportacao: new Date().toISOString(),
+                            ..._extrasConjunto(conjCache.conjunto, conjCache.alteracoes)
                         };
                         const idx = metaNova.findIndex(m => m.arquivo === cb.dataset.arquivo);
                         if (idx >= 0) metaNova[idx] = entry; else metaNova.push(entry);
@@ -8874,7 +9322,8 @@
                         arquivo: arquivo,
                         descricao: descricao || '',
                         links: Array.isArray(links) ? links : [],
-                        dataAtualizacao: dataAtualizacao
+                        dataAtualizacao: dataAtualizacao,
+                        extras: _extrasConjunto({ ...(_manifestPorArquivo[arquivo] || {}), links }, _lerAlteracoes(config, arquivo))
                     };
                 } else {
                     conjuntoPendenteMetadata = null;
@@ -8914,7 +9363,7 @@
             }
         }
 
-        function salvarMetadataConjunto(nome, arquivo, descricao, links, dataAtualizacao) {
+        function salvarMetadataConjunto(nome, arquivo, descricao, links, dataAtualizacao, extras) {
             try {
                 const metadata = obterMetadataConjuntos();
 
@@ -8931,7 +9380,8 @@
                     descricao: descricao || '',
                     links: linksNorm,
                     dataAtualizacao: dataAtualizacao,
-                    dataImportacao: new Date().toISOString()
+                    dataImportacao: new Date().toISOString(),
+                    ...(extras || {})
                 });
 
                 localStorage.setItem('conjuntosPredefinidosImportados', JSON.stringify(novaMetadata));
@@ -8987,7 +9437,7 @@
                 const manifestUrl = adicionarCacheBusting(`${GITHUB_RAW_BASE_URL}/manifest.json`);
                 const resp = await fetch(manifestUrl, { signal: AbortSignal.timeout(12000) });
                 if (!resp.ok) throw new Error(`HTTP ${resp.status}: ${resp.statusText}`);
-                const manifest = await resp.json();
+                const manifest = await resp.json(); _guardarManifest(manifest);
                 if (!manifest.conjuntos || manifest.conjuntos.length === 0) throw new Error('Manifest vazio ou inválido.');
 
                 const manifestMap = new Map();
@@ -8999,6 +9449,7 @@
                     const entry = manifestMap.get(existente.arquivo);
                     const links = entry ? obterLinksDoConjunto(entry) : obterLinksDoConjunto(existente);
                     return {
+                        ...existente,
                         nome: entry ? entry.nome : existente.nome,
                         arquivo: existente.arquivo,
                         descricao: entry ? (entry.descricao || '') : (existente.descricao || ''),
@@ -9157,6 +9608,7 @@
                 }
 
                 const manifestOnline = await response.json();
+                try { _sincronizarTextosConjuntos(manifestOnline); } catch (e) { console.warn('sincronizar textos', e); }
 
                 if (!manifestOnline.conjuntos || manifestOnline.conjuntos.length === 0) {
                     if (mostrarFeedback) {
@@ -9210,7 +9662,8 @@
                             dataAtualizacaoAntiga: metadataItem.dataAtualizacao,
                             url: `${GITHUB_RAW_BASE_URL}/${conjuntoOnline.arquivo}`,
                             perfilId: metadataItem._perfilId,
-                            perfilNome: metadataItem._perfilNome
+                            perfilNome: metadataItem._perfilNome,
+                            entrada: conjuntoOnline
                         });
                     }
                 });
@@ -9326,7 +9779,7 @@
             // Atualiza perfis diretamente — sem substituir/mesclar, sem reload de página
             let perfisAtualizados = 0, perfisErros = 0;
             for (const update of perfilUpdates) {
-                const ok = await atualizarPerfilComConjunto(update.perfilId, update.arquivo, update.dataAtualizacaoNova, update.links, update.nome, update.descricao);
+                const ok = await atualizarPerfilComConjunto(update.perfilId, update.arquivo, update.dataAtualizacaoNova, update.links, update.nome, update.descricao, update.entrada);
                 if (ok) perfisAtualizados++; else perfisErros++;
             }
             if (perfisAtualizados > 0) {
@@ -9398,7 +9851,7 @@
         });
 
         // Atualiza o perfil buscando o JSON online e substituindo os feriados diretamente
-        async function atualizarPerfilComConjunto(perfilId, arquivo, dataAtualizacaoNova, linksNovos, nomeNovo, descricaoNova) {
+        async function atualizarPerfilComConjunto(perfilId, arquivo, dataAtualizacaoNova, linksNovos, nomeNovo, descricaoNova, entradaManifest) {
             try {
                 const url = adicionarCacheBusting(`${GITHUB_RAW_BASE_URL}/${arquivo}`);
                 const resp = await fetch(url, { signal: AbortSignal.timeout(12000) });
@@ -9437,6 +9890,7 @@
                         if (nomeNovo) ci.nome = nomeNovo;
                         if (descricaoNova !== undefined) ci.descricao = descricaoNova;
                         if (Array.isArray(linksNovos)) ci.links = linksNovos;
+                        Object.assign(ci, _extrasConjunto({ ...(entradaManifest || {}), links: ci.links }, _lerAlteracoes(json, arquivo)));
                     }
                 }
 
@@ -9471,7 +9925,7 @@
                     throw new Error(`HTTP ${response.status}: ${response.statusText}`);
                 }
 
-                const manifest = await response.json();
+                const manifest = await response.json(); _guardarManifest(manifest);
 
                 if (!manifest.conjuntos || manifest.conjuntos.length === 0) {
                     mostrarMensagemLoading(listaPredefinidos, 'Nenhum conjunto disponível no momento.');
@@ -9481,48 +9935,7 @@
                 // Renderiza os itens, destacando os atualizados
                 const arquivosAtualizados = atualizacoesDisponiveis.map(a => a.arquivo);
 
-                const html = manifest.conjuntos.map(conjunto => {
-                    const urlArquivo = `${GITHUB_RAW_BASE_URL}/${conjunto.arquivo}`;
-                    const isAtualizado = arquivosAtualizados.includes(conjunto.arquivo);
-                    const badgeAtualizado = isAtualizado ? '<span style="background: #16a34a; color: white; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 600; margin-left: 8px;">ATUALIZADO</span>' : '';
-                    const linksConj = obterLinksDoConjunto(conjunto);
-                    const linksHTML = linksConj.map(l =>
-                        `<a class="item-predefinido-link" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">${escapeHtml(l.rotulo || 'Ver ato normativo')} ↗</a>`
-                    ).join('');
-
-                    return `
-                        <div class="item-predefinido"
-                             data-url="${escapeHtml(urlArquivo)}"
-                             data-nome="${escapeHtml(conjunto.nome)}"
-                             data-arquivo="${escapeHtml(conjunto.arquivo)}"
-                             data-data-atualizacao="${escapeHtml(conjunto.dataAtualizacao)}"
-                             data-descricao="${escapeHtml(conjunto.descricao || '')}"
-                             data-links="${escapeHtml(JSON.stringify(linksConj)).replace(/"/g, '&quot;')}"
-                             style="${isAtualizado ? 'border-left: 4px solid #16a34a;' : ''}">
-                            <div class="item-predefinido-nome">${escapeHtml(conjunto.nome)}${badgeAtualizado}</div>
-                            <div class="item-predefinido-desc">${escapeHtml(conjunto.descricao)}</div>
-                            <div class="item-predefinido-footer">
-                                <span class="item-predefinido-data">Atualizado em: ${escapeHtml(conjunto.dataAtualizacao)}</span>
-                                ${linksHTML}
-                            </div>
-                        </div>
-                    `;
-                }).join('');
-
-                listaPredefinidos.innerHTML = html;
-
-                listaPredefinidos.querySelectorAll('.item-predefinido').forEach(item => {
-                    item.addEventListener('click', function() {
-                        importarFeriadoPredefinido(
-                            this.dataset.url,
-                            this.dataset.nome,
-                            this.dataset.arquivo,
-                            this.dataset.dataAtualizacao,
-                            this.dataset.descricao || '',
-                            JSON.parse(this.dataset.links || '[]')
-                        );
-                    });
-                });
+                _renderListaImportar(listaPredefinidos, manifest.conjuntos, new Set(arquivosAtualizados));
 
             } catch (error) {
                 console.error('Erro ao carregar conjuntos pré-definidos:', error);
@@ -9615,26 +10028,45 @@
 
         function _nomeRegraRelatorio(r) {
             if (!r) return null;
-            const p = REGRAS_CONTAGEM.find(x => x.ini === r.ini && x.uteis === r.uteis &&
-                (x.uteis || (x.prorrogar === !!r.prorrogar && x.s310 === !!r.s310)));
-            if (p && !r.personalizada) return { titulo: p.titulo, ref: p.ref };
+            const p = _regraPorOpcoes(r);
+            if (p) return { titulo: p.titulo, ref: p.ref + (r.ini === 'disp' ? ' · Lei 11.419/2006, art. 4º' : '') };
             return {
                 titulo: 'Personalizada',
                 ref: [r.uteis ? 'Dias úteis' : 'Dias corridos', 'dia informado ' + MARCOS_INICIAIS[r.ini].conta,
-                      !r.uteis ? (r.prorrogar ? 'prorroga' : 'não prorroga') : null].filter(Boolean).join(' · ')
+                      !r.uteis ? (r.prorrogar ? 'prorroga' : 'não prorroga') : null,
+                      r.recesso && r.ini !== 'inc' ? 'suspende no recesso' : null].filter(Boolean).join(' · ')
             };
         }
 
         // Marcos derivados dos próprios dias (servem também para prazos salvos)
-        function _marcosRelatorio(regra, ini, dias) {
+        function _marcosRelatorio(regra, ini, dias, publicacaoGravada) {
             const dia1 = dias[0].data;
             const vespera = new Date(dia1); vespera.setDate(vespera.getDate() - 1);
             const r = regra || {};
-            const publicacao = r.ini === 'disp' ? vespera : null;
+            // A publicação vem gravada (prazos antigos: véspera do dia 1)
+            const publicacao = r.ini === 'disp' ? (publicacaoGravada || vespera) : null;
             const inicioAdiado = (!r.uteis && r.s310 && r.ini === 'pub' && formatarDataCompleta(vespera) !== formatarDataCompleta(ini)) ? dia1 : null;
             const iExt = dias.findIndex(d => d.prorrogacao);
             const prorrogadoDe = iExt > 0 ? dias[iExt - 1].data : null;
             return { publicacao, inicioAdiado, prorrogadoDe };
+        }
+
+        // Dias do período fora da cobertura do conjunto (antes do início ou depois do fim)
+        function _marcarForaCobertura(dias, cob) {
+            if (!cob) return;
+            dias.forEach(d => { const ds = formatarDataCompleta(d.data); if (ds > cob.ate || ds < cob.de) d.fora = ds > cob.ate ? 'depois' : 'antes'; });
+        }
+        // Linha de aviso (ponto âmbar) quando parte do prazo ficou fora do conjunto
+        function _textoForaCobertura(D) {
+            const fora = D.cobertura ? D.dias.filter(d => d.fora) : [];
+            if (!fora.length) return '';
+            const br = iso => iso.split('-').reverse().join('/');
+            const dd = d => ddmmaaaa(d);
+            const depois = fora.filter(d => d.fora === 'depois'), antes = fora.filter(d => d.fora === 'antes');
+            const partes = [];
+            if (depois.length) partes.push(`<b>O conjunto termina em ${br(D.cobertura.ate)}.</b> De ${ddmm(depois[0].data)} a ${dd(depois[depois.length - 1].data)}, a contagem usa os feriados nacionais, sem o calendário do tribunal.`);
+            if (antes.length) partes.push(`<b>O conjunto começa em ${br(D.cobertura.de)}.</b> De ${ddmm(antes[0].data)} a ${dd(antes[antes.length - 1].data)}, a contagem usa os feriados nacionais, sem o calendário do tribunal.`);
+            return partes.join(' ');
         }
 
         function _dadosRelatorioCalculo() {
@@ -9642,19 +10074,22 @@
             const ini = new Date(dataInicio + 'T00:00:00');
             const dias = todosOsDias.map(d => {
                 const tipo = ehFeriado(d.data) ? getTipoFeriado(d.data) : null;
-                const kind = tipo === 'personalizado' ? 'per' : (tipo ? 'nac' : null);
+                // No recesso, o rótulo é o da lei, mesmo que o dia também seja feriado do conjunto
+                const kind = d.rec ? 'rec' : tipo === 'personalizado' ? 'per' : (tipo ? 'nac' : null);
                 return {
-                    data: d.data, contado: d.contado, numero: d.numero, prorrogacao: !!d.prorrogacao, kind,
-                    nome: kind ? (obterNomeFeriado(d.data) || 'Feriado/Ponto Facultativo') : null,
+                    data: d.data, contado: d.contado, numero: d.numero, prorrogacao: !!d.prorrogacao, kind, alt: d.alt,
+                    nome: kind === 'rec' ? 'Recesso forense' : kind ? (obterNomeFeriado(d.data) || 'Feriado/Ponto Facultativo') : null,
                     link: kind === 'per' ? _linkAtoNormativo(d.data) : null
                 };
             });
             const arquivosAtivos = new Set(feriadosArquivoMap.values());
             const conjuntos = regraUsaFeriados() ? obterMetadataConjuntos().filter(c => arquivosAtivos.has(c.arquivo)) : [];
-            return {
+            const cobertura = conjuntos.length ? _coberturaAtiva() : null;
+            _marcarForaCobertura(dias, cobertura);
+            return { cobertura,
                 titulo: descricaoPrazo || gerarTituloFallbackExport(), descricao: descricaoPrazo,
                 ini, fim: new Date(dataFinal), n: parseInt(diasUteis, 10), uteis: usarDiasUteis, regra,
-                dias, conjuntos, ..._marcosRelatorio(regra, ini, todosOsDias)
+                dias, conjuntos, ..._marcosRelatorio(regra, ini, todosOsDias, infoCalculo && infoCalculo.publicacao)
             };
         }
 
@@ -9674,7 +10109,8 @@
                 else if (/^Dia \d+ - /.test(m)) { const x = m.replace(/^Dia \d+ - /, ''); nome = x === 'Final de Semana' ? null : x.replace(/^Final de Semana e /, ''); }
                 else if (!d.contado && m && m !== 'Final de Semana' && m !== 'Prorrogação') nome = m;
                 let kind = null;
-                if (pers.has(ds)) { kind = 'per'; nome = pers.get(ds) || nome || 'Feriado personalizado'; }
+                if (d.rec) { kind = 'rec'; nome = 'Recesso forense'; }
+                else if (pers.has(ds)) { kind = 'per'; nome = pers.get(ds) || nome || 'Feriado personalizado'; }
                 else if (nome) kind = 'nac';
                 let link = null;
                 if (kind === 'per') {
@@ -9685,12 +10121,14 @@
                         link = { url, rotulo: (l && l.rotulo) || 'Ver ato normativo' };
                     }
                 }
-                return { data: d.data, contado: d.contado, numero: d.numero, prorrogacao: !!d.prorrogacao, kind, nome, link };
+                return { data: d.data, contado: d.contado, numero: d.numero, prorrogacao: !!d.prorrogacao, kind, nome, link, alt: d.alt };
             });
-            return {
+            const cobertura = (prazo.conjuntosMetadata || []).length ? _coberturaPerfil({ conjuntosImportados: prazo.conjuntosMetadata }) : null;
+            _marcarForaCobertura(dias, cobertura);
+            return { cobertura,
                 titulo: prazo.titulo, descricao: prazo.descricao,
                 ini: new Date(prazo.dataInicio), fim: new Date(prazo.dataFinal), n: prazo.diasSolicitados, uteis, regra,
-                dias, conjuntos: prazo.conjuntosMetadata || [], ..._marcosRelatorio(regra, prazo.dataInicio, prazo.detalhamentoDias)
+                dias, conjuntos: prazo.conjuntosMetadata || [], ..._marcosRelatorio(regra, prazo.dataInicio, prazo.detalhamentoDias, prazo.publicacao ? new Date(prazo.publicacao) : null)
             };
         }
 
@@ -9770,6 +10208,11 @@
             .rel-q-nacc { background: #dcfce7; color: #be123c; box-shadow: inset 0 0 0 1.5px #fb7185; }
             .rel-q-perc { background: #dcfce7; color: #7e22ce; box-shadow: inset 0 0 0 1.5px #c084fc; }
             .rel-q-ext { background: #fef3c7; color: #b45309; }
+            .rel-alt { display: block; margin-top: 1px; color: #64748b; }
+            .rel-q-rec { background: repeating-linear-gradient(135deg, #fde68a 0 2px, #fffbeb 2px 5px); color: #92400e; box-shadow: inset 0 0 0 1px #fbbf24; }
+            .rel-barra i.r { background: repeating-linear-gradient(135deg, #f59e0b 0 2px, #fef3c7 2px 5px); }
+            .rel-rec .rel-b { color: #92400e; text-shadow: none; background: repeating-linear-gradient(135deg, #fcd34d 0 3px, #fef3c7 3px 6px); box-shadow: inset 0 0 0 1.5px #f59e0b; }
+            .rel-rec .rel-r { color: #b45309; } .rel-rec .rel-d { color: #92400e; }
             .rel-q-ini { background: #fff; color: #15803d; box-shadow: inset 0 0 0 2px #16a34a; }
             .rel-q-pub { background: #fff; color: #15803d; box-shadow: inset 0 0 0 2px #86efac; }
             .rel-q-fin { background: linear-gradient(135deg, #3b82f6, #16a34a); color: #fff; }
@@ -9777,14 +10220,31 @@
             .rel-leg-q { margin-top: 10px; }
             .rel-ato { display: block; margin-top: 2px; font-size: 10.5px; font-weight: 600; }
             /* Conjuntos online usados: mesma linguagem do app (ícone, nome, descrição e os atos como botões) */
-            .rel-conj { margin-top: 14px; padding-top: 14px; border-top: 1px solid #e9edf3; display: grid; gap: 6px; }
-            .rel-conj > small { font-size: 9.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #64748b; margin-bottom: 2px; }
-            .rel-cj { display: grid; grid-template-columns: 32px 1fr; gap: 6px 12px; align-items: start; padding: 4px 0; break-inside: avoid; page-break-inside: avoid; }
-            .rel-cj-ic { width: 32px; height: 32px; border-radius: 9px; background: #eef4ff; color: #2563eb; display: flex; align-items: center; justify-content: center; }
-            .rel-cj b { display: block; font-size: 12.5px; font-weight: 650; color: #0f172a; }
-            .rel-cj span { display: block; font-size: 11px; line-height: 1.45; color: #64748b; }
-            .rel-cj-atos { grid-column: 2; display: flex; flex-wrap: wrap; gap: 6px; }
-            .rel-cj-atos a, .rel-cj-atos em { display: inline-flex; align-items: center; height: 24px; padding: 0 9px; border: 1px solid #e2e8f0; border-radius: 7px; font-style: normal; font-size: 10.5px; font-weight: 600; color: #334155; text-decoration: none; background: #fff; }
+            /* Conjuntos online usados: mesma estrutura do app, sempre aberta, alinhada à margem do cartão */
+            .rel-conj { margin-top: 12px; padding-top: 12px; border-top: 1px solid #e9edf3; display: grid; gap: 10px; }
+            .rel-conj-cab { display: grid; gap: 2px; }
+            .rel-conj-linha { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+            .rel-vg { display: grid; justify-items: end; gap: 2px; padding-left: 12px; border-left: 1px solid #edf0f4; line-height: 1.05; white-space: nowrap; }
+            .rel-vg small { font-size: 7.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #94a3b8; }
+            .rel-vg b { font-size: 14px; font-weight: 800; background: linear-gradient(100deg, #2563eb, #0d9488 70%, #16a34a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+            .rel-vg b span { font-weight: 500; -webkit-text-fill-color: #a3adbd; margin: 0 1px; }
+            .rel-st { display: flex; align-items: baseline; gap: 7px; margin: 0; font-size: 11px; line-height: 1.45; color: #64748b; }
+            .rel-st i { flex: none; width: 6px; height: 6px; border-radius: 50%; background: #d97706; }
+            .rel-st b { color: #b45309; }
+            .rel-barra i.fo { position: relative; }
+            .rel-q-fo { position: relative; overflow: hidden; }
+            .rel-q-fo::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(135deg, rgba(255,255,255,.7) 0 2px, rgba(255,255,255,0) 2px 5px); }
+            .rel-barra i.fo::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(135deg, rgba(255,255,255,.82) 0 2px, rgba(255,255,255,.25) 2px 4px); }
+            .rel-fora { position: relative; height: 14px; font-size: 9px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #b45309; }
+            .rel-fora span { position: absolute; top: 0; padding-left: 5px; border-left: 2px solid #d97706; line-height: 14px; white-space: nowrap; }
+            .rel-fora span.esq { padding: 0 5px 0 0; border-left: 0; border-right: 2px solid #d97706; }
+            .rel-conj-cab small, .rel-conj > small { flex: none; font-size: 9.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #64748b; }
+            .rel-conj-cab b, .rel-cj b { font-size: 12.5px; font-weight: 650; color: #0f172a; }
+            .rel-cj { display: grid; gap: 3px; break-inside: avoid; page-break-inside: avoid; }
+            .rel-cj p { margin: 0; font-size: 11px; line-height: 1.5; color: #64748b; }
+            .rel-cj-data { font-size: 10.5px; color: #94a3b8; }
+            .rel-cj-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; margin-top: 1px; font-size: 10.5px; }
+            .rel-cj-meta a, .rel-cj-meta em { font-style: normal; font-weight: 600; color: #2563eb; text-decoration: underline; text-decoration-color: #bcd0fa; text-underline-offset: 2px; }
             .rel-rodape { margin-top: 22px; padding-top: 12px; border-top: 1px solid #f0f2f6; display: flex; justify-content: space-between; font-size: 10.5px; color: #94a3b8; }
         `;
 
@@ -9805,28 +10265,34 @@
             };
 
             // Régua
-            let nNac = 0, nPer = 0;
+            let nNac = 0, nPer = 0, nRec = 0;
             const barras = D.dias.map((d, i) => {
                 const c = classe(d, i);
                 if (c === 'fin') return '<i class="e"></i>';
                 if (c === 'ext') return '<i class="z"></i>';
-                if (d.kind && (!D.uteis || !d.contado)) { d.kind === 'per' ? nPer++ : nNac++; return `<i class="${d.kind === 'per' ? 'p' : 'x'}"></i>`; }
-                return c === 'fds' ? '<i class="w"></i>' : '<i></i>';
+                const fo = d.fora ? ' fo' : '';
+                if (c === 'rec') { nRec++; return `<i class="r${fo}"></i>`; }
+                if (d.kind && (!D.uteis || !d.contado)) { d.kind === 'per' ? nPer++ : nNac++; return `<i class="${d.kind === 'per' ? 'p' : 'x'}${fo}"></i>`; }
+                return c === 'fds' ? `<i class="w${fo}"></i>` : `<i class="${fo.trim()}"></i>`;
             }).join('');
+            const iFora = D.dias.findIndex(d => d.fora === 'depois');
+            let marcaRel = '';
+            if (iFora >= 0) { const l = iFora / N * 100; marcaRel = `<div class="rel-fora"><span class="${l > 55 ? 'esq' : ''}" style="${l > 55 ? 'right:' + (100 - l).toFixed(2) : 'left:' + l.toFixed(2)}%">fim do conjunto · ${ddmm(new Date(D.cobertura.ate + 'T00:00:00'))}</span></div>`; }
             let meses = '';
             D.dias.forEach((d, i) => { if (i === 0 || d.data.getDate() === 1) { const l = i / N * 100; if (l < 92) meses += `<span style="left:${l.toFixed(2)}%">${MESES_ABREV[d.data.getMonth()]}</span>`; } });
             const leg = [`<span><i style="background:#86efac"></i>${D.uteis ? 'Contado' : 'Corrido'}</span>`,
                 D.uteis ? '<span><i style="background:#e2e8f0"></i>Fim de semana</span>' : '',
                 nNac ? `<span><i style="background:#fb7185"></i>Feriado nacional (${nNac})</span>` : '',
                 nPer ? `<span><i style="background:#c084fc"></i>Feriado do perfil (${nPer})</span>` : '',
+                nRec ? `<span><i style="background:repeating-linear-gradient(135deg,#f59e0b 0 2px,#fef3c7 2px 4px)"></i>Recesso forense (${nRec})</span>` : '',
                 D.prorrogadoDe ? '<span><i style="background:repeating-linear-gradient(135deg,#f59e0b 0 2px,#fcd34d 2px 4px)"></i>Prorrogação</span>' : '',
                 '<span><i style="background:linear-gradient(135deg,#3b82f6,#16a34a)"></i>Prazo final</span>'].join('');
 
             // Resumo
             const r = D.regra || {};
-            const rotIni = r.ini === 'disp' ? 'Disponibilização' : r.ini === 'inc' ? '1º dia do prazo' : (r.uteis || r.s310) ? 'Intimação' : 'Data de início';
+            const rotIni = r.ini === 'disp' ? 'Disponibilização' : r.ini === 'inc' ? '1º dia do prazo' : _ehIntimacao(r) ? 'Intimação' : 'Data de início';
             const pRegra = regraNomeCurto(D.regra);
-            const ferContados = D.dias.filter((d, i) => d.kind && !d.prorrogacao && (D.uteis ? !d.contado : true));
+            const ferContados = D.dias.filter((d, i) => d.kind && d.kind !== 'rec' && !d.prorrogacao && (D.uteis ? !d.contado : true));
             const regraNome = _nomeRegraRelatorio(D.regra);
 
             // Nota
@@ -9834,9 +10300,11 @@
             if (r.ini === 'disp' && D.publicacao) nota = `Disponibilizado no DJe em ${dia(D.ini)}; considera-se publicado em ${dia(D.publicacao)}, e a contagem começa no dia útil seguinte (Lei 11.419/2006, art. 4º, §§ 3º e 4º).`;
             else if (r.ini === 'inc') nota = 'O dia informado conta como dia 1 do prazo (Código Penal, art. 10).';
             else if (D.inicioAdiado) nota = `Intimação em ${dia(D.ini)}; a contagem começa no 1º dia útil seguinte, ${dia(D.inicioAdiado)} (Súmula 310 do STF).`;
-            else if (D.uteis) nota = 'O dia da intimação/publicação não conta: o dia 1 é o próximo dia útil.';
+            else if (D.uteis) nota = (_regraPorOpcoes(r) || {}).id === 'uc' ? 'O dia informado não conta: o dia 1 é o próximo dia útil.' : 'O dia da intimação/publicação não conta: o dia 1 é o próximo dia útil.';
             else nota = 'O dia informado não conta: o dia 1 é o dia seguinte.';
             if (D.prorrogadoDe) nota += ` O prazo terminaria em ${dia(D.prorrogadoDe)}, dia não útil, e foi prorrogado para o próximo dia útil.`;
+            const recsRel = D.dias.filter(d => d.kind === 'rec');
+            if (recsRel.length) nota += ` A contagem ficou suspensa de ${dia(recsRel[0].data)} a ${dia(recsRel[recsRel.length - 1].data)}, no recesso forense (${RECESSO_REF}).`;
 
             // Quadradinhos dos dias (resumido), como no export anterior, nas cores novas
             const sq = (cls, n, titulo) => `<span class="rel-q rel-q-${cls}" title="${esc(titulo || '')}">${n}</span>`;
@@ -9851,22 +10319,23 @@
                 marcaMes(d.data);
                 const c = classe(d, i);
                 const k = c === 'cnt' ? (d.kind && !D.uteis ? d.kind + 'c' : 'cnt') : c;
-                quadros += sq(k, d.data.getDate(), d.nome || '');
+                quadros += sq(k + (d.fora ? ' rel-q-fo' : ''), d.data.getDate(), (d.nome || '') + (d.fora ? ' (fora do conjunto)' : ''));
             });
             const legQ = [['cnt', D.uteis ? 'Dia contado' : 'Dia corrido'], D.uteis ? ['fds', 'Fim de semana'] : null,
-                nNac ? ['nac', 'Feriado fixo/móvel'] : null, nPer ? ['per', 'Feriado do perfil'] : null,
+                nNac ? ['nac', 'Feriado fixo/móvel'] : null, nPer ? ['per', 'Feriado do perfil'] : null, nRec ? ['rec', 'Recesso forense'] : null,
                 D.prorrogadoDe ? ['ext', 'Prorrogação'] : null, r.ini !== 'inc' ? ['ini', 'Data informada'] : null,
-                D.publicacao ? ['pub', 'Publicação'] : null, ['fin', 'Prazo final']].filter(Boolean)
+                D.publicacao ? ['pub', 'Publicação'] : null, D.dias.some(d => d.fora) ? ['cnt rel-q-fo', 'Fora do conjunto'] : null, ['fin', 'Prazo final']].filter(Boolean)
                 .map(([k, t]) => `<span><i class="rel-q rel-q-${k} rel-q-mini"></i>${t}</span>`).join('');
 
             // Linha do tempo (completo)
             let linha = '';
             if (completo) {
+                const altRel = d => d.alt && _explicarAlteracoes() ? `<span class="rel-alt">${esc(_textoAlteracao(d.alt, r))}</span>` : '';
                 const it = (cls, badge, data, rot, desc) => `<div class="rel-it rel-${cls}"><span class="rel-b">${badge}</span><div><div class="rel-t">${dm(data)} <span>· ${DIAS_MEDIOS[data.getDay()]}${cls === 'fds' ? ' · fim de semana' : ''}</span></div>${rot ? `<div class="rel-r">${rot}</div>` : ''}${desc ? `<div class="rel-d">${desc}</div>` : ''}</div></div>`;
                 const marcos = [];
                 if (r.ini === 'disp' && D.publicacao) { marcos.push(it('ms', '◆', D.ini, 'Disponibilizado no DJe', 'Data informada')); marcos.push(it('ms', '◆', D.publicacao, 'Considera-se publicado', '1º dia útil após a disponibilização')); }
                 else if (r.ini !== 'inc') {
-                    marcos.push(it('ms', '◆', D.ini, (r.uteis || r.s310) ? 'Intimação / publicação' : 'Data de início', 'Não conta na contagem'));
+                    marcos.push(it('ms', '◆', D.ini, _ehIntimacao(r) ? 'Intimação / publicação' : 'Data de início', 'Não conta na contagem'));
                     if (D.inicioAdiado) marcos.push(it('ms', '↷', D.inicioAdiado, 'Início adiado', 'Súmula 310 do STF: o prazo começa no 1º dia útil'));
                 }
                 if (marcos.length) linha += `<div class="rel-mes">Antes da contagem</div>${marcos.join('')}`;
@@ -9881,11 +10350,21 @@
                     const c = classe(d, i);
                     const num = d.numero != null ? String(d.numero).padStart(2, '0') : '';
                     const rotK = d.kind === 'per' ? 'Feriado do perfil' : 'Feriado nacional';
+                    if (c === 'rec') {
+                        // Dias seguidos de recesso no mesmo mês: uma linha só
+                        const ant = D.dias[i - 1];
+                        if (i > 0 && classe(ant, i - 1) === 'rec' && ant.data.getMonth() === d.data.getMonth()) return;
+                        let j = i; while (j + 1 < N && classe(D.dias[j + 1], j + 1) === 'rec' && D.dias[j + 1].data.getMonth() === d.data.getMonth()) j++;
+                        const qtd = j - i + 1;
+                        const quando = qtd === 1 ? dm(d.data) : `${diaExt(d.data)} a ${dm(D.dias[j].data)}`;
+                        linha += `<div class="rel-it rel-rec"><span class="rel-b">${qtd}</span><div><div class="rel-t">${quando} <span>· ${qtd} ${qtd === 1 ? 'dia' : 'dias'}</span></div><div class="rel-r">Recesso forense</div><div class="rel-d">Prazo suspenso (${esc(RECESSO_REF)})</div></div></div>`;
+                        return;
+                    }
                     if (c === 'fin') linha += it('fin', d.prorrogacao ? '→' : num, d.data, 'Prazo final', d.prorrogacao ? 'Primeiro dia útil após o vencimento.' : 'Último dia do prazo.');
                     else if (c === 'ext') linha += it('ext', '→', d.data, 'Prorrogação', `${d.nome ? esc(d.nome) + ' · ' : ''}dia não útil`);
-                    else if (c === 'nac' || c === 'per') linha += it(c, '✕', d.data, rotK, `${esc(d.nome)} — suspensão de prazo${linkHTML(d.link)}`);
+                    else if (c === 'nac' || c === 'per') linha += it(c, '✕', d.data, rotK, `${esc(d.nome)} — suspensão de prazo${altRel(d)}${linkHTML(d.link)}`);
                     else if (c === 'fds') linha += it('fds', '', d.data, '', '');
-                    else linha += it('cnt', num, d.data, d.kind ? rotK : '', [d.kind ? `${esc(d.nome)} · contado (dias corridos)` : '', d.numero === 1 ? (r.ini === 'inc' ? 'Dia informado, computado.' : 'Início da contagem.') : ''].filter(Boolean).join(' · ') + (d.kind ? linkHTML(d.link) : ''));
+                    else linha += it('cnt', num, d.data, d.kind ? rotK : '', [d.kind ? `${esc(d.nome)} · contado (dias corridos)` : '', d.numero === 1 ? (r.ini === 'inc' ? 'Dia informado, computado.' : 'Início da contagem.') : ''].filter(Boolean).join(' · ') + altRel(d) + (d.kind ? linkHTML(d.link) : ''));
                 });
             }
 
@@ -9899,14 +10378,20 @@
                 }).join('<div class="rel-mes">');
             }
 
-            const quando = d => { let m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ''); if (m) return `${m[3]}/${m[2]}/${m[1]}`; m = /^(\d{2})-(\d{2})-(\d{4})/.exec(d || ''); return m ? `${m[1]}/${m[2]}/${m[3]}` : (d || ''); };
-            const icNuvem = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 1 0 6 16.9"/><path d="M8 19h9.5"/></svg>';
-            const conj = (D.conjuntos || []).length ? `<div class="rel-conj"><small>Conjuntos online usados</small>${D.conjuntos.map(c => {
+            const cjs = D.conjuntos || [];
+            const blocoCj = (c, comNome) => {
                 const ls = obterLinksDoConjunto(c);
-                const sub = [c.descricao, c.dataAtualizacao ? `atualizado em ${quando(c.dataAtualizacao)}` : ''].filter(Boolean).map(esc).join(' · ');
+                const data = c.dataAtualizacao ? `<span class="rel-cj-data">Atualizado em ${esc(_dataConjunto(c.dataAtualizacao))}</span>` : '';
                 const atos = ls.map(l => contexto === 'print' ? `<a href="${esc(l.url)}">${esc(l.rotulo || 'Ato normativo')} ↗</a>` : `<em>${esc(l.rotulo || 'Ato normativo')}</em>`).join('');
-                return `<div class="rel-cj"><div class="rel-cj-ic">${icNuvem}</div><div><b>${esc(c.nome)}</b>${sub ? `<span>${sub}</span>` : ''}</div>${atos ? `<div class="rel-cj-atos">${atos}</div>` : ''}</div>`;
-            }).join('')}</div>` : '';
+                return `<div class="rel-cj">${comNome ? `<b>${esc(c.nome)}</b>` : ''}${c.descricao ? `<p>${esc(c.descricao)}</p>` : ''}${data}${atos ? `<div class="rel-cj-meta">${atos}</div>` : ''}</div>`;
+            };
+            const cobRel = D.cobertura;
+            const vigRel = cobRel ? `<div class="rel-vg"><small>Cobre</small><b>${_anosCobertura(cobRel)}</b></div>` : '';
+            const foraRel = _textoForaCobertura(D);
+            const avisoRel = foraRel ? `<p class="rel-st"><i></i><span>${foraRel}</span></p>` : '';
+            const conj = !cjs.length ? '' : cjs.length === 1
+                ? `<div class="rel-conj"><div class="rel-conj-linha"><div class="rel-conj-cab"><small>Conjunto online usado</small><b>${esc(cjs[0].nome)}</b></div>${vigRel}</div>${avisoRel}${blocoCj(cjs[0], false)}</div>`
+                : `<div class="rel-conj"><div class="rel-conj-linha"><small>Conjuntos online usados</small>${vigRel}</div>${avisoRel}${cjs.map(c => blocoCj(c, true)).join('')}</div>`;
 
             const hoje = new Date();
             return `
@@ -9924,7 +10409,7 @@
         ${completo ? `<div class="rel-regua">
             <div class="rel-regua-topo"><div class="rel-ponta"><b>${ddmm(D.dias[0].data)}</b><small>1º dia do período</small></div><div class="rel-meio">${N} ${N === 1 ? 'dia' : 'dias'} no calendário</div><div class="rel-ponta dir"><b>${ddmm(D.fim)}</b><small>${D.prorrogadoDe ? 'prazo final (prorrogado)' : 'prazo final'}</small></div></div>
             <div class="rel-barra${N > 60 ? ' densa' : ''}">${barras}</div>
-            <div class="rel-meses">${meses}</div>
+            <div class="rel-meses">${meses}</div>${marcaRel}
             <div class="rel-leg">${leg}</div>
         </div>` : `<div class="rel-dias"><div class="rel-dias-t">Dias considerados</div><div class="rel-quadros">${quadros}</div><div class="rel-leg rel-leg-q">${legQ}</div></div>`}
         <div class="rel-resumo">
@@ -11035,8 +11520,11 @@ ${_htmlRelatorio(D, completo, 'print')}
                     motivo: dia.motivo,
                     numero: dia.numero,
                     prorrogacao: dia.prorrogacao || undefined,
+                    rec: dia.rec || undefined,
+                    alt: dia.alt || undefined,
                     arquivo: feriadosArquivoMap.get(formatarDataCompleta(dia.data)) || null
                 })),
+                publicacao: infoCalculo && infoCalculo.publicacao ? new Date(infoCalculo.publicacao) : undefined,
                 feriadosUsados: {
                     fixos: {...feriadosFixos},
                     moveis: {...feriadosMoveis},
@@ -11255,6 +11743,8 @@ ${_htmlRelatorio(D, completo, 'print')}
         window.addEventListener('resize', _posicionarFita);
         function _mostrarNaFita(toast) {
             const cont = document.getElementById('toastContainer');
+            // Aviso criado durante a carga, antes da fita existir: mostra assim que a página montar
+            if (!cont) { document.addEventListener('DOMContentLoaded', () => _mostrarNaFita(toast), { once: true }); return; }
             toast.classList.remove('aviso-ctx', 'acima', 'oculto');
             toast.style.left = toast.style.top = '';
             _posicionarFita();
