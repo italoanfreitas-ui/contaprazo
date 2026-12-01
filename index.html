@@ -6616,7 +6616,7 @@
                     g = p.grupo;
                     const on = idAtual === p.id;
                     lista += `<button type="button" class="rm-op${on ? ' on' : ''}" role="option" aria-selected="${on}" data-aj="${escapeHtml(p.ajuda)}" onclick="escolherRegraContagem('${p.id}'); alternarRegraPicker(false)">
-                        <strong>${escapeHtml(p.titulo)}</strong><span class="rm-ref">${escapeHtml(p.ref)}${p.recesso ? '<em class="rm-rec"> · inclui recesso</em>' : ''}</span><span class="rm-vs">${visto}</span></button>`;
+                        <strong>${escapeHtml(p.titulo)}</strong><span class="rm-ref">${escapeHtml(p.ref)}${p.recesso ? '<em class="rm-rec"> · inclui recesso forense</em>' : ''}</span><span class="rm-vs">${visto}</span></button>`;
                 });
                 const persOn = idAtual === 'pers';
                 lista += `<div class="rm-sep" role="presentation"></div><button type="button" class="rm-op rm-pers${persOn ? ' on' : ''}" role="option" aria-selected="${persOn}" data-aj="Monte a regra: dias úteis ou corridos, o que é o dia informado e se prorroga." onclick="abrirRegraPersonalizada()">
