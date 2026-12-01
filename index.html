@@ -810,7 +810,7 @@
         }
         .res-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--cp-focus); }
         /* Três ações de mesmo peso: salvar, exportar e Google Agenda */
-        .res-acoes > .res-btn { flex: 1 1 0; min-width: 0; }
+        .res-acoes > .res-btn { flex: 1 1 auto; min-width: 0; }
         .res-btn span { overflow: hidden; text-overflow: ellipsis; }
         .res-btn svg { flex: none; }
         .res-btn-salvar svg { color: var(--color-green-600); }
@@ -821,7 +821,7 @@
         @media (max-width: 480px) { .res-acoes { flex-wrap: wrap; } .res-acoes > .res-btn-salvar { flex-basis: 100%; } }
         /* Coluna estreita (barra lateral + duas colunas): os três botões não cabem sem cortar o texto */
         .resultado { container-type: inline-size; }
-        @container (max-width: 600px) { .res-acoes { flex-wrap: wrap; } .res-acoes > .res-btn-salvar { flex-basis: 100%; } }
+        @container (max-width: 530px) { .res-acoes { flex-wrap: wrap; } .res-acoes > .res-btn-salvar { flex-basis: 100%; } }
 
         /* Corpo: detalhamento + conjuntos */
         .res-corpo { padding: 18px 24px 20px; display: grid; gap: 14px; }
