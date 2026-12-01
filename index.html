@@ -1427,6 +1427,12 @@
             .mp-item > .vg { display: none; }
             .mp-tl { width: 36px; height: 36px; }
         }
+        .modal-nota { color: var(--cp-muted); font-size: 0.84rem; }
+        .modal-st { display: flex; align-items: baseline; gap: 8px; margin: 0; font-size: 0.84rem; }
+        .modal-st[hidden] { display: none; }
+        .modal-st::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; transform: translateY(-1px); }
+        .modal-st.ok { color: #15803d; } .modal-st.ok::before { background: #22c55e; box-shadow: 0 0 0 3px #dcfce7; }
+        .modal-st.erro { color: #be123c; } .modal-st.erro::before { background: #f43f5e; box-shadow: 0 0 0 3px #ffe4e6; }
         .modal-perfis-empty { padding: 28px; border: 1px dashed #e3e8ef; border-radius: 12px; text-align: center; color: var(--cp-muted); font-size: 0.88rem; }
 
         .modal-input-small { width: 100%; height: 46px; padding: 0 13px; border: 1px solid #dde3ec; border-radius: 12px; font-size: 0.92rem; font-weight: 600; color: var(--cp-ink); background: #fff; transition: border-color 0.18s var(--cp-ease), box-shadow 0.18s var(--cp-ease); }
@@ -4860,17 +4866,17 @@
     <div class="modal" id="modalMigracaoLinks" data-no-backdrop-close="true">
         <div class="modal-content">
             <div class="modal-header" data-rotulo="Atualização">
-                <span class="modal-header-title">Atualização necessária</span>
+                <span class="modal-header-title">Atualizar seus conjuntos de feriados</span>
             </div>
-            <div class="modal-body" style="line-height: 1.6;">
-                <p style="margin:0 0 10px;">O aplicativo passou a suportar <strong>múltiplos atos normativos por conjunto de feriados</strong>, permitindo que conjuntos de mais de um ano referenciem cada decreto, portaria ou resolução individualmente.</p>
-                <p style="margin:0 0 10px;">Para isso, os conjuntos que você já importou precisam ser <strong>re-baixados do GitHub</strong> com os novos metadados. Nenhuma data salva nos seus perfis será alterada.</p>
-                <p style="margin:0 0 14px; color:#6b7280; font-size:0.9em;">O aplicativo será recarregado ao final. É necessário concordar para garantir o funcionamento correto do app.</p>
-                <div id="migracaoLinksStatus" style="display:none; padding: 10px 12px; border-radius: 8px; background: #f0fdf4; color: #15803d; font-size: 0.9em; border: 1px solid #bbf7d0;"></div>
-                <div id="migracaoLinksErro" style="display:none; padding: 10px 12px; border-radius: 8px; background: #fef2f2; color: #b91c1c; font-size: 0.9em; border: 1px solid #fecaca;"></div>
+            <div class="modal-body">
+                <p>Os conjuntos online agora trazem o link de cada decreto, portaria ou resolução, inclusive quando um conjunto reúne atos de mais de um ano.</p>
+                <p>Para mostrar esses links no detalhamento, o app vai baixar de novo os conjuntos que você usa.</p>
+                <p class="modal-nota">Suas datas e seus prazos não mudam. A página recarrega no fim.</p>
+                <p class="modal-st ok" id="migracaoLinksStatus" hidden></p>
+                <p class="modal-st erro" id="migracaoLinksErro" hidden></p>
             </div>
             <div class="modal-buttons">
-                <button class="btn btn-primary" id="btnExecutarMigracaoLinks" onclick="executarMigracaoLinks()">Atualizar conjuntos</button>
+                <button class="btn btn-primary" id="btnExecutarMigracaoLinks" onclick="executarMigracaoLinks()">Atualizar agora</button>
             </div>
         </div>
     </div>
@@ -4878,14 +4884,13 @@
     <div class="modal" id="modalMigracaoDados" data-no-backdrop-close="true">
         <div class="modal-content">
             <div class="modal-header" data-rotulo="Atualização">
-                <span class="modal-header-title">Atualização de dados</span>
+                <span class="modal-header-title">Atualizar os dados dos perfis</span>
             </div>
-            <div class="modal-body" style="line-height: 1.6;">
-                <p style="margin:0 0 10px;">Uma atualização foi identificada nos seus perfis de feriados.</p>
-                <p style="margin:0 0 10px;">Para que os <strong>links dos atos normativos</strong> apareçam corretamente no detalhamento do cálculo, é necessário atualizar os dados de feriados de todos os perfis.</p>
-                <p style="margin:0 0 14px; color:#6b7280; font-size:0.9em;">Isso será feito automaticamente agora. O aplicativo será recarregado ao final.</p>
-                <div id="migracaoStatus" style="display:none; padding: 10px 12px; border-radius: 8px; background: #f0fdf4; color: #15803d; font-size: 0.9em; border: 1px solid #bbf7d0;"></div>
-                <div id="migracaoErro" style="display:none; padding: 10px 12px; border-radius: 8px; background: #fef2f2; color: #b91c1c; font-size: 0.9em; border: 1px solid #fecaca;"></div>
+            <div class="modal-body">
+                <p>Encontramos dados antigos nos seus perfis de feriados. Para os links dos atos aparecerem no detalhamento do cálculo, o app vai atualizar os perfis agora.</p>
+                <p class="modal-nota">Suas datas e seus prazos não mudam. A página recarrega no fim.</p>
+                <p class="modal-st ok" id="migracaoStatus" hidden></p>
+                <p class="modal-st erro" id="migracaoErro" hidden></p>
             </div>
             <div class="modal-buttons">
                 <button class="btn btn-primary" id="btnExecutarMigracao" onclick="executarMigracaoForcada()">Atualizar agora</button>
@@ -4973,10 +4978,11 @@
                 </button>
             </div>
             <div class="modal-body">
-                <p>Guarda os <strong id="qtdFeriadosAtuais">0</strong> feriados personalizados atuais com um nome, para usar depois.</p>
+                <p id="criarPerfilTexto">Um perfil guarda as datas que você marcou, com um nome, para usar depois.</p>
+                <p class="modal-nota" id="criarPerfilNota"></p>
                 <div class="modal-input-group">
                     <label for="inputNomePerfil">Nome do perfil</label>
-                    <input type="text" id="inputNomePerfil" class="modal-input-small" maxlength="30" placeholder="Ex.: TJSP, TRT5, Escritório">
+                    <input type="text" id="inputNomePerfil" class="modal-input-small" maxlength="30" placeholder="Ex.: Escritório, Comarca de Ilhéus">
                 </div>
             </div>
             <div class="modal-buttons">
@@ -5018,6 +5024,7 @@
                 </button>
             </div>
             <div class="modal-body">
+                <p>O novo nome aparece no seletor de perfil e nos prazos salvos daqui para a frente.</p>
                 <div class="modal-input-group">
                     <label for="inputRenomearPerfil">Novo nome</label>
                     <input type="text" id="inputRenomearPerfil" class="modal-input-small" maxlength="30">
@@ -5680,7 +5687,10 @@
         // === Modais de Perfil ===
 
         function abrirModalCriarPerfil() {
-            document.getElementById('qtdFeriadosAtuais').textContent = feriadosPersonalizados.size;
+            const n = feriadosPersonalizados.size;
+            document.getElementById('criarPerfilNota').textContent = n
+                ? `As ${n} ${n === 1 ? 'data marcada agora entra' : 'datas marcadas agora entram'} no perfil novo.`
+                : 'Ainda não há datas marcadas: o perfil começa vazio, e você adiciona pelo calendário ou pelo Editor de Feriados.';
             document.getElementById('inputNomePerfil').value = '';
             document.getElementById('modalCriarPerfil').classList.add('active');
             setTimeout(() => document.getElementById('inputNomePerfil').focus(), 100);
@@ -9498,9 +9508,9 @@
 
             btn.disabled = true;
             btn.textContent = 'Atualizando…';
-            erroEl.style.display = 'none';
-            statusEl.style.display = '';
-            statusEl.textContent = 'Buscando dados dos conjuntos no GitHub…';
+            erroEl.hidden = true;
+            statusEl.hidden = false;
+            statusEl.textContent = 'Baixando os conjuntos…';
 
             try {
                 const manifestUrl = adicionarCacheBusting(`${GITHUB_RAW_BASE_URL}/manifest.json`);
@@ -9512,7 +9522,7 @@
                 const manifestMap = new Map();
                 manifest.conjuntos.forEach(c => manifestMap.set(c.arquivo, c));
 
-                statusEl.textContent = 'Atualizando metadados dos conjuntos…';
+                statusEl.textContent = 'Atualizando os perfis…';
 
                 function normalizarEntrada(existente) {
                     const entry = manifestMap.get(existente.arquivo);
@@ -9546,7 +9556,7 @@
 
             } catch (e) {
                 console.error('Erro na migração de links:', e);
-                erroEl.style.display = '';
+                erroEl.hidden = false;
                 erroEl.textContent = `Erro: ${e.message}. Verifique sua conexão e tente novamente.`;
                 btn.disabled = false;
                 btn.textContent = 'Tentar novamente';
@@ -9602,8 +9612,8 @@
 
             btn.disabled = true;
             btn.textContent = 'Atualizando…';
-            erroEl.style.display = 'none';
-            statusEl.style.display = '';
+            erroEl.hidden = true;
+            statusEl.hidden = false;
             statusEl.textContent = 'Buscando dados dos conjuntos online…';
 
             try {
@@ -9657,8 +9667,8 @@
                 setTimeout(() => location.reload(), 900);
 
             } catch (err) {
-                statusEl.style.display = 'none';
-                erroEl.style.display = '';
+                statusEl.hidden = true;
+                erroEl.hidden = false;
                 erroEl.textContent = err.message || 'Erro durante a atualização. Verifique sua conexão e tente novamente.';
                 btn.disabled = false;
                 btn.textContent = 'Tentar novamente';
