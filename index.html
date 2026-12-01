@@ -1522,6 +1522,64 @@
             max-width: 80ch;
         }
         .help-section li::marker { color: var(--color-blue-500); }
+        /* ==================== AJUDA ==================== */
+        .aj-topo { padding-bottom: 18px; }
+        .aj-busca-linha { display: flex; gap: 10px; align-items: center; }
+        .aj-busca { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 14px; border: 1px solid #dde3ec; border-radius: 12px; background: #fff; color: var(--cp-faint); cursor: text;
+            transition: border-color 0.18s var(--cp-ease), box-shadow 0.18s var(--cp-ease); }
+        .aj-busca:focus-within { border-color: #93b4f5; box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12); color: var(--color-blue-600); }
+        .aj-busca input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; box-shadow: none; padding: 0; font: inherit; font-size: 0.95rem; color: var(--cp-ink); }
+        .aj-ir { display: none; height: 46px; padding: 0 12px; border: 1px solid #dde3ec; border-radius: 12px; background: #fff; font: inherit; font-size: 0.88rem; font-weight: 600; color: var(--cp-text); }
+        .aj-busca-info { margin: 10px 0 0; font-size: 0.8rem; color: var(--cp-muted); }
+        .aj-layout { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 20px; align-items: start; }
+        .aj-indice { position: sticky; top: 20px; display: grid; gap: 1px; padding: 10px; background: #fff; border: 1px solid var(--cp-line); border-radius: 14px; box-shadow: var(--cp-shadow-card); }
+        .aj-indice small { padding: 4px 10px 8px; font-size: 0.58rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cp-faint); }
+        .aj-indice a { padding: 7px 10px; border-radius: 8px; font-size: 0.82rem; font-weight: 600; color: var(--cp-muted); text-decoration: none; transition: background-color 0.15s var(--cp-ease), color 0.15s var(--cp-ease); }
+        .aj-indice a:hover { background: #f3f6fa; color: var(--cp-ink); }
+        .aj-indice a.on { background: #eef4ff; color: #1d4ed8; }
+        .aj-indice a[hidden] { display: none; }
+        .aj-indice a:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--cp-focus); }
+        .aj-sec { --tp: 22px; --tx: 24px; scroll-margin-top: 20px; }
+        .aj-sec[hidden], .aj-nada[hidden] { display: none; }
+        .aj-tit { margin: 8px 0 0; font-size: 1.25rem; font-weight: 750; letter-spacing: -0.02em; color: var(--cp-ink); }
+        .aj-sec > p, .aj-perigo-linha p { max-width: 68ch; margin: 0 0 12px; line-height: 1.7; color: var(--cp-text); font-size: 0.92rem; }
+        .aj-sec > p:last-child { margin-bottom: 0; }
+        .aj-lista { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 0; margin: 0; }
+        .aj-lista dt, .aj-lista dd { padding: 11px 0; border-top: 1px solid #f0f2f6; }
+        .aj-lista dt:first-of-type, .aj-lista dt:first-of-type + dd { border-top: 0; padding-top: 2px; }
+        .aj-lista dt { padding-right: 16px; font-size: 0.86rem; font-weight: 650; color: var(--cp-ink); }
+        .aj-lista dd { margin: 0; max-width: 64ch; font-size: 0.9rem; line-height: 1.65; color: var(--cp-text); }
+        .aj-passos { margin: 6px 0 0; padding-left: 20px; display: grid; gap: 6px; font-size: 0.9rem; line-height: 1.6; }
+        .aj-passos li::marker { font-weight: 700; color: var(--color-blue-600); }
+        .aj-og { display: inline-flex; align-items: center; gap: 5px; font-weight: 650; }
+        .aj-og::before { content: ""; width: 7px; height: 7px; border-radius: 50%; }
+        .aj-og.nac { color: #be123c; } .aj-og.nac::before { background: #fb7185; }
+        .aj-og.cj { color: #1d4ed8; } .aj-og.cj::before { background: #3b82f6; }
+        .aj-og.vc { color: #7e22ce; } .aj-og.vc::before { background: #c084fc; }
+        .aj-faq { border-top: 1px solid #f0f2f6; }
+        .aj-faq:first-of-type { border-top: 0; }
+        .aj-faq summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 2px; cursor: pointer; list-style: none; font-size: 0.92rem; font-weight: 650; color: var(--cp-ink); }
+        .aj-faq summary::-webkit-details-marker { display: none; }
+        .aj-faq summary::after { content: ""; flex: none; width: 8px; height: 8px; margin-right: 4px; border-right: 2px solid #94a3b8; border-bottom: 2px solid #94a3b8; transform: rotate(45deg) translateY(-2px); transition: transform 0.2s var(--cp-ease); }
+        .aj-faq[open] summary::after { transform: rotate(-135deg) translateY(-2px); }
+        .aj-faq summary:hover { color: var(--color-blue-600); }
+        .aj-faq summary:focus-visible { outline: none; border-radius: 8px; box-shadow: 0 0 0 2px var(--cp-focus); }
+        .aj-faq p { margin: 0 0 14px; max-width: 68ch; font-size: 0.9rem; line-height: 1.7; color: var(--cp-text); }
+        .aj-perigo-linha { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+        .aj-perigo-linha p { margin: 0; }
+        .aj-btn-perigo { color: #e11d48 !important; }
+        .aj-btn-perigo:hover { background: #fff1f3 !important; border-color: #fecdd3 !important; }
+        mark.aj-marca { background: #fef3c7; color: inherit; border-radius: 3px; padding: 0 1px; }
+        @media (max-width: 1100px) {
+            .aj-layout { grid-template-columns: minmax(0, 1fr); }
+            .aj-indice { display: none; }
+            .aj-ir { display: block; flex: none; width: 116px; }
+        }
+        @media (max-width: 560px) {
+            .aj-lista { grid-template-columns: minmax(0, 1fr); }
+            .aj-lista dt { padding-bottom: 2px; }
+            .aj-lista dd { border-top: 0; padding-top: 0; }
+        }
         .help-tabela-wrap { overflow-x: auto; margin: 4px 0 14px; border: 1px solid var(--cp-line); border-radius: 12px; }
         .help-tabela { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 0.84rem; color: var(--cp-text); }
         .help-tabela th { text-align: left; padding: 10px 12px; background: #fafbfc; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cp-muted); border-bottom: 1px solid var(--cp-line); }
@@ -4178,360 +4236,158 @@
 
         <!-- Página de Ajuda -->
         <div id="paginaAjuda" class="page-content">
-            <div class="help-section">
-                <h3>
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <!-- brilho principal -->
-    <path d="M12 3l1.5 3.5L17 8l-3.5 1.5L12 13l-1.5-3.5L7 8l3.5-1.5L12 3z" />
-
-    <!-- brilhos secundários -->
-    <path d="M5 14l1 2 2 1-2 1-1 2-1-2-2-1 2-1 1-2z" />
-    <path d="M17 14l.8 1.6 1.6.8-1.6.8-.8 1.6-.8-1.6-1.6-.8 1.6-.8.8-1.6z" />
-                    </svg>
-                    Bem-vindo ao ContaPrazo
-                </h3>
-                <p>
-                    O <strong>ContaPrazo</strong> é uma calculadora de prazos que auxilia no cálculo de datas finais, considerando prazos em dias úteis ou corridos, bem como feriados nacionais, móveis e personalizados.
-                </p>
-				<p>
-				A ferramenta nasceu da experiência cotidiana com a gestão de múltiplos prazos, em contextos nos quais diferentes regras de contagem convivem e exigem atenção constante. A necessidade de organizar datas, evitar inconsistências e tornar os fluxos mais previsíveis motivou o desenvolvimento de uma solução simples, capaz de centralizar a contagem de prazos e apoiar a administração de compromissos que dependem de precisão e confiabilidade.
-				</p>
-
-				<p>
-				Espero que seja útil!
-				</p>
-            </div>
-
-            <div class="help-section">
-                <h3>
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                        <line x1="16" y1="2" x2="16" y2="6"></line>
-                        <line x1="8" y1="2" x2="8" y2="6"></line>
-                        <line x1="3" y1="10" x2="21" y2="10"></line>
-                    </svg>
-                    Como usar a calculadora
-                </h3>
-                <ul>
-                    <li><strong>Data informada:</strong> o nome do campo muda conforme a regra de contagem (data da publicação ou intimação, data de disponibilização ou data de início). Nas regras processuais, a palavra sublinhada troca entre publicação e disponibilização no DJe. O botão "Hoje" preenche a data atual.</li>
-                    <li><strong>Quantidade de dias:</strong> quantos dias contar. Os atalhos 5, 10, 15 e 30 preenchem o campo.</li>
-                    <li><strong>Regra de contagem:</strong> diz se os dias são úteis ou corridos, se o dia informado conta e o que acontece quando o último dia não é útil. Fica recolhida mostrando a regra ativa; clique em "Alterar" para escolher outra. Veja a seção abaixo.</li>
-                    <li><strong>Descrição:</strong> opcional, para identificar o cálculo (ex.: "Contestação · Proc. 0001234-56").</li>
-                    <li><strong>Mais opções:</strong> escolha o perfil de feriados (ex.: TJBA), quais tipos de feriado considerar (fixos, móveis, personalizados) e se o calendário deve mostrar o período depois do cálculo.</li>
-                    <li><strong>Calcular:</strong> clique em "Calcular Prazo". A página rola até o resultado.</li>
-                </ul>
-            </div>
-
-            <div class="help-section">
-                <h3>
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
-                    Regras de Contagem
-                </h3>
-                <p>Escolha a regra pela lei aplicável. Em todas, exceto no prazo penal material, <strong>o dia informado não conta</strong>: o dia 1 é o dia seguinte (ou o próximo dia útil, em dias úteis).</p>
-                <div class="help-tabela-wrap">
-                    <table class="help-tabela">
-                        <thead><tr><th>Regra</th><th>Dias</th><th>O dia informado</th><th>Recesso (20/12 a 20/01)</th></tr></thead>
-                        <tbody>
-                            <tr><td><strong>Dias úteis comuns</strong><br><small>sem regra processual</small></td><td>Úteis</td><td>Não conta</td><td>Não suspende</td></tr>
-                            <tr><td><strong>Dias corridos comuns</strong><br><small>sem regra processual</small></td><td>Corridos, sem prorrogar</td><td>Não conta</td><td>Não suspende</td></tr>
-                            <tr><td><strong>Processo civil, trabalhista e juizados</strong><br><small>CPC, arts. 219, 220 e 224 · CLT, arts. 775 e 775-A</small></td><td>Úteis</td><td>Não conta</td><td>Suspende</td></tr>
-                            <tr><td><strong>Processo penal</strong><br><small>CPP, arts. 798 e 798-A · Súmula 310 do STF</small></td><td>Corridos, prorroga</td><td>Não conta; o dia 1 é o 1º dia útil seguinte (intimação na sexta: começa na segunda)</td><td>Suspende</td></tr>
-                            <tr><td><strong>Processo penal, réu preso ou urgente</strong><br><small>CPP, art. 798-A, parágrafo único</small></td><td>Corridos, prorroga</td><td>Como no processo penal</td><td>Não suspende</td></tr>
-                            <tr><td><strong>Prazo penal material</strong><br><small>Código Penal, art. 10</small></td><td>Corridos, sem prorrogar</td><td>Conta como dia 1</td><td>Não suspende</td></tr>
-                        </tbody>
-                    </table>
+            <div class="card aj-topo">
+                <div class="pg-topo pg-topo-grande">
+                    <div class="calc-rotulo"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>Ajuda</div>
+                    <h2 class="calc-titulo">Como usar o ContaPrazo</h2>
+                    <p class="calc-sub">Guia rápido de cada tela e respostas às dúvidas mais comuns.</p>
                 </div>
-                <p><strong>Publicação ou disponibilização:</strong> nas regras de processo civil e penal, toque na palavra sublinhada do campo de data (“Data da <u>publicação</u>”) para informar a data de disponibilização no DJe. A publicação passa a ser o 1º dia útil seguinte, e o prazo começa no dia útil depois dela (Lei 11.419/2006, art. 4º, §§ 3º e 4º). A escolha fica salva.</p>
-                <p><strong>Recesso forense:</strong> nas regras que suspendem, os dias de 20 de dezembro a 20 de janeiro não contam, mesmo sem perfil de feriados. Se o conjunto do tribunal também marca esses dias, o detalhamento mostra o recesso (a lei) no lugar do nome do feriado.</p>
-                <p><strong>Personalizada:</strong> monte a sua combinação: o que é o dia informado (e se ele conta), dias úteis ou corridos, se suspende no recesso e, nos corridos, se prorroga e se começa no 1º dia útil. A regra escolhida fica salva e é gravada junto com o prazo na Minha Agenda.</p>
+                <div class="aj-busca-linha">
+                    <label class="aj-busca" for="ajBusca"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="ajBusca" placeholder="Buscar na ajuda: recesso, vigência, agenda…" autocomplete="off" oninput="buscarAjuda(this.value)"></label>
+                    <select class="aj-ir" id="ajIr" aria-label="Ir para a seção" onchange="irParaAjuda(this.value); this.value = ''"><option value="">Ir para…</option></select>
+                </div>
+                <p class="aj-busca-info" id="ajBuscaInfo" aria-live="polite" hidden></p>
             </div>
 
-            <div class="help-section">
-                <h3>
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                        <polyline points="14 2 14 8 20 8"></polyline>
-                    </svg>
-                    Entendendo os Resultados
-                </h3>
-                <ul>
-                    <li><strong>Data final:</strong> em destaque, com o dia da semana e quanto falta (verde), se vence em até 3 dias (laranja) ou se já venceu (vermelho).</li>
-                    <li><strong>Régua do período:</strong> cada dia do prazo, do 1º dia ao prazo final, com cores para dias contados, fins de semana, feriados nacionais, feriados do perfil e prorrogação.</li>
-                    <li><strong>Resumo:</strong> a data informada, a contagem e quantos feriados foram pulados. Clique no número de feriados para ver a lista.</li>
-                    <li><strong>Nota (*):</strong> explica em uma frase como a contagem foi feita (se o dia informado contou, publicação no DJe, Súmula 310, prorrogação).</li>
-                    <li><strong>Detalhamento do cálculo:</strong> linha do tempo dia a dia, começando pelo que aconteceu antes da contagem e separada por mês. Use as abas Todos, Contados, Fim de semana e Feriados para filtrar. Os feriados do perfil trazem o link do ato normativo.</li>
-                </ul>
-            </div>
+            <div class="aj-layout">
+                <nav class="aj-indice" id="ajIndice" aria-label="Seções da ajuda"><small>Nesta página</small></nav>
+                <div class="aj-conteudo" id="ajConteudo">
 
-            <div class="help-section">
-                <h3>
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                        <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                        <polyline points="21 15 16 10 5 21"></polyline>
-                    </svg>
-                    Exportar resultados
-                </h3>
-                <p>Você pode exportar os resultados em diferentes formatos:</p>
-                <ul>
-                    <li><strong>Exportar PDF:</strong> abre o relatório numa nova aba para imprimir ou salvar como PDF (Ctrl+P ou Cmd+P). O <em>resumido</em> traz a data final, a régua, o resumo com a regra usada e a lista de feriados; o <em>completo</em> acrescenta o detalhamento dia a dia.</li>
-                    <li><strong>Exportar PNG:</strong> salva o mesmo relatório como imagem. Precisa de internet para carregar a biblioteca de imagem.</li>
-                    <li><strong>Salvar no Google Agenda:</strong> cria um evento de dia inteiro na data final, com a data informada, a contagem, o perfil de feriados e os links dos atos normativos. Não precisa conectar conta.</li>
-                    <li><strong>Salvar na Minha Agenda:</strong> guarda o prazo para acompanhar depois.</li>
-                </ul>
-            </div>
+                    <section class="card aj-sec" id="aj-comecar" data-titulo="Começar">
+                        <div class="pg-topo pg-topo-grande"><div class="calc-rotulo">Começar</div><h3 class="aj-tit">O que é o ContaPrazo</h3></div>
+                        <p>O <strong>ContaPrazo</strong> calcula a data final de prazos em dias úteis ou corridos, considerando feriados nacionais, os calendários dos tribunais e as datas que você marca. Tudo fica no seu navegador: nada é enviado para a internet, a não ser a busca dos conjuntos de feriados online.</p>
+                        <p>A ferramenta nasceu da experiência cotidiana com a gestão de múltiplos prazos, em que diferentes regras de contagem convivem e exigem atenção constante. Espero que seja útil!</p>
+                        <ol class="aj-passos">
+                            <li><b>Escolha o perfil de feriados</b> do seu tribunal ou cidade (veja “Perfis e conjuntos online”).</li>
+                            <li><b>Informe a data e a quantidade de dias</b> e escolha a regra de contagem.</li>
+                            <li><b>Calcule</b>, confira o detalhamento e salve na Minha Agenda, se quiser acompanhar.</li>
+                        </ol>
+                    </section>
 
-            <div class="help-section">
-                <h3>
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                        <line x1="16" y1="2" x2="16" y2="6"></line>
-                        <line x1="8" y1="2" x2="8" y2="6"></line>
-                        <line x1="3" y1="10" x2="21" y2="10"></line>
-                    </svg>
-                    Usando o Calendário
-                </h3>
-                <ul>
-                    <li><strong>Faixa do prazo:</strong> depois de calcular, o período aparece como uma faixa verde do 1º dia ao prazo final. A data informada tem um anel verde e o prazo final um círculo em degradê.</li>
-                    <li><strong>Vários meses:</strong> se o prazo passa de um mês, o calendário mostra 2 ou 3 meses lado a lado. Prazos mais longos mostram os 3 últimos meses, e os pontinhos abaixo indicam quantos meses o prazo tem.</li>
-                    <li><strong>Navegação:</strong> use as setas para mudar de mês e "Hoje" para voltar ao mês atual. "Mensal"/"Anual" alterna a vista.</li>
-                    <li><strong>Marcar feriados:</strong> clique em qualquer dia útil para marcá-lo (ou desmarcá-lo) como feriado personalizado do perfil ativo.</li>
-                    <li><strong>Perfil de feriados:</strong> no rodapé do calendário você troca de perfil, cria, importa e gerencia perfis. "Configurar feriados" reúne importar, exportar, verificar atualizações e limpar.</li>
-                    <li><strong>Legenda:</strong> pontos coloridos logo abaixo do calendário: rosa para feriado fixo/móvel e lilás para feriado personalizado.</li>
-                </ul>
-            </div>
+                    <section class="card aj-sec" id="aj-calcular" data-titulo="Calcular um prazo">
+                        <div class="pg-topo pg-topo-grande"><div class="calc-rotulo">Calculadora</div><h3 class="aj-tit">Calcular um prazo</h3></div>
+                        <dl class="aj-lista">
+                            <dt>Data informada</dt><dd>O nome do campo segue a regra de contagem: data da publicação ou intimação, data de disponibilização ou data de início. A linha embaixo do campo mostra qual será o dia 1. O botão “Hoje” preenche a data atual.</dd>
+                            <dt>Prazo</dt><dd>Quantos dias contar. Os atalhos 5, 10, 15 e 30 preenchem o campo; os botões − e + ajustam de um em um.</dd>
+                            <dt>Regra de contagem</dt><dd>Diz se os dias são úteis ou corridos, se o dia informado conta e se há recesso. Clique em “Alterar” para escolher outra regra.</dd>
+                            <dt>Descrição</dt><dd>Opcional, para identificar o cálculo (ex.: “Contestação · Proc. 0001234-56”). Vira o título ao salvar na agenda e nos relatórios.</dd>
+                            <dt>Mais opções</dt><dd>O perfil de feriados, quais tipos de feriado considerar (fixos, móveis, personalizados), se o calendário deve ir até o período depois de calcular e se o detalhamento deve explicar as alterações de atos.</dd>
+                        </dl>
+                    </section>
 
-            <div class="help-section">
-                <h3>
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                        <line x1="16" y1="2" x2="16" y2="6"></line>
-                        <line x1="8" y1="2" x2="8" y2="6"></line>
-                        <line x1="3" y1="10" x2="21" y2="10"></line>
-                    </svg>
-                    Minha Agenda de Prazos
-                </h3>
-                <p><strong>Salve e organize</strong> seus prazos calculados em uma agenda completa com filtros, edição e arquivamento.</p>
-                <ul>
-                    <li><strong>Salvar Prazo:</strong> Após calcular, clique em "Salvar na Minha Agenda" para adicionar título e descrição.</li>
-                    <li><strong>Filtros Inteligentes:</strong> Visualize prazos por status - Todos, Atrasados, Vencendo (≤3 dias), Pendentes, Concluídos.</li>
-                    <li><strong>Marcar como Concluído:</strong> Clique no checkbox verde ao lado de cada prazo para marcar/desmarcar conclusão.</li>
-                    <li><strong>Seleção Múltipla:</strong> Clique em "Selecionar" para entrar no modo de seleção e realizar ações em lote (marcar concluídos, arquivar ou excluir vários prazos de uma vez).</li>
-                    <li><strong>Menu de Ações (⋮):</strong> Ver detalhes completos, editar, arquivar ou excluir cada prazo individualmente.</li>
-                    <li><strong>Arquivamento:</strong> Prazos podem ser arquivados individualmente ou em lote. Use "Ver Arquivados" para acessar prazos arquivados. Você pode desarquivar (escolhendo voltar como pendente ou concluído) ou excluir permanentemente.</li>
-                    <li><strong>Exportar/Importar:</strong> Exporte sua agenda completa em JSON para backup ou compartilhe com outros dispositivos através da função "Importar Agenda".</li>
-                    <li><strong>Notificações:</strong> Ao abrir a página, um banner alerta sobre prazos vencendo nos próximos dias.</li>
-                </ul>
-            </div>
-
-            <div class="help-section">
-                <h3>
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="3"></circle>
-                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06
-            a2 2 0 1 1-2.83 2.83l-.06-.06
-            a1.65 1.65 0 0 0-1.82-.33
-            1.65 1.65 0 0 0-1 1.51V21
-            a2 2 0 1 1-4 0v-.09
-            a1.65 1.65 0 0 0-1-1.51
-            1.65 1.65 0 0 0-1.82.33l-.06.06
-            a2 2 0 1 1-2.83-2.83l.06-.06
-            a1.65 1.65 0 0 0 .33-1.82
-            1.65 1.65 0 0 0-1.51-1H3
-            a2 2 0 1 1 0-4h.09
-            a1.65 1.65 0 0 0 1.51-1
-            1.65 1.65 0 0 0-.33-1.82l-.06-.06
-            a2 2 0 1 1 2.83-2.83l.06.06
-            a1.65 1.65 0 0 0 1.82.33H9
-            a1.65 1.65 0 0 0 1-1.51V3
-            a2 2 0 1 1 4 0v.09
-            a1.65 1.65 0 0 0 1 1.51
-            1.65 1.65 0 0 0 1.82-.33l.06-.06
-            a2 2 0 1 1 2.83 2.83l-.06.06
-            a1.65 1.65 0 0 0-.33 1.82V9
-            a1.65 1.65 0 0 0 1.51 1H21
-            a2 2 0 1 1 0 4h-.09
-            a1.65 1.65 0 0 0-1.51 1z
-    "></path>
-                    </svg>
-                    Configurar feriados
-                </h3>
-                <p>Existem três tipos de feriados na calculadora:</p>
-                <ul>
-                    <li><strong>Feriados Nacionais:</strong> Feriados fixos do Brasil (Ano Novo, Tiradentes, Natal, etc.). Podem ser ativados ou desativados nos tipos de feriado do formulário e editados no Editor de Feriados.</li>
-                    <li><strong>Feriados Móveis:</strong> Feriados que mudam de data a cada ano (Carnaval, Páscoa, Corpus Christi). Também podem ser ativados/desativados.</li>
-                    <li><strong>Feriados Personalizados:</strong> Datas específicas que você marca clicando no calendário (ex: feriados municipais, ponto facultativo local).</li>
-                </ul>
-                <h4 style="margin-top: 24px; font-size: 1rem; color: #1f2937; font-weight: 600; display: flex; align-items: center; gap: 8px;">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                        <polyline points="7 10 12 15 17 10"></polyline>
-                        <line x1="12" y1="15" x2="12" y2="3"></line>
-                    </svg>
-                    Exportar/Importar Feriados Personalizados
-                </h4>
-                <p style="margin-top: 12px;">
-                    Você pode salvar seus feriados personalizados em um arquivo JSON e compartilhá-lo com colegas, equipes ou setores que precisem das mesmas exceções de calendário. Isso é especialmente útil para:
-                </p>
-                <ul style="margin-top: 8px;">
-                    <li>Equipes jurídicas que seguem o mesmo calendário forense</li>
-                    <li>Departamentos que compartilham feriados municipais ou estaduais</li>
-                    <li>Grupos de trabalho com pontos facultativos específicos</li>
-                    <li>Backup e restauração de suas configurações personalizadas</li>
-                </ul>
-                <p style="margin-top: 12px; padding: 12px; background: #eff6ff; border-left: 4px solid #3b82f6; border-radius: 4px; font-size: 0.9rem;">
-                    <strong>Como funciona:</strong> Exporte seus feriados clicando em "Exportar JSON" na aba de Feriados. Compartilhe o arquivo com outras pessoas (e-mail, chat, drive). Ao importar, escolha <strong>"Substituir"</strong> para sobrescrever os atuais ou <strong>"Mesclar"</strong> para adicionar aos existentes.
-                </p>
-
-                <h4 style="margin-top: 20px; font-size: 0.95rem; color: #4b5563; font-weight: 600;">
-                    📋 Formato do arquivo exportado
-                </h4>
-                <p style="margin-top: 8px; font-size: 0.875rem;">
-                    O arquivo JSON segue esta estrutura:
-                </p>
-                <pre style="background: #f3f4f6; padding: 15px; border-radius: 8px; border-left: 4px solid #3b82f6; overflow-x: auto; font-size: 0.875rem; line-height: 1.5; margin-top: 8px;"><code>{
-  "feriadosPersonalizados": [
-    "25-12-2025 Natal",
-    "24-12-2025 Véspera de Natal",
-    "01-01-2026 Ano Novo",
-    "15-06-2026"
-  ],
-  "dataExportacao": "2025-12-16T12:35:09.540Z"
-}</code></pre>
-                <p style="margin-top: 8px; font-size: 0.875rem; color: #6b7280;">
-                    <strong>Nota:</strong> As datas dos feriados personalizados devem estar no formato <code>DD-MM-YYYY Nome</code> (dia-mês-ano seguido do nome). O nome é opcional - se omitido, o feriado será exibido como "Feriado/Ponto Facultativo" no cálculo. O campo "dataExportacao" é gerado automaticamente.
-                </p>
-
-                <h4 style="margin-top: 24px; font-size: 1rem; color: #1f2937; font-weight: 600; display: flex; align-items: center; gap: 8px;">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
-                    </svg>
-                    ☁️ Conjuntos de Feriados Online
-                </h4>
-                <p style="margin-top: 12px;">
-                    Importe conjuntos de feriados pré-configurados diretamente online, sem precisar baixar ou compartilhar arquivos. Cada conjunto é transformado em um <strong>perfil de feriados</strong> pronto para uso na calculadora.
-                </p>
-                <ul style="margin-top: 8px;">
-                    <li><strong>Tribunais:</strong> TJSP, TJBA, STJ, STF, TRT5, TRF1 e outros</li>
-                    <li><strong>Prefeituras Municipais:</strong> Feriados municipais e pontos facultativos de cidades específicas</li>
-                    <li><strong>Novos conjuntos</strong> são adicionados periodicamente — o app avisa automaticamente quando houver novidades</li>
-                </ul>
-                <p style="margin-top: 12px; padding: 12px; background: #ecfdf5; border-left: 4px solid #10b981; border-radius: 4px; font-size: 0.9rem;">
-                    <strong>💡 Vantagem:</strong> Os conjuntos online são atualizados conforme novos decretos e portarias são publicados. Você sempre terá acesso à versão mais recente.
-                </p>
-                <p style="margin-top: 12px; font-size: 0.875rem;">
-                    <strong>Como usar:</strong>
-                </p>
-                <ol style="margin-top: 8px; font-size: 0.875rem;">
-                    <li>Clique no botão <strong>☁</strong> (nuvem com seta) — disponível na seção Calculadora ou na barra de perfis do Calendário. Alternativamente, clique em <strong>"Importar Feriados"</strong> e escolha <strong>"☁️ Conjuntos de Feriados Online"</strong></li>
-                    <li>Aguarde o carregamento da lista de conjuntos disponíveis</li>
-                    <li>Marque os conjuntos desejados e clique em <strong>"Criar perfis selecionados"</strong></li>
-                    <li>Os perfis criados ficam disponíveis imediatamente no seletor da calculadora</li>
-                </ol>
-            </div>
-
-            <div class="help-section">
-                <h3>
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                        <circle cx="12" cy="7" r="4"></circle>
-                    </svg>
-                    Perfis de Feriados
-                </h3>
-                <p>
-                    Perfis permitem salvar e alternar entre diferentes conjuntos de feriados personalizados. Isso é útil para quem trabalha com múltiplas jurisdições ou precisa alternar entre calendários forenses distintos (ex: TJSP, TJRJ, TRF3).
-                </p>
-                <ul style="margin-top: 8px;">
-                    <li><strong>Criar perfil:</strong> Clique no botão <strong>"+"</strong> na barra de perfis (acima do calendário). O perfil salvará os feriados personalizados atuais.</li>
-                    <li><strong>Alternar perfis:</strong> Clique na pílula do perfil ativo para abrir o dropdown e selecionar outro perfil. Selecionar <strong>"Nenhum"</strong> limpa os feriados personalizados.</li>
-                    <li><strong>Alterações não salvas:</strong> Um indicador amarelo aparece quando os feriados atuais diferem dos salvos no perfil. Clique em <strong>"Salvar"</strong> para atualizar o perfil.</li>
-                    <li><strong>Gerenciar:</strong> Clique no ícone de engrenagem <strong>"⚙"</strong> para renomear ou excluir perfis existentes.</li>
-                </ul>
-                <p style="margin-top: 12px; padding: 12px; background: #eff6ff; border-left: 4px solid #3b82f6; border-radius: 4px; font-size: 0.9rem;">
-                    Os nomes de perfil podem ter até 30 caracteres. Os perfis são salvos localmente no navegador.
-                </p>
-            </div>
-
-            <div class="help-section">
-                <h3>
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
-                        <line x1="4" y1="22" x2="4" y2="15"></line>
-                    </svg>
-                    Feriados: uso avançado
-                </h3>
-                <p>
-                    Na aba <strong>"Editor de Feriados"</strong>, você pode editar feriados em modo batch (lote):
-                </p>
-                <ul>
-                    <li><strong>Feriados Fixos:</strong> Edite os feriados que ocorrem na mesma data todos os anos (formato: <code>DD-MM Nome</code>).</li>
-                    <li><strong>Feriados Móveis:</strong> Edite os feriados que mudam de ano para ano (formato: <code>DD-MM-YYYY Nome</code>).</li>
-                    <li><strong>Feriados Personalizados:</strong> Gerencie os feriados adicionados clicando no calendário ou importados de JSON (formato: <code>DD-MM-YYYY Nome</code>, nome é opcional). Você pode adicionar, editar ou remover feriados específicos diretamente no editor de texto, incluindo nomes descritivos para melhor identificação.</li>
-                </ul>
-                <p style="margin-top: 12px;">
-                    <strong>Ações disponíveis:</strong>
-                </p>
-                <ul>
-                    <li><strong>Salvar:</strong> Substitui as configurações atuais pelas novas.</li>
-                    <li><strong>Resetar:</strong> Restaura os feriados fixos/móveis padrão do Brasil.</li>
-                    <li><strong>Importar/Exportar JSON:</strong> Permite importar ou exportar feriados personalizados em formato JSON.</li>
-                    <li><strong>Limpar Todos:</strong> Remove todos os feriados personalizados.</li>
-                </ul>
-            </div>
-
-            <div class="help-section">
-                <h3>
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                        <polyline points="7 10 12 15 17 10"></polyline>
-                        <line x1="12" y1="15" x2="12" y2="3"></line>
-                    </svg>
-                    Compartilhando a Calculadora
-                </h3>
-                <p>
-                    No computador, a opção <strong>"Baixar calculadora"</strong> fica no pé do menu lateral; no celular, no rodapé da página. Isso permite que você:
-                </p>
-                <ul>
-                    <li>Baixe o arquivo HTML completo da calculadora</li>
-                    <li>Compartilhe com colegas, clientes ou qualquer pessoa</li>
-                    <li>Use a calculadora offline, sem necessidade de internet</li>
-                    <li>Mantenha uma cópia local para uso futuro</li>
-                </ul>
-            </div>
-
-            <div class="help-section">
-                <h3>
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="10"></circle>
-                        <line x1="12" y1="8" x2="12" y2="8"></line>
-                        <line x1="12" y1="12" x2="12" y2="16"></line>
-                    </svg>
-                    Dicas e Boas Práticas
-                </h3>
-                <ul>
-                    <li>Sempre verifique se o tipo de dias (úteis ou corridos) está correto antes de calcular.</li>
-                    <li>Use a descrição para documentar o motivo do cálculo - isso ajuda ao exportar ou revisar depois.</li>
-                    <li>Confira a legenda do calendário para entender como cada dia está sendo categorizado.</li>
-                    <li>Exporte seus feriados personalizados periodicamente para não perdê-los (são salvos localmente no navegador).</li>
-                    <li>Use o detalhamento para conferir se algum dia foi contado ou não contado corretamente.</li>
-                    <li>O botão "Limpar" remove o resultado atual e permite fazer um novo cálculo rapidamente.</li>
-                </ul>
-
-                <div style="margin-top: 40px; padding: 20px 24px; border: 1px solid #fecaca; border-radius: 12px; background: #fff5f5; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;">
-                    <div style="display:flex;align-items:flex-start;gap:14px;">
-                        <div style="width:36px;height:36px;border-radius:8px;background:#fee2e2;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.5"/></svg>
+                    <section class="card aj-sec" id="aj-regras" data-titulo="Regras de contagem">
+                        <div class="pg-topo pg-topo-grande"><div class="calc-rotulo">Calculadora</div><h3 class="aj-tit">Regras de contagem</h3></div>
+                        <p>Escolha a regra pela lei aplicável. Em todas, exceto no prazo penal material, <strong>o dia informado não conta</strong>: o dia 1 é o dia seguinte (ou o próximo dia útil, em dias úteis). “Dias úteis comuns” é a regra inicial.</p>
+                        <div class="help-tabela-wrap">
+                            <table class="help-tabela">
+                                <thead><tr><th>Regra</th><th>Dias</th><th>O dia informado</th><th>Recesso (20/12 a 20/01)</th></tr></thead>
+                                <tbody>
+                                    <tr><td><strong>Dias úteis comuns</strong><br><small>sem regra processual</small></td><td>Úteis</td><td>Não conta</td><td>Não suspende</td></tr>
+                                    <tr><td><strong>Dias corridos comuns</strong><br><small>sem regra processual</small></td><td>Corridos, sem prorrogar</td><td>Não conta</td><td>Não suspende</td></tr>
+                                    <tr><td><strong>Processo civil, trabalhista e juizados</strong><br><small>CPC, arts. 219, 220 e 224 · CLT, arts. 775 e 775-A</small></td><td>Úteis</td><td>Não conta</td><td>Suspende</td></tr>
+                                    <tr><td><strong>Processo penal</strong><br><small>CPP, arts. 798 e 798-A · Súmula 310 do STF</small></td><td>Corridos, prorroga</td><td>Não conta; o dia 1 é o 1º dia útil seguinte (intimação na sexta: começa na segunda)</td><td>Suspende</td></tr>
+                                    <tr><td><strong>Processo penal, réu preso ou urgente</strong><br><small>CPP, art. 798-A, parágrafo único</small></td><td>Corridos, prorroga</td><td>Como no processo penal</td><td>Não suspende</td></tr>
+                                    <tr><td><strong>Prazo penal material</strong><br><small>Código Penal, art. 10</small></td><td>Corridos, sem prorrogar</td><td>Conta como dia 1</td><td>Não suspende</td></tr>
+                                </tbody>
+                            </table>
                         </div>
-                        <div>
-                            <div style="font-weight:600;color:#991b1b;font-size:0.9rem;margin-bottom:3px;">Restaurar configurações padrão</div>
-                            <div style="color:#9f1b1b;font-size:0.8rem;line-height:1.5;opacity:0.85;">Remove todos os feriados, perfis e dados da Minha Agenda. Esta ação não pode ser desfeita.</div>
-                        </div>
-                    </div>
-                    <button class="btn btn-danger" onclick="confirmarResetCompleto()" style="white-space:nowrap;flex-shrink:0;">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.5"/></svg>
-                        Restaurar padrão
-                    </button>
+                        <p><strong>Personalizada:</strong> monte a sua combinação: dias úteis ou corridos, o que é o dia informado (e se ele conta), se suspende no recesso e, nos corridos, se prorroga e se começa no 1º dia útil. A regra fica salva e é gravada junto com o prazo na Minha Agenda.</p>
+                    </section>
+
+                    <section class="card aj-sec" id="aj-recesso" data-titulo="Recesso e publicação">
+                        <div class="pg-topo pg-topo-grande"><div class="calc-rotulo">Calculadora</div><h3 class="aj-tit">Recesso forense e publicação no DJe</h3></div>
+                        <p><strong>Recesso forense:</strong> nas regras que dizem “inclui recesso forense”, os dias de 20 de dezembro a 20 de janeiro não contam, mesmo sem perfil de feriados. A régua mostra esse trecho hachurado em âmbar e o detalhamento junta os dias numa linha por mês. Se o conjunto do tribunal também marca esses dias, aparece o recesso (a lei) no lugar do nome do feriado.</p>
+                        <p><strong>Publicação ou disponibilização:</strong> nas regras de processo civil e penal, clique na palavra sublinhada do campo de data (“Data da <u>publicação</u>”) e escolha “Disponibilização no DJe”. A publicação passa a ser o 1º dia útil seguinte, e o prazo começa no dia útil depois dela (Lei 11.419/2006, art. 4º, §§ 3º e 4º). A escolha fica salva.</p>
+                    </section>
+
+                    <section class="card aj-sec" id="aj-resultado" data-titulo="Entender o resultado">
+                        <div class="pg-topo pg-topo-grande"><div class="calc-rotulo">Resultado</div><h3 class="aj-tit">Entender o resultado</h3></div>
+                        <dl class="aj-lista">
+                            <dt>Data final</dt><dd>Em destaque, com o dia da semana e quanto falta: verde no prazo, âmbar quando vence em até 3 dias e vermelho quando já venceu.</dd>
+                            <dt>Régua do período</dt><dd>Um traço por dia, do 1º dia ao prazo final, com cores para dias contados, fins de semana, feriados nacionais, feriados do perfil, recesso e prorrogação. Passe o mouse para ver cada dia; as pontas levam ao calendário.</dd>
+                            <dt>Resumo</dt><dd>A data informada, a contagem, a regra (passe o mouse para ver como ela conta) e quantos feriados foram pulados (clique para ver a lista).</dd>
+                            <dt>Nota (*)</dt><dd>Explica em uma frase como a contagem foi feita: publicação no DJe, Súmula 310, prorrogação, recesso.</dd>
+                            <dt>Conjunto online usado</dt><dd>O conjunto do tribunal que entrou no cálculo, com a vigência. Abra para ver os atos normativos com link.</dd>
+                            <dt>Detalhamento do cálculo</dt><dd>A linha do tempo dia a dia, separada por mês. Use as abas Todos, Contados, Fim de semana, Feriados e Recesso para filtrar.</dd>
+                        </dl>
+                    </section>
+
+                    <section class="card aj-sec" id="aj-perfis" data-titulo="Perfis e conjuntos online">
+                        <div class="pg-topo pg-topo-grande"><div class="calc-rotulo">Feriados</div><h3 class="aj-tit">Perfis e conjuntos online</h3></div>
+                        <p>Um <strong>perfil</strong> é o calendário de um tribunal, de uma cidade ou o seu próprio. Há dois tipos:</p>
+                        <dl class="aj-lista">
+                            <dt>Conjuntos online</dt><dd>Vêm prontos dos atos oficiais (decretos, portarias, resoluções) e são atualizados pelo app. Mostram a vigência ao lado do nome (ex.: “Cobre 2025–26”). Não se renomeiam nem se editam as datas do tribunal; dá para excluir e para somar datas suas no Editor de Feriados.</dd>
+                            <dt>Feitos por você</dt><dd>Você cria, renomeia e edita à vontade, pelo calendário ou pelo Editor de Feriados.</dd>
+                        </dl>
+                        <p><strong>Escolher e trocar:</strong> o perfil em uso aparece no painel do calendário, em “Mais opções” da calculadora e, no computador, no fim do menu lateral. Para criar perfis a partir dos conjuntos online, use o botão de nuvem ou “Conjuntos online” no modal de perfis.</p>
+                        <p><strong>Atualizações:</strong> o app procura datas novas nos conjuntos de tempos em tempos. Quando há novidade, o botão de nuvem ganha um ponto azul; um clique aplica a atualização.</p>
+                    </section>
+
+                    <section class="card aj-sec" id="aj-vigencia" data-titulo="Vigência e histórico dos atos">
+                        <div class="pg-topo pg-topo-grande"><div class="calc-rotulo">Feriados</div><h3 class="aj-tit">Vigência e histórico dos atos</h3></div>
+                        <p><strong>Vigência:</strong> cada conjunto cobre um período (ex.: de 1º/01/2025 a 31/12/2026). Quando o prazo passa do fim do conjunto, os feriados nacionais continuam valendo e o resultado avisa com uma linha e a marca “fim do conjunto” na régua. Confira se o tribunal já publicou o calendário seguinte.</p>
+                        <p><strong>Histórico:</strong> quando um ato inclui ou retira uma data de um conjunto, o app guarda a mudança com a data em que ela passa a valer. O cálculo usa a versão em vigor na data informada: se a intimação foi antes da mudança, vale o calendário anterior. Para ver qual ato mudou cada data, ligue “Explicar alterações de atos no detalhamento” em Mais opções.</p>
+                    </section>
+
+                    <section class="card aj-sec" id="aj-calendario" data-titulo="Calendário">
+                        <div class="pg-topo pg-topo-grande"><div class="calc-rotulo">Calendário</div><h3 class="aj-tit">Usar o calendário</h3></div>
+                        <dl class="aj-lista">
+                            <dt>Faixa do prazo</dt><dd>Depois de calcular, o período aparece como uma faixa verde do 1º dia ao prazo final. A data informada tem um anel verde e o prazo final, um círculo em degradê.</dd>
+                            <dt>Vistas</dt><dd>Mês, Bimestre e Ano. As setas mudam o período e “Hoje”, no painel, volta ao mês atual.</dd>
+                            <dt>Marcar datas</dt><dd>Clique em um dia útil para marcá-lo (ou desmarcá-lo) como data sua no perfil em uso.</dd>
+                            <dt>Pé do calendário</dt><dd>O perfil em uso, os botões de perfis e de conjuntos online e as ações de importar, exportar, verificar atualizações e limpar.</dd>
+                        </dl>
+                    </section>
+
+                    <section class="card aj-sec" id="aj-editor" data-titulo="Editor de Feriados">
+                        <div class="pg-topo pg-topo-grande"><div class="calc-rotulo">Feriados</div><h3 class="aj-tit">Editor de Feriados</h3></div>
+                        <p>Mostra as datas que entram nos cálculos, por ano e por mês, com a origem de cada uma: <span class="aj-og nac">nacional</span>, <span class="aj-og cj">conjunto online</span> ou <span class="aj-og vc">sua</span>. Escolha o ano no menu ao lado do título.</p>
+                        <dl class="aj-lista">
+                            <dt>Do perfil</dt><dd>As datas do perfil em uso. Adicione uma data no pé da lista e exclua no ✕ da linha. As datas de conjunto online têm cadeado: vêm do tribunal e não se editam aqui.</dd>
+                            <dt>Editar como texto</dt><dd>Para colar listas grandes: uma data por linha, no formato <code>DD-MM-AAAA Nome</code> (o nome é opcional). Só as datas suas aparecem; as do conjunto não mudam.</dd>
+                            <dt>Nacionais</dt><dd>Fixos (mesma data todo ano) e móveis (Carnaval, Sexta-feira Santa, Corpus Christi), calculados pela Páscoa para qualquer ano. “Restaurar padrão” volta à lista original.</dd>
+                            <dt>Importar e exportar</dt><dd>Guarde as datas num arquivo .json para backup ou para usar em outro computador. Ao importar, escolha substituir as datas atuais ou mesclar.</dd>
+                        </dl>
+                    </section>
+
+                    <section class="card aj-sec" id="aj-agenda" data-titulo="Minha Agenda">
+                        <div class="pg-topo pg-topo-grande"><div class="calc-rotulo">Organizar</div><h3 class="aj-tit">Minha Agenda</h3></div>
+                        <dl class="aj-lista">
+                            <dt>Salvar</dt><dd>Depois de calcular, clique em “Salvar na agenda”. O prazo guarda a regra, os feriados usados e o detalhamento.</dd>
+                            <dt>Onde ficam os dados</dt><dd>Num arquivo .json no seu computador (Chrome e Edge) ou no próprio navegador. Dá para trocar depois, no menu ⋮ da agenda.</dd>
+                            <dt>Filtros e seleção</dt><dd>Veja por status (atrasados, vencendo, pendentes, concluídos), ordene, selecione vários para concluir, arquivar ou excluir.</dd>
+                            <dt>Concluir e arquivar</dt><dd>A caixa à esquerda marca o prazo como concluído. Arquivados saem da lista principal e voltam quando você quiser.</dd>
+                            <dt>Detalhe</dt><dd>Clique no prazo para ver o resultado completo, editar, exportar ou excluir.</dd>
+                        </dl>
+                    </section>
+
+                    <section class="card aj-sec" id="aj-exportar" data-titulo="Exportar e compartilhar">
+                        <div class="pg-topo pg-topo-grande"><div class="calc-rotulo">Compartilhar</div><h3 class="aj-tit">Exportar e compartilhar</h3></div>
+                        <dl class="aj-lista">
+                            <dt>PDF</dt><dd>Abre o relatório numa nova aba para imprimir ou salvar como PDF. O resumido traz a data final, os dias em quadradinhos, o resumo e a lista de feriados; o completo soma o detalhamento dia a dia.</dd>
+                            <dt>Imagem</dt><dd>O mesmo relatório como PNG. Precisa de internet para carregar a biblioteca de imagem.</dd>
+                            <dt>Google Agenda</dt><dd>Cria um evento de dia inteiro na data final, com a contagem, o perfil e os links dos atos. Não precisa conectar conta.</dd>
+                            <dt>Baixar calculadora</dt><dd>No computador, fica no pé do menu lateral; no celular, no rodapé da página. É o arquivo completo do ContaPrazo, que funciona sem internet.</dd>
+                        </dl>
+                    </section>
+
+                    <section class="card aj-sec" id="aj-perguntas" data-titulo="Perguntas frequentes">
+                        <div class="pg-topo pg-topo-grande"><div class="calc-rotulo">Dúvidas</div><h3 class="aj-tit">Perguntas frequentes</h3></div>
+                        <details class="aj-faq"><summary>O que acontece quando o prazo passa do fim do conjunto?</summary><p>Os feriados nacionais (fixos e móveis) continuam valendo, mesmo que estejam desligados no perfil. O resultado avisa com uma linha âmbar e a régua mostra o trecho fora do conjunto hachurado. Confira se o tribunal já publicou o calendário seguinte; quando ele entrar no conjunto, o app avisa.</p></details>
+                        <details class="aj-faq"><summary>Por que um prazo calculado antes deu outro resultado agora?</summary><p>Provavelmente o conjunto foi atualizado ou você mudou a regra. Se a mudança veio de um ato publicado depois da data informada, o cálculo continua usando o calendário anterior. Ligue “Explicar alterações de atos no detalhamento” em Mais opções para ver o motivo dia a dia.</p></details>
+                        <details class="aj-faq"><summary>Como informar a data de disponibilização no DJe?</summary><p>Nas regras de processo civil e penal, clique na palavra sublinhada do campo de data e escolha “Disponibilização no DJe”. O app calcula a publicação (1º dia útil seguinte) e começa a contar no dia útil depois dela.</p></details>
+                        <details class="aj-faq"><summary>Quais regras suspendem no recesso forense?</summary><p>Processo civil, trabalhista e juizados e processo penal. Não suspendem: dias úteis ou corridos comuns, processo penal com réu preso ou urgente e prazo penal material. Na regra personalizada, você escolhe.</p></details>
+                        <details class="aj-faq"><summary>Por que não consigo renomear um perfil?</summary><p>Perfis de conjuntos online seguem o nome do tribunal e são atualizados pelo app; por isso só se excluem. Os perfis feitos por você podem ser renomeados no modal de perfis.</p></details>
+                        <details class="aj-faq"><summary>Meus dados ficam salvos onde?</summary><p>No seu navegador (perfis, feriados, preferências) e, na agenda, no arquivo .json que você escolher ou no navegador. Limpar os dados do site apaga o que está no navegador; exporte de vez em quando para ter um backup.</p></details>
+                        <details class="aj-faq"><summary>Carnaval e Corpus Christi são feriados?</summary><p>Em nível federal, são ponto facultativo. O app os trata como suspensão porque é o que os tribunais costumam fazer, e os conjuntos dos tribunais confirmam isso para cada ano. Desligue “Móveis” em Mais opções se não quiser considerá-los.</p></details>
+                    </section>
+
+                    <section class="card aj-sec aj-perigo" id="aj-restaurar" data-titulo="Restaurar padrão">
+                        <div class="pg-topo pg-topo-grande"><div class="calc-rotulo">Configurações</div><h3 class="aj-tit">Restaurar configurações padrão</h3></div>
+                        <div class="aj-perigo-linha"><p>Remove todos os feriados, perfis e dados da Minha Agenda guardados no navegador. Não dá para desfazer.</p><button type="button" class="btn btn-secondary aj-btn-perigo" onclick="confirmarResetCompleto()">Restaurar padrão</button></div>
+                    </section>
+
+                    <div class="card aj-nada" id="ajNada" hidden><p>Nada encontrado para essa busca. Tente outra palavra, como “recesso”, “perfil” ou “agenda”.</p></div>
                 </div>
             </div>
         </div>
@@ -10701,6 +10557,90 @@ ${_htmlRelatorio(D, completo, 'print')}
             el.className = 'sidebar-contador' + (atrasados ? ' atrasado' : '');
             el.title = [atrasados ? `${atrasados} atrasado${atrasados > 1 ? 's' : ''}` : '', vencendo ? `${vencendo} vencendo em até 3 dias` : ''].filter(Boolean).join(' · ');
         }
+
+        // ── Ajuda: índice, atalho no celular e busca ──
+        const _semAcento = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+        function _secoesAjuda() { return [...document.querySelectorAll('#ajConteudo .aj-sec')]; }
+        function montarIndiceAjuda() {
+            const ind = document.getElementById('ajIndice'), sel = document.getElementById('ajIr');
+            if (!ind || ind.dataset.pronto) return;
+            ind.dataset.pronto = '1';
+            _secoesAjuda().forEach(sec => {
+                const a = document.createElement('a');
+                a.href = '#' + sec.id; a.textContent = sec.dataset.titulo; a.dataset.alvo = sec.id;
+                a.addEventListener('click', e => { e.preventDefault(); irParaAjuda(sec.id); });
+                ind.appendChild(a);
+                sel.insertAdjacentHTML('beforeend', `<option value="${sec.id}">${escapeHtml(sec.dataset.titulo)}</option>`);
+            });
+            // Marca no índice a seção que está na tela
+            const obs = new IntersectionObserver(entradas => {
+                const vis = entradas.filter(e => e.isIntersecting).sort((x, y) => x.boundingClientRect.top - y.boundingClientRect.top)[0];
+                if (vis) ind.querySelectorAll('a').forEach(a => a.classList.toggle('on', a.dataset.alvo === vis.target.id));
+            }, { rootMargin: '-10% 0px -70% 0px' });
+            _secoesAjuda().forEach(sec => obs.observe(sec));
+        }
+        function irParaAjuda(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.scrollIntoView({ behavior: _reduzirMovimento() ? 'auto' : 'smooth', block: 'start' });
+        }
+        function _limparMarcasAjuda() {
+            document.querySelectorAll('#ajConteudo mark.aj-marca').forEach(m => { const t = document.createTextNode(m.textContent); m.replaceWith(t); });
+            document.getElementById('ajConteudo').normalize();
+        }
+        let _ajudaTimer = null;
+        function buscarAjuda(texto) {
+            clearTimeout(_ajudaTimer);
+            _ajudaTimer = setTimeout(() => _buscarAjuda(texto), 120);
+        }
+        function _buscarAjuda(texto) {
+            montarIndiceAjuda();
+            _limparMarcasAjuda();
+            const q = _semAcento(texto).trim();
+            const info = document.getElementById('ajBuscaInfo'), nada = document.getElementById('ajNada');
+            const secoes = _secoesAjuda();
+            const links = document.querySelectorAll('#ajIndice a');
+            if (q.length < 2) {
+                secoes.forEach(s => { s.hidden = false; s.querySelectorAll('details.aj-faq').forEach(d => { if (d.dataset.abertaBusca) { d.open = false; delete d.dataset.abertaBusca; } }); });
+                links.forEach(a => a.hidden = false);
+                info.hidden = true; nada.hidden = true;
+                return;
+            }
+            const termos = q.split(/\s+/).filter(Boolean);
+            let n = 0;
+            secoes.forEach(sec => {
+                const ok = termos.every(t => _semAcento(sec.textContent).includes(t));
+                sec.hidden = !ok;
+                if (ok) {
+                    n++;
+                    // Abre as perguntas que respondem à busca
+                    sec.querySelectorAll('details.aj-faq').forEach(d => { const bate = termos.every(t => _semAcento(d.textContent).includes(t)); if (bate && !d.open) { d.open = true; d.dataset.abertaBusca = '1'; } });
+                    _marcarAjuda(sec, termos);
+                }
+            });
+            links.forEach(a => { const sec = document.getElementById(a.dataset.alvo); a.hidden = !sec || sec.hidden; });
+            nada.hidden = n > 0;
+            info.hidden = false;
+            info.textContent = n ? `${n} ${n === 1 ? 'seção fala' : 'seções falam'} de “${texto.trim()}”.` : '';
+            if (!n) info.hidden = true;
+        }
+        // Destaca os termos dentro de uma seção (só no texto, sem mexer em botões e campos)
+        function _marcarAjuda(raiz, termos) {
+            const walker = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest('button, select, input, mark') ? NodeFilter.FILTER_REJECT : (n.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT) });
+            const nos = []; while (walker.nextNode()) nos.push(walker.currentNode);
+            nos.forEach(no => {
+                const original = no.nodeValue, base = _semAcento(original);
+                const faixas = [];
+                termos.forEach(t => { let i = base.indexOf(t); while (i >= 0) { faixas.push([i, i + t.length]); i = base.indexOf(t, i + t.length); } });
+                if (!faixas.length) return;
+                faixas.sort((x, y) => x[0] - y[0]);
+                const frag = document.createDocumentFragment(); let pos = 0;
+                faixas.forEach(([a, b]) => { if (a < pos) return; frag.appendChild(document.createTextNode(original.slice(pos, a))); const m = document.createElement('mark'); m.className = 'aj-marca'; m.textContent = original.slice(a, b); frag.appendChild(m); pos = b; });
+                frag.appendChild(document.createTextNode(original.slice(pos)));
+                no.replaceWith(frag);
+            });
+        }
+        document.addEventListener('DOMContentLoaded', montarIndiceAjuda);
 
         function alternarSidebarRecolhida(forcar) {
             const recolher = forcar === undefined ? !document.body.classList.contains('sidebar-recolhida') : !!forcar;
