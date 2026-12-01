@@ -15,60 +15,6 @@
 
         [hidden] { display: none !important; }
 
-        :root {
-            /* Gradientes principais */
-            --gradient-primary: linear-gradient(135deg, #3b82f6, #16a34a);
-            --gradient-blue: linear-gradient(135deg, #3b82f6, #2563eb);
-            --gradient-green: linear-gradient(135deg, #16a34a, #15803d);
-            --gradient-header: linear-gradient(135deg, #f0f9ff 0%, #ecfdf5 100%);
-            --gradient-border: linear-gradient(90deg, #3b82f6, #16a34a);
-
-            /* Cores principais */
-            --color-blue-500: #3b82f6;
-            --color-blue-600: #2563eb;
-            --color-green-600: #16a34a;
-            --color-green-700: #15803d;
-
-            /* Shadows */
-            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
-            --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.1);
-            --shadow-lg: 0 4px 6px rgba(0, 0, 0, 0.1);
-            --shadow-xl: 0 10px 25px rgba(0, 0, 0, 0.3);
-
-            /* Border radius */
-            --radius-sm: 6px;
-            --radius-md: 8px;
-            --radius-lg: 12px;
-
-            /* Transitions */
-            --transition-fast: background-color 0.18s var(--cp-ease), border-color 0.18s var(--cp-ease), color 0.18s var(--cp-ease), box-shadow 0.18s var(--cp-ease);
-            --transition-normal: background-color 0.24s var(--cp-ease), border-color 0.24s var(--cp-ease), color 0.24s var(--cp-ease), box-shadow 0.24s var(--cp-ease);
-
-            /* Redesign v2.0: tokens semânticos (resultado, detalhamento, calendário) */
-            --cp-ink: #0f172a;
-            --cp-text: #334155;
-            --cp-muted: #64748b;
-            --cp-faint: #94a3b8;
-            --cp-line: #e6eaf0;
-            --cp-line-soft: #f0f2f6;
-            --cp-soft: #f1f4f8;
-            --cp-focus: rgba(59, 130, 246, 0.14);
-            --cp-ok: #15803d;
-            --cp-warn: #c2410c;
-            --cp-late: #be123c;
-            --cp-cnt: #e9f9ef;          /* dia contado / faixa do período */
-            --cp-cnt-strong: #86efac;   /* dia contado na régua */
-            --cp-wk: #e2e8f0;           /* fim de semana na régua */
-            --cp-nac: #e11d48;          /* feriado fixo/móvel */
-            --cp-nac-soft: #fde4e9;
-            --cp-per: #9333ea;          /* feriado personalizado/do perfil */
-            --cp-per-soft: #f1e8ff;
-            --cp-ext: #f59e0b;          /* prorrogação */
-            --cp-ext-soft: #fef3c7;
-            --cp-ease: cubic-bezier(0.2, 0, 0, 1);
-            --cp-shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -16px rgba(15, 23, 42, 0.18);
-        }
-
         body {
             font-family: system-ui, -apple-system, sans-serif;
             background: #f9fafb;
@@ -221,7 +167,6 @@
         .perfil-badge-dropdown-item .vg { min-width: 40px; }
         .calc-pf .vg { margin-left: 4px; padding-left: 9px; border-left: 1px solid #e6eaf0; }
 
-
         .brand-conta {
             background: linear-gradient(135deg, var(--color-blue-500), var(--color-blue-600));
             -webkit-background-clip: text;
@@ -342,16 +287,63 @@
         /* ==================== MOVIMENTO (nível "Equilibrado") ====================
            Entrar sobe, sair some; tempo proporcional ao tamanho; uma curva só; cascata curta. */
         /* Véu dos modais: clareia o fundo (como o recuo do "Ir para hoje") em vez de escurecer */
-        :root { --cp-veu: rgba(241, 245, 250, 0.74); --cp-veu-filtro: blur(6px) saturate(1.1); }
+        
         :is(.modal-content, .modal-aviso-content, .modal-detalhes-content, .modal-input-content) {
             box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.07), 0 2px 6px rgba(15, 23, 42, 0.05), 0 30px 60px -22px rgba(15, 23, 42, 0.32) !important;
         }
-        .regra-menu.folha { box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.07), 0 -12px 40px -14px rgba(15, 23, 42, 0.32); }
-        :root {
-            --mv-xs: 140ms; --mv-s: 200ms; --mv-m: 260ms; --mv-l: 320ms;
+        :root { /* Gradientes principais */
+            --gradient-primary: linear-gradient(135deg, #3b82f6, #16a34a);
+            --gradient-blue: linear-gradient(135deg, #3b82f6, #2563eb);
+            --gradient-green: linear-gradient(135deg, #16a34a, #15803d);
+            --gradient-header: linear-gradient(135deg, #f0f9ff 0%, #ecfdf5 100%);
+            --gradient-border: linear-gradient(90deg, #3b82f6, #16a34a);
+
+            /* Cores principais */
+            --color-blue-500: #3b82f6;
+            --color-blue-600: #2563eb;
+            --color-green-600: #16a34a;
+            --color-green-700: #15803d;
+
+            /* Shadows */
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 10px 25px rgba(0, 0, 0, 0.3);
+
+            /* Border radius */
+            --radius-sm: 6px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+
+            /* Transitions */
+            --transition-fast: background-color 0.18s var(--cp-ease), border-color 0.18s var(--cp-ease), color 0.18s var(--cp-ease), box-shadow 0.18s var(--cp-ease);
+            --transition-normal: background-color 0.24s var(--cp-ease), border-color 0.24s var(--cp-ease), color 0.24s var(--cp-ease), box-shadow 0.24s var(--cp-ease);
+
+            /* Redesign v2.0: tokens semânticos (resultado, detalhamento, calendário) */
+            --cp-ink: #0f172a;
+            --cp-text: #334155;
+            --cp-muted: #64748b;
+            --cp-faint: #94a3b8;
+            --cp-line: #e6eaf0;
+            --cp-line-soft: #f0f2f6;
+            --cp-soft: #f1f4f8;
+            --cp-focus: rgba(59, 130, 246, 0.14);
+            --cp-ok: #15803d;
+            --cp-warn: #c2410c;
+            --cp-late: #be123c;
+            --cp-cnt: #e9f9ef;          /* dia contado / faixa do período */
+            --cp-cnt-strong: #86efac;   /* dia contado na régua */
+            --cp-wk: #e2e8f0;           /* fim de semana na régua */
+            --cp-nac: #e11d48;          /* feriado fixo/móvel */
+            --cp-nac-soft: #fde4e9;
+            --cp-per: #9333ea;          /* feriado personalizado/do perfil */
+            --cp-per-soft: #f1e8ff;
+            --cp-ext: #f59e0b;          /* prorrogação */
+            --cp-ext-soft: #fef3c7;
+            --cp-ease: cubic-bezier(0.2, 0, 0, 1);
+            --cp-shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -16px rgba(15, 23, 42, 0.18); --cp-veu: rgba(241, 245, 250, 0.74); --cp-veu-filtro: blur(6px) saturate(1.1); --mv-xs: 140ms; --mv-s: 200ms; --mv-m: 260ms; --mv-l: 320ms;
             --mv-dist: 8px; --mv-esc: 0.985; --mv-stag: 40ms;
-            --mv-ease: cubic-bezier(0.2, 0.8, 0.2, 1); --mv-sai: cubic-bezier(0.4, 0, 1, 1);
-        }
+            --mv-ease: cubic-bezier(0.2, 0.8, 0.2, 1); --mv-sai: cubic-bezier(0.4, 0, 1, 1); }
         @keyframes mvSobe { from { opacity: 0; transform: translateY(var(--mv-dist)); } }
         @keyframes mvSurge { from { opacity: 0; transform: translateY(calc(var(--mv-dist) / 2)); } }
         @keyframes mvCartao { from { opacity: 0; transform: translateY(var(--mv-dist)) scale(var(--mv-esc)); } }
@@ -362,7 +354,6 @@
         @keyframes cpSurgir { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
         /* Botões afundam 2% ao clicar */
 
-
         /* ================================================
            SIDEBAR DE NAVEGAÇÃO (desktop ≥ 1025px)
            Desliza da esquerda quando o cabeçalho sai da tela
@@ -372,15 +363,11 @@
             left: 0;
             top: 0;
             bottom: 0;
-            width: 220px;
             background: #ffffff;
-            border-right: 1px solid #f0f0f0;
-            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.08);
             display: flex;
             flex-direction: column;
             z-index: 150;
             transform: translateX(-100%);
-            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             overflow: hidden;
         }
 
@@ -563,7 +550,6 @@
             border-radius: 8px;
             font-weight: 600;
             cursor: pointer;
-            transition: background-color 0.18s var(--cp-ease), border-color 0.18s var(--cp-ease), color 0.18s var(--cp-ease), box-shadow 0.18s var(--cp-ease), opacity 0.18s var(--cp-ease);
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -580,7 +566,6 @@
 
         .btn-primary:hover {
             background: var(--color-blue-600);
-            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 12px -6px rgba(15, 23, 42, 0.18);
         }
 
         .btn-secondary {
@@ -600,7 +585,6 @@
 
         .btn-success:hover {
             background: var(--color-green-700);
-            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 12px -6px rgba(15, 23, 42, 0.18);
         }
 
         .btn-danger,
@@ -612,7 +596,6 @@
         .btn-danger:hover,
         .btn-red:hover {
             background: #b91c1c;
-            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 12px -6px rgba(15, 23, 42, 0.18);
         }
 
         .btn svg {
@@ -824,9 +807,7 @@
             display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 14px;
             border-radius: 11px; font: inherit; font-size: 0.86rem; font-weight: 650; white-space: nowrap; cursor: pointer;
             border: 1px solid var(--cp-line); background: #fff; color: #475569;
-            transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s, filter 0.15s;
         }
-        .res-btn:hover { border-color: #cbd5e1; }
         .res-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--cp-focus); }
         /* Três ações de mesmo peso: salvar, exportar e Google Agenda */
         .res-acoes > .res-btn { flex: 1 1 0; min-width: 0; }
@@ -854,22 +835,21 @@
         .dx-titulo { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 1rem; font-weight: 700; color: var(--cp-ink); }
         .dx-titulo svg { color: var(--color-blue-500); flex-shrink: 0; }
         .dx-abas {
-            display: flex; flex-wrap: wrap; gap: 18px; border-bottom: 1px solid var(--cp-line);
+            display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--cp-line);
         }
         .dx-abas::-webkit-scrollbar { display: none; }
         .dx-aba {
-            position: relative; flex-shrink: 0; display: inline-flex; align-items: center; height: 34px; padding: 0 1px;
+            position: relative; flex-shrink: 0; display: inline-flex; align-items: center; height: 34px;
             border: 0; background: none; font: inherit; font-size: 0.8rem; font-weight: 600; color: var(--cp-muted); cursor: pointer; white-space: nowrap;
         }
         .dx-aba em { font-style: normal; margin-left: 5px; color: var(--cp-faint); font-variant-numeric: tabular-nums; }
         .dx-aba:hover { color: var(--cp-text); }
         .dx-aba.ativa { color: var(--cp-ink); }
         .dx-aba::after {
-            content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; border-radius: 2px; background: var(--gradient-border);
+            content: ""; position: absolute; bottom: -1px; height: 2px; border-radius: 2px; background: var(--gradient-border);
             transform: scaleX(0); transition: transform 0.25s var(--cp-ease);
         }
         .dx-aba.ativa::after { transform: scaleX(1); }
-        .dx-aba { transition: color 0.18s var(--cp-ease); }
         .dx-aba:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--cp-focus); border-radius: 6px; }
         /* Sem moldura nem rolagem própria: a linha do tempo corre na página; o nome do mês fica no alto ao rolar */
         /* Seção com altura própria (sem moldura): cálculos longos não empurram o resto do cartão.
@@ -974,7 +954,6 @@
         }
         .resultado-hero-dropdown.active {
             display: block;
-            animation: menuSlideIn 0.2s ease-out;
         }
         .resultado-menu-item {
             padding: 11px 16px;
@@ -1048,7 +1027,6 @@
                 margin-top: 0;
             }
         }
-
 
         /* Chip dropdown de tipos de feriado */
 
@@ -1224,9 +1202,7 @@
 
         .modal-options { display: grid; gap: 8px; padding: 0 22px 20px; }
 
-        .modal-option { position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr) 16px; align-items: center; gap: 2px 12px; padding: 12px 14px; border: 1px solid #e3e8ef; border-radius: 14px; background: #fff; cursor: pointer; transition: border-color 0.18s var(--cp-ease), box-shadow 0.2s var(--cp-ease), background-color 0.18s var(--cp-ease); }
-
-        .modal-option:hover { border-color: #bfd3fb; background: #fff; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1); }
+        .modal-option { position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr) 16px; align-items: center; gap: 2px 12px; padding: 12px 14px; border: 1px solid #e3e8ef; border-radius: 14px; background: #fff; cursor: pointer; }
 
         .modal-option-title { grid-column: 2; font-size: 0.88rem; font-weight: 700; color: var(--cp-ink); }
 
@@ -1234,26 +1210,10 @@
 
         /* Estilos para itens do dropdown de conjuntos pré-definidos */
         .modal-buttons { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; padding: 14px 22px; border-top: 1px solid #e9edf3; background: #fbfcfd; }
-        .modal-buttons > .btn { flex: none; }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
         .btn-novos-conjuntos {
             position: relative;
         }
-
 
         /* Modal de Gerenciar Perfis */
 
@@ -1448,7 +1408,6 @@
         .modal-aviso-lista .btn-danger:hover, .modal-aviso-lista .btn-perigo:hover { background: #fff1f3; border-color: #fda4af; color: #be123c; }
         .modal-aviso-lista hr { border: 0; border-top: 1px solid #eef1f5; margin: 4px 0; }
 
-
         .pg-topo {
             position: relative; display: flex; align-items: center; gap: 10px;
             margin: calc(-1 * var(--tp)) calc(-1 * var(--tx)) 16px; padding: calc(var(--tp) + 2px) var(--tx) 14px;
@@ -1458,7 +1417,6 @@
         .card { --tp: 22px; --tx: 24px; }
         .pg-topo-grande { display: block; padding-bottom: 16px; font-size: inherit; font-weight: inherit; letter-spacing: normal; line-height: inherit; }
         .pg-topo-grande .calc-titulo { margin-top: 8px; }
-
 
         /* ==================== AJUDA ==================== */
         .aj-topo { padding-bottom: 18px; }
@@ -1524,13 +1482,6 @@
         .help-tabela td { padding: 10px 12px; border-bottom: 1px solid var(--cp-line-soft); vertical-align: top; line-height: 1.5; }
         .help-tabela tr:last-child td { border-bottom: 0; }
         .help-tabela small { color: var(--cp-faint); }
-
-
-
-
-
-
-
 
         /* ==================== EDITOR DE FERIADOS ==================== */
         .ed2 { --tp: 22px; --tx: 24px; padding-bottom: 0; overflow: hidden; }
@@ -1627,13 +1578,12 @@
             display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 14px;
             border: 1px solid var(--cp-line); border-radius: 11px; background: #fff; color: #475569;
             font: inherit; font-size: 0.86rem; font-weight: 650; cursor: pointer; white-space: nowrap;
-            transition: border-color 0.15s, background 0.15s, transform 0.15s;
         }
         .ed-btn:hover { border-color: #cbd5e1; background: #fafbfc; }
         .ed-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--cp-focus); }
         .ed-btn:disabled { opacity: 0.5; cursor: not-allowed; }
         .ed-btn-pri { border: 0; color: #fff; background: linear-gradient(180deg, #3b82f6, #2563eb); box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 8px 18px -10px rgba(37,99,235,.9); }
-        .ed-btn-pri:hover { background: linear-gradient(180deg, #3b82f6, #2563eb); filter: brightness(1.05); }
+        .ed-btn-pri:hover { background: linear-gradient(180deg, #3b82f6, #2563eb); }
         @media (max-width: 860px) { .ed-grade { grid-template-columns: 1fr; } }
 
         /* Botão scroll to top */
@@ -1789,8 +1739,6 @@
                 gap: 3px;
             }
 
-
-
             /* Ajustar inputs e labels */
             label {
                 font-size: 0.85rem;
@@ -1804,18 +1752,7 @@
 
             /* Reduzir tamanho dos parágrafos nas abas de editor e ajuda */
 
-
-
-
-
-
             /* Adicionar ajustes para listas e outros elementos da ajuda */
-
-
-
-
-
-
 
         }
 
@@ -1859,37 +1796,17 @@
 
             /* Ajustes completos para aba de Ajuda em telas muito pequenas */
 
-
-
-
-
-
-
-
-
-
             /* Sobrescrever estilos inline específicos em telas pequenas */
-
 
             /* h4 sem font-size mas com outros estilos inline */
 
-
             /* Ajustar boxes destacados (divs e parágrafos com backgrounds coloridos) */
-
 
             /* Ajustar elementos filhos dentro dos boxes com background */
 
-
             /* Ajustar strong dentro dos boxes */
 
-
             /* Ajustar blocos de código */
-
-
-
-
-
-
 
         }
 
@@ -1919,10 +1836,9 @@
             padding: 7px 12px;
             background: white; border: 1px solid #e5e7eb; border-radius: 8px;
             font-size: 0.875rem; font-weight: 500; color: #374151;
-            cursor: pointer; transition: background-color 0.18s var(--cp-ease), border-color 0.18s var(--cp-ease), color 0.18s var(--cp-ease), box-shadow 0.18s var(--cp-ease), opacity 0.18s var(--cp-ease); font-family: inherit;
+            cursor: pointer; font-family: inherit;
             box-shadow: 0 1px 3px rgba(0,0,0,0.06);
         }
-        .agenda-filtro-btn:hover { border-color: #d1d5db; background: #f9fafb; }
         .agenda-filtro-btn.open { border-color: var(--color-blue-500); color: var(--color-blue-500); }
         .agenda-filtro-count {
             background: var(--color-blue-500); color: white;
@@ -1935,7 +1851,6 @@
             background: white; border: 1px solid #e5e7eb; border-radius: 10px;
             box-shadow: 0 8px 24px rgba(0,0,0,0.12); min-width: 200px;
             overflow: hidden; z-index: 200;
-            animation: agendaDropIn 0.15s ease;
         }
         @keyframes agendaDropIn {
             from { opacity: 0; transform: translateY(-6px); }
@@ -1972,10 +1887,9 @@
             padding: 7px 11px;
             background: white; border: 1px solid #e5e7eb; border-radius: 8px;
             font-size: 0.8rem; font-weight: 500; color: #374151;
-            cursor: pointer; transition: background-color 0.18s var(--cp-ease), border-color 0.18s var(--cp-ease), color 0.18s var(--cp-ease), box-shadow 0.18s var(--cp-ease), opacity 0.18s var(--cp-ease); font-family: inherit;
+            cursor: pointer; font-family: inherit;
             box-shadow: 0 1px 3px rgba(0,0,0,0.06);
         }
-        .agenda-toolbar-btn:hover { background: #f9fafb; border-color: #d1d5db; }
         .agenda-toolbar-btn.active { background: var(--color-blue-500); border-color: var(--color-blue-500); color: white; }
         .agenda-toolbar-badge {
             background: #e5e7eb; color: #374151;
@@ -1992,7 +1906,6 @@
             background: white; border: 1px solid #e5e7eb; border-radius: 10px;
             box-shadow: 0 8px 24px rgba(0,0,0,0.12); min-width: 220px;
             overflow: hidden; z-index: 200;
-            animation: agendaDropIn 0.15s ease;
         }
         .agenda-ordenacao-grupo-label {
             padding: 8px 14px 4px;
@@ -2056,7 +1969,6 @@
             background: white; border: 1px solid #e5e7eb; border-radius: 10px;
             box-shadow: 0 8px 24px rgba(0,0,0,0.12); min-width: 230px;
             overflow: hidden; z-index: 200;
-            animation: agendaDropIn 0.15s ease;
         }
         .agenda-mais-menu button {
             width: 100%; padding: 9px 14px;
@@ -2389,18 +2301,9 @@
         }
 
         /* Badges de Status - Discreto */
-        .prazo-badge {
-            padding: 3px 8px;
-            border-radius: 10px;
-            font-size: 0.7rem;
-            font-weight: 600;
-            white-space: nowrap;
-            text-transform: uppercase;
-            letter-spacing: 0.3px;
-        }
 
         /* Status em texto com ponto (sem caixinha), como o resto do app */
-        .prazo-badge { display: inline-flex; align-items: center; gap: 6px; padding: 0 !important; border-radius: 0 !important; background: none !important; text-transform: none !important; letter-spacing: 0 !important; font-size: 0.74rem !important; font-weight: 650 !important; }
+        .prazo-badge { white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; padding: 0 !important; border-radius: 0 !important; background: none !important; text-transform: none !important; letter-spacing: 0 !important; font-size: 0.74rem !important; font-weight: 650 !important; }
         .prazo-badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
         .badge-atrasado { color: var(--cp-late); }
         .badge-vencendo { color: var(--cp-warn); }
@@ -2501,14 +2404,8 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: background-color 0.18s var(--cp-ease), border-color 0.18s var(--cp-ease), color 0.18s var(--cp-ease), box-shadow 0.18s var(--cp-ease), opacity 0.18s var(--cp-ease);
             background: transparent;
             color: #9ca3af;
-        }
-
-        .prazo-menu-btn:hover {
-            background: #f3f4f6;
-            color: #1f2937;
         }
 
         .prazo-menu-btn svg {
@@ -2530,7 +2427,6 @@
 
         .prazo-menu-dropdown.active {
             display: block;
-            animation: menuSlideIn 0.2s ease-out;
         }
 
         @keyframes menuSlideIn {
@@ -2733,10 +2629,9 @@
         .agenda-setup-titulo { font-size: 1.15rem; font-weight: 700; color: #111827; margin-bottom: 8px; }
         .agenda-setup-desc { font-size: 0.9rem; color: #6b7280; max-width: 420px; line-height: 1.6; margin-bottom: 24px; }
         .agenda-setup-acoes { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
-        .agenda-setup-btn-primario { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; background: #16a34a; color: white; border: none; border-radius: 8px; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: background-color 0.18s var(--cp-ease), border-color 0.18s var(--cp-ease), color 0.18s var(--cp-ease), box-shadow 0.18s var(--cp-ease), opacity 0.18s var(--cp-ease); font-family: inherit; }
-        .agenda-setup-btn-primario:hover { background: #15803d; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 12px -6px rgba(15, 23, 42, 0.18); }
-        .agenda-setup-btn-secundario { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; background: white; color: #374151; border: 1px solid #d1d5db; border-radius: 8px; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: background-color 0.18s var(--cp-ease), border-color 0.18s var(--cp-ease), color 0.18s var(--cp-ease), box-shadow 0.18s var(--cp-ease), opacity 0.18s var(--cp-ease); font-family: inherit; }
-        .agenda-setup-btn-secundario:hover { background: #f9fafb; border-color: #9ca3af; }
+        .agenda-setup-btn-primario { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; background: #16a34a; color: white; border: none; border-radius: 8px; font-size: 0.9rem; font-weight: 600; cursor: pointer; font-family: inherit; }
+        .agenda-setup-btn-primario:hover { background: #15803d; }
+        .agenda-setup-btn-secundario { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; background: white; color: #374151; border: 1px solid #d1d5db; border-radius: 8px; font-size: 0.9rem; font-weight: 600; cursor: pointer; font-family: inherit; }
         .agenda-setup-nota { font-size: 0.78rem; color: #9ca3af; margin-top: 16px; max-width: 380px; line-height: 1.5; }
         .agenda-setup-opcoes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; width: 100%; max-width: 760px; text-align: left; }
         .agenda-setup-opcao { position: relative; display: grid; gap: 8px; align-content: start; padding: 18px; border: 1px solid var(--cp-line); border-radius: 14px; background: #fff; }
@@ -2761,7 +2656,6 @@
             align-items: center;
             justify-content: center;
             border-radius: 50%;
-            transition: background 0.2s, color 0.2s, transform 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.3);
         }
 
         .modal-fechar svg {
@@ -2798,7 +2692,6 @@
             background: #fef2f2;
             box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 12px -6px rgba(15, 23, 42, 0.18);
         }
-
 
         /* Paginação da Agenda */
         .agenda-paginacao {
@@ -3001,9 +2894,9 @@
         .nav-tabs { position: relative; display: flex; align-items: stretch; gap: 2px; height: 100%; margin-left: auto; }
         .nav-tab {
             position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 0 12px; border: 0; border-radius: 0; background: none; cursor: pointer;
-            font: inherit; font-size: 0.85rem; font-weight: 600; color: var(--cp-muted); white-space: nowrap; transition: color 0.18s var(--cp-ease);
+            font: inherit; font-size: 0.85rem; font-weight: 600; color: var(--cp-muted); white-space: nowrap;
         }
-        .nav-tab svg { flex: none; color: #94a3b8; transition: color 0.18s var(--cp-ease); }
+        .nav-tab svg { flex: none; color: #94a3b8; }
         .nav-tab.active { color: var(--cp-ink); }
         .nav-tab.active svg { color: var(--color-blue-600); }
         @media (hover: hover) { .nav-tab:hover:not(.active), .nav-tab:hover:not(.active) svg { color: var(--color-blue-600); } }
@@ -3069,8 +2962,8 @@
             font: inherit; font-size: 0.95rem; font-weight: 600; color: var(--cp-ink); font-variant-numeric: tabular-nums;
         }
         .calc-inp input::placeholder { color: #a3adbd; font-weight: 450; }
-        .calc-data input { flex: 1; }
-        .calc-data input { position: static; }
+        
+        .calc-data input { flex: 1; position: static; }
         .calc-data input::-webkit-calendar-picker-indicator { position: absolute; left: 0; top: 0; width: 44px; height: 100%; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
         .calc-sem { font-size: 0.86rem; font-weight: 450; color: var(--cp-faint); white-space: nowrap; }
         .calc-sem:empty { display: none; }
@@ -3373,7 +3266,7 @@
         .cp-hoje:hover .cp-v svg { opacity: 1; }
         /* Perfil: só o nome com a setinha reage */
         .cp-pf {
-            justify-self: start; display: inline-flex; align-items: center; gap: 5px; min-width: 0; max-width: calc(100% + 12px);
+            justify-self: start; display: inline-flex; gap: 5px; min-width: 0; max-width: calc(100% + 12px);
             margin: -4px -6px; padding: 4px 6px; border: 0; border-radius: 7px; background: none; cursor: pointer; overflow: hidden;
             font: inherit; font-size: 0.86rem; font-weight: 650; color: var(--cp-ink); transition: color 0.18s var(--cp-ease), background-color 0.18s var(--cp-ease);
         }
@@ -3504,8 +3397,8 @@
         .cal-pontos i { width: 6px; height: 6px; border-radius: 3px; background: #cbd5e1; transition: width 0.2s; }
         .cal-pontos i.ativo { width: 16px; background: var(--color-blue-500); }
 
-        .cal-legenda { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; margin-top: 14px; }
-        .cal-legenda > span { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 6px 9px; border-radius: 9px; background: #f8fafc; font-size: 0.7rem; font-weight: 600; color: #475569; white-space: nowrap; }
+        .cal-legenda { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); margin-top: 14px; }
+        .cal-legenda > span { display: flex; align-items: center; gap: 8px; min-width: 0; border-radius: 9px; white-space: nowrap; }
         .cal-legenda > span > i { display: inline-block; flex-shrink: 0; width: 14px; height: 14px; border-radius: 5px; }
         .cl-faixa { background: #dcfce7; box-shadow: inset 0 0 0 1px #86efac; }
         .cl-nac { background: #fde4e9; box-shadow: inset 0 0 0 1.5px #fb7185; }
@@ -3560,22 +3453,6 @@
         .cal-legenda .cl-hoje { background: #bfdbfe !important; border: 0 !important; }
         .cal-legenda .cl-ini { background: #fff !important; border: 0 !important; box-shadow: inset 0 0 0 2px #16a34a !important; }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
         /* Botão de nuvem (atualizações dos conjuntos): só ícone e sempre do mesmo tamanho.
            Novidade = bolinha azul; o resultado da verificação aparece num balão junto do botão. */
         .btn-nuvem { position: relative; }
@@ -3600,41 +3477,13 @@
         @keyframes bnGiro { to { transform: rotate(360deg); } }
         @media (prefers-reduced-motion: reduce) { .btn-nuvem[data-estado="verificando"] .bn-giro { animation-duration: 2s; } }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
         @media (max-width: 600px) {
             .calendario-dia { height: 40px; }
             .calendario-dia .dia-numero { width: 32px; height: 32px; font-size: 0.85rem; }
         }
 
         /* Barra lateral: o conteúdo desliza junto, sem tranco */
-        @media (min-width: 1025px) {
-            body { transition: padding-left 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
-        }
+        @
     
         /* ==================== INTERAÇÃO (hover, pressionar, foco) ==================== */
         /* Hover = só mudança de tom/borda; pressionar = leve afundar; nada pula, cresce ou gira. */
@@ -3642,7 +3491,6 @@
             transform: scale(0.98);
             transition: transform 0.08s var(--cp-ease);
         }
-        .btn-primary:hover, .res-btn-salvar:hover, .ed-btn-pri:hover { filter: brightness(1.06); }
         .modal-close-btn, .toast-close, .modal-fechar { transition: background-color 0.18s var(--cp-ease), color 0.18s var(--cp-ease); }
         :focus-visible { outline-offset: 2px; }
         @media (prefers-reduced-motion: reduce) {
@@ -3655,13 +3503,8 @@
         .page-content.active > :nth-child(3) { animation-delay: 80ms; }
         .page-content.active > :nth-child(n+4) { animation-delay: 120ms; }
 
-
-
-
-        
         .ed-validacao.erro, .ed-validacao.ok { animation: cpSurgir 0.2s var(--cp-ease) backwards; }
 
-    
         /* ==================== MENU LATERAL (indicador lateral) ==================== */
         #sidebarNav { width: 220px; border-right: 1px solid #eef1f5; box-shadow: 4px 0 24px -12px rgba(15, 23, 42, 0.18); transition: transform 0.3s var(--cp-ease), width 0.3s var(--cp-ease); }
         #sidebarNav .sidebar-brand-area { padding: 16px 16px 14px; border-bottom: 0; }
@@ -3757,9 +3600,6 @@
         /* Primário único do app: o mesmo gradiente azul→verde do "Calcular prazo", que desliza no hover.
            (Nos detalhes da agenda, .btn-primary é um botão contornado e fica de fora.) */
 
-
-
-
         /* Contornados: borda e texto azuis, fundo azul-claro, halo leve */
         .res-btn:not(.res-btn-salvar):hover, .agenda-toolbar-btn:hover, .agenda-filtro-btn:hover, .agenda-setup-btn-secundario:hover, .prazo-menu-btn:hover, .modal-option:hover {
             border-color: #bfd3fb; color: var(--color-blue-600); background: #f5f9ff; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
@@ -3772,8 +3612,6 @@
         .dx-aba::after { left: 6px !important; right: 6px !important; }
         .dx-aba:hover:not(.ativa) { color: var(--color-blue-600); background: #eef4ff; }
         .dx-abas { gap: 4px !important; }
-
-
 
         /* ==================== MENUS (abertura padronizada) ==================== */
         @keyframes cpMenu { from { opacity: 0; transform: translateY(-4px) scale(0.98); } to { opacity: 1; transform: none; } }
@@ -7907,34 +7745,6 @@
             el.hidden = false;
         }
 
-
-        function limparFeriadosPersonalizados() {
-            if (feriadosPersonalizados.size === 0) {
-                mostrarNotificacao('Não há feriados personalizados para limpar.', 'info');
-                return;
-            }
-
-            const quantidade = feriadosPersonalizados.size;
-            mostrarConfirmacao({
-                titulo: 'Apagar os feriados personalizados?',
-                mensagem: `Deseja realmente limpar ${quantidade} feriado(s) personalizado(s)?\n\nEsta ação não pode ser desfeita. A página será recarregada para aplicar as mudanças.`,
-                icone: 'modal-icon-red',
-                labelConfirmar: 'Limpar',
-                onConfirmar: function() {
-                    feriadosPersonalizados.clear();
-                    feriadosArquivoMap.clear();
-                    localStorage.setItem('feriadosPersonalizados', JSON.stringify([]));
-
-                    // Marca flags para o reload (não altera o perfil salvo — o usuário decide se quer salvar)
-                    sessionStorage.setItem('reloadToTop', 'true');
-                    sessionStorage.setItem('contaprazo_importou_feriados', 'true');
-                    sessionStorage.setItem('contaprazo_notificacao_pendente', JSON.stringify({ mensagem: 'Feriados personalizados limpos com sucesso!', tipo: 'sucesso' }));
-
-                    // Recarrega a página para aplicar as configurações
-                    location.reload();
-                }
-            });
-        }
 
         function renderizarCalendario() {
             if (visualizacaoCalendario !== 'anual') {
