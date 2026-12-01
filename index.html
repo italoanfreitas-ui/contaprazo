@@ -220,6 +220,7 @@
         .pbd-traco { min-width: 40px; text-align: right; color: var(--cp-faint); }
         .perfil-badge-dropdown-item .vg { min-width: 40px; }
         .calc-pf .vg { margin-left: 4px; padding-left: 9px; border-left: 1px solid #e6eaf0; }
+        .perfil-pill .vg { flex: none; padding: 0 2px 0 10px; border-left: 1px solid #e6eaf0; }
 
         .brand-conta {
             background: linear-gradient(135deg, var(--color-blue-500), var(--color-blue-600));
@@ -1271,9 +1272,12 @@
         }
 
         .perfil-dropdown-item.selected {
-            background: #dbeafe;
-            color: #1e40af;
+            background: #f3fcf6;
+            color: var(--color-green-700);
+            font-weight: 600;
         }
+        .perfil-dropdown-item:not(.none) { min-height: 40px; gap: 14px; }
+        .perfil-dropdown-item .vg { min-width: 40px; margin-left: auto; }
 
         .perfil-dropdown-item.none {
             color: #64748b;
@@ -1393,34 +1397,36 @@
             .modal-buttons, .modal-aviso-acoes, .modal-input-footer { flex-wrap: wrap; }
             .modal-buttons .btn-aux, .modal-aviso-acoes .btn-aux, .modal-input-footer .btn-aux { order: 3; flex: 1 1 100% !important; margin: 0; }
         }
-        .modal-perfis-list { display: grid; gap: 6px; max-height: 320px; overflow-y: auto; overflow-x: hidden; }
-
-        .modal-perfil-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 8px 10px 14px; border: 1px solid #e9edf3; border-radius: 12px; background: #fff; }
-
-        .modal-perfil-info {
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-            min-width: 0;
-            flex: 1;
-        }
-
-        .modal-perfil-name { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 0.88rem; font-weight: 650; color: var(--cp-ink); }
-
-        .modal-perfil-count { font-size: 0.76rem; color: var(--cp-muted); }
-
+        .modal-perfis-list { display: grid; gap: 6px; max-height: min(460px, 60vh); overflow-y: auto; overflow-x: hidden; margin: 0 -6px; padding: 0 6px; }
+        .mp-gr { display: flex; justify-content: space-between; gap: 10px; padding: 10px 4px 5px; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cp-faint); }
+        .mp-gr span:last-child { letter-spacing: 0.02em; text-transform: none; font-weight: 500; }
+        .mp-grupo:first-child .mp-gr { padding-top: 2px; }
+        .mp-item { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto auto; align-items: center; column-gap: 12px; padding: 9px 6px 9px 9px; border-radius: 12px; transition: background-color 0.15s var(--cp-ease); }
+        .mp-item + .mp-item { margin-top: 2px; }
+        .mp-item:hover { background: #f8fafc; }
+        .mp-item.ativo { background: #f5fbf7; box-shadow: inset 0 0 0 1px #d4f0de; }
+        .mp-tl { width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; background: #f1f5f9; color: #334155; font-size: 0.6rem; font-weight: 800; letter-spacing: 0.02em; }
+        .mp-item:not(.online) .mp-tl { background: #f5f3ff; color: #6d28d9; font-size: 0.7rem; }
+        .mp-tx { min-width: 0; display: grid; gap: 2px; }
+        .mp-nome { display: flex; align-items: baseline; gap: 8px; min-width: 0; font-size: 0.88rem; font-weight: 650; color: var(--cp-ink); }
+        .mp-nome > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .mp-uso { flex: none; display: inline-flex; align-items: center; gap: 5px; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #15803d; }
+        .mp-uso::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 3px #dcfce7; }
+        .mp-sub { display: flex; align-items: center; gap: 2px 6px; flex-wrap: nowrap; min-width: 0; font-size: 0.72rem; color: var(--cp-muted); }
+        .mp-sub span { white-space: nowrap; }
+        .mp-sub span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+        .mp-item > .vg { padding-left: 12px; border-left: 1px solid #edf0f4; }
         .modal-perfil-actions { display: flex; gap: 2px; flex-shrink: 0; }
-
         .modal-perfil-btn { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 9px; background: none; color: #64748b; cursor: pointer; transition: background-color 0.18s var(--cp-ease), color 0.18s var(--cp-ease); }
-
         .modal-perfil-btn:hover { background: #f1f5f9; color: var(--color-blue-600); }
-
         .modal-perfil-btn.delete:hover { background: #fff1f3; color: #e11d48; }
-
-        .modal-perfil-item.ativo { border-color: #bbe8cc; background: #f7fdf9; }
-        .modal-perfil-name > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        .modal-perfil-tag { flex: none; padding: 1px 6px; border-radius: 6px; background: #dcfce7; color: #15803d; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
         .modal-perfil-btn:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--cp-focus); }
+        #modalGerenciarPerfis .modal-content { max-width: 560px; }
+        @media (max-width: 560px) {
+            .mp-item { grid-template-columns: 36px minmax(0, 1fr) auto; }
+            .mp-item > .vg { display: none; }
+            .mp-tl { width: 36px; height: 36px; }
+        }
         .modal-perfis-empty { padding: 28px; border: 1px dashed #e3e8ef; border-radius: 12px; text-align: center; color: var(--cp-muted); font-size: 0.88rem; }
 
         .modal-input-small { width: 100%; height: 46px; padding: 0 13px; border: 1px solid #dde3ec; border-radius: 12px; font-size: 0.92rem; font-weight: 600; color: var(--cp-ink); background: #fff; transition: border-color 0.18s var(--cp-ease), box-shadow 0.18s var(--cp-ease); }
@@ -3243,7 +3249,7 @@
         .rm-op.rm-pers:not(.on) .rm-vs { color: #94a3b8; }
         .rm-sep { height: 1px; margin: 4px 8px; background: #eef1f5; }
         .rm-grupo { padding: 8px 10px 3px; font-size: 0.58rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cp-faint); }
-        .rm-rec { margin-left: 8px; font-style: normal; font-size: 0.56rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #b45309; }
+        .rm-rec { font-style: normal; color: var(--cp-faint); }
         /* Rótulo da data: a palavra que muda é o botão (publicação ou disponibilização) */
         .di-troca { display: inline-flex; align-items: center; gap: 3px; margin: 0 -4px; padding: 0 4px; border: 0; border-radius: 6px; background: none; cursor: pointer;
             font: inherit; font-weight: 650; color: #1d4ed8; text-decoration: underline dotted rgba(37, 99, 235, 0.45); text-underline-offset: 4px; transition: background-color 0.15s var(--cp-ease); }
@@ -4961,7 +4967,9 @@
                 </div>
             </div>
             <div class="modal-buttons">
+                <button class="btn btn-secondary btn-aux" onclick="fecharModalGerenciarPerfis(); abrirModalImportarPerfisOnline()">Conjuntos online</button>
                 <button class="btn btn-secondary" onclick="fecharModalGerenciarPerfis()">Fechar</button>
+                <button class="btn btn-primary" onclick="fecharModalGerenciarPerfis(); abrirModalCriarPerfil()">Novo perfil</button>
             </div>
         </div>
     </div>
@@ -5176,6 +5184,26 @@
         const MAX_NOME_PERFIL = 30;
 
         let perfisData = JSON.parse(localStorage.getItem(PERFIS_STORAGE_KEY) || '[]');
+        // Os conjuntos online não levam mais os anos no nome (a vigência aparece ao lado).
+        // Perfis criados com o nome antigo ("TJBA 2025-2026") passam a se chamar pela sigla.
+        (function _migrarNomesConjuntos() {
+            let mudou = false;
+            const semAnos = n => String(n || '').replace(/\s*\(\d{4}(-\d{4})?\)\s*$/, '');
+            const limpar = c => { if (c && c.nome && semAnos(c.nome) !== c.nome) { c.nome = semAnos(c.nome); mudou = true; } };
+            perfisData.forEach(p => {
+                (p.conjuntosImportados || []).forEach(limpar);
+                if ((p.conjuntosImportados || []).length !== 1) return;
+                const sigla = (p.conjuntosImportados[0].sigla || String(p.conjuntosImportados[0].arquivo || '').split('-')[0]).trim();
+                const m = new RegExp('^' + sigla.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s+\\d{4}(-\\d{4})?$', 'i').exec(p.nome || '');
+                if (sigla && m && !perfisData.some(o => o !== p && o.nome.toLowerCase() === sigla.toLowerCase())) { p.nome = sigla; mudou = true; }
+            });
+            try {
+                const glob = JSON.parse(localStorage.getItem('conjuntosPredefinidosImportados') || '[]');
+                const antes = JSON.stringify(glob); glob.forEach(limpar);
+                if (JSON.stringify(glob) !== antes) localStorage.setItem('conjuntosPredefinidosImportados', JSON.stringify(glob));
+            } catch (e) { /* sem metadados */ }
+            if (mudou) { try { localStorage.setItem(PERFIS_STORAGE_KEY, JSON.stringify(perfisData)); } catch (e) { /* sem armazenamento */ } }
+        })();
         let perfilAtivoId = localStorage.getItem(PERFIL_ATIVO_KEY) || null;
         let perfilTemAlteracoes = false;
         let perfilPendenteId = null; // ID do perfil para trocar quando há alterações não salvas
@@ -5302,6 +5330,9 @@
                 const perfil = perfisData.find(p => p.id === perfilAtivoId);
                 if (perfil) {
                     pillText.textContent = perfil.nome;
+                    const vgAnt = pill.querySelector('.vg'); if (vgAnt) vgAnt.remove();
+                    const vgHtml = _htmlVigenciaPerfil(perfil);
+                    if (vgHtml) document.getElementById('perfilPillArrow').insertAdjacentHTML('beforebegin', vgHtml);
                     // Dica com o nome só quando ele está cortado por reticências
                     pillText.title = '';
                     requestAnimationFrame(() => { if (pillText.scrollWidth > pillText.clientWidth) pillText.title = perfil.nome; });
@@ -5310,6 +5341,7 @@
                     pillText.textContent = 'Nenhum';
                     pillText.title = '';
                     pill.classList.remove('active');
+                    const vgAnt = pill.querySelector('.vg'); if (vgAnt) vgAnt.remove();
                     perfilAtivoId = null;
                     localStorage.removeItem(PERFIL_ATIVO_KEY);
                 }
@@ -5317,6 +5349,7 @@
                 pillText.textContent = 'Nenhum';
                 pillText.title = '';
                 pill.classList.remove('active');
+                const vgAnt = pill.querySelector('.vg'); if (vgAnt) vgAnt.remove();
             }
             atualizarIndicadorAlteracoes();
             atualizarBadgePerfil();
@@ -5368,13 +5401,7 @@
         function atualizarBadgeDropdown() {
             const menu = document.getElementById('perfilBadgeDropdown');
             if (!menu) return;
-            let html = '<div class="perfil-badge-dropdown-item none' + (!perfilAtivoId ? ' selected' : '') + '" onclick="selecionarPerfilDaBadge(null)">Nenhum</div>';
-            perfisData.forEach(perfil => {
-                const selected = perfil.id === perfilAtivoId ? ' selected' : '';
-                const vg = _htmlVigenciaPerfil(perfil) || '<span class="pbd-traco" aria-hidden="true">—</span>';
-                html += '<div class="perfil-badge-dropdown-item' + selected + '" onclick="selecionarPerfilDaBadge(\'' + perfil.id + '\')" title="' + escapeHtml(perfil.nome) + '"><span class="pbd-nome">' + escapeHtml(perfil.nome) + '</span>' + vg + '</div>';
-            });
-            menu.innerHTML = html;
+            menu.innerHTML = _htmlItensPerfis('perfil-badge-dropdown-item', 'selecionarPerfilDaBadge');
         }
 
         // Menus flutuantes: ficam fixos na tela (não são cortados por contêineres com rolagem),
@@ -5436,17 +5463,19 @@
             selecionarPerfil(id);
         }
 
-        function atualizarDropdownPerfis() {
-            const menu = document.getElementById('perfilDropdownMenu');
-            let html = '<div class="perfil-dropdown-item none' + (!perfilAtivoId ? ' selected' : '') + '" onclick="selecionarPerfil(null)">Nenhum</div>';
-
+        // Itens dos menus de perfil (o do rodapé do calendário e o do painel): nome e vigência
+        function _htmlItensPerfis(classe, fn) {
+            let html = `<div class="${classe} none${!perfilAtivoId ? ' selected' : ''}" onclick="${fn}(null)">Nenhum</div>`;
             perfisData.forEach(perfil => {
                 const selected = perfil.id === perfilAtivoId ? ' selected' : '';
-                const nomeDisplay = escapeHtml(perfil.nome.length > 20 ? perfil.nome.substring(0, 20) + '...' : perfil.nome);
-                html += '<div class="perfil-dropdown-item' + selected + '" onclick="selecionarPerfil(\'' + perfil.id + '\')" title="' + escapeHtml(perfil.nome) + '">' + nomeDisplay + '</div>';
+                const vg = _htmlVigenciaPerfil(perfil) || '<span class="pbd-traco" aria-hidden="true">—</span>';
+                html += `<div class="${classe}${selected}" onclick="${fn}('${perfil.id}')" title="${escapeHtml(perfil.nome)}"><span class="pbd-nome">${escapeHtml(perfil.nome)}</span>${vg}</div>`;
             });
-
-            menu.innerHTML = html;
+            return html;
+        }
+        function atualizarDropdownPerfis() {
+            const menu = document.getElementById('perfilDropdownMenu');
+            if (menu) menu.innerHTML = _htmlItensPerfis('perfil-dropdown-item', 'selecionarPerfil');
         }
 
         function togglePerfilDropdown() {
@@ -5672,33 +5701,42 @@
             document.getElementById('modalGerenciarPerfis').classList.remove('active');
         }
 
+        // Perfil que veio de um conjunto online (os dados vêm do arquivo do tribunal)
+        function _perfilOnline(perfil) { return !!(perfil && (perfil.conjuntosImportados || []).length); }
         function renderizarListaPerfis() {
             const container = document.getElementById('listaPerfisModal');
-
             if (perfisData.length === 0) {
-                container.innerHTML = '<div class="modal-perfis-empty">Nenhum perfil criado ainda.</div>';
+                container.innerHTML = '<div class="modal-perfis-empty">Nenhum perfil ainda. Crie um ou escolha conjuntos online.</div>';
                 return;
             }
-
+            const icoLapis = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/></svg>';
+            const icoLixo = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>';
+            const linha = perfil => {
+                const online = _perfilOnline(perfil);
+                const ativo = perfil.id === perfilAtivoId;
+                const n = perfil.feriados ? perfil.feriados.length : 0;
+                const nome = escapeHtml(perfil.nome);
+                const cj = online ? perfil.conjuntosImportados[0] : null;
+                const sigla = online ? _siglaConjunto(cj) : (perfil.nome.trim().split(/\s+/).map(x => x[0]).join('').slice(0, 2).toUpperCase() || '—');
+                const sub = online
+                    ? [perfil.conjuntosImportados.length === 1 ? escapeHtml(_nomeExtensoConjunto(cj)) : `${perfil.conjuntosImportados.length} conjuntos`, `${n} ${n === 1 ? 'data' : 'datas'}`]
+                    : [`${n} ${n === 1 ? 'data' : 'datas'}`, 'edite no Editor de Feriados'];
+                const acoes = (online ? '' : `<button class="modal-perfil-btn" onclick="abrirModalRenomearPerfil('${perfil.id}')" title="Renomear ${nome}" aria-label="Renomear ${nome}">${icoLapis}</button>`) +
+                    `<button class="modal-perfil-btn delete" onclick="excluirPerfil('${perfil.id}')" title="Excluir ${nome}" aria-label="Excluir ${nome}">${icoLixo}</button>`;
+                return `<div class="mp-item${ativo ? ' ativo' : ''}${online ? ' online' : ''}">
+                    <span class="mp-tl" aria-hidden="true">${escapeHtml(sigla)}</span>
+                    <span class="mp-tx">
+                        <span class="mp-nome"><span>${nome}</span>${ativo ? '<span class="mp-uso">Em uso</span>' : ''}</span>
+                        <span class="mp-sub">${sub.map(x => `<span>${x}</span>`).join('<i class="cj-pt" aria-hidden="true"></i>')}</span>
+                    </span>
+                    ${online ? _htmlVigenciaPerfil(perfil) : ''}
+                    <span class="modal-perfil-actions">${acoes}</span>
+                </div>`;
+            };
+            const online = perfisData.filter(_perfilOnline), meus = perfisData.filter(p => !_perfilOnline(p));
             let html = '';
-            perfisData.forEach(perfil => {
-                const qtdFeriados = perfil.feriados ? perfil.feriados.length : 0;
-                const ehAtivo = perfil.id === perfilAtivoId;
-                const icoLapis = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/></svg>';
-                const icoLixo = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>';
-                const nomeSeg = escapeHtml(perfil.nome);
-                html += '<div class="modal-perfil-item' + (ehAtivo ? ' ativo' : '') + '">';
-                html += '  <div class="modal-perfil-info">';
-                html += '    <span class="modal-perfil-name"><span>' + nomeSeg + '</span>' + (ehAtivo ? '<span class="modal-perfil-tag">Em uso</span>' : '') + '</span>';
-                html += '    <span class="modal-perfil-count">' + qtdFeriados + ' feriado' + (qtdFeriados !== 1 ? 's' : '') + '</span>';
-                html += '  </div>';
-                html += '  <div class="modal-perfil-actions">';
-                html += '    <button class="modal-perfil-btn" onclick="abrirModalRenomearPerfil(\'' + perfil.id + '\')" title="Renomear ' + nomeSeg + '" aria-label="Renomear ' + nomeSeg + '">' + icoLapis + '</button>';
-                html += '    <button class="modal-perfil-btn delete" onclick="excluirPerfil(\'' + perfil.id + '\')" title="Excluir ' + nomeSeg + '" aria-label="Excluir ' + nomeSeg + '">' + icoLixo + '</button>';
-                html += '  </div>';
-                html += '</div>';
-            });
-
+            if (online.length) html += `<section class="mp-grupo"><div class="mp-gr"><span>Conjuntos online</span><span>atualizados pelo app · só excluir</span></div>${online.map(linha).join('')}</section>`;
+            if (meus.length) html += `<section class="mp-grupo"><div class="mp-gr"><span>Feitos por você</span><span>renomear e excluir</span></div>${meus.map(linha).join('')}</section>`;
             container.innerHTML = html;
         }
 
@@ -5733,7 +5771,7 @@
 
         function abrirModalRenomearPerfil(id) {
             const perfil = perfisData.find(p => p.id === id);
-            if (!perfil) return;
+            if (!perfil || _perfilOnline(perfil)) return;
 
             perfilRenomeandoId = id;
             document.getElementById('inputRenomearPerfil').value = perfil.nome;
@@ -6578,7 +6616,7 @@
                     g = p.grupo;
                     const on = idAtual === p.id;
                     lista += `<button type="button" class="rm-op${on ? ' on' : ''}" role="option" aria-selected="${on}" data-aj="${escapeHtml(p.ajuda)}" onclick="escolherRegraContagem('${p.id}'); alternarRegraPicker(false)">
-                        <strong>${escapeHtml(p.titulo)}</strong><span class="rm-ref">${escapeHtml(p.ref)}${p.recesso ? '<em class="rm-rec">Recesso</em>' : ''}</span><span class="rm-vs">${visto}</span></button>`;
+                        <strong>${escapeHtml(p.titulo)}</strong><span class="rm-ref">${escapeHtml(p.ref)}${p.recesso ? '<em class="rm-rec"> · inclui recesso</em>' : ''}</span><span class="rm-vs">${visto}</span></button>`;
                 });
                 const persOn = idAtual === 'pers';
                 lista += `<div class="rm-sep" role="presentation"></div><button type="button" class="rm-op rm-pers${persOn ? ' on' : ''}" role="option" aria-selected="${persOn}" data-aj="Monte a regra: dias úteis ou corridos, o que é o dia informado e se prorroga." onclick="abrirRegraPersonalizada()">
