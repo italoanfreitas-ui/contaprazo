@@ -733,6 +733,7 @@
         .res-regua-barra i.p { background: #c084fc; }
         .res-regua-barra i.z { background: repeating-linear-gradient(135deg, var(--cp-ext) 0 3px, #fcd34d 3px 6px); }
         .res-regua-barra i.e { background: linear-gradient(180deg, #3b82f6, #16a34a); }
+        .res-regua-barra i.r { background: repeating-linear-gradient(135deg, #f59e0b 0 2px, #fef3c7 2px 5px); }
         .res-regua-meses {
             position: relative; height: 16px; margin-top: 5px;
             font-size: 0.65rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cp-muted);
@@ -748,6 +749,7 @@
         .rg-per { background: #c084fc; }
         .rg-fer { background: linear-gradient(90deg, #fb7185 50%, #c084fc 50%); }
         .rg-ext { background: repeating-linear-gradient(135deg, var(--cp-ext) 0 2px, #fcd34d 2px 4px); }
+        .rg-rec { background: repeating-linear-gradient(135deg, #f59e0b 0 2px, #fef3c7 2px 4px); box-shadow: inset 0 0 0 1px rgba(217, 119, 6, .35); }
         .rg-fin { background: linear-gradient(135deg, #3b82f6, #16a34a); }
 
         /* Resumo em linha */
@@ -892,6 +894,9 @@
         .dx-nac .dx-badge { background: linear-gradient(145deg, #f43f5e, #be123c); --dx-sombra: rgba(225, 29, 72, 0.6); }
         .dx-per .dx-badge { background: linear-gradient(145deg, #a855f7, #7e22ce); --dx-sombra: rgba(147, 51, 234, 0.6); }
         .dx-ext .dx-badge { background: linear-gradient(145deg, #f59e0b, #b45309); --dx-sombra: rgba(245, 158, 11, 0.6); }
+        .dx-rec .dx-badge { color: #92400e; text-shadow: none; background: repeating-linear-gradient(135deg, #fcd34d 0 3px, #fef3c7 3px 6px); box-shadow: inset 0 0 0 1.5px #f59e0b; }
+        .dx-rotulo-rec { color: #b45309; }
+        .dx-rec .dx-desc { color: #92400e; }
         .dx-ms .dx-badge { border-radius: 8px; background: linear-gradient(145deg, #3b82f6, #1d4ed8); --dx-sombra: rgba(37, 99, 235, 0.6); }
         .dx-fin { background: linear-gradient(90deg, #eef5ff, #ecfbf2); box-shadow: inset 0 0 0 1px #d6f0e1; }
         .dx-fin .dx-badge {
@@ -3246,6 +3251,25 @@
         .rm-op.on .rm-vs { background: var(--color-blue-600); color: #fff; }
         .rm-op.rm-pers:not(.on) .rm-vs { color: #94a3b8; }
         .rm-sep { height: 1px; margin: 4px 8px; background: #eef1f5; }
+        .rm-grupo { padding: 8px 10px 3px; font-size: 0.58rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cp-faint); }
+        .rm-rec { margin-left: 8px; font-style: normal; font-size: 0.56rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #b45309; }
+        /* Rótulo da data: a palavra que muda é o botão (publicação ou disponibilização) */
+        .calc-campo { position: relative; }
+        .di-troca { display: inline-flex; align-items: center; gap: 3px; margin: 0 -4px; padding: 0 4px; border: 0; border-radius: 6px; background: none; cursor: pointer;
+            font: inherit; font-weight: 650; color: #1d4ed8; text-decoration: underline dotted rgba(37, 99, 235, 0.45); text-underline-offset: 4px; transition: background-color 0.15s var(--cp-ease); }
+        .di-troca:hover { background: #eef4ff; }
+        .di-troca:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--cp-focus); }
+        .di-troca svg { transition: transform 0.2s var(--cp-ease); }
+        .di-troca[aria-expanded="true"] svg { transform: rotate(180deg); }
+        .di-menu { position: absolute; z-index: 40; top: 26px; left: 0; width: 300px; max-width: calc(100vw - 32px); padding: 4px; background: #fff; border: 1px solid #e3e8ef; border-radius: 12px;
+            box-shadow: 0 18px 40px -16px rgba(15, 23, 42, 0.35), 0 2px 6px rgba(15, 23, 42, 0.06); }
+        .di-op { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 2px 10px; width: 100%; padding: 8px 10px; border: 0; border-radius: 8px; background: none; text-align: left; cursor: pointer; font: inherit; }
+        .di-op:hover, .di-op:focus-visible { background: #f6f8fb; outline: none; }
+        .di-rd { grid-row: span 2; width: 14px; height: 14px; margin-top: 2px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #cbd5e1; transition: box-shadow 0.15s var(--cp-ease); }
+        .di-op.on .di-rd { box-shadow: inset 0 0 0 4.5px var(--color-blue-600); }
+        .di-op b { font-size: 0.8rem; font-weight: 650; color: var(--cp-ink); }
+        .di-op.on b { color: #1d4ed8; }
+        .di-op small { font-size: 0.7rem; line-height: 1.4; color: var(--cp-muted); }
         .rm-volta {
             display: flex; align-items: center; gap: 6px; width: 100%; padding: 12px 14px; border: 0; border-bottom: 1px solid #eef1f5; background: none; cursor: pointer; text-align: left;
             font: inherit; font-size: 0.82rem; font-weight: 650; color: var(--cp-ink);
@@ -4149,7 +4173,7 @@
                     Como usar a calculadora
                 </h3>
                 <ul>
-                    <li><strong>Data informada:</strong> o nome do campo muda conforme a regra de contagem (data da publicação ou intimação, data de disponibilização ou data de início). O botão "Hoje" preenche a data atual.</li>
+                    <li><strong>Data informada:</strong> o nome do campo muda conforme a regra de contagem (data da publicação ou intimação, data de disponibilização ou data de início). Nas regras processuais, a palavra sublinhada troca entre publicação e disponibilização no DJe. O botão "Hoje" preenche a data atual.</li>
                     <li><strong>Quantidade de dias:</strong> quantos dias contar. Os atalhos 5, 10, 15 e 30 preenchem o campo.</li>
                     <li><strong>Regra de contagem:</strong> diz se os dias são úteis ou corridos, se o dia informado conta e o que acontece quando o último dia não é útil. Fica recolhida mostrando a regra ativa; clique em "Alterar" para escolher outra. Veja a seção abaixo.</li>
                     <li><strong>Descrição:</strong> opcional, para identificar o cálculo (ex.: "Contestação · Proc. 0001234-56").</li>
@@ -4166,17 +4190,20 @@
                 <p>Escolha a regra pela lei aplicável. Em todas, exceto no prazo penal material, <strong>o dia informado não conta</strong>: o dia 1 é o dia seguinte (ou o próximo dia útil, em dias úteis).</p>
                 <div class="help-tabela-wrap">
                     <table class="help-tabela">
-                        <thead><tr><th>Regra</th><th>Dias</th><th>O dia informado</th><th>Último dia não útil</th></tr></thead>
+                        <thead><tr><th>Regra</th><th>Dias</th><th>O dia informado</th><th>Recesso (20/12 a 20/01)</th></tr></thead>
                         <tbody>
-                            <tr><td><strong>Processo civil, trabalhista e juizados</strong><br><small>CPC, arts. 219 e 224 · CLT, art. 775</small></td><td>Úteis</td><td>Não conta</td><td>Não ocorre: o último dia é sempre útil</td></tr>
-                            <tr><td><strong>Processo civil, pela disponibilização no DJe</strong><br><small>Lei 11.419/2006, art. 4º</small></td><td>Úteis</td><td>Não conta; a publicação é o 1º dia útil seguinte e o dia 1 é o dia útil depois dela</td><td>Não ocorre</td></tr>
-                            <tr><td><strong>Processo penal</strong><br><small>CPP, art. 798 · Súmula 310 do STF</small></td><td>Corridos</td><td>Não conta; o dia 1 é o 1º dia útil seguinte (intimação na sexta: começa na segunda)</td><td>Prorroga para o próximo dia útil</td></tr>
-                            <tr><td><strong>Prazo penal material</strong><br><small>Código Penal, art. 10</small></td><td>Corridos</td><td>Conta como dia 1</td><td>Não prorroga</td></tr>
-                            <tr><td><strong>Contagem simples em dias corridos</strong><br><small>sem regra processual</small></td><td>Corridos</td><td>Não conta</td><td>Não prorroga</td></tr>
+                            <tr><td><strong>Dias úteis comuns</strong><br><small>sem regra processual</small></td><td>Úteis</td><td>Não conta</td><td>Não suspende</td></tr>
+                            <tr><td><strong>Dias corridos comuns</strong><br><small>sem regra processual</small></td><td>Corridos, sem prorrogar</td><td>Não conta</td><td>Não suspende</td></tr>
+                            <tr><td><strong>Processo civil, trabalhista e juizados</strong><br><small>CPC, arts. 219, 220 e 224 · CLT, arts. 775 e 775-A</small></td><td>Úteis</td><td>Não conta</td><td>Suspende</td></tr>
+                            <tr><td><strong>Processo penal</strong><br><small>CPP, arts. 798 e 798-A · Súmula 310 do STF</small></td><td>Corridos, prorroga</td><td>Não conta; o dia 1 é o 1º dia útil seguinte (intimação na sexta: começa na segunda)</td><td>Suspende</td></tr>
+                            <tr><td><strong>Processo penal, réu preso ou urgente</strong><br><small>CPP, art. 798-A, parágrafo único</small></td><td>Corridos, prorroga</td><td>Como no processo penal</td><td>Não suspende</td></tr>
+                            <tr><td><strong>Prazo penal material</strong><br><small>Código Penal, art. 10</small></td><td>Corridos, sem prorrogar</td><td>Conta como dia 1</td><td>Não suspende</td></tr>
                         </tbody>
                     </table>
                 </div>
-                <p><strong>Personalizada:</strong> monte a sua combinação: o que é o dia informado (e se ele conta), dias úteis ou corridos e, nos corridos, se prorroga e se começa no 1º dia útil. A regra escolhida fica salva e é gravada junto com o prazo na Minha Agenda.</p>
+                <p><strong>Publicação ou disponibilização:</strong> nas regras de processo civil e penal, toque na palavra sublinhada do campo de data (“Data da <u>publicação</u>”) para informar a data de disponibilização no DJe. A publicação passa a ser o 1º dia útil seguinte, e o prazo começa no dia útil depois dela (Lei 11.419/2006, art. 4º, §§ 3º e 4º). A escolha fica salva.</p>
+                <p><strong>Recesso forense:</strong> nas regras que suspendem, os dias de 20 de dezembro a 20 de janeiro não contam, mesmo sem perfil de feriados. Se o conjunto do tribunal também marca esses dias, o detalhamento mostra o recesso (a lei) no lugar do nome do feriado.</p>
+                <p><strong>Personalizada:</strong> monte a sua combinação: o que é o dia informado (e se ele conta), dias úteis ou corridos, se suspende no recesso e, nos corridos, se prorroga e se começa no 1º dia útil. A regra escolhida fica salva e é gravada junto com o prazo na Minha Agenda.</p>
             </div>
 
             <div class="help-section">
@@ -6167,23 +6194,43 @@
         // ==================== REGRAS DE CONTAGEM ====================
         // Cada regra define: o que é o dia informado (ini), se conta dias úteis,
         // se prorroga quando o último dia não é útil e se aplica a Súmula 310 do STF.
+        // recesso: suspende a contagem de 20/12 a 20/01 (CPC, art. 220; CLT, art. 775-A; CPP, art. 798-A).
+        // disp: a data informada pode ser a da disponibilização no DJe (escolha no rótulo do campo de data).
         const REGRAS_CONTAGEM = [
-            { id: 'civ', titulo: 'Processo civil, trabalhista e juizados', ref: 'CPC, arts. 219 e 224 · CLT, art. 775',
-              ini: 'pub', uteis: true, prorrogar: true, s310: false, rotuloData: 'Data da publicação ou intimação',
-              ajuda: 'Dias úteis. O dia da intimação ou publicação não conta: o dia 1 é o próximo dia útil.' },
-            { id: 'dje', titulo: 'Processo civil, pela disponibilização no DJe', ref: 'Lei 11.419/2006, art. 4º',
-              ini: 'disp', uteis: true, prorrogar: true, s310: false, rotuloData: 'Data de disponibilização',
-              ajuda: 'Considera-se publicado no 1º dia útil após a disponibilização; a contagem começa no dia útil seguinte.' },
-            { id: 'cpp', titulo: 'Processo penal', ref: 'CPP, art. 798 · Súmula 310 do STF',
-              ini: 'pub', uteis: false, prorrogar: true, s310: true, rotuloData: 'Data da intimação',
-              ajuda: 'Dias corridos. O dia da intimação não conta: o dia 1 é o 1º dia útil seguinte. Se o último dia não for útil, prorroga.' },
-            { id: 'cp', titulo: 'Prazo penal material', ref: 'Código Penal, art. 10',
-              ini: 'inc', uteis: false, prorrogar: false, s310: false, rotuloData: 'Data de início',
-              ajuda: 'Dias corridos. O dia informado já é o dia 1; em regra, não se prorroga.' },
-            { id: 'sim', titulo: 'Contagem simples em dias corridos', ref: 'sem regra processual',
-              ini: 'pub', uteis: false, prorrogar: false, s310: false, rotuloData: 'Data de início',
-              ajuda: 'Conta todos os dias do calendário, sem pular nada e sem prorrogar. O dia informado não conta: o dia 1 é o dia seguinte. Útil para medir um intervalo.' }
+            { id: 'uc', grupo: 'Sem regra processual', titulo: 'Dias úteis comuns', ref: 'pula fins de semana e feriados', curto: 'Comum',
+              ini: 'pub', uteis: true, prorrogar: true, s310: false, recesso: false, rotuloData: 'Data de início',
+              ajuda: 'Dias úteis, sem regra processual: pula fins de semana e feriados, sem recesso. O dia informado não conta: o dia 1 é o próximo dia útil.' },
+            { id: 'sim', grupo: 'Sem regra processual', titulo: 'Dias corridos comuns', ref: 'conta todos os dias', curto: 'Comum',
+              ini: 'pub', uteis: false, prorrogar: false, s310: false, recesso: false, rotuloData: 'Data de início',
+              ajuda: 'Conta todos os dias do calendário, sem pular nada e sem prorrogar. O dia informado não conta: o dia 1 é o dia seguinte. Útil para medir um intervalo.' },
+            { id: 'civ', grupo: 'Processo civil e trabalhista', titulo: 'Processo civil, trabalhista e juizados', ref: 'CPC, arts. 219, 220 e 224 · CLT, arts. 775 e 775-A', curto: 'CPC',
+              ini: 'pub', uteis: true, prorrogar: true, s310: false, recesso: true, disp: true, rotuloData: 'Data da publicação ou intimação',
+              ajuda: 'Dias úteis. O dia da intimação ou publicação não conta: o dia 1 é o próximo dia útil. Suspende de 20/12 a 20/01 (recesso forense).' },
+            { id: 'cpp', grupo: 'Penal', titulo: 'Processo penal', ref: 'CPP, arts. 798 e 798-A · Súmula 310 do STF', curto: 'CPP',
+              ini: 'pub', uteis: false, prorrogar: true, s310: true, recesso: true, disp: true, rotuloData: 'Data da intimação',
+              ajuda: 'Dias corridos. O dia da intimação não conta: o dia 1 é o 1º dia útil seguinte. Se o último dia não for útil, prorroga. Suspende de 20/12 a 20/01 (CPP, art. 798-A).' },
+            { id: 'cpr', grupo: 'Penal', titulo: 'Processo penal, réu preso ou urgente', ref: 'CPP, art. 798-A, parágrafo único', curto: 'CPP, preso',
+              ini: 'pub', uteis: false, prorrogar: true, s310: true, recesso: false, disp: true, rotuloData: 'Data da intimação',
+              ajuda: 'Como o processo penal, mas sem a suspensão de 20/12 a 20/01: vale para réu preso, medidas protetivas (Lei Maria da Penha) e medidas urgentes.' },
+            { id: 'cp', grupo: 'Penal', titulo: 'Prazo penal material', ref: 'Código Penal, art. 10', curto: 'CP, art. 10',
+              ini: 'inc', uteis: false, prorrogar: false, s310: false, recesso: false, rotuloData: 'Data de início',
+              ajuda: 'Dias corridos. O dia informado já é o dia 1; em regra, não se prorroga nem se suspende no recesso.' }
         ];
+        const RECESSO_REF = 'CPC, art. 220 · CLT, art. 775-A · CPP, art. 798-A';
+        // Recesso forense: de 20 de dezembro a 20 de janeiro, inclusive
+        function _ehRecesso(d) { const m = d.getMonth(), dia = d.getDate(); return (m === 11 && dia >= 20) || (m === 0 && dia <= 20); }
+        // Regra pronta que corresponde a um conjunto de opções. Prazos salvos antes do recesso
+        // (sem o campo) continuam com o nome que tinham: processo civil, processo penal...
+        function _regraPorOpcoes(r) {
+            if (!r || r.personalizada) return null;
+            const legado = r.recesso === undefined;
+            const cand = REGRAS_CONTAGEM.filter(p => p.uteis === !!r.uteis &&
+                (p.ini === r.ini || (p.disp && r.ini === 'disp')) &&
+                (legado || !!p.recesso === !!r.recesso) &&
+                (p.uteis || (p.prorrogar === !!r.prorrogar && p.s310 === !!r.s310)));
+            if (!cand.length) return null;
+            return legado ? (cand.find(p => p.recesso) || cand[0]) : cand[0];
+        }
         const MARCOS_INICIAIS = {
             pub:  { titulo: 'Intimação ou publicação', conta: 'não conta', rotuloData: 'Data da publicação ou intimação',
                     ajuda: u => `O dia informado não entra na contagem: o dia 1 é o ${u ? 'próximo dia útil' : 'dia seguinte'} (CPC, art. 224; CPP, art. 798, § 1º).` },
@@ -6193,17 +6240,24 @@
                     ajuda: u => `O dia informado já é o dia 1 do prazo${u ? ', se for dia útil' : ''} (Código Penal, art. 10).` }
         };
         const REGRA_STORAGE_KEY = 'contaprazo_regra_contagem';
-        let regraContagem = { ini: 'pub', uteis: true, prorrogar: true, s310: false, personalizada: false };
+        let regraContagem = { ini: 'pub', uteis: true, prorrogar: true, s310: false, recesso: false, personalizada: false };
         let regraPickerAberto = false;
 
         function carregarRegraContagem() {
             try {
                 const r = JSON.parse(localStorage.getItem(REGRA_STORAGE_KEY) || 'null');
-                if (r && MARCOS_INICIAIS[r.ini]) {
+                // Versão 2 das regras: todos começam uma vez em "Dias úteis comuns";
+                // daí em diante, vale a última escolha de cada um.
+                const migrado = localStorage.getItem('contaprazo_regras_v2') === '1';
+                if (r && MARCOS_INICIAIS[r.ini] && migrado) {
                     regraContagem = {
                         ini: r.ini, uteis: r.uteis !== false, prorrogar: r.prorrogar !== false,
-                        s310: !!r.s310, personalizada: !!r.personalizada
+                        s310: !!r.s310, recesso: !!r.recesso, personalizada: !!r.personalizada
                     };
+                } else if (!migrado) {
+                    if (r && r.ini === 'disp') localStorage.setItem('contaprazo_data_disp', '1');
+                    localStorage.setItem('contaprazo_regras_v2', '1');
+                    salvarRegraContagem();
                 }
             } catch (e) { /* mantém o padrão */ }
             usarDiasUteis = regraContagem.uteis;
@@ -6214,12 +6268,9 @@
         }
 
         // Regra pronta que corresponde às opções atuais, ou null (personalizada)
-        function regraContagemAtual() {
-            if (regraContagem.personalizada) return null;
-            const r = regraContagem;
-            return REGRAS_CONTAGEM.find(p => p.ini === r.ini && p.uteis === r.uteis &&
-                (p.uteis || (p.prorrogar === r.prorrogar && p.s310 === r.s310))) || null;
-        }
+        function regraContagemAtual() { return _regraPorOpcoes(regraContagem); }
+        // A data informada é a da publicação ou a da disponibilização no DJe (regras processuais)
+        function _prefereDisp() { try { return localStorage.getItem('contaprazo_data_disp') === '1'; } catch (e) { return false; } }
 
         // Nas regras em dias corridos sem prorrogação nem Súmula 310, os feriados não alteram o resultado
         function regraUsaFeriados() {
@@ -6228,6 +6279,7 @@
 
         function rotuloDataInformada() {
             const p = regraContagemAtual();
+            if (regraContagem.ini === 'disp') return MARCOS_INICIAIS.disp.rotuloData;
             return p ? p.rotuloData : MARCOS_INICIAIS[regraContagem.ini].rotuloData;
         }
 
@@ -6238,10 +6290,48 @@
             } else {
                 const p = REGRAS_CONTAGEM.find(x => x.id === id);
                 if (!p) return;
-                regraContagem = { ini: p.ini, uteis: p.uteis, prorrogar: p.prorrogar, s310: p.s310, personalizada: false };
+                regraContagem = { ini: p.disp && _prefereDisp() ? 'disp' : p.ini, uteis: p.uteis, prorrogar: p.prorrogar, s310: p.s310, recesso: !!p.recesso, personalizada: false };
             }
             aplicarMudancaRegra();
         }
+
+        // Escolha no rótulo do campo de data: publicação (ou intimação) ou disponibilização no DJe
+        function definirDataInformada(tipo) {
+            const p = regraContagemAtual();
+            if (!p || !p.disp) return;
+            regraContagem.ini = tipo === 'disp' ? 'disp' : 'pub';
+            try { localStorage.setItem('contaprazo_data_disp', tipo === 'disp' ? '1' : '0'); } catch (e) { /* sem armazenamento */ }
+            fecharMenuDataInformada();
+            aplicarMudancaRegra();
+        }
+        function alternarMenuDataInformada(ev) {
+            if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+            const aberto = document.getElementById('diMenu');
+            if (aberto) return fecharMenuDataInformada();
+            const btn = document.getElementById('diTroca');
+            if (!btn) return;
+            const ico = '<span class="di-rd" aria-hidden="true"></span>';
+            const op = (v, t, sub) => `<button type="button" role="menuitemradio" aria-checked="${regraContagem.ini === v}" class="di-op${regraContagem.ini === v ? ' on' : ''}" onclick="definirDataInformada('${v}')">${ico}<b>${t}</b><small>${sub}</small></button>`;
+            const p = regraContagemAtual();
+            const menu = document.createElement('div');
+            menu.id = 'diMenu'; menu.className = 'di-menu'; menu.setAttribute('role', 'menu');
+            menu.innerHTML = op('pub', p && p.id === 'civ' ? 'Publicação ou intimação' : 'Intimação ou publicação', 'O prazo começa no dia útil seguinte.') +
+                op('disp', 'Disponibilização no DJe', 'A publicação é o 1º dia útil seguinte; o prazo começa no dia útil depois dela.');
+            btn.closest('.calc-campo').appendChild(menu);
+            btn.setAttribute('aria-expanded', 'true');
+            if (menu.animate && !_reduzirMovimento()) menu.animate([{ opacity: 0, transform: 'translateY(-4px) scale(.985)' }, { opacity: 1, transform: 'none' }], { duration: 160, easing: 'cubic-bezier(.2,.8,.2,1)' });
+            const atual = menu.querySelector('.di-op.on'); if (atual) atual.focus({ preventScroll: true });
+        }
+        function fecharMenuDataInformada() {
+            const m = document.getElementById('diMenu'); if (m) m.remove();
+            const b = document.getElementById('diTroca'); if (b) b.setAttribute('aria-expanded', 'false');
+        }
+        document.addEventListener('click', e => { if (document.getElementById('diMenu') && e.target instanceof Element && !e.target.closest('#diMenu, #diTroca')) fecharMenuDataInformada(); });
+        document.addEventListener('keydown', e => {
+            const m = document.getElementById('diMenu'); if (!m) return;
+            if (e.key === 'Escape') { fecharMenuDataInformada(); const b = document.getElementById('diTroca'); if (b) b.focus(); }
+            else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); const ops = [...m.querySelectorAll('.di-op')]; const i = ops.indexOf(document.activeElement); ops[(i + (e.key === 'ArrowDown' ? 1 : -1) + ops.length) % ops.length].focus(); }
+        });
 
         function definirOpcaoRegra(chave, valor) {
             regraContagem[chave] = valor;
@@ -6275,7 +6365,16 @@
 
             // Rótulo e ajuda do campo de data acompanham a regra
             const lbl = document.getElementById('lblDataInicio');
-            if (lbl) lbl.textContent = rotuloDataInformada();
+            if (lbl) {
+                // Nas regras processuais, a palavra que muda é o próprio botão: publicação ou disponibilização
+                const chevDi = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+                const pDi = atual && atual.disp;
+                const html = pDi
+                    ? `Data da <button type="button" class="di-troca" id="diTroca" aria-haspopup="menu" aria-expanded="false" onclick="alternarMenuDataInformada(event)" title="A data informada é a da publicação ou a da disponibilização no DJe?"><span>${r.ini === 'disp' ? 'disponibilização' : (atual.id === 'civ' ? 'publicação' : 'intimação')}</span>${chevDi}</button>`
+                    : escapeHtml(rotuloDataInformada());
+                if (lbl.innerHTML !== html) lbl.innerHTML = html;
+                if (!pDi) fecharMenuDataInformada();
+            }
             // A caixa de ajuda vira data-tooltip-html quando o sistema de dicas inicia; atualiza os dois
             const textoAjuda = MARCOS_INICIAIS[r.ini].ajuda(u);
             const ajuda = document.getElementById('ajudaDataInicio');
@@ -6289,7 +6388,8 @@
                 u ? 'Dias úteis' : 'Dias corridos',
                 MARCOS_INICIAIS[r.ini].titulo.toLowerCase(),
                 'dia informado ' + MARCOS_INICIAIS[r.ini].conta,
-                !u ? (r.prorrogar ? 'prorroga' : 'não prorroga') : null
+                !u ? (r.prorrogar ? 'prorroga' : 'não prorroga') : null,
+                r.recesso && r.ini !== 'inc' ? 'recesso' : null
             ].filter(Boolean).join(' · ');
             const campo = `
                 <button type="button" class="regra-campo" id="regraCampo" onclick="alternarRegraPicker()" aria-haspopup="listbox" aria-expanded="${regraPickerAberto}" aria-labelledby="lblRegra regraCampoNome">
@@ -6330,14 +6430,13 @@
             } else {
                 // Uma linha por regra (título + referência); a explicação aparece só no rodapé,
                 // para a regra sob o mouse/teclado — o menu fica curto e não empurra a página.
-                const grupos = { civ: 'civ', dje: 'civ', cpp: 'pen', cp: 'pen', sim: 'out' };
                 let g = '', lista = '';
                 REGRAS_CONTAGEM.forEach(p => {
-                    if (g && grupos[p.id] !== g) lista += `<div class="rm-sep" role="presentation"></div>`;
-                    g = grupos[p.id];
+                    if (p.grupo !== g) lista += `${g ? '<div class="rm-sep" role="presentation"></div>' : ''}<div class="rm-grupo" role="presentation">${escapeHtml(p.grupo)}</div>`;
+                    g = p.grupo;
                     const on = idAtual === p.id;
                     lista += `<button type="button" class="rm-op${on ? ' on' : ''}" role="option" aria-selected="${on}" data-aj="${escapeHtml(p.ajuda)}" onclick="escolherRegraContagem('${p.id}'); alternarRegraPicker(false)">
-                        <strong>${escapeHtml(p.titulo)}</strong><span class="rm-ref">${escapeHtml(p.ref)}</span><span class="rm-vs">${visto}</span></button>`;
+                        <strong>${escapeHtml(p.titulo)}</strong><span class="rm-ref">${escapeHtml(p.ref)}${p.recesso ? '<em class="rm-rec">Recesso</em>' : ''}</span><span class="rm-vs">${visto}</span></button>`;
                 });
                 const persOn = idAtual === 'pers';
                 lista += `<div class="rm-sep" role="presentation"></div><button type="button" class="rm-op rm-pers${persOn ? ' on' : ''}" role="option" aria-selected="${persOn}" data-aj="Monte a regra: dias úteis ou corridos, o que é o dia informado e se prorroga." onclick="abrirRegraPersonalizada()">
@@ -6415,6 +6514,7 @@
             let frase = `${u ? 'Dias úteis' : 'Dias corridos'}. ${MARCOS_INICIAIS[r.ini].ajuda(u)}`;
             if (!u) frase += r.prorrogar ? ' Se o último dia não for útil, vai para o próximo dia útil.' : ' Não prorroga.';
             if (!u && r.ini === 'pub' && r.s310) frase += ' Se o dia seguinte não for útil, a contagem começa no 1º dia útil (Súmula 310 do STF).';
+            if (r.recesso && r.ini !== 'inc') frase += ' Suspende de 20/12 a 20/01.';
             return `<div class="rp-corpo">
                         <div class="rp-sec"><div class="rp-tit">Contagem</div>
                             <div class="rp-cartoes" role="radiogroup" aria-label="Tipo de dias">${cartao('uteis', true, 'Dias úteis', 'pula fins de semana e feriados', u)}${cartao('uteis', false, 'Dias corridos', 'conta todos os dias', !u)}</div></div>
@@ -6424,6 +6524,7 @@
                             <div class="rp-ajustes">
                                 ${ajuste('prorrogar', r.prorrogar, 'Prorrogar se terminar em dia não útil', 'CPP, art. 798, § 3º · CC, art. 132, § 1º', !u, 'Só em dias corridos: em dias úteis o prazo já termina num dia útil')}
                                 ${ajuste('s310', r.s310, 'Começar no 1º dia útil', 'Súmula 310 do STF', !u && r.ini === 'pub', 'Só em dias corridos, contando da publicação')}
+                                ${ajuste('recesso', r.recesso, 'Suspender no recesso forense (20/12 a 20/01)', RECESSO_REF, r.ini !== 'inc', 'Não se aplica quando o dia informado já é o dia 1')}
                             </div></div>
                         <p class="rp-resumo" aria-live="polite">${escapeHtml(frase)}</p>
                     </div>`;
@@ -6432,7 +6533,7 @@
         // ── Modal da regra personalizada (computador) ──
         let _rascunhoPers = null;
         function abrirModalRegraPers() {
-            _rascunhoPers = { ini: regraContagem.ini, uteis: regraContagem.uteis, prorrogar: regraContagem.prorrogar, s310: regraContagem.s310 };
+            _rascunhoPers = { ini: regraContagem.ini, uteis: regraContagem.uteis, prorrogar: regraContagem.prorrogar, s310: regraContagem.s310, recesso: !!regraContagem.recesso };
             regraPickerAberto = false; regraSubtela = 'lista';
             renderizarRegraContagem();
             _renderModalRegraPers();
@@ -6736,9 +6837,15 @@
                 const p = proxUtil(inicio), seg = new Date(inicio); seg.setDate(seg.getDate() + 1);
                 if (formatarDataCompleta(p) !== formatarDataCompleta(seg)) { d = new Date(p); d.setDate(d.getDate() - 1); }
             }
+            const rec = r.recesso && r.ini !== 'inc';
             let guarda = 0;
-            do { d.setDate(d.getDate() + 1); } while (r.uteis && !util(d) && ++guarda < 400);
+            do { d.setDate(d.getDate() + 1); } while (((r.uteis && !util(d)) || (rec && _ehRecesso(d))) && ++guarda < 400);
             return d;
+        }
+        function _publicacaoDaDisp(inicio) {
+            const x = new Date(inicio);
+            do { x.setDate(x.getDate() + 1); } while (ehFimDeSemana(x) || ehFeriado(x));
+            return x;
         }
 
         // Dia da semana ao lado da data, dica do dia 1, sufixo do prazo e atalho marcado
@@ -6752,8 +6859,10 @@
             if (dica && txt) {
                 if (ok) {
                     const p = primeiroDiaContado(d);
-                    const semana = p.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', '');
-                    txt.innerHTML = `Dia 1 da contagem: <b>${semana}, ${diaExt(p)} ${MESES_PT[p.getMonth()].slice(0, 3).toLowerCase()}</b>`;
+                    const fmt = x => `${DIAS_CURTOS[x.getDay()]}, ${diaExt(x)} ${MESES_ABREV[x.getMonth()]}`;
+                    txt.innerHTML = regraContagem.ini === 'disp'
+                        ? `Publicação: <b>${fmt(_publicacaoDaDisp(d))}</b> · dia 1: <b>${fmt(p)}</b>`
+                        : `Dia 1 da contagem: <b>${fmt(p)}</b>`;
                     dica.hidden = false;
                 } else dica.hidden = true;
             }
@@ -6818,6 +6927,9 @@
             let diasContados = 0;
             // Ponto de partida conforme a regra de contagem: o laço avança um dia antes de contar
             const regraCalc = { ...regraContagem };
+            // Recesso forense (20/12 a 20/01): os dias ficam suspensos, em dias úteis ou corridos
+            const comRecesso = !!regraCalc.recesso && regraCalc.ini !== 'inc';
+            const suspenso = d => comRecesso && _ehRecesso(d);
             const ehDiaUtil = d => !ehFimDeSemana(d) && !ehFeriado(d);
             const proximoDiaUtil = d => { const x = new Date(d); do { x.setDate(x.getDate() + 1); } while (!ehDiaUtil(x)); return x; };
             infoCalculo = { regra: regraCalc, regraId: (regraContagemAtual() || { id: 'pers' }).id,
@@ -6825,7 +6937,7 @@
             let dataAtual = new Date(inicio);
             if (regraCalc.ini === 'disp') {
                 // Lei 11.419/2006, art. 4º, §§ 3º e 4º
-                infoCalculo.publicacao = proximoDiaUtil(inicio);
+                infoCalculo.publicacao = _publicacaoDaDisp(inicio);
                 dataAtual = new Date(infoCalculo.publicacao);
             } else if (regraCalc.ini === 'inc') {
                 // Código Penal, art. 10: o dia do começo é computado
@@ -6859,8 +6971,12 @@
 
                 let motivo = '';
                 let contado = false;
+                const rec = suspenso(dataAtual);
 
-                if (usarDiasUteis) {
+                if (rec) {
+                    // Suspenso pelo recesso: não conta, mesmo que seja dia útil (a lei prevalece no rótulo)
+                    motivo = 'Recesso forense';
+                } else if (usarDiasUteis) {
                     // Modo dias úteis: só conta se não for fim de semana nem feriado
                     if (!ehFds && !ehFer) {
                         diasContados++;
@@ -6903,27 +7019,31 @@
                     data: new Date(dataAtual),
                     contado: contado,
                     motivo: motivo,
-                    numero: contado ? contador : null
+                    numero: contado ? contador : null,
+                    rec: rec || undefined
                 });
             }
 
             // Prorrogação: em dias corridos, se o último dia não for útil, vai ao próximo dia útil
+            // (no recesso, o prazo também não vence: vai ao 1º dia útil depois dele)
             if (!regraCalc.uteis && regraCalc.prorrogar && !ehDiaUtil(dataAtual)) {
                 infoCalculo.prorrogadoDe = new Date(dataAtual);
                 do {
                     dataAtual.setDate(dataAtual.getDate() + 1);
                     const ehFds = ehFimDeSemana(dataAtual), ehFer = ehFeriado(dataAtual);
-                    const util = !ehFds && !ehFer;
+                    const rec = suspenso(dataAtual);
+                    const util = !ehFds && !ehFer && !rec;
                     const nomeFeriado = ehFer ? obterNomeFeriado(dataAtual) : null;
                     if (ehFer) feriadosDoCalculo.push({ data: new Date(dataAtual), nome: nomeFeriado || 'Feriado/Ponto Facultativo', emFimDeSemana: ehFds });
                     todosOsDias.push({
                         data: new Date(dataAtual),
                         contado: util,           // o dia útil de destino é o novo último dia
                         prorrogacao: true,
-                        motivo: util ? 'Prorrogação' : (ehFds && ehFer ? `Final de Semana e ${nomeFeriado || 'Feriado'}` : ehFds ? 'Final de Semana' : (nomeFeriado || 'Feriado/Ponto Facultativo')),
-                        numero: util ? contador : null
+                        motivo: util ? 'Prorrogação' : rec ? 'Recesso forense' : (ehFds && ehFer ? `Final de Semana e ${nomeFeriado || 'Feriado'}` : ehFds ? 'Final de Semana' : (nomeFeriado || 'Feriado/Ponto Facultativo')),
+                        numero: util ? contador : null,
+                        rec: rec || undefined
                     });
-                } while (!ehDiaUtil(dataAtual));
+                } while (!ehDiaUtil(dataAtual) || suspenso(dataAtual));
             }
 
             dataFinal = dataAtual;
@@ -7015,18 +7135,20 @@
 
         function _renderReguaD(D, navegavel) {
             const N = D.dias.length;
-            let nNac = 0, nPer = 0;
+            let nNac = 0, nPer = 0, nRec = 0;
             const barras = D.dias.map((d, i) => {
                 const c = _classeDiaD(d, i, N);
                 let k = '';
                 if (c === 'fin') k = 'e';
                 else if (c === 'ext') k = 'z';
+                else if (d.kind === 'rec') { k = 'r'; nRec++; }
                 else if (d.kind && (!D.uteis || !d.contado)) { k = d.kind === 'per' ? 'p' : 'x'; d.kind === 'per' ? nPer++ : nNac++; }
                 else if (c === 'fds') k = 'w';
                 // Texto da lupa/dica de cada dia
                 let t;
                 if (c === 'fin') t = d.prorrogacao ? 'Prazo final (prorrogado)' : `Prazo final · ${d.numero}º dia ${D.uteis ? 'útil' : 'contado'}`;
                 else if (c === 'ext') t = `Prorrogação · ${d.kind ? d.nome : 'dia não útil'}`;
+                else if (d.kind === 'rec') t = 'Recesso forense · prazo suspenso';
                 else if (d.kind && !d.contado) t = d.nome;
                 else if (c === 'fds') t = 'Fim de semana';
                 else t = `${d.numero}º dia ${D.uteis ? 'útil' : 'contado'}${d.kind ? ' · ' + d.nome : ''}`;
@@ -7045,6 +7167,7 @@
                 D.uteis ? '<span><i class="rg-wk"></i>Fim de semana</span>' : '',
                 nNac ? `<span><i class="rg-nac"></i>Feriado nacional (${nNac})</span>` : '',
                 nPer ? `<span><i class="rg-per"></i>Feriado do perfil (${nPer})</span>` : '',
+                nRec ? `<span><i class="rg-rec"></i>Recesso forense (${nRec})</span>` : '',
                 D.prorrogadoDe ? '<span><i class="rg-ext"></i>Prorrogação</span>' : '',
                 '<span><i class="rg-fin"></i>Prazo final</span>'
             ].join('');
@@ -7070,7 +7193,7 @@
             const rotuloIni = r.ini === 'disp' ? 'Disponibilização'
                 : r.ini === 'inc' ? '1º dia do prazo'
                 : (r.uteis || r.s310) ? 'Intimação' : 'Data de início';
-            const nFer = D.dias.filter(d => d.kind && !d.prorrogacao && (D.uteis ? !d.contado : true)).length;
+            const nFer = D.dias.filter(d => d.kind && d.kind !== 'rec' && !d.prorrogacao && (D.uteis ? !d.contado : true)).length;
             const rotuloFer = D.uteis ? 'Feriados pulados' : 'Feriados';
             // A área inteira de feriados é clicável e abre a lista
             const blocoFer = nFer > 0 && feriadosClicaveis
@@ -7093,7 +7216,7 @@
             const nr = _nomeRegraRelatorio(r);
             if (!nr) return '';
             const p = REGRAS_CONTAGEM.find(x => x.titulo === nr.titulo);
-            return p ? ({ civ: 'CPC', dje: 'DJe', cpp: 'CPP', cp: 'CP, art. 10', sim: 'Simples' })[p.id] : 'Personalizada';
+            return p ? p.curto : 'Personalizada';
         }
         // Coluna "Regra" do resumo: nome curto; ao passar o mouse (ou tocar), a dica explica a contagem
         function _renderRegraResumoD(D) {
@@ -7101,13 +7224,14 @@
             const nr = _nomeRegraRelatorio(r);
             if (!nr) return '';
             const p = REGRAS_CONTAGEM.find(x => x.titulo === nr.titulo);
-            const curto = p ? ({ civ: 'CPC', dje: 'DJe', cpp: 'CPP', cp: 'CP, art. 10', sim: 'Simples' })[p.id] : 'Personalizada';
+            const curto = p ? p.curto : 'Personalizada';
             let como;
-            if (p) como = p.ajuda;
+            if (p) como = p.ajuda + (r.ini === 'disp' ? ' ' + MARCOS_INICIAIS.disp.ajuda() : '');
             else {
                 como = `${r.uteis ? 'Dias úteis' : 'Dias corridos'}. ${MARCOS_INICIAIS[r.ini].ajuda(r.uteis)}`;
                 if (!r.uteis) como += r.prorrogar ? ' Se o último dia não for útil, vai para o próximo dia útil.' : ' Não prorroga.';
                 if (!r.uteis && r.ini === 'pub' && r.s310) como += ' Se o dia seguinte não for útil, a contagem começa no 1º dia útil (Súmula 310 do STF).';
+                if (r.recesso && r.ini !== 'inc') como += ` Suspende de 20/12 a 20/01 (${RECESSO_REF}).`;
             }
             const dica = `<strong>${escapeHtml(p ? p.titulo : 'Regra personalizada')}</strong><br><span class="tip-sub">${escapeHtml(p ? p.ref : nr.ref)}</span><span class="tip-par">${escapeHtml(como)}</span>`;
             return `<div class="res-resumo-regra" tabindex="0" data-tooltip-html="${escapeHtml(dica).replace(/"/g, '&quot;')}" aria-label="Regra: ${escapeHtml(p ? p.titulo : 'personalizada')}"><small>Regra</small><strong>${escapeHtml(curto)} <span>· ${r.uteis ? 'úteis' : 'corridos'}</span></strong></div>`;
@@ -7125,11 +7249,13 @@
             } else if (D.inicioAdiado) {
                 t = `Intimação em ${dia(D.ini)}; a contagem começa no 1º dia útil seguinte, ${dia(D.inicioAdiado)} (Súmula 310 do STF).`;
             } else if (D.uteis) {
-                t = 'O dia da intimação/publicação não conta: o dia 1 é o próximo dia útil.';
+                t = (_regraPorOpcoes(r) || {}).id === 'uc' ? 'O dia informado não conta: o dia 1 é o próximo dia útil.' : 'O dia da intimação/publicação não conta: o dia 1 é o próximo dia útil.';
             } else {
                 t = 'O dia informado não conta: o dia 1 é o dia seguinte.';
             }
             if (D.prorrogadoDe) t += ` O prazo terminaria em ${dia(D.prorrogadoDe)}, dia não útil, e foi prorrogado para o próximo dia útil.`;
+            const recs = D.dias.filter(d => d.kind === 'rec');
+            if (recs.length) t += ` A contagem ficou suspensa de ${dia(recs[0].data)} a ${dia(recs[recs.length - 1].data)}, no recesso forense (${RECESSO_REF}).`;
             if (extra) t += ' ' + extra;
             return `<p class="res-nota"><sup>*</sup> ${t}</p>`;
         }
@@ -7171,8 +7297,25 @@
             grupos.forEach(g => {
                 const contados = g.itens.filter(x => x.d.contado && !x.d.prorrogacao).length;
                 html += `<section class="dx-grupo"><h4 class="dx-mes">${MESES_PT[g.data.getMonth()]} ${g.data.getFullYear()}<em>${g.itens.length} ${g.itens.length === 1 ? 'dia' : 'dias'} · ${contados} ${D.uteis ? 'contados' : 'corridos'}</em></h4>`;
-                g.itens.forEach(({ d, i }) => {
+                g.itens.forEach(({ d, i }, k) => {
                     const c = _classeDiaD(d, i, N);
+                    if (c === 'rec') {
+                        // Dias seguidos de recesso viram uma linha só ("20 a 31 de dezembro")
+                        if (k > 0 && g.itens[k - 1].d.kind === 'rec' && _classeDiaD(g.itens[k - 1].d, g.itens[k - 1].i, N) === 'rec') return;
+                        let fimK = k; while (fimK + 1 < g.itens.length && _classeDiaD(g.itens[fimK + 1].d, g.itens[fimK + 1].i, N) === 'rec') fimK++;
+                        const ultimo = g.itens[fimK].d.data, qtd = fimK - k + 1;
+                        const quando = qtd === 1 ? dataExtenso(d.data) : `${diaExt(d.data)} a ${dataExtenso(ultimo)}`;
+                        html += `
+                <div class="dx-item dx-rec" data-filtro="recesso">
+                    <span class="dx-badge" aria-hidden="true">${qtd}</span>
+                    <div class="dx-corpo">
+                        <div class="dx-data">${quando} <span>· ${qtd} ${qtd === 1 ? 'dia' : 'dias'}</span></div>
+                        <div class="dx-rotulo dx-rotulo-rec">Recesso forense</div>
+                        <div class="dx-desc">Prazo suspenso (${escapeHtml(RECESSO_REF)})</div>
+                    </div>
+                </div>`;
+                        return;
+                    }
                     const nome = d.nome || 'Feriado/Ponto Facultativo';
                     const linkHTML = d.link ? `<span class="dx-ato"><a class="dx-link" href="${escapeHtml(d.link.url)}" target="_blank" rel="noopener">${escapeHtml(d.link.rotulo)} ↗</a></span>` : '';
                     const rotuloKind = d.kind === 'per' ? 'Feriado do perfil' : 'Feriado nacional';
@@ -7200,7 +7343,8 @@
 
             const nCont = D.dias.filter(d => d.contado && !d.prorrogacao).length;
             const nFds = D.dias.filter(d => !d.contado && !d.kind).length;
-            const nFer = D.dias.filter(d => d.kind).length;
+            const nFer = D.dias.filter(d => d.kind && d.kind !== 'rec').length;
+            const nRec = D.dias.filter(d => d.kind === 'rec').length;
             const aba = (f, rotulo, n, cor) => `<button type="button" class="dx-aba${f === 'todos' ? ' ativa' : ''}" role="tab" aria-selected="${f === 'todos'}" data-f="${f}" onclick="filtrarDetalhamento(this)">${cor ? `<i class="${cor}"></i>` : ''}${rotulo} <em>${n}</em></button>`;
             return `
                 <div class="dx">
@@ -7210,6 +7354,7 @@
                         ${aba('contado', D.uteis ? 'Contados' : 'Corridos', nCont, 'rg-cnt')}
                         ${D.uteis ? aba('fds', 'Fim de semana', nFds, 'rg-wk') : ''}
                         ${aba('feriado', 'Feriados', nFer, 'rg-fer')}
+                        ${nRec ? aba('recesso', 'Recesso', nRec, 'rg-rec') : ''}
                     </div>
                     <div class="dx-lista" data-filtro="todos">${html}</div>
                 </div>`;
@@ -9647,22 +9792,23 @@
 
         function _nomeRegraRelatorio(r) {
             if (!r) return null;
-            const p = REGRAS_CONTAGEM.find(x => x.ini === r.ini && x.uteis === r.uteis &&
-                (x.uteis || (x.prorrogar === !!r.prorrogar && x.s310 === !!r.s310)));
-            if (p && !r.personalizada) return { titulo: p.titulo, ref: p.ref };
+            const p = _regraPorOpcoes(r);
+            if (p) return { titulo: p.titulo, ref: p.ref + (r.ini === 'disp' ? ' · Lei 11.419/2006, art. 4º' : '') };
             return {
                 titulo: 'Personalizada',
                 ref: [r.uteis ? 'Dias úteis' : 'Dias corridos', 'dia informado ' + MARCOS_INICIAIS[r.ini].conta,
-                      !r.uteis ? (r.prorrogar ? 'prorroga' : 'não prorroga') : null].filter(Boolean).join(' · ')
+                      !r.uteis ? (r.prorrogar ? 'prorroga' : 'não prorroga') : null,
+                      r.recesso && r.ini !== 'inc' ? 'suspende no recesso' : null].filter(Boolean).join(' · ')
             };
         }
 
         // Marcos derivados dos próprios dias (servem também para prazos salvos)
-        function _marcosRelatorio(regra, ini, dias) {
+        function _marcosRelatorio(regra, ini, dias, publicacaoGravada) {
             const dia1 = dias[0].data;
             const vespera = new Date(dia1); vespera.setDate(vespera.getDate() - 1);
             const r = regra || {};
-            const publicacao = r.ini === 'disp' ? vespera : null;
+            // A publicação vem gravada (prazos antigos: véspera do dia 1)
+            const publicacao = r.ini === 'disp' ? (publicacaoGravada || vespera) : null;
             const inicioAdiado = (!r.uteis && r.s310 && r.ini === 'pub' && formatarDataCompleta(vespera) !== formatarDataCompleta(ini)) ? dia1 : null;
             const iExt = dias.findIndex(d => d.prorrogacao);
             const prorrogadoDe = iExt > 0 ? dias[iExt - 1].data : null;
@@ -9674,10 +9820,11 @@
             const ini = new Date(dataInicio + 'T00:00:00');
             const dias = todosOsDias.map(d => {
                 const tipo = ehFeriado(d.data) ? getTipoFeriado(d.data) : null;
-                const kind = tipo === 'personalizado' ? 'per' : (tipo ? 'nac' : null);
+                // No recesso, o rótulo é o da lei, mesmo que o dia também seja feriado do conjunto
+                const kind = d.rec ? 'rec' : tipo === 'personalizado' ? 'per' : (tipo ? 'nac' : null);
                 return {
                     data: d.data, contado: d.contado, numero: d.numero, prorrogacao: !!d.prorrogacao, kind,
-                    nome: kind ? (obterNomeFeriado(d.data) || 'Feriado/Ponto Facultativo') : null,
+                    nome: kind === 'rec' ? 'Recesso forense' : kind ? (obterNomeFeriado(d.data) || 'Feriado/Ponto Facultativo') : null,
                     link: kind === 'per' ? _linkAtoNormativo(d.data) : null
                 };
             });
@@ -9686,7 +9833,7 @@
             return {
                 titulo: descricaoPrazo || gerarTituloFallbackExport(), descricao: descricaoPrazo,
                 ini, fim: new Date(dataFinal), n: parseInt(diasUteis, 10), uteis: usarDiasUteis, regra,
-                dias, conjuntos, ..._marcosRelatorio(regra, ini, todosOsDias)
+                dias, conjuntos, ..._marcosRelatorio(regra, ini, todosOsDias, infoCalculo && infoCalculo.publicacao)
             };
         }
 
@@ -9706,7 +9853,8 @@
                 else if (/^Dia \d+ - /.test(m)) { const x = m.replace(/^Dia \d+ - /, ''); nome = x === 'Final de Semana' ? null : x.replace(/^Final de Semana e /, ''); }
                 else if (!d.contado && m && m !== 'Final de Semana' && m !== 'Prorrogação') nome = m;
                 let kind = null;
-                if (pers.has(ds)) { kind = 'per'; nome = pers.get(ds) || nome || 'Feriado personalizado'; }
+                if (d.rec) { kind = 'rec'; nome = 'Recesso forense'; }
+                else if (pers.has(ds)) { kind = 'per'; nome = pers.get(ds) || nome || 'Feriado personalizado'; }
                 else if (nome) kind = 'nac';
                 let link = null;
                 if (kind === 'per') {
@@ -9722,7 +9870,7 @@
             return {
                 titulo: prazo.titulo, descricao: prazo.descricao,
                 ini: new Date(prazo.dataInicio), fim: new Date(prazo.dataFinal), n: prazo.diasSolicitados, uteis, regra,
-                dias, conjuntos: prazo.conjuntosMetadata || [], ..._marcosRelatorio(regra, prazo.dataInicio, prazo.detalhamentoDias)
+                dias, conjuntos: prazo.conjuntosMetadata || [], ..._marcosRelatorio(regra, prazo.dataInicio, prazo.detalhamentoDias, prazo.publicacao ? new Date(prazo.publicacao) : null)
             };
         }
 
@@ -9802,6 +9950,10 @@
             .rel-q-nacc { background: #dcfce7; color: #be123c; box-shadow: inset 0 0 0 1.5px #fb7185; }
             .rel-q-perc { background: #dcfce7; color: #7e22ce; box-shadow: inset 0 0 0 1.5px #c084fc; }
             .rel-q-ext { background: #fef3c7; color: #b45309; }
+            .rel-q-rec { background: repeating-linear-gradient(135deg, #fde68a 0 2px, #fffbeb 2px 5px); color: #92400e; box-shadow: inset 0 0 0 1px #fbbf24; }
+            .rel-barra i.r { background: repeating-linear-gradient(135deg, #f59e0b 0 2px, #fef3c7 2px 5px); }
+            .rel-rec .rel-b { color: #92400e; text-shadow: none; background: repeating-linear-gradient(135deg, #fcd34d 0 3px, #fef3c7 3px 6px); box-shadow: inset 0 0 0 1.5px #f59e0b; }
+            .rel-rec .rel-r { color: #b45309; } .rel-rec .rel-d { color: #92400e; }
             .rel-q-ini { background: #fff; color: #15803d; box-shadow: inset 0 0 0 2px #16a34a; }
             .rel-q-pub { background: #fff; color: #15803d; box-shadow: inset 0 0 0 2px #86efac; }
             .rel-q-fin { background: linear-gradient(135deg, #3b82f6, #16a34a); color: #fff; }
@@ -9839,11 +9991,12 @@
             };
 
             // Régua
-            let nNac = 0, nPer = 0;
+            let nNac = 0, nPer = 0, nRec = 0;
             const barras = D.dias.map((d, i) => {
                 const c = classe(d, i);
                 if (c === 'fin') return '<i class="e"></i>';
                 if (c === 'ext') return '<i class="z"></i>';
+                if (c === 'rec') { nRec++; return '<i class="r"></i>'; }
                 if (d.kind && (!D.uteis || !d.contado)) { d.kind === 'per' ? nPer++ : nNac++; return `<i class="${d.kind === 'per' ? 'p' : 'x'}"></i>`; }
                 return c === 'fds' ? '<i class="w"></i>' : '<i></i>';
             }).join('');
@@ -9853,6 +10006,7 @@
                 D.uteis ? '<span><i style="background:#e2e8f0"></i>Fim de semana</span>' : '',
                 nNac ? `<span><i style="background:#fb7185"></i>Feriado nacional (${nNac})</span>` : '',
                 nPer ? `<span><i style="background:#c084fc"></i>Feriado do perfil (${nPer})</span>` : '',
+                nRec ? `<span><i style="background:repeating-linear-gradient(135deg,#f59e0b 0 2px,#fef3c7 2px 4px)"></i>Recesso forense (${nRec})</span>` : '',
                 D.prorrogadoDe ? '<span><i style="background:repeating-linear-gradient(135deg,#f59e0b 0 2px,#fcd34d 2px 4px)"></i>Prorrogação</span>' : '',
                 '<span><i style="background:linear-gradient(135deg,#3b82f6,#16a34a)"></i>Prazo final</span>'].join('');
 
@@ -9860,7 +10014,7 @@
             const r = D.regra || {};
             const rotIni = r.ini === 'disp' ? 'Disponibilização' : r.ini === 'inc' ? '1º dia do prazo' : (r.uteis || r.s310) ? 'Intimação' : 'Data de início';
             const pRegra = regraNomeCurto(D.regra);
-            const ferContados = D.dias.filter((d, i) => d.kind && !d.prorrogacao && (D.uteis ? !d.contado : true));
+            const ferContados = D.dias.filter((d, i) => d.kind && d.kind !== 'rec' && !d.prorrogacao && (D.uteis ? !d.contado : true));
             const regraNome = _nomeRegraRelatorio(D.regra);
 
             // Nota
@@ -9868,9 +10022,11 @@
             if (r.ini === 'disp' && D.publicacao) nota = `Disponibilizado no DJe em ${dia(D.ini)}; considera-se publicado em ${dia(D.publicacao)}, e a contagem começa no dia útil seguinte (Lei 11.419/2006, art. 4º, §§ 3º e 4º).`;
             else if (r.ini === 'inc') nota = 'O dia informado conta como dia 1 do prazo (Código Penal, art. 10).';
             else if (D.inicioAdiado) nota = `Intimação em ${dia(D.ini)}; a contagem começa no 1º dia útil seguinte, ${dia(D.inicioAdiado)} (Súmula 310 do STF).`;
-            else if (D.uteis) nota = 'O dia da intimação/publicação não conta: o dia 1 é o próximo dia útil.';
+            else if (D.uteis) nota = (_regraPorOpcoes(r) || {}).id === 'uc' ? 'O dia informado não conta: o dia 1 é o próximo dia útil.' : 'O dia da intimação/publicação não conta: o dia 1 é o próximo dia útil.';
             else nota = 'O dia informado não conta: o dia 1 é o dia seguinte.';
             if (D.prorrogadoDe) nota += ` O prazo terminaria em ${dia(D.prorrogadoDe)}, dia não útil, e foi prorrogado para o próximo dia útil.`;
+            const recsRel = D.dias.filter(d => d.kind === 'rec');
+            if (recsRel.length) nota += ` A contagem ficou suspensa de ${dia(recsRel[0].data)} a ${dia(recsRel[recsRel.length - 1].data)}, no recesso forense (${RECESSO_REF}).`;
 
             // Quadradinhos dos dias (resumido), como no export anterior, nas cores novas
             const sq = (cls, n, titulo) => `<span class="rel-q rel-q-${cls}" title="${esc(titulo || '')}">${n}</span>`;
@@ -9888,7 +10044,7 @@
                 quadros += sq(k, d.data.getDate(), d.nome || '');
             });
             const legQ = [['cnt', D.uteis ? 'Dia contado' : 'Dia corrido'], D.uteis ? ['fds', 'Fim de semana'] : null,
-                nNac ? ['nac', 'Feriado fixo/móvel'] : null, nPer ? ['per', 'Feriado do perfil'] : null,
+                nNac ? ['nac', 'Feriado fixo/móvel'] : null, nPer ? ['per', 'Feriado do perfil'] : null, nRec ? ['rec', 'Recesso forense'] : null,
                 D.prorrogadoDe ? ['ext', 'Prorrogação'] : null, r.ini !== 'inc' ? ['ini', 'Data informada'] : null,
                 D.publicacao ? ['pub', 'Publicação'] : null, ['fin', 'Prazo final']].filter(Boolean)
                 .map(([k, t]) => `<span><i class="rel-q rel-q-${k} rel-q-mini"></i>${t}</span>`).join('');
@@ -9915,6 +10071,16 @@
                     const c = classe(d, i);
                     const num = d.numero != null ? String(d.numero).padStart(2, '0') : '';
                     const rotK = d.kind === 'per' ? 'Feriado do perfil' : 'Feriado nacional';
+                    if (c === 'rec') {
+                        // Dias seguidos de recesso no mesmo mês: uma linha só
+                        const ant = D.dias[i - 1];
+                        if (i > 0 && classe(ant, i - 1) === 'rec' && ant.data.getMonth() === d.data.getMonth()) return;
+                        let j = i; while (j + 1 < N && classe(D.dias[j + 1], j + 1) === 'rec' && D.dias[j + 1].data.getMonth() === d.data.getMonth()) j++;
+                        const qtd = j - i + 1;
+                        const quando = qtd === 1 ? dm(d.data) : `${diaExt(d.data)} a ${dm(D.dias[j].data)}`;
+                        linha += `<div class="rel-it rel-rec"><span class="rel-b">${qtd}</span><div><div class="rel-t">${quando} <span>· ${qtd} ${qtd === 1 ? 'dia' : 'dias'}</span></div><div class="rel-r">Recesso forense</div><div class="rel-d">Prazo suspenso (${esc(RECESSO_REF)})</div></div></div>`;
+                        return;
+                    }
                     if (c === 'fin') linha += it('fin', d.prorrogacao ? '→' : num, d.data, 'Prazo final', d.prorrogacao ? 'Primeiro dia útil após o vencimento.' : 'Último dia do prazo.');
                     else if (c === 'ext') linha += it('ext', '→', d.data, 'Prorrogação', `${d.nome ? esc(d.nome) + ' · ' : ''}dia não útil`);
                     else if (c === 'nac' || c === 'per') linha += it(c, '✕', d.data, rotK, `${esc(d.nome)} — suspensão de prazo${linkHTML(d.link)}`);
@@ -11071,8 +11237,10 @@ ${_htmlRelatorio(D, completo, 'print')}
                     motivo: dia.motivo,
                     numero: dia.numero,
                     prorrogacao: dia.prorrogacao || undefined,
+                    rec: dia.rec || undefined,
                     arquivo: feriadosArquivoMap.get(formatarDataCompleta(dia.data)) || null
                 })),
+                publicacao: infoCalculo && infoCalculo.publicacao ? new Date(infoCalculo.publicacao) : undefined,
                 feriadosUsados: {
                     fixos: {...feriadosFixos},
                     moveis: {...feriadosMoveis},
