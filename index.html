@@ -3702,11 +3702,40 @@
         body.sidebar-recolhida #sidebarNav .sidebar-tab span,
         body.sidebar-recolhida #sidebarNav .sidebar-footer-link span,
         body.sidebar-recolhida #sidebarNav .sidebar-footer-meta { opacity: 0; pointer-events: none; }
-        body.sidebar-recolhida .sidebar-grupo { max-height: 10px; padding: 4px 0; opacity: 0; }
+        body.sidebar-recolhida .sidebar-grupo { max-height: 10px; padding: 4px 0; opacity: 0; visibility: hidden; }
+        body.sidebar-recolhida #sidebarNav .sidebar-footer-meta { visibility: hidden; }
         body.sidebar-recolhida #sidebarNav .sidebar-brand-area { padding-left: 15px; }
         body.sidebar-recolhida #sidebarNav .sidebar-tab { padding: 0 13px; }
         body.sidebar-recolhida .sidebar-contador { position: absolute; top: 4px; right: 4px; min-width: 16px; height: 16px; padding: 0 4px; font-size: 0.58rem; opacity: 1 !important; }
         body.sidebar-recolhida .sidebar-recolher svg { transform: scaleX(-1); }
+        /* Perfil em uso, no fim da navegação */
+        .sidebar-perfil { display: grid; gap: 4px; margin: 6px 10px 10px; padding: 10px 12px; border: 1px solid #eef1f5; border-radius: 12px; background: #f8fafc; text-align: left; cursor: pointer; font: inherit; white-space: nowrap; overflow: hidden;
+            transition: background-color 0.2s var(--cp-ease), border-color 0.2s var(--cp-ease), opacity 0.2s var(--cp-ease); }
+        .sidebar-perfil:hover { background: #f1f6ff; border-color: #dbe6fd; }
+        .sidebar-perfil:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--cp-focus); }
+        .sidebar-perfil small { font-size: 0.52rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #a3adbd; }
+        .sidebar-perfil-linha { display: flex; align-items: center; gap: 8px; min-width: 0; }
+        .sidebar-perfil-linha i { flex: none; width: 7px; height: 7px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 3px #dcfce7; }
+        .sidebar-perfil.sem-perfil .sidebar-perfil-linha i { background: #cbd5e1; box-shadow: 0 0 0 3px #f1f5f9; }
+        .sidebar-perfil-linha b { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 0.84rem; font-weight: 650; color: var(--cp-ink); }
+        .sidebar-perfil.sem-perfil b { color: var(--cp-faint); font-weight: 550; }
+        #sidebarPerfilVg { margin-left: auto; font-size: 0.74rem; font-weight: 800; font-variant-numeric: tabular-nums; background: linear-gradient(100deg, #2563eb, #0d9488 70%, #16a34a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        #sidebarPerfilVg span { -webkit-text-fill-color: #a3adbd; font-weight: 500; margin: 0 1px; }
+        body.sidebar-recolhida .sidebar-perfil { opacity: 0; pointer-events: none; height: 0; margin: 0; padding: 0; border: 0; }
+        #sidebarNav .sidebar-brand-name { flex-wrap: wrap; row-gap: 4px; white-space: nowrap; }
+        .sidebar-marca-sub { flex-basis: 100%; font-size: 0.52rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #a3adbd; }
+        /* Computador: só a barra lateral (sem cabeçalho, rodapé de página nem botão de voltar ao topo) */
+        @media (min-width: 1025px) {
+            .page-header { display: none !important; }
+            .rodape { display: none; }
+            .scroll-to-top { display: none !important; }
+            #sidebarNav { transform: none !important; box-shadow: none; }
+            #sidebarNav::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg, #3b82f6, #16a34a); }
+            body { padding-left: calc(220px + 16px); }
+            body.sidebar-recolhida { padding-left: calc(64px + 16px); }
+            body { transition: padding-left 0.3s var(--cp-ease); }
+            .container { padding-top: 22px; }
+        }
 
         /* ==================== BOTÕES: brilho e halo ==================== */
         .btn, .res-btn, .ed-btn, .perfil-btn, .perfil-pill, .agenda-toolbar-btn, .agenda-filtro-btn, .agenda-setup-btn-primario, .agenda-setup-btn-secundario, .prazo-menu-btn, .modal-option, .dx-aba, .nav-tab {
@@ -3805,6 +3834,7 @@
             <div class="sidebar-logo-cp">CP</div>
             <div class="sidebar-brand-name">
                 <span class="brand-conta">Conta</span><span class="brand-prazo">Prazo</span>
+                <span class="sidebar-marca-sub">Calculadora de prazos</span>
             </div>
         </div>
         <div class="sidebar-nav-items">
@@ -3844,6 +3874,10 @@
                 <span>Ajuda</span>
             </button>
         </div>
+        <button type="button" class="sidebar-perfil" id="sidebarPerfil" onclick="toggleBadgeDropdown(this)" title="Trocar o perfil de feriados">
+            <small>Perfil de feriados</small>
+            <span class="sidebar-perfil-linha"><i aria-hidden="true"></i><b id="sidebarPerfilNome">Nenhum</b><span id="sidebarPerfilVg"></span></span>
+        </button>
         <div class="sidebar-footer">
             <button class="sidebar-footer-link" onclick="baixarCalculadora()">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -4450,7 +4484,7 @@
                     Compartilhando a Calculadora
                 </h3>
                 <p>
-                    No rodapé da página de cálculo, você encontrará a opção <strong>"Baixar esta calculadora para compartilhar"</strong>. Isso permite que você:
+                    No computador, a opção <strong>"Baixar calculadora"</strong> fica no pé do menu lateral; no celular, no rodapé da página. Isso permite que você:
                 </p>
                 <ul>
                     <li>Baixe o arquivo HTML completo da calculadora</li>
@@ -5354,6 +5388,15 @@
             atualizarIndicadorAlteracoes();
             atualizarBadgePerfil();
             renderizarDropdownPerfilCalculo();
+            // Barra lateral: o perfil em uso e a vigência
+            const sbNome = document.getElementById('sidebarPerfilNome'), sbVg = document.getElementById('sidebarPerfilVg');
+            if (sbNome) {
+                const pf = perfilAtivoId ? perfisData.find(p => p.id === perfilAtivoId) : null;
+                sbNome.textContent = pf ? pf.nome : 'Nenhum';
+                document.getElementById('sidebarPerfil').classList.toggle('sem-perfil', !pf);
+                const cob = _coberturaPerfil(pf);
+                sbVg.innerHTML = cob ? _anosCobertura(cob) : '';
+            }
         }
 
         // Formulário: nome do perfil ativo (o menu é o mesmo do calendário)
@@ -5447,7 +5490,7 @@
                 posicionarMenuFlutuante(menu, alvo);
                 setTimeout(() => {
                     const fechar = (e) => {
-                        if (!(e.target instanceof Element) || !e.target.closest('.perfil-badge-container, #perfilBadgeDropdown, #perfilCalculoBtn')) {
+                        if (!(e.target instanceof Element) || !e.target.closest('.perfil-badge-container, #perfilBadgeDropdown, #perfilCalculoBtn, #sidebarPerfil')) {
                             menu.classList.remove('show');
                             document.removeEventListener('click', fechar);
                         }
@@ -6812,24 +6855,12 @@
 
         // Controla visibilidade da sidebar com base na posição atual do header.
         // Chamado no resize e também para sincronizar após carregamento.
+        // No computador (acima de 1024 px) a navegação é só a barra lateral, sempre visível;
+        // no celular e no tablet, a barra de cima e o menu inferior.
         function atualizarVisibilidadeSidebar() {
-            if (window.innerWidth <= 1024) {
-                document.body.classList.remove('sidebar-mode');
-                return;
-            }
-            const header = document.querySelector('.page-header');
-            if (header) {
-                document.body.classList.toggle('sidebar-mode', header.getBoundingClientRect().bottom <= 0);
-            }
+            document.body.classList.toggle('sidebar-mode', window.innerWidth > 1024);
         }
-
-        // IntersectionObserver no cabeçalho — ativa/desativa a sidebar
-        // quando o cabeçalho entra ou sai da área visível.
-        const sidebarObserver = new IntersectionObserver((entries) => {
-            if (window.innerWidth <= 1024) return;
-            document.body.classList.toggle('sidebar-mode', !entries[0].isIntersecting);
-        }, { threshold: 0 });
-        sidebarObserver.observe(document.querySelector('.page-header'));
+        atualizarVisibilidadeSidebar();
 
         function atualizarVisibilidadeFeriados() {
             const secoesFeridados = document.querySelectorAll('.tipos-feriado-calc-group');
@@ -10735,9 +10766,7 @@ ${_htmlRelatorio(D, completo, 'print')}
             // já esteja definida e o scrollTarget não ultrapasse o máximo scrollável.
             // Em sidebar-mode posiciona logo abaixo das nav-tabs; caso contrário vai ao topo.
             const _header = document.querySelector('.page-header');
-            const _scrollTarget = (document.body.classList.contains('sidebar-mode') && _header)
-                ? _header.offsetTop + _header.offsetHeight + 1
-                : 0;
+            const _scrollTarget = 0;
             window.scrollTo({ top: _scrollTarget, behavior: 'instant' });
             moverSliderNav(pagina);
             moverSliderSidebar(pagina);
@@ -14108,7 +14137,15 @@ ${_htmlRelatorio(D, completo, 'print')}
 
         carregarRegraContagem();
         renderizarRegraContagem();
-        try { if (localStorage.getItem('contaprazo_sidebar_recolhida') === '1') alternarSidebarRecolhida(true); } catch (e) { /* sem armazenamento */ }
+        // Recolhida se a pessoa escolheu; sem escolha, recolhida nas telas médias (até 1280 px)
+        try {
+            const pref = localStorage.getItem('contaprazo_sidebar_recolhida');
+            if (pref === '1') alternarSidebarRecolhida(true);
+            else if (pref === null && window.innerWidth <= 1280) {
+                document.body.classList.add('sidebar-recolhida');
+                const b = document.querySelector('.sidebar-recolher span'); if (b) b.textContent = 'Expandir menu';
+            }
+        } catch (e) { /* sem armazenamento */ }
         inicializarPerfis();
         inicializarArquivoAgenda();
         _restaurarOrdenacaoUI();
