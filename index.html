@@ -838,6 +838,9 @@
         .res-btn-exportar[aria-expanded="true"] .res-btn-chev { transform: rotate(180deg); }
         .res-btn:hover { border-color: #bfd3fb; color: var(--cp-ink); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1); }
         @media (max-width: 480px) { .res-acoes { flex-wrap: wrap; } .res-acoes > .res-btn-salvar { flex-basis: 100%; } }
+        /* Coluna estreita (barra lateral + duas colunas): os três botões não cabem sem cortar o texto */
+        .resultado { container-type: inline-size; }
+        @container (max-width: 600px) { .res-acoes { flex-wrap: wrap; } .res-acoes > .res-btn-salvar { flex-basis: 100%; } }
 
         /* Corpo: detalhamento + conjuntos */
         .res-corpo { padding: 18px 24px 20px; display: grid; gap: 14px; }
@@ -851,10 +854,7 @@
         .dx-titulo { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 1rem; font-weight: 700; color: var(--cp-ink); }
         .dx-titulo svg { color: var(--color-blue-500); flex-shrink: 0; }
         .dx-abas {
-            display: flex; gap: 18px; border-bottom: 1px solid var(--cp-line);
-            overflow-x: auto; scrollbar-width: none;
-            -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent);
-            mask-image: linear-gradient(90deg, #000 88%, transparent);
+            display: flex; flex-wrap: wrap; gap: 18px; border-bottom: 1px solid var(--cp-line);
         }
         .dx-abas::-webkit-scrollbar { display: none; }
         .dx-aba {
@@ -1644,6 +1644,8 @@
             .ed2-it .ed2-og { display: none; }
             .ed2-it-nac { grid-template-columns: 38px minmax(0, 1fr); }
             .ed2-ano select { min-width: 104px; }
+            .ed2-busca { flex-basis: 100%; }
+            .ed2-bar .ed-btn { flex: 1 1 0; justify-content: center; padding: 0 10px; }
         }
         .ed-grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
         .ed-bloco { display: grid; gap: 8px; align-content: start; min-width: 0; }
@@ -5653,7 +5655,7 @@
             fecharModalRenomearPerfil();
         }
 
-        function salvarAlteracoesPerfil() {
+        function salvarAlteracoesPerfil(silencioso) {
             if (!perfilAtivoId) return;
 
             const perfil = perfisData.find(p => p.id === perfilAtivoId);
@@ -5671,7 +5673,7 @@
             feriadosSnapshotPerfil = obterSnapshotFeriados();
             perfilTemAlteracoes = false;
             atualizarIndicadorAlteracoes();
-            mostrarNotificacao('Alterações salvas no perfil "' + perfil.nome + '".', 'sucesso');
+            if (!silencioso) mostrarNotificacao('Alterações salvas no perfil "' + perfil.nome + '".', 'sucesso');
         }
 
         // === Modal de confirmação de troca com alterações não salvas ===
@@ -6920,6 +6922,7 @@
 
         function calcularPrazo() {
             fecharAvisoLinha('recalculo');
+            atualizarCamposCalculo();
             dataInicio = document.getElementById('dataInicio').value;
             diasUteis = document.getElementById('diasUteis').value;
             descricaoPrazo = document.getElementById('descricaoPrazo').value.trim();
@@ -7383,7 +7386,8 @@
             const nFds = D.dias.filter(d => !d.contado && !d.kind).length;
             const nFer = D.dias.filter(d => d.kind && d.kind !== 'rec').length;
             const nRec = D.dias.filter(d => d.kind === 'rec').length;
-            const aba = (f, rotulo, n, cor) => `<button type="button" class="dx-aba${f === 'todos' ? ' ativa' : ''}" role="tab" aria-selected="${f === 'todos'}" data-f="${f}" onclick="filtrarDetalhamento(this)">${cor ? `<i class="${cor}"></i>` : ''}${rotulo} <em>${n}</em></button>`;
+            // Abas sem dias somem (exceto Todos e Contados): nada de filtro vazio
+            const aba = (f, rotulo, n, cor) => (!n && f !== 'todos' && f !== 'contado') ? '' : `<button type="button" class="dx-aba${f === 'todos' ? ' ativa' : ''}" role="tab" aria-selected="${f === 'todos'}" data-f="${f}" onclick="filtrarDetalhamento(this)">${cor ? `<i class="${cor}"></i>` : ''}${rotulo} <em>${n}</em></button>`;
             return `
                 <div class="dx">
                     <h3 class="dx-titulo">${ICO.lista}Detalhamento do cálculo</h3>
@@ -8649,6 +8653,11 @@
                 if (!manifest.conjuntos || !Array.isArray(manifest.conjuntos)) return;
 
                 const arquivosManifest = manifest.conjuntos.map(c => c.arquivo);
+                // Primeira visita: a lista inteira aparece nas boas-vindas; nada é "novo desde a última visita"
+                if (localStorage.getItem('contaprazo_conjuntos_vistos') === null) {
+                    localStorage.setItem('contaprazo_conjuntos_vistos', JSON.stringify(arquivosManifest));
+                    return;
+                }
                 let vistos;
                 try { vistos = JSON.parse(localStorage.getItem('contaprazo_conjuntos_vistos') || '[]'); }
                 catch (e) { vistos = []; }
@@ -13788,8 +13797,10 @@ ${_htmlRelatorio(D, completo, 'print')}
             const desl = [!feriadosFixosAtivos && 'fixos', !feriadosMoveisAtivos && 'móveis'].filter(Boolean);
             document.getElementById('edStatusNac').innerHTML = `<i aria-hidden="true"></i><span><b>Valem em todos os perfis.</b> ${desl.length ? `Neste perfil, os ${desl.join(' e ')} estão desligados em Mais opções, porque o conjunto do tribunal já os traz; fora da cobertura do conjunto, eles voltam a valer.` : 'Os móveis são calculados pela Páscoa para qualquer ano.'}</span>`;
         }
+        // No Editor, cada ação já é explícita: grava direto no perfil em uso
         function _salvarDatasEditor(msg, ancora) {
             salvarFeriadosNoLocalStorage();
+            if (perfilAtivoId) salvarAlteracoesPerfil(true);
             renderizarCalendario();
             notificarAlteracaoFeriados();
             mostrarAvisoRecalculo();
