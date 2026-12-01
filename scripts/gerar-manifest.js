@@ -3,7 +3,14 @@
  * Gera feriados-predefinidos/manifest.json a partir dos arquivos de conjunto.
  *
  * Cada conjunto (ex.: TJBA-2025-2026.json) traz as datas em "feriadosPersonalizados"
- * e os dados do índice num bloco "meta" (id2, nome, descricao, ano, links).
+ * (a versão consolidada, em vigor), os dados do índice num bloco "meta" (sigla, esfera,
+ * nome, descricao, links...) e, opcionalmente, o histórico "alteracoes": datas que um ato
+ * incluiu ou retirou, com a vigência. O app usa o histórico para calcular pela versão em
+ * vigor na data informada.
+ *
+ * Também calcula a "cobertura" ({de, ate}) a partir dos atos: o "ate" mais distante e o
+ * início do ano do primeiro ato. Datas de janeiro do ano seguinte (fim do recesso) não
+ * estendem a cobertura.
  * O manifest é sempre gerado por este script; não edite manifest.json à mão.
  *
  * dataAtualizacao: mantém a data anterior quando nada mudou no conjunto; quando as
@@ -66,13 +73,29 @@ function lerJSON(texto, nome) {
 function normLinks(links) {
   return (links || []).map(l => {
     const o = { url: l.url, rotulo: l.rotulo };
+    if (l.assunto !== undefined) o.assunto = l.assunto;
+    if (l.desde !== undefined) o.desde = l.desde;
     if (l.ate !== undefined) o.ate = l.ate;
     if (l.datas !== undefined) o.datas = l.datas;
     return o;
   });
 }
-function entradaManifest(arquivo, meta, dataAtualizacao) {
-  return {
+// Cobertura do conjunto pelos atos (mesma regra do app, em coberturaDoConjunto):
+// fim = maior "ate"; início = "desde" mais antigo ou 1º de janeiro do ano do primeiro "ate".
+// Sem "ate" em nenhum ato, usa a primeira e a última data do arquivo.
+function cobertura(meta, feriados) {
+  const links = meta.links || [];
+  const ates = links.map(l => l.ate).filter(isoValida).sort();
+  if (ates.length) {
+    const desdes = links.map(l => l.desde).filter(isoValida).sort();
+    const de = desdes.length && desdes[0] < `${ates[0].slice(0, 4)}-01-01` ? desdes[0] : `${ates[0].slice(0, 4)}-01-01`;
+    return { de, ate: ates[ates.length - 1] };
+  }
+  const isos = (feriados || []).map(l => { const m = /^(\d{2})-(\d{2})-(\d{4})/.exec(l); return m ? `${m[3]}-${m[2]}-${m[1]}` : null; }).filter(Boolean).sort();
+  return isos.length ? { de: isos[0], ate: isos[isos.length - 1] } : null;
+}
+function entradaManifest(arquivo, meta, dataAtualizacao, dados) {
+  const e = {
     id: meta.id || arquivo.replace(/\.json$/i, '').toLowerCase(),
     id2: meta.id2,
     arquivo,
@@ -82,16 +105,26 @@ function entradaManifest(arquivo, meta, dataAtualizacao) {
     ano: meta.ano,
     links: normLinks(meta.links)
   };
+  if (meta.sigla) e.sigla = meta.sigla;
+  if (meta.esfera) e.esfera = meta.esfera;
+  const cob = cobertura(meta, dados.feriadosPersonalizados);
+  if (cob) e.cobertura = cob;
+  if (meta.ultimaAlteracao) e.ultimaAlteracao = meta.ultimaAlteracao;
+  e.totalDatas = (dados.feriadosPersonalizados || []).length;
+  if (Array.isArray(dados.alteracoes) && dados.alteracoes.length) e.totalAlteracoes = dados.alteracoes.length;
+  return e;
 }
-function assinatura(feriados, meta) {
+// Só o que muda a contagem renova a data de atualização: as datas, o histórico e o alcance
+// dos atos. Ajustes de texto (nome, descrição, sigla, assunto) não avisam os usuários como
+// "atualização"; o app lê esses textos do manifest a cada verificação.
+function assinatura(feriados, meta, alteracoes) {
   return JSON.stringify({
     feriados: feriados || [],
-    meta: {
-      id: meta.id, id2: meta.id2, nome: meta.nome, descricao: meta.descricao,
-      ano: meta.ano, links: normLinks(meta.links)
-    }
+    alteracoes: alteracoes || [],
+    links: (meta.links || []).map(l => ({ url: l.url, desde: l.desde, ate: l.ate, datas: l.datas }))
   });
 }
+const ESFERAS = ['superior', 'federal', 'trabalho', 'eleitoral', 'militar', 'estadual', 'municipal', 'outro'];
 
 /* ---------- validação ---------- */
 function validarConjunto(arquivo, dados) {
@@ -123,6 +156,16 @@ function validarConjunto(arquivo, dados) {
   ['id2', 'nome', 'descricao', 'ano'].forEach(k => {
     if (typeof meta[k] !== 'string' || !meta[k].trim()) erros.push(`${n}: meta.${k} é obrigatório (texto).`);
   });
+  if (meta.sigla === undefined) avisos.push(`${n}: falta meta.sigla (ex.: "TJBA"); a lista do app usa as primeiras letras do nome.`);
+  else if (typeof meta.sigla !== 'string' || !/^[A-Za-zÀ-ú0-9ª]{2,8}$/.test(meta.sigla)) erros.push(`${n}: meta.sigla deve ter de 2 a 8 letras ou números, sem espaços (ex.: "TJBA").`);
+  if (meta.esfera === undefined) avisos.push(`${n}: falta meta.esfera; o conjunto aparece no grupo "Outros".`);
+  else if (!ESFERAS.includes(meta.esfera)) erros.push(`${n}: meta.esfera deve ser um destes: ${ESFERAS.join(', ')}.`);
+  if (/\(\d{4}(-\d{4})?\)\s*$/.test(meta.nome || '')) avisos.push(`${n}: meta.nome termina com os anos entre parênteses; o app já mostra a cobertura ao lado do nome.`);
+  if (meta.ultimaAlteracao !== undefined) {
+    const u = meta.ultimaAlteracao;
+    if (!u || typeof u.ato !== 'string' || !u.ato.trim() || typeof u.resumo !== 'string' || !u.resumo.trim()) erros.push(`${n}: meta.ultimaAlteracao precisa de "ato" e "resumo" (texto).`);
+    else if (u.vigencia !== undefined && !isoValida(u.vigencia)) erros.push(`${n}: meta.ultimaAlteracao.vigencia deve estar no formato AAAA-MM-DD.`);
+  }
   if (!Array.isArray(meta.links) || meta.links.length === 0) {
     erros.push(`${n}: meta.links precisa de ao menos um link para o ato normativo.`);
   } else {
@@ -131,6 +174,8 @@ function validarConjunto(arquivo, dados) {
       if (!l || typeof l.url !== 'string' || !/^https?:\/\//.test(l.url)) erros.push(`${r}: "url" deve começar com https://`);
       if (!l || typeof l.rotulo !== 'string' || !l.rotulo.trim()) erros.push(`${r}: "rotulo" é obrigatório.`);
       if (l && l.ate !== undefined && !isoValida(l.ate)) erros.push(`${r}: "ate" deve estar no formato AAAA-MM-DD.`);
+      if (l && l.desde !== undefined && !isoValida(l.desde)) erros.push(`${r}: "desde" deve estar no formato AAAA-MM-DD.`);
+      if (l && l.assunto !== undefined && (typeof l.assunto !== 'string' || !l.assunto.trim())) erros.push(`${r}: "assunto" deve ser um texto curto (ex.: "Calendário de 2026").`);
       if (l && l.datas !== undefined) {
         if (!Array.isArray(l.datas)) erros.push(`${r}: "datas" deve ser uma lista.`);
         else l.datas.forEach((d, j) => {
@@ -140,7 +185,30 @@ function validarConjunto(arquivo, dados) {
       }
     });
   }
+  validarAlteracoes(n, dados);
   return true;
+}
+
+// Histórico: cada item diz que um ato incluiu ou retirou uma data, a partir da vigência.
+// "incluida" precisa estar na lista consolidada; "removida" não pode estar (com o mesmo nome).
+function validarAlteracoes(n, dados) {
+  const alt = dados.alteracoes;
+  if (alt === undefined) return;
+  if (!Array.isArray(alt)) { erros.push(`${n}: "alteracoes" deve ser uma lista.`); return; }
+  const lista = new Set((dados.feriadosPersonalizados || []).map(l => String(l).slice(0, 10)));
+  const atos = new Set(((dados.meta && dados.meta.links) || []).map(l => l.rotulo));
+  alt.forEach((a, i) => {
+    const r = `${n}: alteracoes[${i + 1}]`;
+    const m = a && /^(\d{2})-(\d{2})-(\d{4})$/.exec(a.data);
+    if (!m || !dataValida(+m[3], +m[2], +m[1])) { erros.push(`${r}: "data" deve ser uma data existente no formato DD-MM-AAAA.`); return; }
+    if (a.tipo !== 'incluida' && a.tipo !== 'removida') erros.push(`${r}: "tipo" deve ser "incluida" ou "removida".`);
+    if (typeof a.nome !== 'string' || !a.nome.trim()) erros.push(`${r}: "nome" é obrigatório (o nome da data, como no arquivo).`);
+    if (typeof a.ato !== 'string' || !a.ato.trim()) erros.push(`${r}: "ato" é obrigatório (o ato que fez a alteração).`);
+    else if (!atos.has(a.ato)) avisos.push(`${r}: o ato "${a.ato}" não está em meta.links; inclua o link do ato.`);
+    if (!isoValida(a.vigencia)) erros.push(`${r}: "vigencia" deve estar no formato AAAA-MM-DD.`);
+    if (a.tipo === 'incluida' && !lista.has(a.data)) erros.push(`${r}: a data ${a.data} foi incluída, mas não está em "feriadosPersonalizados".`);
+    if (a.tipo === 'removida' && (dados.feriadosPersonalizados || []).includes(`${a.data} ${a.nome}`)) erros.push(`${r}: a data ${a.data} foi removida, mas continua em "feriadosPersonalizados".`);
+  });
 }
 
 /* ---------- principal ---------- */
@@ -174,12 +242,12 @@ for (const arquivo of arquivos) {
     // Antes da migração, os dados do índice só existiam no manifest.
     const metaBase = { ...(porArquivoBase.get(arquivo) || {}), ...((baseArq && baseArq.meta) || {}) };
     const metaNova = { ...meta, id: meta.id || arquivo.replace(/\.json$/i, '').toLowerCase() };
-    const mudou = !baseArq || assinatura(baseArq.feriadosPersonalizados, metaBase) !== assinatura(dados.feriadosPersonalizados, metaNova);
+    const mudou = !baseArq || assinatura(baseArq.feriadosPersonalizados, metaBase, baseArq.alteracoes) !== assinatura(dados.feriadosPersonalizados, metaNova, dados.alteracoes);
     if (mudou) dataAtualizacao = hoje;
   } else if (!anterior) {
     dataAtualizacao = hoje;
   }
-  conjuntos.push(entradaManifest(arquivo, meta, dataAtualizacao));
+  conjuntos.push(entradaManifest(arquivo, meta, dataAtualizacao, dados));
 }
 
 // Ordem: mantém a do manifest atual; conjuntos novos entram no fim, em ordem alfabética.
