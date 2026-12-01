@@ -921,6 +921,7 @@
         .dx-link { color: inherit; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; white-space: nowrap; }
         .dx-link:hover { text-decoration-thickness: 2px; }
         .dx-ato { display: block; margin-top: 3px; }
+        .dx-alt { display: block; margin-top: 2px; font-size: 0.72rem; line-height: 1.45; color: var(--cp-muted); }
         .dx-ato .dx-link { display: inline-flex; align-items: center; gap: 4px; font-size: 0.72rem; }
 
         @media (max-width: 600px) {
@@ -3947,6 +3948,10 @@
                                     <span id="lblNavegarPeriodo">Mostrar o período no calendário depois de calcular</span>
                                     <button type="button" class="calc-sw" id="switchNavegarPeriodo" role="switch" aria-checked="false" aria-labelledby="lblNavegarPeriodo" onclick="toggleNavegarPeriodo()"></button>
                                 </div>
+                                <div class="calc-sw-linha">
+                                    <span id="lblExplicarAlteracoes">Explicar alterações de atos no detalhamento <span class="tooltip-icon" tabindex="0" aria-label="Ajuda sobre alterações de atos">?<span class="tooltip-box">Quando um decreto ou portaria muda uma data do conjunto, o cálculo usa a versão em vigor na data informada. Ligado, o detalhamento diz qual ato mudou cada data e desde quando.</span></span></span>
+                                    <button type="button" class="calc-sw" id="switchExplicarAlteracoes" role="switch" aria-checked="false" aria-labelledby="lblExplicarAlteracoes" onclick="toggleExplicarAlteracoes()"></button>
+                                </div>
                             </div></div>
                         </div>
                     </div>
@@ -5543,6 +5548,7 @@
         }
 
         function carregarFeriadosDoPerfil(perfil) {
+            _versaoAto = null;
             feriadosPersonalizados.clear();
             feriadosArquivoMap.clear();
             if (perfil.feriados && Array.isArray(perfil.feriados)) {
@@ -5989,6 +5995,61 @@
 
         // Retorna o link do ato normativo associado ao feriado personalizado, se disponível
         // Normaliza: retorna sempre um array [{url, rotulo, ate?}] independente do formato armazenado
+        // Entradas do manifest por arquivo (preenchido a cada leitura do manifest)
+        const _manifestPorArquivo = {};
+        function _guardarManifest(m) { ((m && m.conjuntos) || []).forEach(c => { _manifestPorArquivo[c.arquivo] = c; }); }
+        // Textos e vigência do conjunto mudam sem "atualização" de datas: copia do manifest para os perfis
+        function _sincronizarTextosConjuntos(manifest) {
+            _guardarManifest(manifest);
+            let mudou = false;
+            const ajustar = m => {
+                const e = _manifestPorArquivo[m.arquivo];
+                if (!e || e.dataAtualizacao !== m.dataAtualizacao) return m;
+                const novo = { ...m, nome: e.nome, descricao: e.descricao || '', links: obterLinksDoConjunto(e), ..._extrasConjunto(e) };
+                if (JSON.stringify(novo) !== JSON.stringify(m)) mudou = true;
+                return novo;
+            };
+            perfisData.forEach(p => { if (p.conjuntosImportados) p.conjuntosImportados = p.conjuntosImportados.map(ajustar); });
+            const glob = obterMetadataConjuntos().map(ajustar);
+            if (mudou) {
+                salvarPerfisNoLocalStorage();
+                localStorage.setItem('conjuntosPredefinidosImportados', JSON.stringify(glob));
+                if (typeof atualizarUIPerfilAtivo === 'function') atualizarUIPerfilAtivo();
+            }
+        }
+
+        // ── Histórico e cobertura dos conjuntos ──
+        // Histórico do arquivo do conjunto: cada item diz que um ato incluiu ou retirou uma data,
+        // a partir da vigência. Datas em AAAA-MM-DD; o arquivo fica junto para achar o link do ato.
+        function _lerAlteracoes(json, arquivo) {
+            if (!json || !Array.isArray(json.alteracoes)) return [];
+            return json.alteracoes.map(a => {
+                const m = a && /^(\d{2})-(\d{2})-(\d{4})$/.exec(a.data || '');
+                if (!m || (a.tipo !== 'incluida' && a.tipo !== 'removida') || !/^\d{4}-\d{2}-\d{2}$/.test(a.vigencia || '')) return null;
+                return { data: `${m[3]}-${m[2]}-${m[1]}`, tipo: a.tipo, nome: a.nome || '', ato: a.ato || '', vigencia: a.vigencia, arquivo };
+            }).filter(Boolean);
+        }
+        // Cobertura pelos atos (a mesma regra do gerador do manifest): até o maior "ate";
+        // desde 1º de janeiro do ano do primeiro "ate" (ou o "desde" mais antigo)
+        function coberturaDoConjunto(c) {
+            if (!c) return null;
+            if (c.cobertura && c.cobertura.de && c.cobertura.ate) return c.cobertura;
+            const links = obterLinksDoConjunto(c);
+            const ates = links.map(l => l.ate).filter(x => /^\d{4}-\d{2}-\d{2}$/.test(x || '')).sort();
+            if (!ates.length) return null;
+            const desdes = links.map(l => l.desde).filter(x => /^\d{4}-\d{2}-\d{2}$/.test(x || '')).sort();
+            const base = `${ates[0].slice(0, 4)}-01-01`;
+            return { de: desdes.length && desdes[0] < base ? desdes[0] : base, ate: ates[ates.length - 1] };
+        }
+        // Campos do manifest e do arquivo que acompanham o conjunto no perfil
+        function _extrasConjunto(c, alteracoes) {
+            const o = {};
+            ['sigla', 'esfera', 'ultimaAlteracao', 'totalDatas'].forEach(k => { if (c && c[k] !== undefined) o[k] = c[k]; });
+            const cob = coberturaDoConjunto(c); if (cob) o.cobertura = cob;
+            if (Array.isArray(alteracoes)) o.alteracoes = alteracoes;
+            return o;
+        }
+
         function obterLinksDoConjunto(c) {
             if (Array.isArray(c.links) && c.links.length > 0) return c.links;
             if (c.link) return [{ url: c.link, rotulo: 'Ver ato normativo' }];
@@ -6034,6 +6095,56 @@
             return _selecionarLink(links, dataStr);
         }
 
+        // ── Versão dos conjuntos em vigor numa data ──
+        // O perfil guarda a versão atual (consolidada) e o histórico de cada conjunto. Um cálculo usa
+        // a versão em vigor na data informada: alteração com vigência posterior ainda não vale.
+        let _versaoAto = null;
+        function _versaoDoCalculo(refISO) {
+            if (!refISO) return null;
+            const ativos = new Set(feriadosArquivoMap.values());
+            const extras = new Map(), fora = new Set(), notas = new Map();
+            obterMetadataConjuntos().forEach(c => {
+                if (!Array.isArray(c.alteracoes) || !c.alteracoes.length) return;
+                if (ativos.size && !ativos.has(c.arquivo)) return;
+                // Da mais recente para a mais antiga: a primeira que vale para a data decide
+                [...c.alteracoes].sort((a, b) => b.vigencia.localeCompare(a.vigencia)).forEach(a => {
+                    const vale = a.vigencia <= refISO;
+                    if (!notas.has(a.data)) notas.set(a.data, { ...a, vale, ref: refISO });
+                    if (vale) return;
+                    // Ainda não vigorava: desfaz a alteração
+                    if (a.tipo === 'incluida') { fora.add(a.data); extras.delete(a.data); }
+                    else { extras.set(a.data, { nome: a.nome, arquivo: a.arquivo }); fora.delete(a.data); }
+                });
+            });
+            return (extras.size || fora.size || notas.size) ? { ref: refISO, extras, fora, notas } : null;
+        }
+        function _temPersonalizado(ds) {
+            const v = _versaoAto;
+            if (v && v.extras.has(ds)) return true;
+            return feriadosPersonalizados.has(ds) && !(v && v.fora.has(ds));
+        }
+        function _nomePersonalizado(ds) {
+            const v = _versaoAto;
+            if (v && v.extras.has(ds)) return v.extras.get(ds).nome;
+            return feriadosPersonalizados.get(ds);
+        }
+        function _explicarAlteracoes() { try { return localStorage.getItem('contaprazo_explicar_alteracoes') === '1'; } catch (e) { return false; } }
+        function toggleExplicarAlteracoes() {
+            const on = !_explicarAlteracoes();
+            try { localStorage.setItem('contaprazo_explicar_alteracoes', on ? '1' : '0'); } catch (e) { /* sem armazenamento */ }
+            const sw = document.getElementById('switchExplicarAlteracoes'); if (sw) sw.setAttribute('aria-checked', on);
+            if (calculoRealizado) mostrarResultado();
+        }
+        // Frase do detalhamento sobre uma data mexida por um ato (só com a opção ligada)
+        function _textoAlteracao(a, r) {
+            if (!a) return '';
+            const br = iso => iso.split('-').reverse().join('/');
+            const naData = r && r.ini === 'disp' ? 'na data da disponibilização' : (r && (r.uteis || r.s310) && r.ini === 'pub' ? 'na data da intimação' : 'na data informada');
+            const acao = a.tipo === 'incluida' ? 'incluiu' : 'retirou';
+            if (!a.vale) return `Pelo calendário em vigor ${naData} (${br(a.ref)}); o ${a.ato} ${acao} esta data a partir de ${br(a.vigencia)}.`;
+            return `O ${a.ato} ${acao} esta data a partir de ${br(a.vigencia)}${a.tipo === 'removida' && a.nome ? ` (antes: ${a.nome})` : ''}.`;
+        }
+
         // Obtém nome de feriado de todas as fontes possíveis
         function obterNomeFeriado(data) {
             const dataStr = formatarData(data);
@@ -6041,7 +6152,7 @@
             const ano = data.getFullYear();
 
             // Personalizados têm prioridade de nomeação sobre fixos e móveis
-            if (feriadosPersonalizadosAtivos && feriadosPersonalizados.has(dataCompleta)) return feriadosPersonalizados.get(dataCompleta) || null;
+            if (feriadosPersonalizadosAtivos && _temPersonalizado(dataCompleta)) return _nomePersonalizado(dataCompleta) || null;
             if (feriadosFixosAtivos && feriadosFixos[dataStr]) return feriadosFixos[dataStr];
             if (feriadosMoveisAtivos && moveisDoAno(ano)[dataStr]) return moveisDoAno(ano)[dataStr];
 
@@ -6708,7 +6819,7 @@
 
             if (feriadosFixosAtivos && feriadosFixos[dataStr]) return true;
             if (feriadosMoveisAtivos && moveisDoAno(ano)[dataStr]) return true;
-            if (feriadosPersonalizadosAtivos && feriadosPersonalizados.has(dataCompleta)) return true;
+            if (feriadosPersonalizadosAtivos && _temPersonalizado(dataCompleta)) return true;
 
             return false;
         }
@@ -6720,7 +6831,7 @@
 
             if (feriadosFixosAtivos && feriadosFixos[dataStr]) return 'fixo';
             if (feriadosMoveisAtivos && moveisDoAno(ano)[dataStr]) return 'movel';
-            if (feriadosPersonalizadosAtivos && feriadosPersonalizados.has(dataCompleta)) return 'personalizado';
+            if (feriadosPersonalizadosAtivos && _temPersonalizado(dataCompleta)) return 'personalizado';
 
             return null;
         }
@@ -6827,6 +6938,12 @@
 
         // Primeiro dia contado pela regra atual (mesma lógica do cálculo)
         function primeiroDiaContado(inicio) {
+            const antes = _versaoAto;
+            _versaoAto = _versaoDoCalculo(formatarDataCompleta(inicio));
+            try { return _primeiroDiaContado(inicio); } finally { _versaoAto = antes; }
+        }
+        document.addEventListener('DOMContentLoaded', () => { const sw = document.getElementById('switchExplicarAlteracoes'); if (sw) sw.setAttribute('aria-checked', _explicarAlteracoes()); });
+        function _primeiroDiaContado(inicio) {
             const r = regraContagem;
             const util = d => !ehFimDeSemana(d) && !ehFeriado(d);
             const proxUtil = d => { const x = new Date(d); do { x.setDate(x.getDate() + 1); } while (!util(x)); return x; };
@@ -6924,6 +7041,8 @@
                 mostrarNotificacao('Use um número de 1 a 9999.', 'erro', null, null, '.calc-dias');
                 return;
             }
+            // Versão dos conjuntos em vigor na data informada (vale também para o calendário enquanto houver resultado)
+            _versaoAto = _versaoDoCalculo(dataInicio);
             let diasContados = 0;
             // Ponto de partida conforme a regra de contagem: o laço avança um dia antes de contar
             const regraCalc = { ...regraContagem };
@@ -7020,7 +7139,8 @@
                     contado: contado,
                     motivo: motivo,
                     numero: contado ? contador : null,
-                    rec: rec || undefined
+                    rec: rec || undefined,
+                    alt: (_versaoAto && _versaoAto.notas.get(formatarDataCompleta(dataAtual))) || undefined
                 });
             }
 
@@ -7103,7 +7223,7 @@
 
         function _linkAtoNormativo(data) {
             const dataStr = formatarDataCompleta(data);
-            const arquivo = feriadosArquivoMap.get(dataStr);
+            const arquivo = feriadosArquivoMap.get(dataStr) || (_versaoAto && _versaoAto.extras.has(dataStr) ? _versaoAto.extras.get(dataStr).arquivo : null);
             if (!arquivo) return null;
             const conjunto = obterMetadataConjuntos().find(c => c.arquivo === arquivo);
             if (!conjunto) return null;
@@ -7320,21 +7440,22 @@
                     const linkHTML = d.link ? `<span class="dx-ato"><a class="dx-link" href="${escapeHtml(d.link.url)}" target="_blank" rel="noopener">${escapeHtml(d.link.rotulo)} ↗</a></span>` : '';
                     const rotuloKind = d.kind === 'per' ? 'Feriado do perfil' : 'Feriado nacional';
                     const num = d.numero != null ? String(d.numero).padStart(2, '0') : '';
+                    const notaAlt = d.alt && _explicarAlteracoes() ? `<span class="dx-alt">${escapeHtml(_textoAlteracao(d.alt, r))}</span>` : '';
                     if (c === 'fin') {
                         html += linha('fin', d.prorrogacao ? '→' : num, d.data, 'Prazo final',
                             d.prorrogacao ? 'Primeiro dia útil após o vencimento.' : 'Último dia do prazo.', 'contado');
                     } else if (c === 'ext') {
                         html += linha('ext', '→', d.data, 'Prorrogação', `${d.kind ? escapeHtml(nome) + ' · ' : ''}dia não útil`, d.kind ? 'prorrogacao feriado' : 'prorrogacao fds');
                     } else if (c === 'nac' || c === 'per') {
-                        html += linha(c, '✕', d.data, rotuloKind, `${escapeHtml(nome)} — suspensão de prazo${linkHTML}`, 'feriado');
+                        html += linha(c, '✕', d.data, rotuloKind, `${escapeHtml(nome)} — suspensão de prazo${notaAlt}${linkHTML}`, 'feriado');
                     } else if (c === 'fds') {
                         html += linha('fds', '', d.data, '', '', 'fds');
                     } else {
                         const desc = d.numero === 1 ? (r.ini === 'inc' ? 'Dia informado, computado.' : 'Início da contagem.') : '';
                         if (d.kind) {
-                            html += linha('cnt', num, d.data, rotuloKind, `${escapeHtml(nome)} · contado (dias corridos)${desc ? ' · ' + desc : ''}${linkHTML}`, 'contado feriado', d.kind);
+                            html += linha('cnt', num, d.data, rotuloKind, `${escapeHtml(nome)} · contado (dias corridos)${desc ? ' · ' + desc : ''}${notaAlt}${linkHTML}`, 'contado feriado', d.kind);
                         } else {
-                            html += linha('cnt', num, d.data, '', desc, 'contado');
+                            html += linha('cnt', num, d.data, '', desc + notaAlt, 'contado');
                         }
                     }
                 });
@@ -7541,6 +7662,7 @@
 
             // A regra de contagem é uma preferência e é mantida; só recolhe o seletor
             infoCalculo = null;
+            _versaoAto = null;
             regraPickerAberto = false;
             renderizarRegraContagem();
             atualizarVisibilidadeFeriados();
@@ -8450,7 +8572,8 @@
                         descricao: conjuntoPendenteMetadata.descricao || '',
                         links: conjuntoPendenteMetadata.links || [],
                         dataAtualizacao: conjuntoPendenteMetadata.dataAtualizacao,
-                        dataImportacao: new Date().toISOString()
+                        dataImportacao: new Date().toISOString(),
+                        ...(conjuntoPendenteMetadata.extras || {})
                     }]));
                 } else {
                     // Mesclagem: mantém os anteriores e adiciona/atualiza o novo
@@ -8459,7 +8582,8 @@
                         conjuntoPendenteMetadata.arquivo,
                         conjuntoPendenteMetadata.descricao || '',
                         conjuntoPendenteMetadata.links || [],
-                        conjuntoPendenteMetadata.dataAtualizacao
+                        conjuntoPendenteMetadata.dataAtualizacao,
+                        conjuntoPendenteMetadata.extras
                     );
                 }
             }
@@ -8542,7 +8666,7 @@
                     throw new Error(`HTTP ${response.status}: ${response.statusText}`);
                 }
 
-                const manifest = await response.json();
+                const manifest = await response.json(); _guardarManifest(manifest);
 
                 if (!manifest.conjuntos || manifest.conjuntos.length === 0) {
                     mostrarMensagemLoading(listaPredefinidos, 'Nenhum conjunto disponível no momento.');
@@ -8660,7 +8784,7 @@
                 const manifestUrl = adicionarCacheBusting(`${GITHUB_RAW_BASE_URL}/manifest.json`);
                 const resp = await fetch(manifestUrl, { signal: AbortSignal.timeout(12000) });
                 if (!resp.ok) return;
-                const manifest = await resp.json();
+                const manifest = await resp.json(); _guardarManifest(manifest);
                 if (!manifest.conjuntos || !Array.isArray(manifest.conjuntos)) return;
 
                 const arquivosManifest = manifest.conjuntos.map(c => c.arquivo);
@@ -8782,7 +8906,7 @@
                 const manifestUrl = adicionarCacheBusting(`${GITHUB_RAW_BASE_URL}/manifest.json`);
                 const manifestResp = await fetch(manifestUrl, { signal: AbortSignal.timeout(12000) });
                 if (!manifestResp.ok) throw new Error(`HTTP ${manifestResp.status}`);
-                const manifest = await manifestResp.json();
+                const manifest = await manifestResp.json(); _guardarManifest(manifest);
 
                 if (!manifest.conjuntos || manifest.conjuntos.length === 0) {
                     container.innerHTML = '<div style="text-align:center;padding:20px;color:#6b7280;">Nenhum conjunto disponível no momento.</div>';
@@ -8825,7 +8949,7 @@
                             }
                         });
 
-                        if (feriados.length > 0) _feriadosCarregados[c.arquivo] = { feriados, conjunto: c };
+                        if (feriados.length > 0) _feriadosCarregados[c.arquivo] = { feriados, conjunto: c, alteracoes: _lerAlteracoes(json, c.arquivo) };
                     } catch (e) {
                         console.error('Falha ao baixar', c.arquivo, e);
                     }
@@ -8957,7 +9081,8 @@
                             descricao: cb.dataset.descricao || '',
                             links,
                             dataAtualizacao: cb.dataset.dataAtualizacao,
-                            dataImportacao: new Date().toISOString()
+                            dataImportacao: new Date().toISOString(),
+                            ..._extrasConjunto(conjCache && conjCache.conjunto, conjCache ? conjCache.alteracoes : [])
                         }],
                         criadoEm: new Date().toISOString()
                     });
@@ -8991,7 +9116,8 @@
                             descricao: conjCache.conjunto.descricao || '',
                             links,
                             dataAtualizacao: conjCache.conjunto.dataAtualizacao,
-                            dataImportacao: new Date().toISOString()
+                            dataImportacao: new Date().toISOString(),
+                            ..._extrasConjunto(conjCache.conjunto, conjCache.alteracoes)
                         };
                         const idx = metaNova.findIndex(m => m.arquivo === cb.dataset.arquivo);
                         if (idx >= 0) metaNova[idx] = entry; else metaNova.push(entry);
@@ -9051,7 +9177,8 @@
                         arquivo: arquivo,
                         descricao: descricao || '',
                         links: Array.isArray(links) ? links : [],
-                        dataAtualizacao: dataAtualizacao
+                        dataAtualizacao: dataAtualizacao,
+                        extras: _extrasConjunto({ ...(_manifestPorArquivo[arquivo] || {}), links }, _lerAlteracoes(config, arquivo))
                     };
                 } else {
                     conjuntoPendenteMetadata = null;
@@ -9091,7 +9218,7 @@
             }
         }
 
-        function salvarMetadataConjunto(nome, arquivo, descricao, links, dataAtualizacao) {
+        function salvarMetadataConjunto(nome, arquivo, descricao, links, dataAtualizacao, extras) {
             try {
                 const metadata = obterMetadataConjuntos();
 
@@ -9108,7 +9235,8 @@
                     descricao: descricao || '',
                     links: linksNorm,
                     dataAtualizacao: dataAtualizacao,
-                    dataImportacao: new Date().toISOString()
+                    dataImportacao: new Date().toISOString(),
+                    ...(extras || {})
                 });
 
                 localStorage.setItem('conjuntosPredefinidosImportados', JSON.stringify(novaMetadata));
@@ -9164,7 +9292,7 @@
                 const manifestUrl = adicionarCacheBusting(`${GITHUB_RAW_BASE_URL}/manifest.json`);
                 const resp = await fetch(manifestUrl, { signal: AbortSignal.timeout(12000) });
                 if (!resp.ok) throw new Error(`HTTP ${resp.status}: ${resp.statusText}`);
-                const manifest = await resp.json();
+                const manifest = await resp.json(); _guardarManifest(manifest);
                 if (!manifest.conjuntos || manifest.conjuntos.length === 0) throw new Error('Manifest vazio ou inválido.');
 
                 const manifestMap = new Map();
@@ -9176,6 +9304,7 @@
                     const entry = manifestMap.get(existente.arquivo);
                     const links = entry ? obterLinksDoConjunto(entry) : obterLinksDoConjunto(existente);
                     return {
+                        ...existente,
                         nome: entry ? entry.nome : existente.nome,
                         arquivo: existente.arquivo,
                         descricao: entry ? (entry.descricao || '') : (existente.descricao || ''),
@@ -9334,6 +9463,7 @@
                 }
 
                 const manifestOnline = await response.json();
+                try { _sincronizarTextosConjuntos(manifestOnline); } catch (e) { console.warn('sincronizar textos', e); }
 
                 if (!manifestOnline.conjuntos || manifestOnline.conjuntos.length === 0) {
                     if (mostrarFeedback) {
@@ -9387,7 +9517,8 @@
                             dataAtualizacaoAntiga: metadataItem.dataAtualizacao,
                             url: `${GITHUB_RAW_BASE_URL}/${conjuntoOnline.arquivo}`,
                             perfilId: metadataItem._perfilId,
-                            perfilNome: metadataItem._perfilNome
+                            perfilNome: metadataItem._perfilNome,
+                            entrada: conjuntoOnline
                         });
                     }
                 });
@@ -9503,7 +9634,7 @@
             // Atualiza perfis diretamente — sem substituir/mesclar, sem reload de página
             let perfisAtualizados = 0, perfisErros = 0;
             for (const update of perfilUpdates) {
-                const ok = await atualizarPerfilComConjunto(update.perfilId, update.arquivo, update.dataAtualizacaoNova, update.links, update.nome, update.descricao);
+                const ok = await atualizarPerfilComConjunto(update.perfilId, update.arquivo, update.dataAtualizacaoNova, update.links, update.nome, update.descricao, update.entrada);
                 if (ok) perfisAtualizados++; else perfisErros++;
             }
             if (perfisAtualizados > 0) {
@@ -9575,7 +9706,7 @@
         });
 
         // Atualiza o perfil buscando o JSON online e substituindo os feriados diretamente
-        async function atualizarPerfilComConjunto(perfilId, arquivo, dataAtualizacaoNova, linksNovos, nomeNovo, descricaoNova) {
+        async function atualizarPerfilComConjunto(perfilId, arquivo, dataAtualizacaoNova, linksNovos, nomeNovo, descricaoNova, entradaManifest) {
             try {
                 const url = adicionarCacheBusting(`${GITHUB_RAW_BASE_URL}/${arquivo}`);
                 const resp = await fetch(url, { signal: AbortSignal.timeout(12000) });
@@ -9614,6 +9745,7 @@
                         if (nomeNovo) ci.nome = nomeNovo;
                         if (descricaoNova !== undefined) ci.descricao = descricaoNova;
                         if (Array.isArray(linksNovos)) ci.links = linksNovos;
+                        Object.assign(ci, _extrasConjunto({ ...(entradaManifest || {}), links: ci.links }, _lerAlteracoes(json, arquivo)));
                     }
                 }
 
@@ -9648,7 +9780,7 @@
                     throw new Error(`HTTP ${response.status}: ${response.statusText}`);
                 }
 
-                const manifest = await response.json();
+                const manifest = await response.json(); _guardarManifest(manifest);
 
                 if (!manifest.conjuntos || manifest.conjuntos.length === 0) {
                     mostrarMensagemLoading(listaPredefinidos, 'Nenhum conjunto disponível no momento.');
@@ -9823,7 +9955,7 @@
                 // No recesso, o rótulo é o da lei, mesmo que o dia também seja feriado do conjunto
                 const kind = d.rec ? 'rec' : tipo === 'personalizado' ? 'per' : (tipo ? 'nac' : null);
                 return {
-                    data: d.data, contado: d.contado, numero: d.numero, prorrogacao: !!d.prorrogacao, kind,
+                    data: d.data, contado: d.contado, numero: d.numero, prorrogacao: !!d.prorrogacao, kind, alt: d.alt,
                     nome: kind === 'rec' ? 'Recesso forense' : kind ? (obterNomeFeriado(d.data) || 'Feriado/Ponto Facultativo') : null,
                     link: kind === 'per' ? _linkAtoNormativo(d.data) : null
                 };
@@ -9865,7 +9997,7 @@
                         link = { url, rotulo: (l && l.rotulo) || 'Ver ato normativo' };
                     }
                 }
-                return { data: d.data, contado: d.contado, numero: d.numero, prorrogacao: !!d.prorrogacao, kind, nome, link };
+                return { data: d.data, contado: d.contado, numero: d.numero, prorrogacao: !!d.prorrogacao, kind, nome, link, alt: d.alt };
             });
             return {
                 titulo: prazo.titulo, descricao: prazo.descricao,
@@ -9950,6 +10082,7 @@
             .rel-q-nacc { background: #dcfce7; color: #be123c; box-shadow: inset 0 0 0 1.5px #fb7185; }
             .rel-q-perc { background: #dcfce7; color: #7e22ce; box-shadow: inset 0 0 0 1.5px #c084fc; }
             .rel-q-ext { background: #fef3c7; color: #b45309; }
+            .rel-alt { display: block; margin-top: 1px; color: #64748b; }
             .rel-q-rec { background: repeating-linear-gradient(135deg, #fde68a 0 2px, #fffbeb 2px 5px); color: #92400e; box-shadow: inset 0 0 0 1px #fbbf24; }
             .rel-barra i.r { background: repeating-linear-gradient(135deg, #f59e0b 0 2px, #fef3c7 2px 5px); }
             .rel-rec .rel-b { color: #92400e; text-shadow: none; background: repeating-linear-gradient(135deg, #fcd34d 0 3px, #fef3c7 3px 6px); box-shadow: inset 0 0 0 1.5px #f59e0b; }
@@ -10052,6 +10185,7 @@
             // Linha do tempo (completo)
             let linha = '';
             if (completo) {
+                const altRel = d => d.alt && _explicarAlteracoes() ? `<span class="rel-alt">${esc(_textoAlteracao(d.alt, r))}</span>` : '';
                 const it = (cls, badge, data, rot, desc) => `<div class="rel-it rel-${cls}"><span class="rel-b">${badge}</span><div><div class="rel-t">${dm(data)} <span>· ${DIAS_MEDIOS[data.getDay()]}${cls === 'fds' ? ' · fim de semana' : ''}</span></div>${rot ? `<div class="rel-r">${rot}</div>` : ''}${desc ? `<div class="rel-d">${desc}</div>` : ''}</div></div>`;
                 const marcos = [];
                 if (r.ini === 'disp' && D.publicacao) { marcos.push(it('ms', '◆', D.ini, 'Disponibilizado no DJe', 'Data informada')); marcos.push(it('ms', '◆', D.publicacao, 'Considera-se publicado', '1º dia útil após a disponibilização')); }
@@ -10083,9 +10217,9 @@
                     }
                     if (c === 'fin') linha += it('fin', d.prorrogacao ? '→' : num, d.data, 'Prazo final', d.prorrogacao ? 'Primeiro dia útil após o vencimento.' : 'Último dia do prazo.');
                     else if (c === 'ext') linha += it('ext', '→', d.data, 'Prorrogação', `${d.nome ? esc(d.nome) + ' · ' : ''}dia não útil`);
-                    else if (c === 'nac' || c === 'per') linha += it(c, '✕', d.data, rotK, `${esc(d.nome)} — suspensão de prazo${linkHTML(d.link)}`);
+                    else if (c === 'nac' || c === 'per') linha += it(c, '✕', d.data, rotK, `${esc(d.nome)} — suspensão de prazo${altRel(d)}${linkHTML(d.link)}`);
                     else if (c === 'fds') linha += it('fds', '', d.data, '', '');
-                    else linha += it('cnt', num, d.data, d.kind ? rotK : '', [d.kind ? `${esc(d.nome)} · contado (dias corridos)` : '', d.numero === 1 ? (r.ini === 'inc' ? 'Dia informado, computado.' : 'Início da contagem.') : ''].filter(Boolean).join(' · ') + (d.kind ? linkHTML(d.link) : ''));
+                    else linha += it('cnt', num, d.data, d.kind ? rotK : '', [d.kind ? `${esc(d.nome)} · contado (dias corridos)` : '', d.numero === 1 ? (r.ini === 'inc' ? 'Dia informado, computado.' : 'Início da contagem.') : ''].filter(Boolean).join(' · ') + altRel(d) + (d.kind ? linkHTML(d.link) : ''));
                 });
             }
 
@@ -11238,6 +11372,7 @@ ${_htmlRelatorio(D, completo, 'print')}
                     numero: dia.numero,
                     prorrogacao: dia.prorrogacao || undefined,
                     rec: dia.rec || undefined,
+                    alt: dia.alt || undefined,
                     arquivo: feriadosArquivoMap.get(formatarDataCompleta(dia.data)) || null
                 })),
                 publicacao: infoCalculo && infoCalculo.publicacao ? new Date(infoCalculo.publicacao) : undefined,
@@ -11459,6 +11594,8 @@ ${_htmlRelatorio(D, completo, 'print')}
         window.addEventListener('resize', _posicionarFita);
         function _mostrarNaFita(toast) {
             const cont = document.getElementById('toastContainer');
+            // Aviso criado durante a carga, antes da fita existir: mostra assim que a página montar
+            if (!cont) { document.addEventListener('DOMContentLoaded', () => _mostrarNaFita(toast), { once: true }); return; }
             toast.classList.remove('aviso-ctx', 'acima', 'oculto');
             toast.style.left = toast.style.top = '';
             _posicionarFita();
