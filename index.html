@@ -883,7 +883,8 @@
         .dx-nac .dx-badge { background: linear-gradient(145deg, #f43f5e, #be123c); --dx-sombra: rgba(225, 29, 72, 0.6); }
         .dx-per .dx-badge { background: linear-gradient(145deg, #a855f7, #7e22ce); --dx-sombra: rgba(147, 51, 234, 0.6); }
         .dx-ext .dx-badge { background: linear-gradient(145deg, #f59e0b, #b45309); --dx-sombra: rgba(245, 158, 11, 0.6); }
-        .dx-rec .dx-badge { color: #92400e; text-shadow: none; background: repeating-linear-gradient(135deg, #fcd34d 0 3px, #fef3c7 3px 6px); box-shadow: inset 0 0 0 1.5px #f59e0b; }
+        /* Suspensão de prazos: âmbar sólido como os demais, com listras sutis que a distinguem da prorrogação */
+        .dx-rec .dx-badge { background: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0 2px, transparent 2px 5px), linear-gradient(145deg, #fbbf24, #d97706); --dx-sombra: rgba(217, 119, 6, 0.65); }
         .dx-rotulo-rec { color: #b45309; }
         .dx-rec .dx-desc { color: #92400e; }
         .dx-ms .dx-badge { border-radius: 8px; background: linear-gradient(145deg, #3b82f6, #1d4ed8); --dx-sombra: rgba(37, 99, 235, 0.6); }
@@ -7701,7 +7702,7 @@
                         const quando = qtd === 1 ? dataExtenso(d.data) : `${diaExt(d.data)} a ${dataExtenso(ultimo)}`;
                         html += `
                 <div class="dx-item dx-rec" data-filtro="recesso">
-                    <span class="dx-badge" aria-hidden="true">${qtd}</span>
+                    <span class="dx-badge" aria-hidden="true">✕</span>
                     <div class="dx-corpo">
                         <div class="dx-data">${quando} <span>· ${qtd} ${qtd === 1 ? 'dia' : 'dias'}</span></div>
                         <div class="dx-rotulo dx-rotulo-rec">Suspensão de prazos</div>
@@ -10457,7 +10458,7 @@
             .rel-alt { display: block; margin-top: 1px; color: #64748b; }
             .rel-q-rec { background: repeating-linear-gradient(135deg, #fde68a 0 2px, #fffbeb 2px 5px); color: #92400e; box-shadow: inset 0 0 0 1px #fbbf24; }
             .rel-barra i.r { background: repeating-linear-gradient(135deg, #f59e0b 0 2px, #fef3c7 2px 5px); }
-            .rel-rec .rel-b { color: #92400e; text-shadow: none; background: repeating-linear-gradient(135deg, #fcd34d 0 3px, #fef3c7 3px 6px); box-shadow: inset 0 0 0 1.5px #f59e0b; }
+            .rel-rec .rel-b { background: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0 2px, transparent 2px 5px), linear-gradient(145deg, #fbbf24, #d97706); }
             .rel-rec .rel-r { color: #b45309; } .rel-rec .rel-d { color: #92400e; }
             .rel-q-ini { background: #fff; color: #15803d; box-shadow: inset 0 0 0 2px #16a34a; }
             .rel-q-pub { background: #fff; color: #15803d; box-shadow: inset 0 0 0 2px #86efac; }
@@ -10603,7 +10604,7 @@
                         let j = i; while (j + 1 < N && classe(D.dias[j + 1], j + 1) === 'rec' && D.dias[j + 1].data.getMonth() === d.data.getMonth()) j++;
                         const qtd = j - i + 1;
                         const quando = qtd === 1 ? dm(d.data) : `${diaExt(d.data)} a ${dm(D.dias[j].data)}`;
-                        linha += `<div class="rel-it rel-rec"><span class="rel-b">${qtd}</span><div><div class="rel-t">${quando} <span>· ${qtd} ${qtd === 1 ? 'dia' : 'dias'}</span></div><div class="rel-r">Suspensão de prazos</div><div class="rel-d">Prazo suspenso (${esc(RECESSO_REF)})</div></div></div>`;
+                        linha += `<div class="rel-it rel-rec"><span class="rel-b">✕</span><div><div class="rel-t">${quando} <span>· ${qtd} ${qtd === 1 ? 'dia' : 'dias'}</span></div><div class="rel-r">Suspensão de prazos</div><div class="rel-d">Prazo suspenso (${esc(RECESSO_REF)})</div></div></div>`;
                         return;
                     }
                     if (c === 'fin') linha += it('fin', d.prorrogacao ? '→' : num, d.data, 'Prazo final', d.prorrogacao ? 'Primeiro dia útil após o vencimento.' : 'Último dia do prazo.');
