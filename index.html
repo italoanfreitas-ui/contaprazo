@@ -1456,8 +1456,6 @@
         .aj-faq p { margin: 0 0 14px; max-width: 68ch; font-size: 0.9rem; line-height: 1.7; color: var(--cp-text); }
         .aj-perigo-linha { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
         .aj-perigo-linha p { margin: 0; }
-        .aj-btn-perigo { color: #e11d48 !important; }
-        .aj-btn-perigo:hover { background: #fff1f3 !important; border-color: #fecdd3 !important; }
         mark.aj-marca { background: #fef3c7; color: inherit; border-radius: 3px; padding: 0 1px; }
         @media (max-width: 1100px) {
             .aj-layout { grid-template-columns: minmax(0, 1fr); }
@@ -3714,6 +3712,66 @@
         .agenda-filtro-menu, .agenda-ordenacao-menu, .agenda-mais-menu { animation: cpMenu 0.16s var(--cp-ease) backwards; transform-origin: top right; }
         .agenda-filtro-menu { transform-origin: top left; }
         .resultado-hero-dropdown.active, .prazo-menu-dropdown.active { animation: cpMenu var(--mv-s) var(--mv-ease) backwards; }
+    
+        /* ==================== SISTEMA DE BOTÕES ====================
+           Iguais em todo o app, conforme o papel do botão:
+           • primário: degradê azul→verde (a ação principal da área), que desliza no hover;
+           • secundário: branco com contorno, que acende em azul (brilho) no hover;
+           • terciário: só texto, para ações auxiliares;
+           • perigo: vermelho sólido para confirmar; contornado para iniciar uma ação destrutiva. */
+        :is(.btn, .agenda-setup-btn-primario, .agenda-setup-btn-secundario) {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 16px;
+            border: 1px solid transparent; border-radius: 11px; font: inherit; font-size: 0.86rem; font-weight: 650; line-height: 1;
+            white-space: nowrap; cursor: pointer; text-decoration: none; filter: none; transform: none;
+            transition: background-color 0.18s var(--cp-ease), color 0.18s var(--cp-ease), border-color 0.18s var(--cp-ease), box-shadow 0.22s var(--cp-ease), background-position 0.35s var(--cp-ease);
+        }
+        :is(.btn.btn-primary, .btn.btn-success, .ed-btn.ed-btn-pri, .agenda-setup-btn-primario.agenda-setup-btn-primario) {
+            color: #fff; border: 1px solid transparent;
+            background: linear-gradient(100deg, #2563eb 0%, #1d4ed8 35%, #0d9488 80%, #16a34a 100%); background-size: 140% 100%; background-position: 0 0;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 8px 18px -10px rgba(37, 99, 235, 0.85);
+        }
+        :is(.btn.btn-primary, .btn.btn-success, .ed-btn.ed-btn-pri, .agenda-setup-btn-primario.agenda-setup-btn-primario):hover {
+            background-position: 100% 0; filter: none;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 10px 22px -10px rgba(22, 163, 74, 0.85), 0 0 0 4px rgba(59, 130, 246, 0.12);
+        }
+        :is(.btn.btn-secondary, .ed-btn:not(.ed-btn-pri), .agenda-setup-btn-secundario.agenda-setup-btn-secundario) {
+            background: #fff; color: #475569; border: 1px solid var(--cp-line); box-shadow: none;
+        }
+        :is(.btn.btn-secondary, .ed-btn:not(.ed-btn-pri), .agenda-setup-btn-secundario.agenda-setup-btn-secundario) svg { color: var(--color-blue-600); }
+        :is(.btn.btn-secondary, .ed-btn:not(.ed-btn-pri), .agenda-setup-btn-secundario.agenda-setup-btn-secundario):hover {
+            background: #f5f9ff; border-color: #bfd3fb; color: var(--color-blue-600); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12); filter: none;
+        }
+        .btn.btn-aux { background: none; border: 1px solid transparent; box-shadow: none; padding: 0 10px; color: var(--cp-muted); font-weight: 600; }
+        .btn.btn-aux:hover { background: #f1f5f9; border-color: transparent; color: var(--cp-ink); box-shadow: none; }
+        .btn.btn-aux.acao { color: var(--color-blue-600); font-weight: 650; }
+        .btn.btn-aux.acao:hover { background: rgba(37, 99, 235, 0.07); color: #1d4ed8; }
+        .btn.btn-aux.perigo { color: #e11d48; }
+        .btn.btn-aux.perigo:hover { background: #fff1f3; color: #be123c; }
+        :is(.btn.btn-danger, .btn.btn-red) { background: #e11d48; color: #fff; border: 1px solid transparent; box-shadow: 0 8px 18px -10px rgba(225, 29, 72, 0.8); }
+        :is(.btn.btn-danger, .btn.btn-red):hover { background: #be123c; filter: none; box-shadow: 0 0 0 4px rgba(225, 29, 72, 0.14); }
+        .btn.btn-perigo-contorno { background: #fff; color: #e11d48; border: 1px solid #fecdd3; box-shadow: none; }
+        .btn.btn-perigo-contorno svg { color: currentColor; }
+        .btn.btn-perigo-contorno:hover { background: #fff1f3; border-color: #fda4af; color: #be123c; box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.12); }
+        :is(.btn, .ed-btn, .agenda-setup-btn-primario, .agenda-setup-btn-secundario):disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; filter: none; }
+        :is(.btn, .ed-btn, .agenda-setup-btn-primario, .agenda-setup-btn-secundario):focus-visible { outline: none; box-shadow: 0 0 0 3px var(--cp-focus); }
+        :is(.btn, .agenda-setup-btn-primario, .agenda-setup-btn-secundario):active:not(:disabled) { transform: scale(0.98); }
+
+        /* Barra da Minha Agenda: filtro, busca e botões na mesma altura e no mesmo estilo secundário */
+        .agenda-filtro-btn, .agenda-toolbar-btn {
+            height: 36px; padding: 0 12px; gap: 7px; border: 1px solid var(--cp-line); border-radius: 10px; background: #fff; box-shadow: none;
+            font-size: 0.84rem; font-weight: 600; color: #475569; box-sizing: border-box;
+        }
+        .agenda-toolbar-btn.icon-only { width: 36px; padding: 0; justify-content: center; }
+        .agenda-toolbar-btn svg, .agenda-filtro-btn svg { color: var(--color-blue-600); }
+        .agenda-filtro-btn.open { border-color: #93b4f5; color: var(--color-blue-600); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12); }
+        .agenda-toolbar-btn.active { background: #eef4ff; border-color: #bfd3fb; color: var(--color-blue-600); }
+        .agenda-toolbar-btn.active .agenda-toolbar-badge { background: var(--color-blue-600); color: #fff; }
+        .agenda-filtro-count[hidden] { display: none; }
+
+        /* Barra lateral recolhida: ícones do rodapé centrados como os das abas */
+        body.sidebar-recolhida #sidebarNav .sidebar-footer-link { padding-left: 14.5px; padding-right: 14.5px; }
+        .agenda-toolbar .agenda-busca { margin: 0; }
+        .aj-perigo-linha .btn { flex: none; }
     </style>
     <!-- Biblioteca html-to-image para exportação de PNG -->
     <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.min.js"></script>
@@ -4207,7 +4265,7 @@
 
                     <section class="card aj-sec aj-perigo" id="aj-restaurar" data-titulo="Restaurar padrão">
                         <div class="pg-topo pg-topo-grande"><div class="calc-rotulo">Configurações</div><h3 class="aj-tit">Restaurar configurações padrão</h3></div>
-                        <div class="aj-perigo-linha"><p>Remove todos os perfis, as datas e os dados da Minha Agenda guardados no navegador. Não dá para desfazer.</p><button type="button" class="btn btn-secondary aj-btn-perigo" onclick="confirmarResetCompleto()">Restaurar padrão</button></div>
+                        <div class="aj-perigo-linha"><p>Remove todos os perfis, as datas e os dados da Minha Agenda guardados no navegador. Não dá para desfazer.</p><button type="button" class="btn btn-perigo-contorno" onclick="confirmarResetCompleto()">Restaurar padrão</button></div>
                     </section>
 
                     <div class="card aj-nada" id="ajNada" hidden><p>Nada encontrado para essa busca. Tente outra palavra, como “recesso”, “perfil” ou “agenda”.</p></div>
@@ -4688,7 +4746,7 @@
                 </div>
             </div>
             <div class="modal-buttons">
-                <button class="btn btn-secondary btn-aux" onclick="fecharModalGerenciarPerfis(); abrirModalImportarPerfisOnline()">Importar conjuntos online</button>
+                <button class="btn btn-secondary btn-aux acao" onclick="fecharModalGerenciarPerfis(); abrirModalImportarPerfisOnline()">Importar conjuntos online</button>
                 <button class="btn btn-secondary" onclick="fecharModalGerenciarPerfis()">Fechar</button>
                 <button class="btn btn-primary" onclick="fecharModalGerenciarPerfis(); abrirModalCriarPerfil()">Novo perfil</button>
             </div>
@@ -12607,7 +12665,7 @@ ${_htmlRelatorio(D, completo, 'print')}
         function atualizarBadgesFiltros() {
             atualizarContadorSidebar();
             const contadores = {
-                todos: prazos.length,
+                todos: prazos.filter(p => calcularStatus(p) !== 'concluido').length, // em andamento: concluídos não entram
                 atrasados: 0,
                 vencendo: 0,
                 pendentes: 0,
@@ -12635,7 +12693,7 @@ ${_htmlRelatorio(D, completo, 'print')}
             // Update main filter button count
             const countMap = { todos: contadores.todos, atrasados: contadores.atrasados, vencendo: contadores.vencendo, pendentes: contadores.pendentes, concluidos: contadores.concluidos, importantes: contadores.importantes };
             const badgeFiltroAtual = document.getElementById('badge-filtro-atual');
-            if (badgeFiltroAtual) badgeFiltroAtual.textContent = countMap[filtroAtual] ?? contadores.todos;
+            if (badgeFiltroAtual) { const n = countMap[filtroAtual] ?? contadores.todos; badgeFiltroAtual.textContent = n; badgeFiltroAtual.hidden = !n; }
         }
 
         // Filtrar prazos
