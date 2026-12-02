@@ -3716,7 +3716,7 @@
             <nav class="nav-tabs" id="navTabs" aria-label="Navegação principal">
                 <span class="nav-tab-slider" id="navSlider" aria-hidden="true"></span>
             <button class="nav-tab active" onclick="trocarPagina('calculo')"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3m16 0H4m16 0v1.75M4 10v9a2 2 0 0 0 2 2h5M8 3v4M16 3v4"/><path d="m14 19 2 2 5-5"/></svg><span class="nav-label">Calculadora</span><span class="nav-label-curta">Calcular</span></button>
-            <button class="nav-tab" onclick="trocarPagina('gerenciamento')"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v9a2 2 0 0 0 2 2h5M4 10V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3H4zM8 3v4M16 3v4"/><circle cx="17.5" cy="17.5" r="2.5"/></svg><span class="nav-label">Editor de Feriados</span><span class="nav-label-curta">Feriados</span></button>
+            <button class="nav-tab" onclick="trocarPagina('gerenciamento')"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v9a2 2 0 0 0 2 2h5M4 10V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3H4zM8 3v4M16 3v4"/><circle cx="17.5" cy="17.5" r="2.5"/></svg><span class="nav-label">Feriados e suspensões</span><span class="nav-label-curta">Feriados</span></button>
             <button class="nav-tab" onclick="trocarPagina('agenda')"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3m16 0v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-9m16 0H4M8 3v4M16 3v4M8 14h8M8 17h3"/></svg><span class="nav-label">Minha Agenda</span><span class="nav-label-curta">Agenda</span></button>
                 <span class="nav-sep" aria-hidden="true"></span>
             <button class="nav-tab" onclick="trocarPagina('ajuda')"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg><span class="nav-label">Ajuda</span><span class="nav-label-curta">Ajuda</span></button>
@@ -3744,12 +3744,12 @@
                 </svg>
                 <span>Calculadora</span>
             </button>
-            <button class="sidebar-tab" data-page="gerenciamento" onclick="trocarPagina('gerenciamento')" title="Editor de Feriados">
+            <button class="sidebar-tab" data-page="gerenciamento" onclick="trocarPagina('gerenciamento')" title="Feriados e suspensões">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
                     <path d="M4 10V19C4 20.1046 4.89543 21 6 21H11M4 10V7C4 5.89543 4.89543 5 6 5H18C19.1046 5 20 5.89543 20 7V10H4ZM8 3V7M16 3V7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                     <path d="M17.4641 15C18.2043 15 18.8506 15.4021 19.1964 15.9998M17.4641 15C16.7239 15 16.0776 15.4021 15.7318 15.9998M17.4641 15V13M17.4641 21V18.9667M20.9282 15L19.1964 15.9998M14 19L15.7318 18.0002M20.9282 19L19.1965 18.0002M14 15L15.7318 15.9998M15.7318 18.0002C15.5615 17.706 15.4641 17.3644 15.4641 17C15.4641 16.6356 15.5615 16.294 15.7318 15.9998M15.7318 18.0002C16.1255 18.6807 16.7977 18.9802 17.4641 18.9667M17.4641 18.9667C18.1521 18.9529 18.8338 18.6057 19.1965 18.0002M19.1965 18.0002C19.3645 17.7197 19.4641 17.3838 19.4641 17C19.4641 16.6356 19.3667 16.294 19.1964 15.9998" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
                 </svg>
-                <span>Editor de Feriados</span>
+                <span>Feriados e suspensões</span>
             </button>
             <div class="sidebar-grupo">Organizar</div>
             <button class="sidebar-tab" data-page="agenda" onclick="trocarPagina('agenda')" title="Minha Agenda">
@@ -3921,8 +3921,8 @@
                         </div>
                         <div class="cal-painel" id="calPainel">
                             <div class="cp-c cp-perfil perfil-badge-container">
-                                <small>Perfil de feriados</small>
-                                <button type="button" class="cp-pf sem-perfil" id="perfilBadge" title="Trocar o perfil de feriados"><span id="perfilBadgeNome">Nenhum</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+                                <small>Feriados e suspensões</small>
+                                <button type="button" class="cp-pf sem-perfil" id="perfilBadge" title="Trocar o perfil"><span id="perfilBadgeNome">Nenhum</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
                                 <div class="perfil-badge-dropdown" id="perfilBadgeDropdown"></div>
                             </div>
                             <div class="cp-c cp-hoje" id="btnIrParaHoje" role="button" tabindex="0" onclick="irParaHoje()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();irParaHoje();}" title="Ir para hoje">
@@ -3939,7 +3939,7 @@
             <div class="cal-legenda">
                 <span><i class="cl-faixa"></i>Período do prazo</span>
                 <span><i class="cl-nac"></i>Feriado nacional</span>
-                <span><i class="cl-per"></i>Feriado do perfil</span>
+                <span><i class="cl-per"></i>Data do perfil</span>
                 <span><i class="cl-ini"></i><span id="legendaDataInicio">Data informada</span></span>
                 <span id="legendaPublicacao" hidden><i class="cl-pub"></i>Publicação</span>
                 <span><i class="cl-fim"></i>Prazo final</span>
@@ -3953,7 +3953,7 @@
             <div class="cal-pe" id="calPe">
                 <div class="cal-pe-st" id="perfilUnsavedIndicator"><i aria-hidden="true"></i><span id="perfilUnsavedTexto">Alterações não salvas no perfil.</span><button type="button" id="btnSalvarPerfil" onclick="salvarAlteracoesPerfil()">Salvar no perfil</button></div>
                 <div class="cal-pe-bar">
-                    <button type="button" id="btnImportarOnlinePerfis" class="res-btn btn-nuvem" onclick="acaoBotaoNovidades(this)" title="Conjuntos de feriados online: verificar atualizações"><span class="bn-ic" aria-hidden="true"><svg class="bn-nuvem" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 18.1A5 5 0 0 0 18 9h-1.3A8 8 0 1 0 3 16.3"/><path d="m8 17 4 4 4-4M12 12v9"/></svg><svg class="bn-giro" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-6.2-8.6"/></svg><svg class="bn-ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="bn-txt" id="calNuvemTxt">Verificar atualizações</span></button>
+                    <button type="button" id="btnImportarOnlinePerfis" class="res-btn btn-nuvem" onclick="acaoBotaoNovidades(this)" title="Conjuntos online: verificar atualizações"><span class="bn-ic" aria-hidden="true"><svg class="bn-nuvem" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 18.1A5 5 0 0 0 18 9h-1.3A8 8 0 1 0 3 16.3"/><path d="m8 17 4 4 4-4M12 12v9"/></svg><svg class="bn-giro" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-6.2-8.6"/></svg><svg class="bn-ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="bn-txt" id="calNuvemTxt">Verificar atualizações</span></button>
                     <button type="button" class="res-btn" onclick="abrirModalGerenciarPerfis()" title="Criar, trocar, renomear e excluir perfis"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg><span>Perfis</span></button>
                     <button type="button" class="res-btn" id="btnCalMais" onclick="alternarMenuCalMais(event)" aria-haspopup="menu" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>Mais</span></button>
                 </div>
@@ -3970,8 +3970,8 @@
             <div class="card ed2">
                 <div class="pg-topo pg-topo-grande ed2-topo">
                     <div>
-                        <div class="calc-rotulo"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v9a2 2 0 0 0 2 2h5M4 10V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3H4zM8 3v4M16 3v4"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>Feriados</div>
-                        <h2 class="calc-titulo">Editor de Feriados</h2>
+                        <div class="calc-rotulo"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v9a2 2 0 0 0 2 2h5M4 10V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3H4zM8 3v4M16 3v4"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>Editor</div>
+                        <h2 class="calc-titulo">Feriados e suspensões</h2>
                         <p class="calc-sub">As datas que entram nos cálculos, ano a ano.</p>
                     </div>
                     <label class="ed2-ano" for="edAno"><span>Ano</span><select id="edAno" onchange="renderizarEditor()"></select></label>
@@ -4065,7 +4065,7 @@
                         <p>O <strong>ContaPrazo</strong> calcula a data final de prazos em dias úteis ou corridos, considerando feriados nacionais, os calendários dos tribunais e as datas que você marca. Tudo fica no seu navegador: nada é enviado para a internet, a não ser a busca dos conjuntos de feriados online.</p>
                         <p>A ferramenta nasceu da experiência cotidiana com a gestão de múltiplos prazos, em que diferentes regras de contagem convivem e exigem atenção constante. Espero que seja útil!</p>
                         <ol class="aj-passos">
-                            <li><b>Escolha o perfil de feriados</b> do seu tribunal ou cidade (veja “Perfis e conjuntos online”).</li>
+                            <li><b>Escolha o perfil</b> do seu tribunal ou cidade em “Feriados e suspensões” (veja “Perfis e conjuntos online”).</li>
                             <li><b>Informe a data e a quantidade de dias</b> e escolha a regra de contagem.</li>
                             <li><b>Calcule</b>, confira o detalhamento e salve na Minha Agenda, se quiser acompanhar.</li>
                         </ol>
@@ -4105,7 +4105,7 @@
 
                     <section class="card aj-sec" id="aj-recesso" data-titulo="Recesso e publicação">
                         <div class="pg-topo pg-topo-grande"><div class="calc-rotulo">Calculadora</div><h3 class="aj-tit">Recesso forense e publicação no DJe</h3></div>
-                        <p><strong>Recesso forense:</strong> nas regras que dizem “inclui recesso forense”, os dias de 20 de dezembro a 20 de janeiro não contam, mesmo sem perfil de feriados. A régua mostra esse trecho hachurado em âmbar e o detalhamento junta os dias numa linha por mês. Se o conjunto do tribunal também marca esses dias, aparece o recesso (a lei) no lugar do nome do feriado.</p>
+                        <p><strong>Recesso forense:</strong> nas regras que dizem “inclui recesso forense”, os dias de 20 de dezembro a 20 de janeiro não contam, mesmo sem perfil. A régua mostra esse trecho hachurado em âmbar e o detalhamento junta os dias numa linha por mês. Se o conjunto do tribunal também marca esses dias, aparece o recesso (a lei) no lugar do nome do feriado.</p>
                         <p><strong>Publicação ou disponibilização:</strong> nas regras de processo civil e penal, clique na palavra sublinhada do campo de data (“Data da <u>publicação</u>”) e escolha “Disponibilização no DJe”. A publicação passa a ser o 1º dia útil seguinte, e o prazo começa no dia útil depois dela (Lei 11.419/2006, art. 4º, §§ 3º e 4º). A escolha fica salva.</p>
                     </section>
 
@@ -4122,18 +4122,18 @@
                     </section>
 
                     <section class="card aj-sec" id="aj-perfis" data-titulo="Perfis e conjuntos online">
-                        <div class="pg-topo pg-topo-grande"><div class="calc-rotulo">Feriados</div><h3 class="aj-tit">Perfis e conjuntos online</h3></div>
+                        <div class="pg-topo pg-topo-grande"><div class="calc-rotulo">Feriados e suspensões</div><h3 class="aj-tit">Perfis e conjuntos online</h3></div>
                         <p>Um <strong>perfil</strong> é o calendário de um tribunal, de uma cidade ou o seu próprio. Há dois tipos:</p>
                         <dl class="aj-lista">
-                            <dt>Conjuntos online</dt><dd>Vêm prontos dos atos oficiais (decretos, portarias, resoluções) e são atualizados pelo app. Mostram a vigência ao lado do nome (ex.: “Cobre 2025–26”). Não se renomeiam nem se editam as datas do tribunal; dá para excluir e para somar datas suas no Editor de Feriados.</dd>
-                            <dt>Feitos por você</dt><dd>Você cria, renomeia e edita à vontade, pelo calendário ou pelo Editor de Feriados.</dd>
+                            <dt>Conjuntos online</dt><dd>Vêm prontos dos atos oficiais (decretos, portarias, resoluções) e são atualizados pelo app. Mostram a vigência ao lado do nome (ex.: “Cobre 2025–26”). Não se renomeiam nem se editam as datas do tribunal; dá para excluir e para somar datas suas em Feriados e suspensões.</dd>
+                            <dt>Feitos por você</dt><dd>Você cria, renomeia e edita à vontade, pelo calendário ou em Feriados e suspensões.</dd>
                         </dl>
                         <p><strong>Escolher e trocar:</strong> o perfil em uso aparece no painel do calendário e no campo “Feriados e suspensões” da calculadora. Para criar perfis a partir dos conjuntos online, use “Importar conjuntos online” no menu Mais do calendário ou no modal de perfis.</p>
                         <p><strong>Atualizações:</strong> o app procura datas novas nos conjuntos de tempos em tempos. Quando há novidade, o botão de nuvem ganha um ponto azul; um clique aplica a atualização.</p>
                     </section>
 
                     <section class="card aj-sec" id="aj-vigencia" data-titulo="Vigência e histórico dos atos">
-                        <div class="pg-topo pg-topo-grande"><div class="calc-rotulo">Feriados</div><h3 class="aj-tit">Vigência e histórico dos atos</h3></div>
+                        <div class="pg-topo pg-topo-grande"><div class="calc-rotulo">Feriados e suspensões</div><h3 class="aj-tit">Vigência e histórico dos atos</h3></div>
                         <p><strong>Vigência:</strong> cada conjunto cobre um período (ex.: de 1º/01/2025 a 31/12/2026). Quando o prazo passa do fim do conjunto, os feriados nacionais continuam valendo e o resultado avisa com uma linha e a marca “fim do conjunto” na régua. Confira se o tribunal já publicou o calendário seguinte.</p>
                         <p><strong>Histórico:</strong> quando um ato inclui ou retira uma data de um conjunto, o app guarda a mudança com a data em que ela passa a valer. O cálculo usa a versão em vigor na data informada: se a intimação foi antes da mudança, vale o calendário anterior. Para ver qual ato mudou cada data, ligue “Explicar alterações de atos no detalhamento” em Mais opções.</p>
                     </section>
@@ -4144,12 +4144,12 @@
                             <dt>Faixa do prazo</dt><dd>Depois de calcular, o período aparece como uma faixa verde do 1º dia ao prazo final. A data informada tem um anel verde e o prazo final, um círculo em degradê.</dd>
                             <dt>Vistas</dt><dd>Mês, Bimestre e Ano. As setas mudam o período (no celular, também dá para deslizar o dedo para os lados, e a pinça troca a vista: para fora aproxima, para dentro afasta) e “Hoje”, no painel, volta ao mês atual.</dd>
                             <dt>Marcar datas</dt><dd>Clique em um dia útil para marcá-lo (ou desmarcá-lo) como data sua no perfil em uso. O perfil e o período que ele cobre aparecem no painel do topo.</dd>
-                            <dt>Pé do calendário</dt><dd><b>Conjuntos</b> verifica atualizações dos conjuntos online com um clique (o ponto azul avisa quando há novidade), <b>Perfis</b> abre o modal de perfis e <b>Mais</b> reúne o Editor de Feriados, importar, exportar, verificar atualizações e limpar as datas suas. Quando você marca datas no calendário, aparece ali o aviso para salvá-las no perfil.</dd>
+                            <dt>Pé do calendário</dt><dd><b>Verificar atualizações</b> procura datas novas nos conjuntos online com um clique (o texto do botão muda quando há novidade ou nada importado), <b>Perfis</b> abre o modal de perfis e <b>Mais</b> reúne Feriados e suspensões, importar conjuntos online, importar e exportar datas, verificar atualizações e limpar as datas suas. Quando você marca datas no calendário, aparece ali o aviso para salvá-las no perfil.</dd>
                         </dl>
                     </section>
 
-                    <section class="card aj-sec" id="aj-editor" data-titulo="Editor de Feriados">
-                        <div class="pg-topo pg-topo-grande"><div class="calc-rotulo">Feriados</div><h3 class="aj-tit">Editor de Feriados</h3></div>
+                    <section class="card aj-sec" id="aj-editor" data-titulo="Feriados e suspensões">
+                        <div class="pg-topo pg-topo-grande"><div class="calc-rotulo">Editor</div><h3 class="aj-tit">Feriados e suspensões</h3></div>
                         <p>Mostra as datas que entram nos cálculos, por ano e por mês, com a origem de cada uma: <span class="aj-og nac">nacional</span>, <span class="aj-og cj">conjunto online</span> ou <span class="aj-og vc">sua</span>. Escolha o ano no menu ao lado do título.</p>
                         <dl class="aj-lista">
                             <dt>Do perfil</dt><dd>As datas do perfil em uso. Adicione uma data no pé da lista e exclua no ✕ da linha. As datas de conjunto online têm cadeado: vêm do tribunal e não se editam aqui.</dd>
@@ -4162,7 +4162,7 @@
                     <section class="card aj-sec" id="aj-agenda" data-titulo="Minha Agenda">
                         <div class="pg-topo pg-topo-grande"><div class="calc-rotulo">Organizar</div><h3 class="aj-tit">Minha Agenda</h3></div>
                         <dl class="aj-lista">
-                            <dt>Salvar</dt><dd>Depois de calcular, clique em “Salvar na agenda”. O prazo guarda a regra, os feriados usados e o detalhamento.</dd>
+                            <dt>Salvar</dt><dd>Depois de calcular, clique em “Salvar na agenda”. O prazo guarda a regra, o perfil usado e o detalhamento.</dd>
                             <dt>Onde ficam os dados</dt><dd>Num arquivo .json no seu computador (Chrome e Edge) ou no próprio navegador. Dá para trocar depois, no menu ⋮ da agenda.</dd>
                             <dt>Filtros e seleção</dt><dd>Veja por status (atrasados, vencendo, pendentes, concluídos), ordene, selecione vários para concluir, arquivar ou excluir.</dd>
                             <dt>Concluir e arquivar</dt><dd>A caixa à esquerda marca o prazo como concluído. Arquivados saem da lista principal e voltam quando você quiser.</dd>
@@ -4173,7 +4173,7 @@
                     <section class="card aj-sec" id="aj-exportar" data-titulo="Exportar e compartilhar">
                         <div class="pg-topo pg-topo-grande"><div class="calc-rotulo">Compartilhar</div><h3 class="aj-tit">Exportar e compartilhar</h3></div>
                         <dl class="aj-lista">
-                            <dt>PDF</dt><dd>Abre o relatório numa nova aba para imprimir ou salvar como PDF. O resumido traz a data final, os dias em quadradinhos, o resumo e a lista de feriados; o completo soma o detalhamento dia a dia.</dd>
+                            <dt>PDF</dt><dd>Abre o relatório numa nova aba para imprimir ou salvar como PDF. O resumido traz a data final, os dias em quadradinhos, o resumo e a lista de feriados e suspensões; o completo soma o detalhamento dia a dia.</dd>
                             <dt>Imagem</dt><dd>O mesmo relatório como PNG. Precisa de internet para carregar a biblioteca de imagem.</dd>
                             <dt>Google Agenda</dt><dd>Cria um evento de dia inteiro na data final, com a contagem, o perfil e os links dos atos. Não precisa conectar conta.</dd>
                             <dt>Baixar calculadora</dt><dd>No computador, fica no pé do menu lateral; no celular, no rodapé da página. É o arquivo completo do ContaPrazo, que funciona sem internet.</dd>
@@ -4193,7 +4193,7 @@
 
                     <section class="card aj-sec aj-perigo" id="aj-restaurar" data-titulo="Restaurar padrão">
                         <div class="pg-topo pg-topo-grande"><div class="calc-rotulo">Configurações</div><h3 class="aj-tit">Restaurar configurações padrão</h3></div>
-                        <div class="aj-perigo-linha"><p>Remove todos os feriados, perfis e dados da Minha Agenda guardados no navegador. Não dá para desfazer.</p><button type="button" class="btn btn-secondary aj-btn-perigo" onclick="confirmarResetCompleto()">Restaurar padrão</button></div>
+                        <div class="aj-perigo-linha"><p>Remove todos os perfis, as datas e os dados da Minha Agenda guardados no navegador. Não dá para desfazer.</p><button type="button" class="btn btn-secondary aj-btn-perigo" onclick="confirmarResetCompleto()">Restaurar padrão</button></div>
                     </section>
 
                     <div class="card aj-nada" id="ajNada" hidden><p>Nada encontrado para essa busca. Tente outra palavra, como “recesso”, “perfil” ou “agenda”.</p></div>
@@ -4436,13 +4436,13 @@
     <!-- Modal para selecionar fonte de importação -->
     <div class="modal" id="modalSelecionarFonte">
         <div class="modal-content">
-            <div class="modal-header" data-rotulo="Feriados">
-                <span class="modal-header-title">Importar feriados</span>
+            <div class="modal-header" data-rotulo="Feriados e suspensões">
+                <span class="modal-header-title">Importar datas</span>
                 <button class="modal-close-btn" aria-label="Fechar" onclick="fecharModalSelecionarFonte()">
                     <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="1" y1="1" x2="11" y2="11"/><line x1="11" y1="1" x2="1" y2="11"/></svg>
                 </button>
             </div>
-            <div class="modal-body"><p>De onde vêm os feriados que você quer importar?</p></div>
+            <div class="modal-body"><p>De onde vêm as datas que você quer importar?</p></div>
             <div class="modal-options">
                 <div class="modal-option" role="button" tabindex="0" onclick="abrirModalImportarPerfisOnline()"><span class="modal-option-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 18.1A5 5 0 0 0 18 9h-1.3A8 8 0 1 0 3 16.3"/><path d="m8 17 4 4 4-4M12 12v9"/></svg></span>
                     <div class="modal-option-title">Conjuntos online</div>
@@ -4462,8 +4462,8 @@
     <!-- Modal para escolher conjunto pré-definido -->
     <div class="modal" id="modalPredefinidos">
         <div class="modal-content">
-            <div class="modal-header" data-rotulo="Feriados">
-                <span class="modal-header-title">Conjuntos de feriados online</span>
+            <div class="modal-header" data-rotulo="Feriados e suspensões">
+                <span class="modal-header-title">Conjuntos online</span>
                 <button class="modal-close-btn" aria-label="Fechar" onclick="fecharModalPredefinidos()">
                     <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="1" y1="1" x2="11" y2="11"/><line x1="11" y1="1" x2="1" y2="11"/></svg>
                 </button>
@@ -4484,7 +4484,7 @@
     <!-- Modal de Boas-vindas / Conjuntos de Feriados Online -->
     <div class="modal" id="modalBoasVindas">
         <div class="modal-content">
-            <div class="modal-header" data-rotulo="Feriados">
+            <div class="modal-header" data-rotulo="Feriados e suspensões">
                 <span class="modal-header-icon modal-icon-blue" id="boasVindasIconeHeader">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
                 </span>
@@ -4533,7 +4533,7 @@
     <div class="modal" id="modalMigracaoLinks" data-no-backdrop-close="true">
         <div class="modal-content">
             <div class="modal-header" data-rotulo="Atualização">
-                <span class="modal-header-title">Atualizar seus conjuntos de feriados</span>
+                <span class="modal-header-title">Atualizar seus conjuntos</span>
             </div>
             <div class="modal-body">
                 <p>Os conjuntos online agora trazem o link de cada decreto, portaria ou resolução, inclusive quando um conjunto reúne atos de mais de um ano.</p>
@@ -4554,7 +4554,7 @@
                 <span class="modal-header-title">Atualizar os dados dos perfis</span>
             </div>
             <div class="modal-body">
-                <p>Encontramos dados antigos nos seus perfis de feriados. Para os links dos atos aparecerem no detalhamento do cálculo, o app vai atualizar os perfis agora.</p>
+                <p>Encontramos dados antigos nos seus perfis. Para os links dos atos aparecerem no detalhamento do cálculo, o app vai atualizar os perfis agora.</p>
                 <p class="modal-nota">Suas datas e seus prazos não mudam. A página recarrega no fim.</p>
                 <p class="modal-st ok" id="migracaoStatus" hidden></p>
                 <p class="modal-st erro" id="migracaoErro" hidden></p>
@@ -4568,17 +4568,17 @@
     <!-- Modal para importar feriados -->
     <div class="modal" id="modalImportar">
         <div class="modal-content">
-            <div class="modal-header" data-rotulo="Feriados">
-                <span class="modal-header-title">Importar feriados</span>
+            <div class="modal-header" data-rotulo="Feriados e suspensões">
+                <span class="modal-header-title">Importar datas</span>
                 <button class="modal-close-btn" aria-label="Fechar" onclick="fecharModal()">
                     <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="1" y1="1" x2="11" y2="11"/><line x1="11" y1="1" x2="1" y2="11"/></svg>
                 </button>
             </div>
-            <div class="modal-body"><p>O que fazer com os feriados personalizados que você já tem?</p></div>
+            <div class="modal-body"><p>O que fazer com as datas que você já tem?</p></div>
             <div class="modal-options">
                 <div class="modal-option" role="button" tabindex="0" onclick="finalizarImportacao('substituir')"><span class="modal-option-ic ambar" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/></svg></span>
                     <div class="modal-option-title">Substituir</div>
-                    <div class="modal-option-desc">Apaga os feriados personalizados atuais e usa só os do arquivo.</div>
+                    <div class="modal-option-desc">Apaga as datas atuais e usa só as do arquivo.</div>
                 </div>
                 <div class="modal-option" role="button" tabindex="0" onclick="finalizarImportacao('mesclar')"><span class="modal-option-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span>
                     <div class="modal-option-title">Mesclar</div>
@@ -4639,7 +4639,7 @@
     <div class="modal" id="modalCriarPerfil">
         <div class="modal-content">
             <div class="modal-header" data-rotulo="Perfis">
-                <span class="modal-header-title">Criar perfil de feriados</span>
+                <span class="modal-header-title">Criar perfil</span>
                 <button class="modal-close-btn" aria-label="Fechar" onclick="fecharModalCriarPerfil()">
                     <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="1" y1="1" x2="11" y2="11"/><line x1="11" y1="1" x2="1" y2="11"/></svg>
                 </button>
@@ -4663,7 +4663,7 @@
     <div class="modal" id="modalGerenciarPerfis">
         <div class="modal-content">
             <div class="modal-header" data-rotulo="Perfis">
-                <span class="modal-header-title">Perfis de feriados</span>
+                <span class="modal-header-title">Perfis</span>
                 <button class="modal-close-btn" aria-label="Fechar" onclick="fecharModalGerenciarPerfis()">
                     <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="1" y1="1" x2="11" y2="11"/><line x1="11" y1="1" x2="1" y2="11"/></svg>
                 </button>
@@ -4728,15 +4728,15 @@
     <div class="modal" id="modalConfirmarRemoverFeriadoConjunto" data-no-backdrop-close="true">
         <div class="modal-content">
             <div class="modal-header" data-rotulo="Atenção" data-tom="perigo">
-                <span class="modal-header-title">Remover feriado de um conjunto online?</span>
+                <span class="modal-header-title">Remover uma data do conjunto online?</span>
             </div>
             <div class="modal-body">
                 <div id="removerFeriadoConjuntoCorpo"></div>
-                <p>Se removido, o dia deixará de ser tratado como feriado nos cálculos. Para restaurá-lo, será necessário reimportar o conjunto.</p>
+                <p>Se removida, a data deixa de ser pulada nos cálculos. Para restaurá-lo, será necessário reimportar o conjunto.</p>
             </div>
             <div class="modal-buttons">
                 <button class="btn btn-secondary" onclick="fecharModalConfirmarRemoverFeriadoConjunto()">Cancelar</button>
-                <button class="btn btn-danger" onclick="confirmarRemoverFeriadoConjunto()">Remover feriado</button>
+                <button class="btn btn-danger" onclick="confirmarRemoverFeriadoConjunto()">Remover data</button>
             </div>
         </div>
     </div>
@@ -4754,7 +4754,7 @@
             <div class="modal-options">
                 <div class="modal-option" role="button" tabindex="0" onclick="finalizarExportPNG('resumido')"><span class="modal-option-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span>
                     <div class="modal-option-title">Resumido</div>
-                    <div class="modal-option-desc">Imagem com a data final, a régua do período, o resumo e a lista de feriados.</div>
+                    <div class="modal-option-desc">Imagem com a data final, a régua do período, o resumo e a lista de feriados e suspensões.</div>
                 </div>
                 <div class="modal-option" role="button" tabindex="0" onclick="finalizarExportPNG('completo')"><span class="modal-option-ic verde" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 12h8M8 15h8M8 18h8"/></svg></span>
                     <div class="modal-option-title">Completo</div>
@@ -4769,14 +4769,14 @@
 
     <div class="modal" id="modalExportarFeriados">
         <div class="modal-content">
-            <div class="modal-header" data-rotulo="Feriados">
-                <span class="modal-header-title">Exportar feriados</span>
+            <div class="modal-header" data-rotulo="Feriados e suspensões">
+                <span class="modal-header-title">Exportar datas</span>
                 <button class="modal-close-btn" aria-label="Fechar" onclick="fecharModalExportarFeriados()">
                     <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="1" y1="1" x2="11" y2="11"/><line x1="11" y1="1" x2="1" y2="11"/></svg>
                 </button>
             </div>
             <div class="modal-body">
-                <p>Guarda os feriados personalizados num arquivo, para backup ou para usar em outro computador.</p>
+                <p>Guarda as datas do perfil num arquivo, para backup ou para usar em outro computador.</p>
                 <div class="modal-input-group">
                     <label for="exportarFeriadosNome">Nome do arquivo</label>
                     <div class="modal-campo-suf"><input type="text" id="exportarFeriadosNome" placeholder="feriados-personalizados" oninput="atualizarPreviewExportarFeriados()"><span id="exportarFeriadosExt">.json</span></div>
@@ -5058,7 +5058,7 @@
             const anos = cob ? (cob.de.slice(0, 4) === cob.ate.slice(0, 4) ? cob.ate.slice(0, 4) : `${cob.de.slice(0, 4)} a ${cob.ate.slice(0, 4)}`) : '';
             const n = feriadosPersonalizados.size, conj = new Set(feriadosArquivoMap.values()).size;
             const dados = `${n} ${n === 1 ? 'data' : 'datas'}${conj ? ` · ${conj === 1 ? 'conjunto online' : conj + ' conjuntos online'}` : ''}`;
-            badge.title = perfil ? `${perfil.nome}${anos ? ` · cobre ${anos}` : ''} · ${dados}. Clique para trocar.` : 'Clique para escolher um perfil de feriados';
+            badge.title = perfil ? `${perfil.nome}${anos ? ` · cobre ${anos}` : ''} · ${dados}. Clique para trocar.` : 'Clique para escolher um perfil';
             // Vigência ao lado do nome, em cinza (o degradê fica para o ano do calendário)
             let vg = document.getElementById('perfilBadgeVg');
             if (!vg) { nome.insertAdjacentHTML('afterend', '<span class="cp-pf-vg" id="perfilBadgeVg"></span>'); vg = document.getElementById('perfilBadgeVg'); }
@@ -5423,7 +5423,7 @@
             menu.id = 'calMaisMenu'; menu.className = 'cal-mais-menu'; menu.setAttribute('role', 'menu');
             menu.dataset.abertoEm = Date.now();
             menu.innerHTML =
-                item("trocarPagina('gerenciamento')", '<path d="M4 10v9a2 2 0 0 0 2 2h5M4 10V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3H4zM8 3v4M16 3v4"/>', 'Editor de Feriados', 'Ver e editar as datas, ano a ano') +
+                item("trocarPagina('gerenciamento')", '<path d="M4 10v9a2 2 0 0 0 2 2h5M4 10V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3H4zM8 3v4M16 3v4"/>', 'Feriados e suspensões', 'Ver e editar as datas, ano a ano') +
                 item('abrirModalImportarPerfisOnline()', '<path d="M20.9 18.1A5 5 0 0 0 18 9h-1.3A8 8 0 1 0 3 16.3"/><path d="m8 17 4 4 4-4M12 12v9"/>', 'Importar conjuntos online', 'Tribunais e prefeituras, prontos pelos atos oficiais') +
                 item("document.getElementById('importarFeriados').click()", '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>', 'Importar arquivo .json', 'Datas exportadas do ContaPrazo') +
                 item('exportarFeriados()', '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>', 'Exportar datas', 'Salvar as datas do perfil num arquivo') +
@@ -5564,7 +5564,7 @@
             try {
                 localStorage.setItem('feriadosPersonalizados', JSON.stringify(dadosParaSalvar));
             } catch (e) {
-                mostrarNotificacao('Não foi possível salvar os feriados. Verifique o espaço disponível no navegador.', 'erro');
+                mostrarNotificacao('Não foi possível salvar as datas. Verifique o espaço disponível no navegador.', 'erro');
             }
         }
 
@@ -5583,7 +5583,7 @@
             const n = feriadosPersonalizados.size;
             document.getElementById('criarPerfilNota').textContent = n
                 ? `As ${n} ${n === 1 ? 'data marcada agora entra' : 'datas marcadas agora entram'} no perfil novo.`
-                : 'Ainda não há datas marcadas: o perfil começa vazio, e você adiciona pelo calendário ou pelo Editor de Feriados.';
+                : 'Ainda não há datas marcadas: o perfil começa vazio, e você adiciona pelo calendário ou em Feriados e suspensões.';
             document.getElementById('inputNomePerfil').value = '';
             document.getElementById('modalCriarPerfil').classList.add('active');
             setTimeout(() => document.getElementById('inputNomePerfil').focus(), 100);
@@ -5665,7 +5665,7 @@
                 const sigla = online ? _siglaConjunto(cj) : (perfil.nome.trim().split(/\s+/).map(x => x[0]).join('').slice(0, 2).toUpperCase() || '—');
                 const sub = online
                     ? [perfil.conjuntosImportados.length === 1 ? escapeHtml(_nomeExtensoConjunto(cj)) : `${perfil.conjuntosImportados.length} conjuntos`, `${n} ${n === 1 ? 'data' : 'datas'}`]
-                    : [`${n} ${n === 1 ? 'data' : 'datas'}`, 'edite no Editor de Feriados'];
+                    : [`${n} ${n === 1 ? 'data' : 'datas'}`, 'edite em Feriados e suspensões'];
                 const acoes = (online ? '' : `<button class="modal-perfil-btn" onclick="abrirModalRenomearPerfil('${perfil.id}')" title="Renomear ${nome}" aria-label="Renomear ${nome}">${icoLapis}</button>`) +
                     `<button class="modal-perfil-btn delete" onclick="excluirPerfil('${perfil.id}')" title="Excluir ${nome}" aria-label="Excluir ${nome}">${icoLixo}</button>`;
                 return `<div class="mp-item${ativo ? ' ativo' : ''}${online ? ' online' : ''}">
@@ -5691,7 +5691,7 @@
 
             mostrarConfirmacao({
                 titulo: 'Excluir perfil',
-                mensagemHTML: 'Excluir o perfil <strong>"' + perfil.nome.replace(/</g, '&lt;') + '"</strong>?<br><br>Os feriados carregados atualmente não serão afetados.',
+                mensagemHTML: 'Excluir o perfil <strong>"' + perfil.nome.replace(/</g, '&lt;') + '"</strong>?<br><br>As datas em uso agora não serão afetadas.',
                 icone: 'modal-icon-red',
                 labelConfirmar: 'Excluir',
                 onConfirmar: function() {
@@ -5884,14 +5884,14 @@
             const conjunto = arquivo
                 ? obterMetadataConjuntos().find(c => c.arquivo === arquivo)
                 : null;
-            const nomeConjunto = conjunto ? conjunto.nome : 'conjunto de feriados online';
+            const nomeConjunto = conjunto ? conjunto.nome : 'conjunto online';
             const nomeFeriado = feriadosPersonalizados.get(dataStr);
             const [ano, mes, dia] = dataStr.split('-');
             const dataFormatada = `${dia}/${mes}/${ano}`;
             let descFeriado = nomeFeriado ? `"<strong>${escapeHtml(nomeFeriado)}</strong>" (${dataFormatada})` : dataFormatada;
             document.getElementById('removerFeriadoConjuntoCorpo').innerHTML =
-                `<p style="margin:0 0 6px;">O dia ${descFeriado} faz parte do perfil de feriados <strong>${escapeHtml(nomeConjunto)}</strong>.</p>` +
-                `<p style="margin:0;">Você está prestes a remover manualmente um feriado definido pelo conjunto online. Tem certeza?</p>`;
+                `<p style="margin:0 0 6px;">O dia ${descFeriado} faz parte do perfil <strong>${escapeHtml(nomeConjunto)}</strong>.</p>` +
+                `<p style="margin:0;">Você está prestes a remover uma data definida pelo conjunto online. Tem certeza?</p>`;
             tocarSom('atencao');
             document.getElementById('modalConfirmarRemoverFeriadoConjunto').classList.add('active');
         }
@@ -6320,9 +6320,9 @@
         // recesso: suspende a contagem de 20/12 a 20/01 (CPC, art. 220; CLT, art. 775-A; CPP, art. 798-A).
         // disp: a data informada pode ser a da disponibilização no DJe (escolha no rótulo do campo de data).
         const REGRAS_CONTAGEM = [
-            { id: 'uc', grupo: 'Sem regra processual', titulo: 'Dias úteis comuns', ref: 'pula fins de semana e feriados', curto: 'Comum',
+            { id: 'uc', grupo: 'Sem regra processual', titulo: 'Dias úteis comuns', ref: 'pula fins de semana, feriados e suspensões', curto: 'Comum',
               ini: 'pub', uteis: true, prorrogar: true, s310: false, recesso: false, rotuloData: 'Data de início',
-              ajuda: 'Dias úteis, sem regra processual: pula fins de semana e feriados, sem recesso. O dia informado não conta: o dia 1 é o próximo dia útil.' },
+              ajuda: 'Dias úteis, sem regra processual: pula fins de semana, feriados e suspensões, sem recesso. O dia informado não conta: o dia 1 é o próximo dia útil.' },
             { id: 'sim', grupo: 'Sem regra processual', titulo: 'Dias corridos comuns', ref: 'conta todos os dias', curto: 'Comum',
               ini: 'pub', uteis: false, prorrogar: false, s310: false, recesso: false, rotuloData: 'Data de início',
               ajuda: 'Conta todos os dias do calendário, sem pular nada e sem prorrogar. O dia informado não conta: o dia 1 é o dia seguinte. Útil para medir um intervalo.' },
@@ -6640,7 +6640,7 @@
             if (r.recesso && r.ini !== 'inc') frase += ' Suspende de 20/12 a 20/01.';
             return `<div class="rp-corpo">
                         <div class="rp-sec"><div class="rp-tit">Contagem</div>
-                            <div class="rp-cartoes" role="radiogroup" aria-label="Tipo de dias">${cartao('uteis', true, 'Dias úteis', 'pula fins de semana e feriados', u)}${cartao('uteis', false, 'Dias corridos', 'conta todos os dias', !u)}</div></div>
+                            <div class="rp-cartoes" role="radiogroup" aria-label="Tipo de dias">${cartao('uteis', true, 'Dias úteis', 'pula fins de semana, feriados e suspensões', u)}${cartao('uteis', false, 'Dias corridos', 'conta todos os dias', !u)}</div></div>
                         <div class="rp-sec"><div class="rp-tit">O dia informado é</div>
                             <div class="rp-cartoes rp-3" role="radiogroup" aria-label="O que é o dia informado">${cartao('ini', 'pub', 'Publicação', 'não conta', r.ini === 'pub')}${cartao('ini', 'disp', 'Disponib. no DJe', 'publica no dia útil seguinte', r.ini === 'disp')}${cartao('ini', 'inc', 'O 1º dia', 'já conta como dia 1', r.ini === 'inc')}</div></div>
                         <div class="rp-sec"><div class="rp-tit">Ajustes</div>
@@ -6783,7 +6783,7 @@
             if (!container) return;
             if (!regraUsaFeriados()) {
                 container.style.opacity = '0.35';
-                container.setAttribute('data-tiptitle', 'Nesta regra de contagem os feriados não alteram o resultado');
+                container.setAttribute('data-tiptitle', 'Nesta regra de contagem os feriados e as suspensões não alteram o resultado');
                 // Disable clicks on the badge itself, but keep the container interactive
                 // so its tooltip remains accessible on hover
                 if (badge) badge.style.pointerEvents = 'none';
@@ -6904,7 +6904,7 @@
 
             // Tooltip
             const partes = [];
-            if (tipoFeriado) partes.push(obterNomeFeriado(data) || (tipoFeriado === 'personalizado' ? 'Feriado personalizado' : 'Feriado'));
+            if (tipoFeriado) partes.push(obterNomeFeriado(data) || (tipoFeriado === 'personalizado' ? 'Data do perfil' : 'Feriado'));
             if (ehFim) partes.push('Prazo final');
             else if (ehPublicacao) partes.push('Considera-se publicado');
             else if (ehInicio) partes.push(rotuloDataInformada());
@@ -7293,7 +7293,7 @@
                 `<span><i class="rg-cnt"></i>${D.uteis ? 'Contado' : 'Corrido'}</span>`,
                 D.uteis ? '<span><i class="rg-wk"></i>Fim de semana</span>' : '',
                 nNac ? `<span><i class="rg-nac"></i>Feriado nacional (${nNac})</span>` : '',
-                nPer ? `<span><i class="rg-per"></i>Feriado do perfil (${nPer})</span>` : '',
+                nPer ? `<span><i class="rg-per"></i>Data do perfil (${nPer})</span>` : '',
                 nRec ? `<span><i class="rg-rec"></i>Recesso forense (${nRec})</span>` : '',
                 D.prorrogadoDe ? '<span><i class="rg-ext"></i>Prorrogação</span>' : '',
                 marcaFora ? '<span><i class="rg-fora"></i>Fora do conjunto</span>' : '',
@@ -7323,14 +7323,14 @@
                 : r.ini === 'inc' ? '1º dia do prazo'
                 : _ehIntimacao(r) ? 'Intimação' : 'Data de início';
             const nFer = D.dias.filter(d => d.kind && d.kind !== 'rec' && !d.prorrogacao && (D.uteis ? !d.contado : true)).length;
-            const rotuloFer = D.uteis ? 'Feriados pulados' : 'Feriados';
+            const rotuloFer = 'Feriados e suspensões';
             // A área inteira de feriados é clicável e abre a lista
             const blocoFer = nFer > 0 && feriadosClicaveis
-                ? `<button type="button" class="res-resumo-fer" onclick="abrirModalFeriadosCalculo()" title="Ver a lista de feriados">
-                        <small>${rotuloFer}</small>
+                ? `<button type="button" class="res-resumo-fer" onclick="abrirModalFeriadosCalculo()" title="Ver a lista de feriados e suspensões">
+                        <small class="res-rot-fer" data-curto="Suspensões" title="Feriados e suspensões">${rotuloFer}</small>
                         <span class="res-resumo-fer-valor"><span class="res-resumo-link">${nFer}</span><span class="res-resumo-fer-ver">Ver lista <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg></span></span>
                    </button>`
-                : `<div><small>${rotuloFer}</small><strong>${nFer}</strong></div>`;
+                : `<div><small class="res-rot-fer" data-curto="Suspensões" title="Feriados e suspensões">${rotuloFer}</small><strong>${nFer}</strong></div>`;
             return `
                 <div class="res-resumo">
                     <div><small>${rotuloIni} *</small><strong>${ddmmaaaa(D.ini)} <span>(${DIAS_CURTOS[D.ini.getDay()]})</span></strong></div>
@@ -7462,7 +7462,7 @@
                     }
                     const nome = d.nome || 'Feriado/Ponto Facultativo';
                     const linkHTML = d.link ? `<span class="dx-ato"><a class="dx-link" href="${escapeHtml(d.link.url)}" target="_blank" rel="noopener">${escapeHtml(d.link.rotulo)} ↗</a></span>` : '';
-                    const rotuloKind = d.kind === 'per' ? 'Feriado do perfil' : 'Feriado nacional';
+                    const rotuloKind = d.kind === 'per' ? 'Data do perfil' : 'Feriado nacional';
                     const num = d.numero != null ? String(d.numero).padStart(2, '0') : '';
                     const notaAlt = d.alt && _explicarAlteracoes() ? `<span class="dx-alt">${escapeHtml(_textoAlteracao(d.alt, r))}</span>` : '';
                     if (c === 'fin') {
@@ -7499,7 +7499,7 @@
                         ${aba('todos', 'Todos', N + marcos.length)}
                         ${aba('contado', D.uteis ? 'Contados' : 'Corridos', nCont, 'rg-cnt')}
                         ${D.uteis ? aba('fds', 'Fim de semana', nFds, 'rg-wk') : ''}
-                        ${aba('feriado', 'Feriados', nFer, 'rg-fer')}
+                        ${aba('feriado', 'Feriados e suspensões', nFer, 'rg-fer')}
                         ${nRec ? aba('recesso', 'Recesso', nRec, 'rg-rec') : ''}
                     </div>
                     <div class="dx-lista" data-filtro="todos">${html}</div>
@@ -7607,7 +7607,14 @@
         function ajustarDataResultado() {
             // Resumo: 4 colunas quando cabem; senão 2×2 (números longos, regra personalizada, janela estreita)
             const rs = document.querySelector('#resultado .res-resumo');
-            if (rs) { rs.classList.remove('em-grade'); if (rs.scrollWidth > rs.clientWidth + 1) rs.classList.add('em-grade'); }
+            if (rs) {
+                // Rótulo completo se couber; senão o curto; só então a grade 2×2
+                const rot = rs.querySelector('.res-rot-fer');
+                rs.classList.remove('em-grade');
+                if (rot) rot.textContent = 'Feriados e suspensões';
+                if (rot && rs.scrollWidth > rs.clientWidth + 1) rot.textContent = rot.dataset.curto;
+                if (rs.scrollWidth > rs.clientWidth + 1) { rs.classList.add('em-grade'); if (rot) rot.textContent = 'Feriados e suspensões'; }
+            }
             const el = document.querySelector('#resultado .res-data');
             if (!el) return;
             el.style.fontSize = '';
@@ -8178,7 +8185,7 @@
             let n = 0;
             for (let d = new Date(de); d < ate; d.setDate(d.getDate() + 1)) if (getTipoFeriado(d)) n++;
             rot.textContent = anual ? 'Neste ano' : meses > 1 ? 'Nestes meses' : 'Neste mês';
-            val.innerHTML = `<span class="cp-v${n ? '' : ' cp-vazio'}">${n ? `${n} ${n === 1 ? 'feriado' : 'feriados'}` : 'Nenhum feriado'}</span>`;
+            val.innerHTML = `<span class="cp-v${n ? '' : ' cp-vazio'}" title="Feriados e suspensões à vista">${n ? `${n} ${n === 1 ? 'data' : 'datas'}` : 'Nenhuma data'}</span>`;
         }
 
         function atualizarMetaPerfil() { atualizarBadgePerfil(); }
@@ -8744,7 +8751,7 @@
                 btnFechar.style.display = 'none';
             } else {
                 textoEl.style.display = 'none';
-                headerEl.textContent = 'Conjuntos de feriados online';
+                headerEl.textContent = 'Conjuntos online';
                 btnNaoMostrar.style.display = 'none';
                 btnAdiar.style.display = 'none';
                 btnFechar.style.display = '';
@@ -9592,7 +9599,7 @@
                     if (mostrarFeedback) {
                         mostrarBannerInformativo(
                             'Nenhum conjunto disponível',
-                            'Não há conjuntos de feriados disponíveis no momento.'
+                            'Não há conjuntos disponíveis no momento.'
                         );
                     }
                     return;
@@ -9656,7 +9663,7 @@
                 } else if (mostrarFeedback) {
                     mostrarBannerInformativo(
                         'Tudo atualizado!',
-                        'Todos os seus conjuntos de feriados estão atualizados.',
+                        'Todos os seus conjuntos estão atualizados.',
                         'sucesso'
                     );
                 }
@@ -9795,7 +9802,7 @@
         function _estadoNuvem(estado, titulo) {
             _botoesNuvem().forEach(btn => {
                 if (estado) btn.dataset.estado = estado; else delete btn.dataset.estado;
-                btn.title = titulo || 'Conjuntos de feriados online: verificar atualizações';
+                btn.title = titulo || 'Conjuntos online: verificar atualizações';
             });
             // O botão do calendário diz o que vai fazer
             const txt = document.getElementById('calNuvemTxt');
@@ -9826,7 +9833,7 @@
             const depois = _contarNovidades();
             const avisar = (tipo, rotulo, msg) => criarToast({ tipo, rotulo, mensagem: msg, autoFechar: 3200, toastId: 'nuvem', ancora: btn && btn.offsetParent ? btn : false });
             if (r === 'erro') { _nuvemFixo = true; _estadoNuvem('erro'); avisar('erro', 'Sem conexão', 'Não foi possível verificar agora. Tente de novo mais tarde.'); }
-            else if (!depois.atualizacoes && !depois.novos) { _nuvemFixo = true; _estadoNuvem('ok'); avisar('sucesso', 'Tudo em dia', 'Seus conjuntos de feriados estão atualizados.'); }
+            else if (!depois.atualizacoes && !depois.novos) { _nuvemFixo = true; _estadoNuvem('ok'); avisar('sucesso', 'Tudo em dia', 'Seus conjuntos estão atualizados.'); }
             if (_nuvemFixo) _nuvemTempo = setTimeout(() => { _nuvemFixo = false; atualizarBotaoNovidades(); }, 2600);
             else atualizarBotaoNovidades();
         }
@@ -10097,7 +10104,7 @@
                 else if (!d.contado && m && m !== 'Final de Semana' && m !== 'Prorrogação') nome = m;
                 let kind = null;
                 if (d.rec) { kind = 'rec'; nome = 'Recesso forense'; }
-                else if (pers.has(ds)) { kind = 'per'; nome = pers.get(ds) || nome || 'Feriado personalizado'; }
+                else if (pers.has(ds)) { kind = 'per'; nome = pers.get(ds) || nome || 'Data do perfil'; }
                 else if (nome) kind = 'nac';
                 let link = null;
                 if (kind === 'per') {
@@ -10270,7 +10277,7 @@
             const leg = [`<span><i style="background:#86efac"></i>${D.uteis ? 'Contado' : 'Corrido'}</span>`,
                 D.uteis ? '<span><i style="background:#e2e8f0"></i>Fim de semana</span>' : '',
                 nNac ? `<span><i style="background:#fb7185"></i>Feriado nacional (${nNac})</span>` : '',
-                nPer ? `<span><i style="background:#c084fc"></i>Feriado do perfil (${nPer})</span>` : '',
+                nPer ? `<span><i style="background:#c084fc"></i>Data do perfil (${nPer})</span>` : '',
                 nRec ? `<span><i style="background:repeating-linear-gradient(135deg,#f59e0b 0 2px,#fef3c7 2px 4px)"></i>Recesso forense (${nRec})</span>` : '',
                 D.prorrogadoDe ? '<span><i style="background:repeating-linear-gradient(135deg,#f59e0b 0 2px,#fcd34d 2px 4px)"></i>Prorrogação</span>' : '',
                 '<span><i style="background:linear-gradient(135deg,#3b82f6,#16a34a)"></i>Prazo final</span>'].join('');
@@ -10309,7 +10316,7 @@
                 quadros += sq(k + (d.fora ? ' rel-q-fo' : ''), d.data.getDate(), (d.nome || '') + (d.fora ? ' (fora do conjunto)' : ''));
             });
             const legQ = [['cnt', D.uteis ? 'Dia contado' : 'Dia corrido'], D.uteis ? ['fds', 'Fim de semana'] : null,
-                nNac ? ['nac', 'Feriado fixo/móvel'] : null, nPer ? ['per', 'Feriado do perfil'] : null, nRec ? ['rec', 'Recesso forense'] : null,
+                nNac ? ['nac', 'Feriado fixo/móvel'] : null, nPer ? ['per', 'Data do perfil'] : null, nRec ? ['rec', 'Recesso forense'] : null,
                 D.prorrogadoDe ? ['ext', 'Prorrogação'] : null, r.ini !== 'inc' ? ['ini', 'Data informada'] : null,
                 D.publicacao ? ['pub', 'Publicação'] : null, D.dias.some(d => d.fora) ? ['cnt rel-q-fo', 'Fora do conjunto'] : null, ['fin', 'Prazo final']].filter(Boolean)
                 .map(([k, t]) => `<span><i class="rel-q rel-q-${k} rel-q-mini"></i>${t}</span>`).join('');
@@ -10336,7 +10343,7 @@
                     }
                     const c = classe(d, i);
                     const num = d.numero != null ? String(d.numero).padStart(2, '0') : '';
-                    const rotK = d.kind === 'per' ? 'Feriado do perfil' : 'Feriado nacional';
+                    const rotK = d.kind === 'per' ? 'Data do perfil' : 'Feriado nacional';
                     if (c === 'rec') {
                         // Dias seguidos de recesso no mesmo mês: uma linha só
                         const ant = D.dias[i - 1];
@@ -10403,7 +10410,7 @@
             <div><small>${rotIni} *</small><b>${ddmmaaaa(D.ini)} <span style="font-weight:500;color:#64748b">(${DIAS_CURTOS[D.ini.getDay()]})</span></b></div>
             <div><small>Contagem</small><b>${D.n} ${D.uteis ? 'dias úteis' : 'dias corridos'}</b></div>
             ${pRegra ? `<div><small>Regra</small><b>${esc(pRegra)} <span style="font-weight:500;color:#64748b">· ${D.uteis ? 'úteis' : 'corridos'}</span></b></div>` : ''}
-            <div><small>${D.uteis ? 'Feriados pulados' : 'Feriados'}</small><b>${ferContados.length}</b></div>
+            <div><small>Feriados e suspensões</small><b>${ferContados.length}</b></div>
         </div>
         <p class="rel-nota">* ${nota}${regraNome ? ` Regra de contagem: ${esc(regraNome.titulo)} (${esc(regraNome.ref)}).` : ''}</p>
         ${conj}
@@ -11452,7 +11459,7 @@ ${_htmlRelatorio(D, completo, 'print')}
 
             let detalhes = `Prazo: ${dataFinalFmt}\nInício: ${dataInicioFmt} · ${diasUteis} ${tipoDiasStr}`;
             const perfil = perfilAtivoId ? perfisData.find(p => p.id === perfilAtivoId)?.nome : null;
-            if (perfil) detalhes += `\nPerfil de feriados: ${perfil}`;
+            if (perfil) detalhes += `\nFeriados e suspensões: perfil ${perfil}`;
 
             // Conjuntos importados com links de atos normativos
             if (usarDiasUteis) {
@@ -12634,7 +12641,7 @@ ${_htmlRelatorio(D, completo, 'print')}
             }
 
             const D = _dadosRelatorioPrazo(prazo);
-            const perfilNota = prazo.perfilUsado && prazo.perfilUsado.nome ? `Perfil de feriados usado: ${escapeHtml(prazo.perfilUsado.nome)}.` : '';
+            const perfilNota = prazo.perfilUsado && prazo.perfilUsado.nome ? `Perfil usado: ${escapeHtml(prazo.perfilUsado.nome)}.` : '';
             const html = `
                 <div class="resultado resultado-agenda">
                     <div class="res-topo">
@@ -13058,7 +13065,7 @@ ${_htmlRelatorio(D, completo, 'print')}
             if (!feriadosDoCalculo.length) return;
             const ehUteis = usarDiasUteis;
             document.getElementById('modalFeriadosCalculoTitulo').textContent =
-                ehUteis ? 'Feriados pulados no cálculo' : 'Feriados no período calculado';
+                ehUteis ? 'Feriados e suspensões pulados no cálculo' : 'Feriados e suspensões no período';
             const subtitulo = ehUteis
                 ? 'Estes feriados caíram no período e não foram computados no prazo.'
                 : 'Estes feriados caíram dentro do período contado.';
@@ -13075,7 +13082,7 @@ ${_htmlRelatorio(D, completo, 'print')}
                         <span class="dx-badge" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
                         <div class="dx-corpo">
                             <div class="dx-data">${dataExtenso(f.data, true)} <span>· ${DIAS_MEDIOS[f.data.getDay()]}</span></div>
-                            <div class="dx-rotulo dx-rotulo-${tipo}">${tipo === 'per' ? 'Feriado do perfil' : 'Feriado nacional'}</div>
+                            <div class="dx-rotulo dx-rotulo-${tipo}">${tipo === 'per' ? 'Data do perfil' : 'Feriado nacional'}</div>
                             <div class="dx-desc">${escapeHtml(nomeDisplay)}${ehUteis ? ' — suspensão de prazo' : ''}${linkHTML}</div>
                         </div>
                     </div>`;
@@ -14460,7 +14467,7 @@ ${_htmlRelatorio(D, completo, 'print')}
             <h3>Restaurar as configurações padrão?</h3>
             <p>Isto apaga, sem volta:</p>
             <div class="modal-afeta"><ul>
-                <li>os <strong>feriados personalizados</strong> e os perfis;</li>
+                <li>os <strong>perfis</strong> e as datas suas;</li>
                 <li>os <strong>fixos e móveis</strong> editados (voltam ao padrão);</li>
                 <li>os <strong>prazos da Minha Agenda</strong>, no arquivo e no navegador;</li>
                 <li>as <strong>preferências</strong> e os avisos dispensados.</li>
@@ -14866,7 +14873,7 @@ ${_htmlRelatorio(D, completo, 'print')}
         <div class="modal-detalhes-content" style="max-width: 520px;">
             <div class="modal-detalhes-header">
                 <div style="display:flex;align-items:center;gap:10px;">
-                    <h2 class="modal-detalhes-titulo" id="modalFeriadosCalculoTitulo">Feriados no período</h2>
+                    <h2 class="modal-detalhes-titulo" id="modalFeriadosCalculoTitulo">Feriados e suspensões no período</h2>
                 </div>
                 <button class="modal-detalhes-fechar" onclick="fecharModalFeriadosCalculo()">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
