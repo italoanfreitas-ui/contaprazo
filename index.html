@@ -3368,7 +3368,7 @@
 
         /* Vários meses lado a lado */
         .calendario-multi-meses { display: grid; gap: 16px; }
-        #calendarioGrid { touch-action: pan-y pinch-zoom; }
+        #calendarioGrid { touch-action: pan-y; }
         .calendario-multi-meses.meses-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .calendario-multi-meses.meses-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
         .mes-container { min-width: 0; }
@@ -4060,7 +4060,7 @@
                         <div class="pg-topo pg-topo-grande"><div class="calc-rotulo">Calendário</div><h3 class="aj-tit">Usar o calendário</h3></div>
                         <dl class="aj-lista">
                             <dt>Faixa do prazo</dt><dd>Depois de calcular, o período aparece como uma faixa verde do 1º dia ao prazo final. A data informada tem um anel verde e o prazo final, um círculo em degradê.</dd>
-                            <dt>Vistas</dt><dd>Mês, Bimestre e Ano. As setas mudam o período (no celular, também dá para deslizar o dedo para os lados) e “Hoje”, no painel, volta ao mês atual.</dd>
+                            <dt>Vistas</dt><dd>Mês, Bimestre e Ano. As setas mudam o período (no celular, também dá para deslizar o dedo para os lados, e a pinça troca a vista: para fora aproxima, para dentro afasta) e “Hoje”, no painel, volta ao mês atual.</dd>
                             <dt>Marcar datas</dt><dd>Clique em um dia útil para marcá-lo (ou desmarcá-lo) como data sua no perfil em uso. O perfil e o período que ele cobre aparecem no painel do topo.</dd>
                             <dt>Pé do calendário</dt><dd><b>Conjuntos</b> verifica atualizações dos conjuntos online com um clique (o ponto azul avisa quando há novidade), <b>Perfis</b> abre o modal de perfis e <b>Mais</b> reúne o Editor de Feriados, importar, exportar, verificar atualizações e limpar as datas suas. Quando você marca datas no calendário, aparece ali o aviso para salvá-las no perfil.</dd>
                         </dl>
@@ -7568,17 +7568,55 @@
             saida.finished.then(() => { if (_saidaGrade !== saida) return; _saidaGrade = null; trocar(); saida.cancel(); }, () => {});
         }
 
-        // Celular: deslizar o dedo para os lados troca o período, como as setas
+        // Celular: deslizar o dedo para os lados troca o período, como as setas;
+        // a pinça troca a vista (para fora aproxima: Ano → Bimestre → Mês; para dentro afasta)
+        const VISTAS_PINCA = ['anual', 'bimestral', 'mensal'];
+        function trocarVistaPorPinca(dir, cx, cy) {
+            const i = VISTAS_PINCA.indexOf(visualizacaoCalendario), j = Math.max(0, Math.min(VISTAS_PINCA.length - 1, i + dir));
+            const grid = document.getElementById('calendarioGrid');
+            if (j === i) {
+                // Já no limite: um leve "não dá mais"
+                if (grid && grid.animate && !_reduzirMovimento()) grid.animate([{ transform: 'none' }, { transform: `scale(${dir > 0 ? 1.02 : 0.98})` }, { transform: 'none' }], { duration: 220, easing: 'ease-out' });
+                return;
+            }
+            // Saindo do Ano: abre o mês que estava sob os dedos
+            if (visualizacaoCalendario === 'anual') {
+                const el = document.elementFromPoint(cx, cy), mini = el && el.closest('.mes-mini');
+                const minis = mini ? [...mini.parentElement.querySelectorAll('.mes-mini')] : [];
+                const hoje = new Date(), ano = mesAtual.getFullYear();
+                const mes = mini ? minis.indexOf(mini) : (ano === hoje.getFullYear() ? hoje.getMonth() : 0);
+                mesAtual = new Date(ano, Math.max(0, mes), 1);
+            }
+            escolherVisualizacao(VISTAS_PINCA[j]);
+            if (grid && grid.animate && !_reduzirMovimento()) grid.animate([{ opacity: 0, transform: `scale(${dir > 0 ? 0.94 : 1.06})` }, { opacity: 1, transform: 'none' }], { duration: 280, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' });
+        }
         (function () {
-            let x0 = null, y0 = 0, t0 = 0, ultimo = 0;
+            let x0 = null, y0 = 0, t0 = 0, ultimo = 0, pinca = null;
             const grade = () => document.getElementById('calendarioGrid');
+            const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
             document.addEventListener('touchstart', e => {
                 const g = grade();
-                if (!g || e.touches.length !== 1 || !g.contains(e.target)) { x0 = null; return; }
+                if (!g || !g.contains(e.target)) { x0 = null; pinca = null; return; }
+                if (e.touches.length === 2) {
+                    x0 = null;
+                    pinca = { d0: dist(e.touches), cx: (e.touches[0].clientX + e.touches[1].clientX) / 2, cy: (e.touches[0].clientY + e.touches[1].clientY) / 2, feito: false };
+                    return;
+                }
+                if (e.touches.length !== 1) { x0 = null; return; }
                 x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now();
             }, { passive: true });
-            document.addEventListener('touchcancel', () => { x0 = null; }, { passive: true });
+            // Não passivo: dentro do calendário, a pinça troca a vista em vez de ampliar a página
+            document.addEventListener('touchmove', e => {
+                if (!pinca || e.touches.length !== 2) return;
+                e.preventDefault();
+                const r = dist(e.touches) / (pinca.d0 || 1);
+                if (!pinca.feito && (r > 1.3 || r < 0.77)) { pinca.feito = true; ultimo = Date.now(); trocarVistaPorPinca(r > 1 ? 1 : -1, pinca.cx, pinca.cy); }
+            }, { passive: false });
+            // Safari no iPhone: impede o zoom da página quando a pinça começa no calendário
+            document.addEventListener('gesturestart', e => { const g = grade(); if (g && e.target instanceof Node && g.contains(e.target)) e.preventDefault(); });
+            document.addEventListener('touchcancel', () => { x0 = null; pinca = null; }, { passive: true });
             document.addEventListener('touchend', e => {
+                if (pinca) { if (e.touches.length === 0) pinca = null; x0 = null; return; }
                 if (x0 === null) return;
                 const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
                 // Só gesto horizontal e decidido: não atrapalha a rolagem da página nem o toque num dia
