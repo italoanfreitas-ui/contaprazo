@@ -3058,9 +3058,15 @@
         .fer-busca { display: flex; align-items: center; gap: 8px; margin: 6px 6px 0; height: 32px; padding: 0 10px; border: 1px solid #e3e8ef; border-radius: 10px; background: #fafbfc; color: #94a3b8; cursor: text; transition: border-color 0.18s var(--cp-ease), box-shadow 0.18s var(--cp-ease), background-color 0.18s var(--cp-ease); }
         .fer-busca[hidden] { display: none; }
         .fer-busca:focus-within { border-color: #93b4f5; background: #fff; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12); }
-        .fer-busca input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: none; font: inherit; font-size: 0.8rem; color: var(--cp-ink); }
+        .fer-busca input, .fer-busca input:focus { flex: 1; min-width: 0; height: 100%; margin: 0; padding: 0; border: 0; border-radius: 0; outline: 0; box-shadow: none; background: none; font: inherit; font-size: 0.8rem; color: var(--cp-ink); -webkit-appearance: none; appearance: none; }
+        .fer-busca input::-webkit-search-decoration, .fer-busca input::-webkit-search-results-button { -webkit-appearance: none; }
+        .fer-busca input::-webkit-search-cancel-button { -webkit-appearance: none; width: 14px; height: 14px; cursor: pointer; background: center / 14px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E"); }
         .fer-busca input::placeholder { color: #94a3b8; }
-        .fer-lista { max-height: 264px; }
+        .fer-lista { max-height: 264px; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #cbd5e1 transparent; }
+        /* Esfumado onde a lista continua (como no detalhamento) */
+        .fer-lista.mais-abaixo { -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 34px), transparent); mask-image: linear-gradient(180deg, #000 calc(100% - 34px), transparent); }
+        .fer-lista.mais-acima { -webkit-mask-image: linear-gradient(180deg, transparent, #000 22px); mask-image: linear-gradient(180deg, transparent, #000 22px); }
+        .fer-lista.mais-acima.mais-abaixo { -webkit-mask-image: linear-gradient(180deg, transparent, #000 22px, #000 calc(100% - 34px), transparent); mask-image: linear-gradient(180deg, transparent, #000 22px, #000 calc(100% - 34px), transparent); }
         .fer-gr { padding: 7px 10px 2px; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #a3adbd; }
         .fer-sep { height: 1px; margin: 5px 6px; background: #f1f4f8; }
         .fer-lista .fer-op { grid-template-columns: minmax(0, 1fr) auto 18px; padding: 6px 10px; }
@@ -3859,7 +3865,7 @@
                             </button>
                             <div class="regra-menu fer-menu" id="ferMenu" hidden>
                                 <label class="fer-busca" id="ferBuscaWrap" hidden><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="ferBusca" placeholder="Buscar perfil ou conjunto" autocomplete="off" oninput="_renderListaFeriados()" aria-label="Buscar perfil ou conjunto"></label>
-                                <div class="rm-lista fer-lista" id="ferLista" role="listbox" aria-label="Perfis"></div>
+                                <div class="rm-lista fer-lista" id="ferLista" role="listbox" aria-label="Perfis" onscroll="_sombraListaFeriados()"></div>
                                 <div class="fer-pe"><span class="fer-pe-rot">Considerar</span><div class="calc-tipos"><button type="button" class="calc-tog" id="rowFixos" onclick="toggleFeriados('fixos')" aria-pressed="true" title="Feriados nacionais fixos (Natal, Independência etc.)"><span class="calc-ck" id="switchFixos"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>Nacionais fixos</button><button type="button" class="calc-tog" id="rowMoveis" onclick="toggleFeriados('moveis')" aria-pressed="true" title="Feriados móveis (Carnaval, Paixão de Cristo, Corpus Christi)"><span class="calc-ck" id="switchMoveis"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>Nacionais móveis</button><button type="button" class="calc-tog" id="rowPersonalizados" onclick="toggleFeriados('personalizados')" aria-pressed="true" title="Feriados personalizados e conjuntos importados"><span class="calc-ck" id="switchPersonalizados"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>Datas do perfil</button></div></div>
                                 <div class="fer-acoes">
                                     <button type="button" onclick="fecharMenuFeriados(); abrirModalGerenciarPerfis()">Gerenciar perfis</button>
@@ -5201,7 +5207,41 @@
             if (seus.length) html += '<div class="fer-gr">Seus perfis</div>' + seus.map(linha).join('');
             if (!q || 'sem perfil nacionais'.includes(q)) html += (html ? '<div class="fer-sep" role="presentation"></div>' : '') + op(null, 'Sem perfil', 'Só os feriados nacionais', '', !perfilAtivoId);
             lista.innerHTML = html || `<p class="fer-vazio">Nada encontrado para “${escapeHtml(q)}”.</p>`;
+            _ajustarAlturaMenuFeriados();
         }
+        // A lista ocupa o espaço livre até o pé da tela (acima da barra de abas do celular), entre um mínimo e 264px
+        function _limiteInferiorTela() {
+            const nav = document.getElementById('navTabs'), rn = nav && nav.getBoundingClientRect();
+            return rn && rn.height && rn.top > window.innerHeight / 2 && getComputedStyle(nav).position !== 'static' ? rn.top : window.innerHeight;
+        }
+        function _ajustarAlturaMenuFeriados() {
+            const menu = document.getElementById('ferMenu'), lista = document.getElementById('ferLista');
+            if (!menu || !lista || menu.hidden) return;
+            lista.style.maxHeight = '';
+            const ideal = Math.min(264, lista.scrollHeight);
+            const resto = menu.offsetHeight - lista.offsetHeight; // busca, pé e ações
+            const cabe = _limiteInferiorTela() - 12 - _caixaMenu(menu).top - resto;
+            // Pode rolar a página até o campo encostar no topo (abaixo da barra do celular, se houver)
+            const cab = document.querySelector('.page-header'), rc = cab && getComputedStyle(cab).position !== 'static' && getComputedStyle(cab).display !== 'none' ? cab.getBoundingClientRect() : null;
+            const topoLivre = (rc && rc.bottom > 0 ? rc.bottom : 0) + 12;
+            const rolavel = Math.max(0, document.getElementById('ferCampo').getBoundingClientRect().top - topoLivre);
+            const minimo = Math.min(ideal, 140); // pelo menos dois itens e meio
+            let alvo = Math.round(Math.max(minimo, Math.min(ideal, cabe + rolavel)));
+            lista.style.maxHeight = alvo + 'px';
+            // Confere quanto a página ainda rola de fato; se faltar, encolhe a lista (sem passar do mínimo)
+            const se = document.scrollingElement || document.documentElement;
+            const podeRolar = Math.min(rolavel, Math.max(0, (menu._alturaPagina || se.scrollHeight) - window.innerHeight - se.scrollTop));
+            const sobra = _caixaMenu(menu).bottom - (_limiteInferiorTela() - 12) - podeRolar;
+            if (sobra > 0) { alvo = Math.max(minimo, alvo - Math.ceil(sobra)); lista.style.maxHeight = alvo + 'px'; }
+            _sombraListaFeriados();
+        }
+        function _sombraListaFeriados() {
+            const l = document.getElementById('ferLista');
+            if (!l) return;
+            l.classList.toggle('mais-abaixo', l.scrollTop + l.clientHeight < l.scrollHeight - 2);
+            l.classList.toggle('mais-acima', l.scrollTop > 2);
+        }
+        window.addEventListener('resize', () => { if (_ferMenuAberto) _ajustarAlturaMenuFeriados(); });
         function alternarMenuFeriados(abrir) {
             const menu = document.getElementById('ferMenu'), btn = document.getElementById('ferCampo');
             if (!menu || !btn) return;
@@ -5215,11 +5255,13 @@
             busca.hidden = !muitos;
             if (!muitos) campoBusca.value = '';
             _renderListaFeriados();
+            menu._alturaPagina = (document.scrollingElement || document.documentElement).scrollHeight; // antes de o menu esticar a página
             menu.hidden = false;
             btn.setAttribute('aria-expanded', 'true');
             _marcarCampoMenu();
+            _ajustarAlturaMenuFeriados();
             _mostrarInteiro(menu);
-            if (muitos && !matchMedia('(pointer: coarse)').matches) setTimeout(() => campoBusca.focus(), 30);
+            if (muitos && !matchMedia('(pointer: coarse)').matches) setTimeout(() => campoBusca.focus({ preventScroll: true }), 30);
         }
         function fecharMenuFeriados() {
             const menu = document.getElementById('ferMenu');
@@ -5228,10 +5270,16 @@
             const btn = document.getElementById('ferCampo'); if (btn) btn.setAttribute('aria-expanded', 'false');
         }
         // Rola o mínimo para o menu caber inteiro, acima da barra de abas do celular
+        // Retângulo do menu sem a transformação da animação de entrada (que o encolhe por um instante)
+        function _caixaMenu(el) {
+            const ancora = el.parentElement && el.parentElement.querySelector(':scope > .regra-campo, :scope > button, :scope > input');
+            const base = (el.id === 'dataSeletor' ? el.parentElement : ancora || el).getBoundingClientRect();
+            const top = el.id === 'dataSeletor' || ancora ? base.bottom + 6 : el.getBoundingClientRect().top;
+            return { top, bottom: top + el.offsetHeight };
+        }
         function _mostrarInteiro(el) {
-            const nav = document.getElementById('navTabs'), rn = nav && nav.getBoundingClientRect();
-            const limite = rn && rn.top > window.innerHeight / 2 && getComputedStyle(nav).position !== 'static' ? rn.top : window.innerHeight;
-            const r = el.getBoundingClientRect();
+            const limite = _limiteInferiorTela();
+            const r = _caixaMenu(el);
             if (r.bottom > limite - 8) window.scrollBy({ top: r.bottom - limite + 16, behavior: _reduzirMovimento() ? 'auto' : 'smooth' });
         }
         function _marcarCampoMenu() { document.body.classList.toggle('campo-menu-aberto', !!(_ferMenuAberto || (typeof DP !== 'undefined' && DP.aberto))); }
