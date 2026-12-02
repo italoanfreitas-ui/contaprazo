@@ -3064,9 +3064,10 @@
         .fer-busca input::placeholder { color: #94a3b8; }
         .fer-lista { max-height: 264px; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #cbd5e1 transparent; }
         /* Esfumado onde a lista continua (como no detalhamento) */
-        .fer-lista.mais-abaixo { -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 34px), transparent); mask-image: linear-gradient(180deg, #000 calc(100% - 34px), transparent); }
-        .fer-lista.mais-acima { -webkit-mask-image: linear-gradient(180deg, transparent, #000 22px); mask-image: linear-gradient(180deg, transparent, #000 22px); }
-        .fer-lista.mais-acima.mais-abaixo { -webkit-mask-image: linear-gradient(180deg, transparent, #000 22px, #000 calc(100% - 34px), transparent); mask-image: linear-gradient(180deg, transparent, #000 22px, #000 calc(100% - 34px), transparent); }
+        .esfuma { overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #cbd5e1 transparent; }
+        .esfuma.mais-abaixo { -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 34px), transparent); mask-image: linear-gradient(180deg, #000 calc(100% - 34px), transparent); }
+        .esfuma.mais-acima { -webkit-mask-image: linear-gradient(180deg, transparent, #000 22px); mask-image: linear-gradient(180deg, transparent, #000 22px); }
+        .esfuma.mais-acima.mais-abaixo { -webkit-mask-image: linear-gradient(180deg, transparent, #000 22px, #000 calc(100% - 34px), transparent); mask-image: linear-gradient(180deg, transparent, #000 22px, #000 calc(100% - 34px), transparent); }
         .fer-gr { padding: 7px 10px 2px; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #a3adbd; }
         .fer-sep { height: 1px; margin: 5px 6px; background: #f1f4f8; }
         .fer-lista .fer-op { grid-template-columns: minmax(0, 1fr) auto 18px; padding: 6px 10px; }
@@ -3865,7 +3866,7 @@
                             </button>
                             <div class="regra-menu fer-menu" id="ferMenu" hidden>
                                 <label class="fer-busca" id="ferBuscaWrap" hidden><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="ferBusca" placeholder="Buscar perfil ou conjunto" autocomplete="off" oninput="_renderListaFeriados()" aria-label="Buscar perfil ou conjunto"></label>
-                                <div class="rm-lista fer-lista" id="ferLista" role="listbox" aria-label="Perfis" onscroll="_sombraListaFeriados()"></div>
+                                <div class="rm-lista fer-lista esfuma" id="ferLista" role="listbox" aria-label="Perfis"></div>
                                 <div class="fer-pe"><span class="fer-pe-rot">Considerar</span><div class="calc-tipos"><button type="button" class="calc-tog" id="rowFixos" onclick="toggleFeriados('fixos')" aria-pressed="true" title="Feriados nacionais fixos (Natal, Independência etc.)"><span class="calc-ck" id="switchFixos"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>Nacionais fixos</button><button type="button" class="calc-tog" id="rowMoveis" onclick="toggleFeriados('moveis')" aria-pressed="true" title="Feriados móveis (Carnaval, Paixão de Cristo, Corpus Christi)"><span class="calc-ck" id="switchMoveis"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>Nacionais móveis</button><button type="button" class="calc-tog" id="rowPersonalizados" onclick="toggleFeriados('personalizados')" aria-pressed="true" title="Feriados personalizados e conjuntos importados"><span class="calc-ck" id="switchPersonalizados"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>Datas do perfil</button></div></div>
                                 <div class="fer-acoes">
                                     <button type="button" onclick="fecharMenuFeriados(); abrirModalGerenciarPerfis()">Gerenciar perfis</button>
@@ -5094,7 +5095,7 @@
             menu.style.minWidth = Math.max(ancora.offsetWidth, 180) + 'px';
             const r = ancora.getBoundingClientRect();
             const h = menu.offsetHeight, w = menu.offsetWidth;
-            const vh = window.innerHeight, vw = window.innerWidth, folga = 8;
+            const vh = _limiteInferiorTela(), vw = window.innerWidth, folga = 8;
             const abaixo = vh - r.bottom - folga, acima = r.top - folga;
             const paraCima = h > abaixo && acima > abaixo;
             const altMax = Math.max(120, (paraCima ? acima : abaixo) - 6);
@@ -5235,12 +5236,59 @@
             if (sobra > 0) { alvo = Math.max(minimo, alvo - Math.ceil(sobra)); lista.style.maxHeight = alvo + 'px'; }
             _sombraListaFeriados();
         }
-        function _sombraListaFeriados() {
-            const l = document.getElementById('ferLista');
+        function _sombraListaFeriados() { _atualizarEsfumado(document.getElementById('ferLista')); }
+        // Esfumado onde uma lista rolável continua (em cima e embaixo); vale para qualquer elemento .esfuma
+        function _atualizarEsfumado(l) {
             if (!l) return;
-            l.classList.toggle('mais-abaixo', l.scrollTop + l.clientHeight < l.scrollHeight - 2);
-            l.classList.toggle('mais-acima', l.scrollTop > 2);
+            const rola = l.scrollHeight > l.clientHeight + 2;
+            l.classList.toggle('mais-abaixo', rola && l.scrollTop + l.clientHeight < l.scrollHeight - 2);
+            l.classList.toggle('mais-acima', rola && l.scrollTop > 2);
         }
+        document.addEventListener('scroll', e => { if (e.target instanceof Element && e.target.classList.contains('esfuma')) _atualizarEsfumado(e.target); }, { passive: true, capture: true });
+
+        // ── Todos os menus cabem na tela ──
+        // Ao abrir: se o menu passa do pé da tela (ou da barra de abas do celular), a página rola o necessário;
+        // se não dá para rolar (menu fixo ou dentro de um modal), o menu fica mais baixo e rola por dentro, com esfumado.
+        const MENUS_ENCAIXE = '.regra-menu:not(.fer-menu), #calMaisMenu, #agendaFiltroMenu, #agendaOrdenacaoMenu, #agendaMaisMenu, .prazo-menu-dropdown, #menu-resultado, #menu-exportar-prazo, #perfilBadgeDropdown';
+        const _menusEncaixados = new WeakSet();
+        function _visivel(el) { return !!(el && !el.hidden && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden' && getComputedStyle(el).display !== 'none'); }
+        function _encaixarMenu(m) {
+            const rolador = m.querySelector(':scope > .rm-lista') || m;
+            rolador.classList.add('esfuma');
+            // A Regra já escolhe abrir para cima ou para baixo e tem altura própria: ali só o esfumado
+            const soEsfumado = m.classList.contains('folha') || m.classList.contains('regra-menu');
+            if (!soEsfumado) {
+                if (rolador !== m) rolador.style.maxHeight = ''; else { m.style.maxHeight = ''; m.style.overflowY = ''; }
+                const st = getComputedStyle(m), emModal = !!m.closest('.modal, .modal-detalhes, .modal-aviso, .modal-input-titulo');
+                const fixo = st.position === 'fixed' || emModal;
+                const lim = (emModal ? window.innerHeight : _limiteInferiorTela()) - 8;
+                const topo = m.getBoundingClientRect().top, alt = m.offsetHeight;
+                let falta = topo + alt - lim;
+                if (falta > 0 && !fixo) {
+                    // rola a página, sem levar o gatilho para trás da barra do topo
+                    const se = document.scrollingElement || document.documentElement;
+                    const pagina = Math.max(document.documentElement.offsetHeight, document.body.offsetHeight);
+                    const pode = Math.max(0, Math.min(pagina - window.innerHeight - se.scrollTop, topo - 90));
+                    const rolar = Math.min(falta, pode);
+                    if (rolar > 4) { window.scrollBy({ top: rolar, behavior: _reduzirMovimento() ? 'auto' : 'smooth' }); falta -= rolar; }
+                }
+                if (falta > 0) {
+                    if (rolador !== m) rolador.style.maxHeight = Math.max(110, rolador.offsetHeight - falta) + 'px';
+                    else { m.style.maxHeight = Math.max(140, alt - falta) + 'px'; m.style.overflowY = 'auto'; }
+                }
+            }
+            requestAnimationFrame(() => _atualizarEsfumado(rolador));
+        }
+        function _verificarMenus() {
+            document.querySelectorAll(MENUS_ENCAIXE).forEach(m => {
+                const ve = _visivel(m);
+                if (ve && !_menusEncaixados.has(m)) { _menusEncaixados.add(m); setTimeout(() => { if (_visivel(m)) _encaixarMenu(m); }, 40); } // depois de o menu se posicionar
+                else if (!ve && _menusEncaixados.has(m)) _menusEncaixados.delete(m);
+            });
+        }
+        let _menusAgendado = false;
+        new MutationObserver(() => { if (_menusAgendado) return; _menusAgendado = true; requestAnimationFrame(() => { _menusAgendado = false; _verificarMenus(); }); })
+            .observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'hidden', 'style'] });
         window.addEventListener('resize', () => { if (_ferMenuAberto) _ajustarAlturaMenuFeriados(); });
         function alternarMenuFeriados(abrir) {
             const menu = document.getElementById('ferMenu'), btn = document.getElementById('ferCampo');
@@ -5551,8 +5599,12 @@
                       : `<div class="cm-it cm-off">${ico('<path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>')}<b>Limpar datas suas</b><small>Não há datas suas para limpar</small></div>`);
             document.body.appendChild(menu);
             const r = btn.getBoundingClientRect(), h = menu.offsetHeight, w = menu.offsetWidth;
-            const cima = window.innerHeight - r.bottom < h + 12 && r.top > h + 12;
-            menu.style.top = (cima ? r.top - h - 6 : r.bottom + 6) + 'px';
+            const lim = _limiteInferiorTela(), abaixo = lim - r.bottom - 14, acima = r.top - 14;
+            const cima = abaixo < h && acima > abaixo;
+            const altMax = Math.min(h, cima ? acima : abaixo);
+            if (altMax < h) { menu.style.maxHeight = Math.max(160, altMax) + 'px'; menu.style.overflowY = 'auto'; }
+            const hReal = Math.min(h, Math.max(160, altMax));
+            menu.style.top = (cima ? r.top - hReal - 6 : r.bottom + 6) + 'px';
             menu.style.left = Math.max(8, Math.min(r.right - w, window.innerWidth - w - 8)) + 'px';
             menu.classList.toggle('para-cima', cima);
             btn.setAttribute('aria-expanded', 'true');
@@ -12502,7 +12554,7 @@ ${_htmlRelatorio(D, completo, 'print')}
                 const button = document.getElementById('btn-resultado-menu');
                 const buttonRect = button.getBoundingClientRect();
                 const menuRect = menu.getBoundingClientRect();
-                const viewportHeight = window.innerHeight;
+                const viewportHeight = _limiteInferiorTela(); // acima da barra de abas do celular
                 const viewportWidth = window.innerWidth;
 
                 menu.style.minWidth = Math.max(180, buttonRect.width) + 'px';
