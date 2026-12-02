@@ -3085,6 +3085,11 @@
         .dp-cab { display: flex; align-items: center; gap: 4px; padding-bottom: 6px; }
         .dp-titulo { flex: 1; display: inline-flex; align-items: baseline; justify-content: center; gap: 6px; height: 32px; padding: 0 8px; border: 0; border-radius: 9px; background: none; cursor: pointer; font: inherit; font-size: 0.92rem; font-weight: 750; letter-spacing: -0.01em; color: var(--cp-ink); line-height: 32px; }
         .dp-titulo span { font-weight: 500; color: var(--cp-muted); }
+        .dp-titulo b { font-weight: 750; }
+        .dp-t-ano { padding: 0 3px; margin: 0 -3px; border-radius: 6px; transition: background-color 0.15s var(--cp-ease), color 0.15s var(--cp-ease); }
+        .dp-t-ano:hover { background: #eef2f7; color: var(--color-blue-600); }
+        .dp-corpo { will-change: transform; }
+        .dp-anos .dp-m { font-variant-numeric: tabular-nums; }
         .dp-titulo svg { align-self: center; color: #94a3b8; }
         .dp-titulo:hover { background: #f4f7fb; }
         .dp-seta { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 9px; background: none; color: #64748b; cursor: pointer; }
@@ -3094,7 +3099,7 @@
         .dp-sem span { padding: 2px 0 6px; text-align: center; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.08em; color: #a3adbd; }
         .dp-dias > * { display: grid; place-items: center; height: 38px; }
         .dp-d { padding: 0; border: 0; background: none; cursor: pointer; font: inherit; }
-        .dp-d b { display: block; width: 32px; height: 32px; box-sizing: border-box; border-radius: 50%; font-size: 0.8rem; font-weight: 550; line-height: 32px; text-align: center; color: var(--cp-ink); font-variant-numeric: normal; padding-top: var(--dp-ajuste, 1.75px); transition: background-color 0.14s var(--cp-ease); }
+        .dp-d b { display: block; width: 32px; height: 32px; box-sizing: border-box; border-radius: 50%; font-size: 0.8rem; font-weight: 550; line-height: 32px; text-align: center; color: var(--cp-ink); font-variant-numeric: normal; padding-top: var(--dp-ajuste, 0px); transition: background-color 0.14s var(--cp-ease); }
         .dp-d.fds b { color: #a3adbd; }
         .dp-d.per b { background: var(--cp-per-soft); color: #7e22ce; font-weight: 650; }
         .dp-d.nac b { background: var(--cp-nac-soft); color: #be123c; font-weight: 650; }
@@ -3105,7 +3110,9 @@
         .dp-d.hoje b { box-shadow: inset 0 0 0 1.5px var(--color-blue-600); color: var(--color-blue-600); font-weight: 750; }
         .dp-d.sel b, .dp-d.sel:hover b { background: var(--gradient-primary); color: #fff; font-weight: 750; box-shadow: 0 6px 14px -6px rgba(22, 163, 74, 0.8); }
         .dp-meses { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 4px 0 12px; }
-        .dp-m { height: 40px; border: 0; border-radius: 11px; background: none; cursor: pointer; font: inherit; font-size: 0.84rem; font-weight: 600; color: var(--cp-ink); text-transform: capitalize; }
+        .dp-m { height: 40px; border: 0; border-radius: 11px; background: none; cursor: pointer; font: inherit; font-size: 0.84rem; font-weight: 600; color: var(--cp-ink); text-transform: capitalize; transition: background-color 0.15s var(--cp-ease), color 0.15s var(--cp-ease), transform 0.15s var(--cp-ease); }
+        .dp-m:active, .dp-d:active b { transform: scale(0.94); }
+        .dp-d b { transition: background-color 0.14s var(--cp-ease), transform 0.14s var(--cp-ease); }
         .dp-m:hover { background: #f1f5f9; }
         .dp-m.hoje { box-shadow: inset 0 0 0 1.5px var(--color-blue-600); color: var(--color-blue-600); }
         .dp-m.sel { background: var(--gradient-primary); color: #fff; box-shadow: none; }
@@ -4076,7 +4083,7 @@
                         <dl class="aj-lista">
                             <dt>Data informada</dt><dd>O nome do campo segue a regra de contagem: data da publicação ou intimação, data de disponibilização ou data de início. A linha embaixo do campo mostra qual será o dia 1. O botão “Hoje” preenche a data atual.</dd>
                             <dt>Prazo</dt><dd>Quantos dias contar. Os atalhos 5, 10, 15 e 30 preenchem o campo; os botões − e + ajustam de um em um.</dd>
-                            <dt>Data</dt><dd>Digite só os números (as barras entram sozinhas) ou clique no calendário do campo. No seletor, os dias do perfil aparecem em lilás e os nacionais em rosa; tocar no mês e no ano abre a escolha rápida.</dd>
+                            <dt>Data</dt><dd>Digite só os números (as barras entram sozinhas) ou clique no calendário do campo. No seletor, os dias do perfil aparecem em lilás e os nacionais em rosa; tocar no título abre os meses e, de novo, os anos; a roda do mouse sobre o ano troca o ano.</dd>
                             <dt>Regra de contagem</dt><dd>Diz se os dias são úteis ou corridos, se o dia informado conta e se há recesso. Clique em “Alterar” para escolher outra regra.</dd>
                             <dt>Descrição</dt><dd>Opcional, para identificar o cálculo (ex.: “Contestação · Proc. 0001234-56”). Vira o título ao salvar na agenda e nos relatórios.</dd>
                             <dt>Feriados e suspensões</dt><dd>O perfil em uso (um conjunto online ou um perfil seu) e o que considerar: nacionais fixos, nacionais móveis e as datas do perfil. Em “Alterar” ficam também gerenciar perfis, importar conjuntos online e verificar atualizações.</dd>
@@ -5247,6 +5254,14 @@
         function _hojeZero() { const h = new Date(); h.setHours(0, 0, 0, 0); return h; }
         function _sincronizarTextoData() {
             const t = document.getElementById('dataInicioTxt');
+            if (DP.aberto && !(t && t._digitando)) {
+                const d = _dataDoCampo();
+                if (d) {
+                    const dir = Math.sign((d.getFullYear() * 12 + d.getMonth()) - (DP.ver.getFullYear() * 12 + DP.ver.getMonth()));
+                    DP.foco = d; DP.ver = new Date(d.getFullYear(), d.getMonth(), 1); DP.modo = 'dias';
+                    setTimeout(() => _renderSeletorData(dir ? { slide: dir } : null), 0);
+                } else setTimeout(() => _renderSeletorData(), 0);
+            }
             if (!t || t._digitando) return;
             const v = document.getElementById('dataInicio').value;
             t.value = v ? v.split('-').reverse().join('/') : '';
@@ -5306,9 +5321,22 @@
                     if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) { _navSeletorData(dx < 0 ? 1 : -1); el._deslizou = Date.now(); }
                 }, { passive: true });
                 el.addEventListener('click', e => { if (Date.now() - (el._deslizou || 0) < 400) { e.stopPropagation(); e.preventDefault(); } }, true);
+                // Roda do mouse: sobre o ano troca o ano; sobre o mês, o mês; nas grades de meses e anos, o período
+                let acum = 0;
+                el.addEventListener('wheel', e => {
+                    if (!(e.target instanceof Element)) return;
+                    const noAno = e.target.closest('.dp-t-ano, .dp-titulo-ano'), noTitulo = e.target.closest('.dp-titulo'), naGrade = e.target.closest('.dp-meses');
+                    if (!noAno && !noTitulo && !naGrade) return;
+                    e.preventDefault();
+                    acum += Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+                    if (Math.abs(acum) < (e.deltaMode === 1 ? 1 : 40)) return;
+                    const dir = acum > 0 ? 1 : -1; acum = 0;
+                    _navSeletorData(dir, DP.modo === 'dias' && !!noAno);
+                }, { passive: false });
                 campo.appendChild(el);
             }
             const sel = _dataDoCampo(), base = sel || _hojeZero();
+            if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => { if (DP.aberto) { el.dataset.fonteMedida = ''; _centrarDigitosSeletor(el); } });
             DP.aberto = true; DP.modo = 'dias'; DP.foco = base; DP.ver = new Date(base.getFullYear(), base.getMonth(), 1);
             el.hidden = false;
             document.getElementById('btnSeletorData').setAttribute('aria-expanded', 'true');
@@ -5326,13 +5354,26 @@
             const b = document.getElementById('btnSeletorData'); if (b) b.setAttribute('aria-expanded', 'false');
             if (focarCampo && !matchMedia('(pointer: coarse)').matches) { const t = document.getElementById('dataInicioTxt'); if (t) t.focus(); }
         }
-        function _navSeletorData(dir) {
-            if (DP.modo === 'meses') DP.ver = new Date(DP.ver.getFullYear() + dir, DP.ver.getMonth(), 1);
-            else { DP.ver = new Date(DP.ver.getFullYear(), DP.ver.getMonth() + dir, 1); DP.foco = new Date(DP.ver.getFullYear(), DP.ver.getMonth(), Math.min(DP.foco.getDate(), new Date(DP.ver.getFullYear(), DP.ver.getMonth() + 1, 0).getDate())); }
-            _renderSeletorData();
+        function _ajustarFocoAoMes() { DP.foco = new Date(DP.ver.getFullYear(), DP.ver.getMonth(), Math.min(DP.foco.getDate(), new Date(DP.ver.getFullYear(), DP.ver.getMonth() + 1, 0).getDate())); }
+        // dir: ±1. Em dias troca o mês; em meses, o ano; em anos, a dúzia de anos. "ano: true" troca o ano em qualquer modo.
+        function _navSeletorData(dir, ano) {
+            const v = DP.ver;
+            if (DP.modo === 'anos') DP.ver = new Date(v.getFullYear() + 12 * dir, v.getMonth(), 1);
+            else if (DP.modo === 'meses' || ano) DP.ver = new Date(v.getFullYear() + dir, v.getMonth(), 1);
+            else DP.ver = new Date(v.getFullYear(), v.getMonth() + dir, 1);
+            _ajustarFocoAoMes();
+            _renderSeletorData({ slide: dir });
         }
-        function _modoSeletorData(modo) { DP.modo = modo; _renderSeletorData(); const el = document.querySelector(modo === 'meses' ? '#dataSeletor .dp-m.on' : '#dataSeletor .dp-d[tabindex="0"]'); if (el && !matchMedia('(pointer: coarse)').matches) el.focus(); }
-        function _mesSeletorData(m) { DP.ver = new Date(DP.ver.getFullYear(), m, 1); DP.foco = new Date(DP.ver.getFullYear(), m, Math.min(DP.foco.getDate(), new Date(DP.ver.getFullYear(), m + 1, 0).getDate())); _modoSeletorData('dias'); }
+        const _NIVEL_DP = { dias: 0, meses: 1, anos: 2 };
+        function _modoSeletorData(modo) {
+            const sobe = _NIVEL_DP[modo] > _NIVEL_DP[DP.modo];
+            DP.modo = modo;
+            _renderSeletorData({ zoom: sobe ? 'sai' : 'entra' });
+            const el = document.querySelector(modo === 'anos' ? '#dataSeletor .dp-m.on' : modo === 'meses' ? '#dataSeletor .dp-m.on' : '#dataSeletor .dp-d[tabindex="0"]');
+            if (el && !matchMedia('(pointer: coarse)').matches) el.focus();
+        }
+        function _mesSeletorData(m) { DP.ver = new Date(DP.ver.getFullYear(), m, 1); _ajustarFocoAoMes(); _modoSeletorData('dias'); }
+        function _anoSeletorData(a) { DP.ver = new Date(a, DP.ver.getMonth(), 1); _ajustarFocoAoMes(); _modoSeletorData('meses'); }
         function _escolherDiaSeletor(iso) { definirDataInicio(new Date(iso + 'T00:00:00')); fecharSeletorData(true); }
         function _infoSeletorData(iso) {
             const info = document.getElementById('dpInfo');
@@ -5342,19 +5383,23 @@
             const nome = t ? (obterNomeFeriado(d) || 'Feriado') : (w === 0 || w === 6) ? 'fim de semana' : '';
             info.innerHTML = `${t ? `<i class="${t === 'personalizado' ? 'per' : 'nac'}"></i>` : ''}<span><b>${d.getDate()} ${MESES_ABREV[d.getMonth()]}, ${DIAS_CURTOS[w]}</b>${nome ? ' · ' + escapeHtml(nome) : ''}</span>`;
         }
-        function _renderSeletorData() {
+        function _renderSeletorData(anim) {
             const el = document.getElementById('dataSeletor');
             if (!el) return;
             const v = DP.ver, ano = v.getFullYear(), mes = v.getMonth(), hoje = _hojeZero(), sel = _dataDoCampo();
             const seta = dir => `<button type="button" class="dp-seta" onclick="_navSeletorData(${dir})" aria-label="${DP.modo === 'meses' ? (dir < 0 ? 'Ano anterior' : 'Próximo ano') : (dir < 0 ? 'Mês anterior' : 'Próximo mês')}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="${dir < 0 ? '15 18 9 12 15 6' : '9 18 15 12 9 6'}"/></svg></button>`;
             const chev = cima => `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${cima ? 'm6 15 6-6 6 6' : 'm6 9 6 6 6-6'}"/></svg>`;
             let titulo, corpo;
-            if (DP.modo === 'meses') {
-                titulo = `<button type="button" class="dp-titulo" onclick="_modoSeletorData('dias')" aria-label="Voltar aos dias">${ano}${chev(true)}</button>`;
+            if (DP.modo === 'anos') {
+                const ini = ano - 6, anos = Array.from({ length: 12 }, (_, i) => ini + i); // o ano em uso fica no meio
+                titulo = `<button type="button" class="dp-titulo" onclick="_modoSeletorData('meses')" aria-label="Voltar aos meses">${anos[0]} <span>–</span> ${anos[11]}${chev(true)}</button>`;
+                corpo = '<div class="dp-meses dp-anos">' + anos.map(a => `<button type="button" class="dp-m${sel && sel.getFullYear() === a ? ' sel' : ''}${a === ano ? ' on' : ''}${hoje.getFullYear() === a ? ' hoje' : ''}" onclick="_anoSeletorData(${a})">${a}</button>`).join('') + '</div>';
+            } else if (DP.modo === 'meses') {
+                titulo = `<button type="button" class="dp-titulo dp-titulo-ano" onclick="_modoSeletorData('anos')" aria-label="Escolher o ano (ou role a roda do mouse)">${ano}${chev(false)}</button>`;
                 corpo = '<div class="dp-meses">' + MESES_ABREV.map((m, i) => `<button type="button" class="dp-m${sel && sel.getFullYear() === ano && sel.getMonth() === i ? ' sel' : ''}${i === mes ? ' on' : ''}${hoje.getFullYear() === ano && hoje.getMonth() === i ? ' hoje' : ''}" onclick="_mesSeletorData(${i})">${m}</button>`).join('') + '</div>';
             } else {
                 const nome = MESES_PT[mes].charAt(0).toUpperCase() + MESES_PT[mes].slice(1);
-                titulo = `<button type="button" class="dp-titulo" onclick="_modoSeletorData('meses')" aria-label="Escolher mês e ano">${nome} <span>${ano}</span>${chev(false)}</button>`;
+                titulo = `<button type="button" class="dp-titulo" onclick="_modoSeletorData('meses')" aria-label="Escolher mês e ano"><b class="dp-t-mes">${nome}</b> <span class="dp-t-ano" title="Role a roda do mouse para trocar o ano">${ano}</span>${chev(false)}</button>`;
                 const ini = new Date(ano, mes, 1).getDay(), nd = new Date(ano, mes + 1, 0).getDate();
                 let dias = '';
                 for (let i = 0; i < ini; i++) dias += '<span aria-hidden="true"></span>';
@@ -5370,10 +5415,40 @@
                 corpo = `<div class="dp-sem" aria-hidden="true">${['D', 'S', 'T', 'Q', 'Q', 'S', 'S'].map(x => `<span>${x}</span>`).join('')}</div><div class="dp-dias">${dias}</div>`;
                 el.dataset.legenda = [temPer && '<span class="dp-leg"><i class="per"></i>Do perfil</span>', temNac && '<span class="dp-leg"><i class="nac"></i>Nacional</span>', '<span class="dp-leg"><i class="hoje"></i>Hoje</span>'].filter(Boolean).join('') + '<span class="dp-leg-dica">nome ao passar o mouse</span>';
             }
-            el.innerHTML = `<div class="dp-cab">${seta(-1)}${titulo}${seta(1)}</div>${corpo}` +
+            el.innerHTML = `<div class="dp-cab">${seta(-1)}${titulo}${seta(1)}</div><div class="dp-corpo">${corpo}</div>` +
                 (DP.modo === 'dias' ? `<div class="dp-info" id="dpInfo" aria-live="polite">${el.dataset.legenda}</div>` : '') +
                 `<div class="dp-pe"><button type="button" onclick="setDataHoje(); fecharSeletorData(true)">Hoje</button><button type="button" class="dp-limpar" onclick="definirDataInicio(null); fecharSeletorData(true)">Limpar</button></div>`;
             const info = document.getElementById('dpInfo'); if (info) info.dataset.legenda = el.dataset.legenda;
+            _centrarDigitosSeletor(el);
+            // Animações: deslize ao trocar o período, aproximação ao trocar de nível
+            const corpoEl = el.querySelector('.dp-corpo'), tit = el.querySelector('.dp-titulo');
+            if (anim && corpoEl && corpoEl.animate && !_reduzirMovimento()) {
+                const ease = 'cubic-bezier(0.2, 0.8, 0.2, 1)';
+                if (anim.slide) {
+                    corpoEl.animate([{ opacity: 0.25, transform: `translateX(${anim.slide * 16}px)` }, { opacity: 1, transform: 'none' }], { duration: 240, easing: ease });
+                    if (tit) tit.animate([{ opacity: 0.3, transform: `translateY(${anim.slide * -3}px)` }, { opacity: 1, transform: 'none' }], { duration: 200, easing: ease });
+                } else if (anim.zoom) {
+                    corpoEl.animate([{ opacity: 0, transform: `scale(${anim.zoom === 'sai' ? 1.06 : 0.94})` }, { opacity: 1, transform: 'none' }], { duration: 220, easing: ease });
+                    if (tit) tit.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: ease });
+                }
+            }
+        }
+        // Centra os algarismos no círculo pela fonte que o navegador está usando de verdade
+        // (Inter, Segoe UI, San Francisco… cada uma tem a linha de base num lugar)
+        function _centrarDigitosSeletor(el) {
+            const b = el.querySelector('.dp-d b');
+            if (!b) return;
+            const cs = getComputedStyle(b), fonte = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+            if (el.dataset.fonteMedida === fonte) return;
+            try {
+                const ctx = (_centrarDigitosSeletor.c || (_centrarDigitosSeletor.c = document.createElement('canvas'))).getContext('2d');
+                ctx.font = fonte;
+                const m = ctx.measureText('0123456789');
+                if (m.fontBoundingBoxAscent === undefined) return;
+                const ajuste = ((m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) - (m.fontBoundingBoxAscent - m.fontBoundingBoxDescent)) / 2;
+                el.style.setProperty('--dp-ajuste', Math.max(-4, Math.min(4, ajuste)).toFixed(2) + 'px');
+                el.dataset.fonteMedida = fonte;
+            } catch (e) { /* sem canvas: fica sem ajuste */ }
         }
         function _focarDiaSeletor() { const b = document.querySelector('#dataSeletor .dp-d[tabindex="0"]'); if (b) b.focus(); }
         function _teclasSeletorData(e) {
@@ -5399,11 +5474,6 @@
                 else if (e.key === 'ArrowDown' && DP.aberto) { e.preventDefault(); _focarDiaSeletor(); }
                 else if (e.key === 'Tab' && DP.aberto) fecharSeletorData();
             });
-            // No toque, o campo abre o seletor (sem teclado por cima); no mouse, abre e deixa digitar
-            t.addEventListener('pointerdown', e => {
-                if (e.pointerType === 'touch' || e.pointerType === 'pen') { e.preventDefault(); if (!DP.aberto) abrirSeletorData(); }
-            });
-            t.addEventListener('click', () => { if (!DP.aberto && !matchMedia('(pointer: coarse)').matches) abrirSeletorData(); });
             _sincronizarTextoData();
         });
         document.addEventListener('pointerdown', e => {
