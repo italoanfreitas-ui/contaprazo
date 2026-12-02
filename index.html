@@ -165,7 +165,7 @@
         .pbd-nome { flex: 1; min-width: 0; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .pbd-traco { min-width: 40px; text-align: right; color: var(--cp-faint); }
         .perfil-badge-dropdown-item .vg { min-width: 40px; }
-        .calc-pf .vg { margin-left: 4px; padding-left: 9px; border-left: 1px solid #e6eaf0; }
+        .calc-pf-vg { margin-left: -2px; font-weight: 500; color: var(--cp-faint); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
         .brand-conta {
             background: linear-gradient(135deg, var(--color-blue-500), var(--color-blue-600));
@@ -535,13 +535,6 @@
             body.sidebar-mode {
                 padding-left: 16px;
             }
-        }
-
-        /* Pills de tipos de feriado no formulário de cálculo */
-        .tipos-feriado-calc-group {
-            margin-bottom: 16px;
-            padding-top: 14px;
-            border-top: 1px solid #f3f4f6;
         }
 
         .btn {
@@ -3003,45 +2996,55 @@
         /* Mais opções */
         .calc-mais { border-top: 1px solid #eef1f5; }
         .calc-mais-cab {
-            display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 0; border: 0; background: none; cursor: pointer; text-align: left; font: inherit; border-radius: 8px;
+            display: flex; align-items: center; gap: 10px; width: 100%; padding: 14px 0 6px; border: 0; background: none; cursor: pointer; text-align: left; font: inherit; border-radius: 8px;
         }
         .calc-mais-cab:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--cp-focus); }
-        .calc-mais-t { flex: none; font-size: 0.8rem; font-weight: 650; color: var(--cp-text); }
-        .calc-mais-r { flex: 1; min-width: 0; font-size: 0.78rem; color: var(--cp-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .calc-mais-r b { font-weight: 600; color: var(--cp-ink); }
+        .calc-mais-t { flex: 1; min-width: 0; font-size: 0.86rem; font-weight: 650; color: var(--cp-ink); }
         .calc-mais-cab > svg { flex: none; color: #94a3b8; transition: transform 0.25s var(--cp-ease), color 0.18s var(--cp-ease); }
         .calc-mais-cab:hover > svg { color: var(--color-blue-600); }
         .calc-mais.aberto .calc-mais-cab > svg { transform: rotate(180deg); }
+        /* Perfil: sempre na 2ª linha, aberto ou fechado (troca sem abrir o bloco) */
+        .calc-mais-sub { display: flex; align-items: center; min-width: 0; padding: 0 0 13px; font-size: 0.8rem; color: var(--cp-muted); }
+        .calc-mais-pt { flex: none; width: 6px; height: 6px; margin: 0 9px 0 1px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 3px #dcfce7; }
+        .calc-mais-pt.vazio { background: #cbd5e1; box-shadow: 0 0 0 3px #f1f5f9; }
+        .calc-mais-tt { min-width: 0; margin-left: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .calc-mais.aberto .calc-mais-tt { display: none; }
         .calc-mais-corpo { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.28s var(--cp-ease); }
         .calc-mais.aberto .calc-mais-corpo { grid-template-rows: 1fr; }
         .calc-mais-corpo > div { display: grid; gap: 14px; min-width: 0; overflow: hidden; }
-        .calc-mais.aberto .calc-mais-corpo > div { padding: 2px 0 12px; }
+        .calc-mais.aberto .calc-mais-corpo > div { padding: 2px 0 14px; }
         .calc-mais:not(.aberto) .calc-mais-corpo > div { visibility: hidden; transition: visibility 0s 0.28s; }
-        .calc-fer-linha { display: flex; align-items: center; justify-content: space-between; gap: 10px 12px; flex-wrap: wrap; }
+        .calc-grupo { display: grid; gap: 8px; }
+        .calc-grupo + .calc-grupo { padding-top: 14px; border-top: 1px solid #f1f4f8; }
+        .calc-grupo-rot { display: flex; align-items: center; gap: 6px; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #94a3b8; }
+        .calc-grupo-rot .tooltip-icon { letter-spacing: 0; text-transform: none; }
         .calc-pf {
-            display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%; margin: -4px -6px; padding: 4px 6px; border: 0; border-radius: 8px; background: none; cursor: pointer;
-            font: inherit; font-size: 0.86rem; font-weight: 650; color: var(--cp-ink); transition: color 0.18s var(--cp-ease), background-color 0.18s var(--cp-ease);
+            display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%; margin: -4px 0 -4px -6px; padding: 4px 6px; border: 0; border-radius: 8px; background: none; cursor: pointer;
+            font: inherit; font-size: 0.8rem; font-weight: 650; color: var(--cp-ink); transition: color 0.18s var(--cp-ease), background-color 0.18s var(--cp-ease);
         }
-        .calc-pf .k { font-weight: 500; color: var(--cp-muted); }
+        .calc-pf.sem-perfil { font-weight: 550; color: var(--cp-muted); }
         .calc-pf-nome { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .calc-pf svg { flex: none; color: #94a3b8; }
         .calc-pf:hover { color: var(--color-blue-600); background: rgba(37, 99, 235, 0.06); }
         .calc-pf:hover svg { color: var(--color-blue-600); }
         .calc-pf:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--cp-focus); }
-        .calc-tipos { display: flex; gap: 6px; flex-wrap: wrap; }
+        /* Tipos de feriado: caixinha e texto, sem moldura */
+        .calc-tipos { display: flex; flex-wrap: wrap; gap: 2px 18px; }
         .calc-tog {
-            display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px 0 8px; border: 1px solid #bbe8cc; border-radius: 9px;
-            background: #effcf4; color: #166534; cursor: pointer; font: inherit; font-size: 0.78rem; font-weight: 600;
-            transition: background-color 0.18s var(--cp-ease), border-color 0.18s var(--cp-ease), color 0.18s var(--cp-ease), box-shadow 0.2s var(--cp-ease);
+            display: inline-flex; align-items: center; gap: 8px; margin-left: -2px; padding: 4px 2px; border: 0; border-radius: 6px;
+            background: none; color: var(--cp-text); cursor: pointer; font: inherit; font-size: 0.8rem; font-weight: 550;
+            transition: color 0.18s var(--cp-ease);
         }
         .calc-ck { display: grid; place-items: center; width: 16px; height: 16px; border-radius: 5px; border: 1.5px solid var(--color-green-600); background: var(--color-green-600); color: #fff; transition: background-color 0.18s var(--cp-ease), border-color 0.18s var(--cp-ease); }
         .calc-ck svg { transition: opacity 0.15s var(--cp-ease); }
-        .calc-tog.inativo { background: #fff; border-color: #e3e8ef; color: var(--cp-muted); }
+        .calc-tog.inativo { color: var(--cp-muted); }
         .calc-tog.inativo .calc-ck { background: #fff; border-color: #cbd5e1; }
         .calc-tog.inativo .calc-ck svg { opacity: 0; }
-        .calc-tog:hover { box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.1); }
-        .calc-tog:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--cp-focus); }
-        .calc-sw-linha { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 0.8rem; color: var(--cp-text); }
+        .calc-tog:hover { color: var(--color-blue-600); }
+        .calc-tog:hover .calc-ck { border-color: var(--color-blue-600); }
+        .calc-tog:not(.inativo):hover .calc-ck { border-color: var(--color-green-600); }
+        .calc-tog:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--cp-focus); }
+        .calc-sw-linha { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 30px; font-size: 0.8rem; color: var(--cp-text); }
         .calc-sw { flex: none; position: relative; width: 34px; height: 20px; padding: 0; border: 0; border-radius: 999px; background: #cbd5e1; cursor: pointer; transition: background-color 0.2s var(--cp-ease); }
         .calc-sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.25); transition: transform 0.2s var(--cp-ease); }
         .calc-sw.active { background: var(--color-green-600); }
@@ -3315,6 +3318,9 @@
         /* Feriados: número dentro de um círculo tingido (sem pontinhos) */
         .calendario-dia.feriado .dia-numero, .calendario-mini-dia.feriado .dia-numero { background: var(--cp-nac-soft); color: #be123c; font-weight: 650; }
         .calendario-dia.feriado-personalizado .dia-numero, .calendario-mini-dia.feriado-personalizado .dia-numero { background: var(--cp-per-soft); color: #7e22ce; font-weight: 650; }
+        /* A data informada num feriado: o anel não apaga a cor do feriado */
+        .calendario-dia.feriado.dia-inicio .dia-numero, .calendario-dia.feriado.dia-publicacao .dia-numero { background: var(--cp-nac-soft); color: #be123c !important; }
+        .calendario-dia.feriado-personalizado.dia-inicio .dia-numero, .calendario-dia.feriado-personalizado.dia-publicacao .dia-numero { background: var(--cp-per-soft); color: #7e22ce !important; }
         .calendario-dia.feriado[onclick]:hover .dia-numero { background: #fbd0d9; }
         .calendario-dia.feriado-personalizado[onclick]:hover .dia-numero { background: #e6d6ff; }
         /* Faixa do período */
@@ -3362,6 +3368,7 @@
 
         /* Vários meses lado a lado */
         .calendario-multi-meses { display: grid; gap: 16px; }
+        #calendarioGrid { touch-action: pan-y pinch-zoom; }
         .calendario-multi-meses.meses-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .calendario-multi-meses.meses-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
         .mes-container { min-width: 0; }
@@ -3404,6 +3411,7 @@
         .cl-nac { background: #fde4e9; box-shadow: inset 0 0 0 1.5px #fb7185; }
         .cl-per { background: #f1e8ff; box-shadow: inset 0 0 0 1.5px #c084fc; }
         .cl-ini { background: #fff; box-shadow: inset 0 0 0 2px var(--color-green-600); border-radius: 50% !important; }
+        .cal-legenda .cl-pub { background: #fff !important; outline: 1.5px dashed #22c55e; outline-offset: -1.5px; }
         .cl-fim { background: var(--gradient-primary); border-radius: 50% !important; }
         .cl-hoje { background: #e8f0ff; box-shadow: inset 0 0 0 1.5px #93b4f5; border-radius: 50% !important; }
         .cal-dica { margin: 8px 0 0; font-size: 0.7rem; color: var(--cp-faint); }
@@ -3472,6 +3480,7 @@
         .btn-nuvem[data-estado="novidade"] .bn-ic::after { content: ""; position: absolute; top: -3px; right: -4px; width: 8px; height: 8px; border-radius: 50%; background: var(--color-blue-600); box-shadow: 0 0 0 2px #fff; }
         .calc-mais-linha { display: flex; align-items: center; gap: 6px; }
         .calc-mais-linha .calc-mais-cab { flex: 1; min-width: 0; }
+        .calc-mais-linha .calc-nv { margin-top: 8px; }
         .calc-nv { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 1px solid transparent; border-radius: 9px; background: none; color: #94a3b8; cursor: pointer; transition: color 0.18s var(--cp-ease), background-color 0.18s var(--cp-ease); }
         .calc-nv:hover { color: var(--color-blue-600); background: rgba(37, 99, 235, 0.06); }
         .calc-nv:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--cp-focus); }
@@ -3768,22 +3777,22 @@
                         <div class="calc-mais" id="calcMais">
                             <div class="calc-mais-linha">
                             <button type="button" class="calc-mais-cab" onclick="alternarMaisOpcoes()" aria-expanded="false" aria-controls="calcMaisCorpo">
-                                <span class="calc-mais-t">Mais opções</span><span class="calc-mais-r" id="calcMaisResumo"></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                                <span class="calc-mais-t">Mais opções</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                             </button>
                             <button type="button" id="btnImportarOnlineCalculo" class="calc-nv btn-nuvem" onclick="acaoBotaoNovidades(this)" title="Conjuntos de feriados online: verificar atualizações" aria-label="Verificar atualizações dos conjuntos de feriados"><span class="bn-ic" aria-hidden="true"><svg class="bn-nuvem" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 18.1A5 5 0 0 0 18 9h-1.3A8 8 0 1 0 3 16.3"/><path d="m8 17 4 4 4-4M12 12v9"/></svg><svg class="bn-giro" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-6.2-8.6"/></svg><svg class="bn-ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></button>
                             </div>
+                            <div class="calc-mais-sub tipos-feriado-calc-group"><i class="calc-mais-pt" id="calcMaisPonto" aria-hidden="true"></i><button type="button" class="calc-pf" id="perfilCalculoBtn" onclick="toggleBadgeDropdown(this)" title="Trocar o perfil de feriados"><span class="calc-pf-nome" id="perfilCalculoNome">Nenhum</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><span class="calc-mais-tt" id="calcMaisTipos"></span></div>
                             <div class="calc-mais-corpo" id="calcMaisCorpo"><div>
-                                <div class="calc-campo tipos-feriado-calc-group">
-                                    <span class="calc-lb">Feriados considerados <span class="tooltip-icon" tabindex="0" aria-label="Ajuda sobre feriados">?<span class="tooltip-box">Defina quais tipos de feriado devem ser considerados no cálculo e no calendário.<br><br><strong>Fixos:</strong> feriados nacionais de data fixa (Natal, Independência etc.).<br><strong>Móveis:</strong> Carnaval, Páscoa, Corpus Christi.<br><strong>Personalizados:</strong> feriados locais e conjuntos importados.</span></span></span>
-                                    <div class="calc-fer-linha">
-                                        <button type="button" class="calc-pf" id="perfilCalculoBtn" onclick="toggleBadgeDropdown(this)" title="Trocar o perfil de feriados"><span class="k">Perfil</span><span class="calc-pf-nome" id="perfilCalculoNome">Nenhum</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-                                        <div class="calc-tipos">
+                                <div class="calc-grupo tipos-feriado-calc-group">
+                                    <span class="calc-grupo-rot">Tipos de feriado <span class="tooltip-icon" tabindex="0" aria-label="Ajuda sobre feriados">?<span class="tooltip-box">Defina quais tipos de feriado devem ser considerados no cálculo e no calendário.<br><br><strong>Fixos:</strong> feriados nacionais de data fixa (Natal, Independência etc.).<br><strong>Móveis:</strong> Carnaval, Páscoa, Corpus Christi.<br><strong>Personalizados:</strong> feriados locais e conjuntos importados.</span></span></span>
+                                    <div class="calc-tipos">
                                             <button type="button" class="calc-tog" id="rowFixos" onclick="toggleFeriados('fixos')" aria-pressed="true" title="Feriados nacionais fixos (Natal, Independência etc.)"><span class="calc-ck" id="switchFixos"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>Fixos</button>
                                             <button type="button" class="calc-tog" id="rowMoveis" onclick="toggleFeriados('moveis')" aria-pressed="true" title="Feriados móveis (Carnaval, Paixão de Cristo, Corpus Christi)"><span class="calc-ck" id="switchMoveis"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>Móveis</button>
                                             <button type="button" class="calc-tog" id="rowPersonalizados" onclick="toggleFeriados('personalizados')" aria-pressed="true" title="Feriados personalizados e conjuntos importados"><span class="calc-ck" id="switchPersonalizados"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>Personalizados</button>
                                         </div>
-                                    </div>
                                 </div>
+                                <div class="calc-grupo">
+                                    <span class="calc-grupo-rot">Calendário e detalhamento</span>
                                 <div class="calc-sw-linha">
                                     <span id="lblNavegarPeriodo">Mostrar o período no calendário depois de calcular</span>
                                     <button type="button" class="calc-sw" id="switchNavegarPeriodo" role="switch" aria-checked="false" aria-labelledby="lblNavegarPeriodo" onclick="toggleNavegarPeriodo()"></button>
@@ -3791,6 +3800,7 @@
                                 <div class="calc-sw-linha">
                                     <span id="lblExplicarAlteracoes">Explicar alterações de atos no detalhamento <span class="tooltip-icon" tabindex="0" aria-label="Ajuda sobre alterações de atos">?<span class="tooltip-box">Quando um decreto ou portaria muda uma data do conjunto, o cálculo usa a versão em vigor na data informada. Ligado, o detalhamento diz qual ato mudou cada data e desde quando.</span></span></span>
                                     <button type="button" class="calc-sw" id="switchExplicarAlteracoes" role="switch" aria-checked="false" aria-labelledby="lblExplicarAlteracoes" onclick="toggleExplicarAlteracoes()"></button>
+                                </div>
                                 </div>
                             </div></div>
                         </div>
@@ -3851,6 +3861,7 @@
                 <span><i class="cl-nac"></i>Feriado nacional</span>
                 <span><i class="cl-per"></i>Feriado do perfil</span>
                 <span><i class="cl-ini"></i><span id="legendaDataInicio">Data informada</span></span>
+                <span id="legendaPublicacao" hidden><i class="cl-pub"></i>Publicação</span>
                 <span><i class="cl-fim"></i>Prazo final</span>
                 <span><i class="cl-hoje"></i>Hoje</span>
             </div>
@@ -4049,7 +4060,7 @@
                         <div class="pg-topo pg-topo-grande"><div class="calc-rotulo">Calendário</div><h3 class="aj-tit">Usar o calendário</h3></div>
                         <dl class="aj-lista">
                             <dt>Faixa do prazo</dt><dd>Depois de calcular, o período aparece como uma faixa verde do 1º dia ao prazo final. A data informada tem um anel verde e o prazo final, um círculo em degradê.</dd>
-                            <dt>Vistas</dt><dd>Mês, Bimestre e Ano. As setas mudam o período e “Hoje”, no painel, volta ao mês atual.</dd>
+                            <dt>Vistas</dt><dd>Mês, Bimestre e Ano. As setas mudam o período (no celular, também dá para deslizar o dedo para os lados) e “Hoje”, no painel, volta ao mês atual.</dd>
                             <dt>Marcar datas</dt><dd>Clique em um dia útil para marcá-lo (ou desmarcá-lo) como data sua no perfil em uso. O perfil e o período que ele cobre aparecem no painel do topo.</dd>
                             <dt>Pé do calendário</dt><dd><b>Conjuntos</b> verifica atualizações dos conjuntos online com um clique (o ponto azul avisa quando há novidade), <b>Perfis</b> abre o modal de perfis e <b>Mais</b> reúne o Editor de Feriados, importar, exportar, verificar atualizações e limpar as datas suas. Quando você marca datas no calendário, aparece ali o aviso para salvá-las no perfil.</dd>
                         </dl>
@@ -4944,14 +4955,15 @@
             const nome = document.getElementById('perfilCalculoNome');
             if (!nome) return;
             const perfil = perfilAtivoId ? perfisData.find(p => p.id === perfilAtivoId) : null;
-            nome.textContent = perfil ? perfil.nome : 'Nenhum';
+            nome.textContent = perfil ? perfil.nome : 'Sem perfil de feriados';
             // Vigência do conjunto à direita do nome, depois de um filete
             const btn = document.getElementById('perfilCalculoBtn');
             if (btn) {
-                let vg = btn.querySelector('.vg');
-                const html = _htmlVigenciaPerfil(perfil);
+                let vg = btn.querySelector('.calc-pf-vg');
                 if (vg) vg.remove();
-                if (html) btn.querySelector('svg').insertAdjacentHTML('beforebegin', html);
+                const cob = _coberturaPerfil(perfil);
+                if (cob) btn.querySelector('svg').insertAdjacentHTML('beforebegin', `<span class="calc-pf-vg">· ${cob.de.slice(0, 4) === cob.ate.slice(0, 4) ? cob.ate.slice(0, 4) : `${cob.de.slice(0, 4)}–${cob.ate.slice(2, 4)}`}</span>`);
+                btn.classList.toggle('sem-perfil', !perfil);
             }
             atualizarResumoMaisOpcoes();
         }
@@ -6657,12 +6669,13 @@
             try { localStorage.setItem('contaprazo_mais_opcoes', abre ? '1' : '0'); } catch (e) { /* sem armazenamento */ }
         }
         function atualizarResumoMaisOpcoes() {
-            const el = document.getElementById('calcMaisResumo');
+            const el = document.getElementById('calcMaisTipos');
             if (!el) return;
             const perfil = perfilAtivoId ? perfisData.find(p => p.id === perfilAtivoId) : null;
+            const pt = document.getElementById('calcMaisPonto'); if (pt) pt.classList.toggle('vazio', !perfil);
             const tipos = [feriadosFixosAtivos && 'fixos', feriadosMoveisAtivos && 'móveis', feriadosPersonalizadosAtivos && 'personalizados'].filter(Boolean);
             const t = tipos.length === 3 ? 'todos os feriados' : tipos.length ? 'só ' + tipos.join(' e ') : 'nenhum feriado';
-            el.innerHTML = `Perfil <b>${escapeHtml(perfil ? perfil.nome : 'nenhum')}</b> · ${t}`;
+            el.textContent = '· ' + t;
         }
 
         function setDataHoje() {
@@ -7032,12 +7045,20 @@
             return `<div class="res-resumo-regra" tabindex="0" data-tooltip-html="${escapeHtml(dica).replace(/"/g, '&quot;')}" aria-label="Regra: ${escapeHtml(p ? p.titulo : 'personalizada')}"><small>Regra</small><strong>${escapeHtml(curto)} <span>· ${r.uteis ? 'úteis' : 'corridos'}</span></strong></div>`;
         }
 
+        // Disponibilização no DJe: diz por que a publicação caiu em tal dia (feriado ou fim de semana na data informada)
+        function _notaDisponibilizacao(D, dia) {
+            const tipo = getTipoFeriado(D.ini);
+            const motivo = tipo ? `, feriado (${escapeHtml(obterNomeFeriado(D.ini) || 'feriado')})` : ehFimDeSemana(D.ini) ? ', fim de semana' : '';
+            const d1 = (D.dias.find(x => x.contado) || {}).data;
+            return `Disponibilizado no DJe em ${dia(D.ini)}${motivo}. Considera-se publicado no 1º dia útil seguinte, ${dia(D.publicacao)}, e a contagem começa ${d1 ? `em ${dia(d1)}` : 'no dia útil seguinte'} (Lei 11.419/2006, art. 4º, §§ 3º e 4º).`;
+        }
+
         function _renderNotaD(D, extra) {
             const r = D.regra || {};
             const dia = d => `<strong>${ddmm(d)} (${DIAS_CURTOS[d.getDay()]})</strong>`;
             let t;
             if (r.ini === 'disp' && D.publicacao) {
-                t = `Disponibilizado no DJe em ${dia(D.ini)}; considera-se publicado em ${dia(D.publicacao)}, e a contagem começa no dia útil seguinte (Lei 11.419/2006, art. 4º, §§ 3º e 4º).`;
+                t = _notaDisponibilizacao(D, dia);
             } else if (r.ini === 'inc') {
                 t = 'O dia informado conta como dia 1 do prazo (Código Penal, art. 10)' +
                     (r.uteis && formatarDataCompleta(D.dias[0].data) !== formatarDataCompleta(D.ini) ? '; como não é dia útil, a contagem começou no próximo dia útil' : '') + '.';
@@ -7547,6 +7568,31 @@
             saida.finished.then(() => { if (_saidaGrade !== saida) return; _saidaGrade = null; trocar(); saida.cancel(); }, () => {});
         }
 
+        // Celular: deslizar o dedo para os lados troca o período, como as setas
+        (function () {
+            let x0 = null, y0 = 0, t0 = 0, ultimo = 0;
+            const grade = () => document.getElementById('calendarioGrid');
+            document.addEventListener('touchstart', e => {
+                const g = grade();
+                if (!g || e.touches.length !== 1 || !g.contains(e.target)) { x0 = null; return; }
+                x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now();
+            }, { passive: true });
+            document.addEventListener('touchcancel', () => { x0 = null; }, { passive: true });
+            document.addEventListener('touchend', e => {
+                if (x0 === null) return;
+                const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
+                // Só gesto horizontal e decidido: não atrapalha a rolagem da página nem o toque num dia
+                if (Date.now() - t0 > 800 || Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+                ultimo = Date.now();
+                mudarMes(dx < 0 ? 1 : -1);
+            }, { passive: true });
+            // O toque que terminou o deslize não marca o dia
+            document.addEventListener('click', e => {
+                const g = grade();
+                if (Date.now() - ultimo < 450 && g && g.contains(e.target)) { e.stopPropagation(); e.preventDefault(); }
+            }, true);
+        })();
+
         // Leva o calendário até uma data (trocando de mês, ou de ano na vista Ano) e chama o olho para ela
         function irParaData(dataStr) {
             const alvo = new Date(dataStr + 'T00:00:00');
@@ -7734,6 +7780,16 @@
             atualizarInfoPeriodoCalendario();
             atualizarPainelCalendario();
             atualizarMetaPerfil();
+            atualizarLegendaCalendario();
+        }
+
+        // Legenda: a data informada leva o nome do rótulo escolhido; "Publicação" só quando o anel tracejado aparece
+        function atualizarLegendaCalendario() {
+            const ini = document.getElementById('legendaDataInicio'), pub = document.getElementById('legendaPublicacao');
+            if (!ini) return;
+            const r = rotuloDataInformada().replace(/^Data da |^Data de (?!início)/, '');
+            ini.textContent = r.charAt(0).toUpperCase() + r.slice(1);
+            if (pub) pub.hidden = !(infoCalculo && infoCalculo.publicacao && dataFinal);
         }
 
         // Painel do cabeçalho: prazo (início, duração, prazo final), Hoje, perfil, regra e feriados
@@ -9861,7 +9917,7 @@
 
             // Nota
             let nota;
-            if (r.ini === 'disp' && D.publicacao) nota = `Disponibilizado no DJe em ${dia(D.ini)}; considera-se publicado em ${dia(D.publicacao)}, e a contagem começa no dia útil seguinte (Lei 11.419/2006, art. 4º, §§ 3º e 4º).`;
+            if (r.ini === 'disp' && D.publicacao) nota = _notaDisponibilizacao(D, dia);
             else if (r.ini === 'inc') nota = 'O dia informado conta como dia 1 do prazo (Código Penal, art. 10).';
             else if (D.inicioAdiado) nota = `Intimação em ${dia(D.ini)}; a contagem começa no 1º dia útil seguinte, ${dia(D.inicioAdiado)} (Súmula 310 do STF).`;
             else if (D.uteis) nota = (_regraPorOpcoes(r) || {}).id === 'uc' ? 'O dia informado não conta: o dia 1 é o próximo dia útil.' : 'O dia da intimação/publicação não conta: o dia 1 é o próximo dia útil.';
