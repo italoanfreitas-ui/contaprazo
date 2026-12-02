@@ -3773,12 +3773,16 @@
         .agenda-toolbar .agenda-busca { margin: 0; }
         .aj-perigo-linha .btn { flex: none; }
     
-        /* Recesso forense no calendário (mesma textura da régua do resultado); feriados e marcos ficam por cima */
+        /* Suspensão de prazos (20/12 a 20/1) no calendário, com a textura da régua; marcos ficam por cima */
         :is(.calendario-dia, .calendario-mini-dia).recesso:not(.feriado):not(.feriado-personalizado):not(.dia-final):not(.dia-inicio):not(.dia-publicacao):not(.dia-hoje) .dia-numero {
             background: repeating-linear-gradient(135deg, #fde7b0 0 2px, #fffbeb 2px 5px); color: #b45309; box-shadow: inset 0 0 0 1px rgba(217, 119, 6, 0.22);
         }
         .calendario-dia.recesso.fim-semana:not(.feriado):not(.feriado-personalizado) .dia-numero { color: #d29b5c; }
         .cal-legenda .cl-rec { background: repeating-linear-gradient(135deg, #f59e0b 0 2px, #fef3c7 2px 4px) !important; border: 0 !important; }
+    
+        .dp-d.rec b { background: repeating-linear-gradient(135deg, #fde7b0 0 2px, #fffbeb 2px 5px); color: #b45309; font-weight: 650; box-shadow: inset 0 0 0 1px rgba(217, 119, 6, 0.22); }
+        .dp-d.rec:hover b, .dp-d.rec:focus-visible b { background: #fde7b0; }
+        .dp-info i.rec { background: repeating-linear-gradient(135deg, #f59e0b 0 2px, #fef3c7 2px 4px); }
     </style>
     <!-- Biblioteca html-to-image para exportação de PNG -->
     <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.min.js"></script>
@@ -3923,7 +3927,7 @@
                         </div>
 
                         <div class="calc-campo fer-group tipos-feriado-calc-group">
-                            <span class="calc-lb" id="lblFeriados">Feriados e suspensões <span class="tooltip-icon" tabindex="0" aria-label="Ajuda sobre feriados e suspensões">?<span class="tooltip-box">Os dias que a contagem pula além dos fins de semana: feriados, pontos facultativos, recesso e suspensões de expediente.<br><br><strong>Perfil:</strong> um conjunto online (tribunal, prefeitura) ou um perfil seu.<br><strong>Nacionais fixos e móveis:</strong> valem em qualquer perfil; desligue se o conjunto já os traz.</span></span></span>
+                            <span class="calc-lb" id="lblFeriados">Feriados e suspensões <span class="tooltip-icon" tabindex="0" aria-label="Ajuda sobre feriados e suspensões">?<span class="tooltip-box">Os dias que a contagem pula além dos fins de semana: feriados, pontos facultativos, recesso forense do tribunal e suspensões de expediente.<br><br><strong>Perfil:</strong> um conjunto online (tribunal, prefeitura) ou um perfil seu.<br><strong>Nacionais fixos e móveis:</strong> valem em qualquer perfil; desligue se o conjunto já os traz.</span></span></span>
                             <button type="button" class="regra-campo fer-campo" id="ferCampo" onclick="alternarMenuFeriados()" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="lblFeriados ferCampoTxt">
                                 <span class="regra-campo-ic fer-ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v9a2 2 0 0 0 2 2h5M4 10V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3H4zM8 3v4M16 3v4"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></span>
                                 <span class="regra-campo-txt" id="ferCampoTxt"><strong>Sem perfil</strong><small>Feriados nacionais</small></span>
@@ -4021,7 +4025,7 @@
                 <span><i class="cl-per"></i>Data do perfil</span>
                 <span><i class="cl-ini"></i><span id="legendaDataInicio">Data informada</span></span>
                 <span id="legendaPublicacao" hidden><i class="cl-pub"></i>Publicação</span>
-                <span id="legendaRecesso" hidden><i class="cl-rec"></i>Recesso forense</span>
+                <span id="legendaRecesso" hidden><i class="cl-rec"></i>Suspensão de prazos</span>
                 <span><i class="cl-fim"></i>Prazo final</span>
                 <span><i class="cl-hoje"></i>Hoje</span>
             </div>
@@ -4130,7 +4134,7 @@
                     <p class="calc-sub">Guia rápido de cada tela e respostas às dúvidas mais comuns.</p>
                 </div>
                 <div class="aj-busca-linha">
-                    <label class="aj-busca" for="ajBusca"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="ajBusca" placeholder="Buscar na ajuda: recesso, vigência, agenda…" autocomplete="off" oninput="buscarAjuda(this.value)"></label>
+                    <label class="aj-busca" for="ajBusca"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="ajBusca" placeholder="Buscar na ajuda: suspensão, vigência, agenda…" autocomplete="off" oninput="buscarAjuda(this.value)"></label>
                     <select class="aj-ir" id="ajIr" aria-label="Ir para a seção" onchange="irParaAjuda(this.value); this.value = ''"><option value="">Ir para…</option></select>
                 </div>
                 <p class="aj-busca-info" id="ajBuscaInfo" aria-live="polite" hidden></p>
@@ -4157,7 +4161,7 @@
                             <dt>Data informada</dt><dd>O nome do campo segue a regra de contagem: data da publicação ou intimação, data de disponibilização ou data de início. A linha embaixo do campo mostra qual será o dia 1. O botão “Hoje” preenche a data atual.</dd>
                             <dt>Prazo</dt><dd>Quantos dias contar. Os atalhos 5, 10, 15 e 30 preenchem o campo; os botões − e + ajustam de um em um.</dd>
                             <dt>Data</dt><dd>Digite só os números (as barras entram sozinhas) ou clique no calendário do campo. No seletor, os dias do perfil aparecem em lilás e os nacionais em rosa; tocar no título abre os meses e, de novo, os anos; a roda do mouse sobre o ano troca o ano.</dd>
-                            <dt>Regra de contagem</dt><dd>Diz se os dias são úteis ou corridos, se o dia informado conta e se há recesso. Clique em “Alterar” para escolher outra regra.</dd>
+                            <dt>Regra de contagem</dt><dd>Diz se os dias são úteis ou corridos, se o dia informado conta e se há suspensão de prazos no fim de ano. Clique em “Alterar” para escolher outra regra.</dd>
                             <dt>Descrição</dt><dd>Opcional, para identificar o cálculo (ex.: “Contestação · Proc. 0001234-56”). Vira o título ao salvar na agenda e nos relatórios.</dd>
                             <dt>Feriados e suspensões</dt><dd>O perfil em uso (um conjunto online ou um perfil seu) e o que considerar: nacionais fixos, nacionais móveis e as datas do perfil. Em “Alterar” ficam também gerenciar perfis, importar conjuntos online e verificar atualizações.</dd>
                             <dt>Mais opções</dt><dd>Se o calendário deve ir até o período depois de calcular e se o detalhamento deve explicar as alterações de atos.</dd>
@@ -4169,7 +4173,7 @@
                         <p>Escolha a regra pela lei aplicável. Em todas, exceto no prazo penal material, <strong>o dia informado não conta</strong>: o dia 1 é o dia seguinte (ou o próximo dia útil, em dias úteis). “Dias úteis comuns” é a regra inicial.</p>
                         <div class="help-tabela-wrap">
                             <table class="help-tabela">
-                                <thead><tr><th>Regra</th><th>Dias</th><th>O dia informado</th><th>Recesso (20/12 a 20/01)</th></tr></thead>
+                                <thead><tr><th>Regra</th><th>Dias</th><th>O dia informado</th><th>Suspensão de prazos (20/12 a 20/01)</th></tr></thead>
                                 <tbody>
                                     <tr><td><strong>Dias úteis comuns</strong><br><small>sem regra processual</small></td><td>Úteis</td><td>Não conta</td><td>Não suspende</td></tr>
                                     <tr><td><strong>Dias corridos comuns</strong><br><small>sem regra processual</small></td><td>Corridos, sem prorrogar</td><td>Não conta</td><td>Não suspende</td></tr>
@@ -4180,12 +4184,13 @@
                                 </tbody>
                             </table>
                         </div>
-                        <p><strong>Personalizada:</strong> monte a sua combinação: dias úteis ou corridos, o que é o dia informado (e se ele conta), se suspende no recesso e, nos corridos, se prorroga e se começa no 1º dia útil. A regra fica salva e é gravada junto com o prazo na Minha Agenda.</p>
+                        <p><strong>Personalizada:</strong> monte a sua combinação: dias úteis ou corridos, o que é o dia informado (e se ele conta), se suspende os prazos no fim de ano e, nos corridos, se prorroga e se começa no 1º dia útil. A regra fica salva e é gravada junto com o prazo na Minha Agenda.</p>
                     </section>
 
-                    <section class="card aj-sec" id="aj-recesso" data-titulo="Recesso e publicação">
-                        <div class="pg-topo pg-topo-grande"><div class="calc-rotulo">Calculadora</div><h3 class="aj-tit">Recesso forense e publicação no DJe</h3></div>
-                        <p><strong>Recesso forense:</strong> nas regras que dizem “inclui recesso forense”, os dias de 20 de dezembro a 20 de janeiro não contam, mesmo sem perfil. A régua mostra esse trecho hachurado em âmbar e o detalhamento junta os dias numa linha por mês. Se o conjunto do tribunal também marca esses dias, aparece o recesso (a lei) no lugar do nome do feriado.</p>
+                    <section class="card aj-sec" id="aj-recesso" data-titulo="Suspensão de prazos e publicação">
+                        <div class="pg-topo pg-topo-grande"><div class="calc-rotulo">Calculadora</div><h3 class="aj-tit">Suspensão de prazos e publicação no DJe</h3></div>
+                        <p><strong>Suspensão de prazos:</strong> nas regras que dizem “com suspensão de prazos”, os dias de 20 de dezembro a 20 de janeiro não contam, mesmo sem perfil (CPC, art. 220; CLT, art. 775-A; CPP, art. 798-A). A régua e o calendário mostram esse trecho hachurado em âmbar, e o detalhamento junta os dias numa linha por mês.</p>
+                        <p><strong>Recesso forense não é a mesma coisa:</strong> é o fechamento do fórum, em geral de 20 de dezembro a 6 de janeiro, definido no ato de cada tribunal. Ele vem no conjunto online, como as outras datas do tribunal, e vale em qualquer regra. Nas regras com suspensão de prazos, ele fica dentro da suspensão e aparece com ela; o nome do recesso continua na dica do dia.</p>
                         <p><strong>Publicação ou disponibilização:</strong> nas regras de processo civil e penal, clique na palavra sublinhada do campo de data (“Data da <u>publicação</u>”) e escolha “Disponibilização no DJe”. A publicação passa a ser o 1º dia útil seguinte, e o prazo começa no dia útil depois dela (Lei 11.419/2006, art. 4º, §§ 3º e 4º). A escolha fica salva.</p>
                     </section>
 
@@ -4193,11 +4198,11 @@
                         <div class="pg-topo pg-topo-grande"><div class="calc-rotulo">Resultado</div><h3 class="aj-tit">Entender o resultado</h3></div>
                         <dl class="aj-lista">
                             <dt>Data final</dt><dd>Em destaque, com o dia da semana e quanto falta: verde no prazo, âmbar quando vence em até 3 dias e vermelho quando já venceu.</dd>
-                            <dt>Régua do período</dt><dd>Um traço por dia, do 1º dia ao prazo final, com cores para dias contados, fins de semana, feriados nacionais, feriados do perfil, recesso e prorrogação. Passe o mouse para ver cada dia; as pontas levam ao calendário.</dd>
+                            <dt>Régua do período</dt><dd>Um traço por dia, do 1º dia ao prazo final, com cores para dias contados, fins de semana, feriados nacionais, datas do perfil, suspensão de prazos e prorrogação. Passe o mouse para ver cada dia; as pontas levam ao calendário.</dd>
                             <dt>Resumo</dt><dd>A data informada, a contagem, a regra (passe o mouse para ver como ela conta) e quantos feriados foram pulados (clique para ver a lista).</dd>
-                            <dt>Nota (*)</dt><dd>Explica em uma frase como a contagem foi feita: publicação no DJe, Súmula 310, prorrogação, recesso.</dd>
+                            <dt>Nota (*)</dt><dd>Explica em uma frase como a contagem foi feita: publicação no DJe, Súmula 310, prorrogação, suspensão de prazos.</dd>
                             <dt>Conjunto online usado</dt><dd>O conjunto do tribunal que entrou no cálculo, com a vigência. Abra para ver os atos normativos com link.</dd>
-                            <dt>Detalhamento do cálculo</dt><dd>A linha do tempo dia a dia, separada por mês. Use as abas Todos, Contados, Fim de semana, Feriados e Recesso para filtrar.</dd>
+                            <dt>Detalhamento do cálculo</dt><dd>A linha do tempo dia a dia, separada por mês. Use as abas Todos, Contados, Fim de semana, Feriados e suspensões e Suspensão para filtrar.</dd>
                         </dl>
                     </section>
 
@@ -4265,7 +4270,7 @@
                         <details class="aj-faq"><summary>O que acontece quando o prazo passa do fim do conjunto?</summary><p>Os feriados nacionais (fixos e móveis) continuam valendo, mesmo que estejam desligados no perfil. O resultado avisa com uma linha âmbar e a régua mostra o trecho fora do conjunto hachurado. Confira se o tribunal já publicou o calendário seguinte; quando ele entrar no conjunto, o app avisa.</p></details>
                         <details class="aj-faq"><summary>Por que um prazo calculado antes deu outro resultado agora?</summary><p>Provavelmente o conjunto foi atualizado ou você mudou a regra. Se a mudança veio de um ato publicado depois da data informada, o cálculo continua usando o calendário anterior. Ligue “Explicar alterações de atos no detalhamento” em Mais opções para ver o motivo dia a dia.</p></details>
                         <details class="aj-faq"><summary>Como informar a data de disponibilização no DJe?</summary><p>Nas regras de processo civil e penal, clique na palavra sublinhada do campo de data e escolha “Disponibilização no DJe”. O app calcula a publicação (1º dia útil seguinte) e começa a contar no dia útil depois dela.</p></details>
-                        <details class="aj-faq"><summary>Quais regras suspendem no recesso forense?</summary><p>Processo civil, trabalhista e juizados e processo penal. Não suspendem: dias úteis ou corridos comuns, processo penal com réu preso ou urgente e prazo penal material. Na regra personalizada, você escolhe.</p></details>
+                        <details class="aj-faq"><summary>Quais regras têm suspensão de prazos de 20/12 a 20/1?</summary><p>Processo civil, trabalhista e juizados e processo penal. Não suspendem: dias úteis ou corridos comuns, processo penal com réu preso ou urgente e prazo penal material. Na regra personalizada, você escolhe.</p></details>
                         <details class="aj-faq"><summary>Por que não consigo renomear um perfil?</summary><p>Perfis de conjuntos online seguem o nome do tribunal e são atualizados pelo app; por isso só se excluem. Os perfis feitos por você podem ser renomeados no modal de perfis.</p></details>
                         <details class="aj-faq"><summary>Meus dados ficam salvos onde?</summary><p>No seu navegador (perfis, feriados, preferências) e, na agenda, no arquivo .json que você escolher ou no navegador. Limpar os dados do site apaga o que está no navegador; exporte de vez em quando para ter um backup.</p></details>
                         <details class="aj-faq"><summary>Carnaval e Corpus Christi são feriados?</summary><p>Em nível federal, são ponto facultativo. O app os trata como suspensão porque é o que os tribunais costumam fazer, e os conjuntos dos tribunais confirmam isso para cada ano. Desmarque “Nacionais móveis” no campo “Feriados e suspensões” se não quiser considerá-los.</p></details>
@@ -4276,7 +4281,7 @@
                         <div class="aj-perigo-linha"><p>Remove todos os perfis, as datas e os dados da Minha Agenda guardados no navegador. Não dá para desfazer.</p><button type="button" class="btn btn-perigo-contorno" onclick="confirmarResetCompleto()">Restaurar padrão</button></div>
                     </section>
 
-                    <div class="card aj-nada" id="ajNada" hidden><p>Nada encontrado para essa busca. Tente outra palavra, como “recesso”, “perfil” ou “agenda”.</p></div>
+                    <div class="card aj-nada" id="ajNada" hidden><p>Nada encontrado para essa busca. Tente outra palavra, como “suspensão”, “perfil” ou “agenda”.</p></div>
                 </div>
             </div>
         </div>
@@ -5542,8 +5547,9 @@
             if (!info) return;
             if (!iso) { info.innerHTML = info.dataset.legenda || ''; return; }
             const d = new Date(iso + 'T00:00:00'), t = getTipoFeriado(d), w = d.getDay();
-            const nome = t ? (obterNomeFeriado(d) || 'Feriado') : (w === 0 || w === 6) ? 'fim de semana' : '';
-            info.innerHTML = `${t ? `<i class="${t === 'personalizado' ? 'per' : 'nac'}"></i>` : ''}<span><b>${d.getDate()} ${MESES_ABREV[d.getMonth()]}, ${DIAS_CURTOS[w]}</b>${nome ? ' · ' + escapeHtml(nome) : ''}</span>`;
+            const rc = !!(regraContagem && regraContagem.recesso && _ehRecesso(d));
+            const nome = rc ? 'Suspensão de prazos' + (t ? ` (${obterNomeFeriado(d) || 'feriado'})` : '') : t ? (obterNomeFeriado(d) || 'Feriado') : (w === 0 || w === 6) ? 'fim de semana' : '';
+            info.innerHTML = `${rc ? '<i class="rec"></i>' : t ? `<i class="${t === 'personalizado' ? 'per' : 'nac'}"></i>` : ''}<span><b>${d.getDate()} ${MESES_ABREV[d.getMonth()]}, ${DIAS_CURTOS[w]}</b>${nome ? ' · ' + escapeHtml(nome) : ''}</span>`;
         }
         function _renderSeletorData(anim) {
             const el = document.getElementById('dataSeletor');
@@ -5565,17 +5571,18 @@
                 const ini = new Date(ano, mes, 1).getDay(), nd = new Date(ano, mes + 1, 0).getDate();
                 let dias = '';
                 for (let i = 0; i < ini; i++) dias += '<span aria-hidden="true"></span>';
-                let temPer = false, temNac = false;
+                let temPer = false, temNac = false, temRec = false;
                 for (let d = 1; d <= nd; d++) {
                     const dt = new Date(ano, mes, d), t = getTipoFeriado(dt), w = dt.getDay(), iso = _isoDe(dt);
-                    if (t === 'personalizado') temPer = true; else if (t) temNac = true;
-                    const cl = ['dp-d', t === 'personalizado' ? 'per' : t ? 'nac' : (w === 0 || w === 6) ? 'fds' : '', +dt === +hoje ? 'hoje' : '', sel && +dt === +sel ? 'sel' : ''].filter(Boolean).join(' ');
+                    const rc = !!(regraContagem && regraContagem.recesso && _ehRecesso(dt)); // como no calendário: a janela vira só recesso
+                    if (rc) temRec = true; else if (t === 'personalizado') temPer = true; else if (t) temNac = true;
+                    const cl = ['dp-d', rc ? 'rec' : t === 'personalizado' ? 'per' : t ? 'nac' : (w === 0 || w === 6) ? 'fds' : '', +dt === +hoje ? 'hoje' : '', sel && +dt === +sel ? 'sel' : ''].filter(Boolean).join(' ');
                     const foco = DP.foco && +dt === +new Date(DP.foco.getFullYear(), DP.foco.getMonth(), DP.foco.getDate());
                     const rot = `${d} de ${MESES_PT[mes]} de ${ano}${t ? ', ' + (obterNomeFeriado(dt) || 'feriado') : ''}`;
                     dias += `<button type="button" class="${cl}" data-iso="${iso}" tabindex="${foco ? 0 : -1}" aria-label="${escapeHtml(rot)}"${sel && +dt === +sel ? ' aria-pressed="true"' : ''} onclick="_escolherDiaSeletor('${iso}')" onmouseenter="_infoSeletorData('${iso}')" onfocus="_infoSeletorData('${iso}')"><b>${d}</b></button>`;
                 }
                 corpo = `<div class="dp-sem" aria-hidden="true">${['D', 'S', 'T', 'Q', 'Q', 'S', 'S'].map(x => `<span>${x}</span>`).join('')}</div><div class="dp-dias">${dias}</div>`;
-                el.dataset.legenda = [temPer && '<span class="dp-leg"><i class="per"></i>Do perfil</span>', temNac && '<span class="dp-leg"><i class="nac"></i>Nacional</span>', '<span class="dp-leg"><i class="hoje"></i>Hoje</span>'].filter(Boolean).join('') + '<span class="dp-leg-dica">nome ao passar o mouse</span>';
+                el.dataset.legenda = [temPer && '<span class="dp-leg"><i class="per"></i>Do perfil</span>', temNac && '<span class="dp-leg"><i class="nac"></i>Nacional</span>', temRec && '<span class="dp-leg"><i class="rec"></i>Suspensão</span>', '<span class="dp-leg"><i class="hoje"></i>Hoje</span>'].filter(Boolean).join('') + '<span class="dp-leg-dica">nome ao passar o mouse</span>';
             }
             el.innerHTML = `<div class="dp-cab">${seta(-1)}${titulo}${seta(1)}</div><div class="dp-corpo">${corpo}</div>` +
                 (DP.modo === 'dias' ? `<div class="dp-info" id="dpInfo" aria-live="polite">${el.dataset.legenda}</div>` : '') +
@@ -6558,13 +6565,13 @@
         const REGRAS_CONTAGEM = [
             { id: 'uc', grupo: 'Sem regra processual', titulo: 'Dias úteis comuns', ref: 'pula fins de semana, feriados e suspensões', curto: 'Comum',
               ini: 'pub', uteis: true, prorrogar: true, s310: false, recesso: false, rotuloData: 'Data de início',
-              ajuda: 'Dias úteis, sem regra processual: pula fins de semana, feriados e suspensões, sem recesso. O dia informado não conta: o dia 1 é o próximo dia útil.' },
+              ajuda: 'Dias úteis, sem regra processual: pula fins de semana, feriados e suspensões, sem a suspensão de prazos de fim de ano. O dia informado não conta: o dia 1 é o próximo dia útil.' },
             { id: 'sim', grupo: 'Sem regra processual', titulo: 'Dias corridos comuns', ref: 'conta todos os dias', curto: 'Comum',
               ini: 'pub', uteis: false, prorrogar: false, s310: false, recesso: false, rotuloData: 'Data de início',
               ajuda: 'Conta todos os dias do calendário, sem pular nada e sem prorrogar. O dia informado não conta: o dia 1 é o dia seguinte. Útil para medir um intervalo.' },
             { id: 'civ', grupo: 'Processo civil e trabalhista', titulo: 'Processo civil, trabalhista e juizados', ref: 'CPC, arts. 219, 220 e 224 · CLT, arts. 775 e 775-A', curto: 'CPC',
               ini: 'pub', uteis: true, prorrogar: true, s310: false, recesso: true, disp: true, rotuloData: 'Data da publicação ou intimação',
-              ajuda: 'Dias úteis. O dia da intimação ou publicação não conta: o dia 1 é o próximo dia útil. Suspende de 20/12 a 20/01 (recesso forense).' },
+              ajuda: 'Dias úteis. O dia da intimação ou publicação não conta: o dia 1 é o próximo dia útil. Suspende os prazos de 20/12 a 20/01.' },
             { id: 'cpp', grupo: 'Penal', titulo: 'Processo penal', ref: 'CPP, arts. 798 e 798-A · Súmula 310 do STF', curto: 'CPP',
               ini: 'pub', uteis: false, prorrogar: true, s310: true, recesso: true, disp: true, rotuloData: 'Data da intimação',
               ajuda: 'Dias corridos. O dia da intimação não conta: o dia 1 é o 1º dia útil seguinte. Se o último dia não for útil, prorroga. Suspende de 20/12 a 20/01 (CPP, art. 798-A).' },
@@ -6573,7 +6580,7 @@
               ajuda: 'Como o processo penal, mas sem a suspensão de 20/12 a 20/01: vale para réu preso, medidas protetivas (Lei Maria da Penha) e medidas urgentes.' },
             { id: 'cp', grupo: 'Penal', titulo: 'Prazo penal material', ref: 'Código Penal, art. 10', curto: 'CP, art. 10',
               ini: 'inc', uteis: false, prorrogar: false, s310: false, recesso: false, rotuloData: 'Data de início',
-              ajuda: 'Dias corridos. O dia informado já é o dia 1; em regra, não se prorroga nem se suspende no recesso.' }
+              ajuda: 'Dias corridos. O dia informado já é o dia 1; em regra, não se prorroga nem se suspende no fim de ano.' }
         ];
         const RECESSO_REF = 'CPC, art. 220 · CLT, art. 775-A · CPP, art. 798-A';
         // Recesso forense: de 20 de dezembro a 20 de janeiro, inclusive
@@ -6795,7 +6802,7 @@
                     g = p.grupo;
                     const on = idAtual === p.id;
                     lista += `<button type="button" class="rm-op${on ? ' on' : ''}" role="option" aria-selected="${on}" data-aj="${escapeHtml(p.ajuda)}" onclick="escolherRegraContagem('${p.id}'); alternarRegraPicker(false)">
-                        <strong>${escapeHtml(p.titulo)}</strong><span class="rm-ref">${escapeHtml(p.ref)}${p.recesso ? '<em class="rm-rec"> · inclui recesso forense</em>' : ''}</span><span class="rm-vs">${visto}</span></button>`;
+                        <strong>${escapeHtml(p.titulo)}</strong><span class="rm-ref">${escapeHtml(p.ref)}${p.recesso ? '<em class="rm-rec"> · com suspensão de prazos</em>' : ''}</span><span class="rm-vs">${visto}</span></button>`;
                 });
                 const persOn = idAtual === 'pers';
                 lista += `<div class="rm-sep" role="presentation"></div><button type="button" class="rm-op rm-pers${persOn ? ' on' : ''}" role="option" aria-selected="${persOn}" data-aj="Monte a regra: dias úteis ou corridos, o que é o dia informado e se prorroga." onclick="abrirRegraPersonalizada()">
@@ -6883,7 +6890,7 @@
                             <div class="rp-ajustes">
                                 ${ajuste('prorrogar', r.prorrogar, 'Prorrogar se terminar em dia não útil', 'CPP, art. 798, § 3º · CC, art. 132, § 1º', !u, 'Só em dias corridos: em dias úteis o prazo já termina num dia útil')}
                                 ${ajuste('s310', r.s310, 'Começar no 1º dia útil', 'Súmula 310 do STF', !u && r.ini === 'pub', 'Só em dias corridos, contando da publicação')}
-                                ${ajuste('recesso', r.recesso, 'Suspender no recesso forense (20/12 a 20/01)', RECESSO_REF, r.ini !== 'inc', 'Não se aplica quando o dia informado já é o dia 1')}
+                                ${ajuste('recesso', r.recesso, 'Suspender os prazos de 20/12 a 20/01', RECESSO_REF, r.ini !== 'inc', 'Não se aplica quando o dia informado já é o dia 1')}
                             </div></div>
                         <p class="rp-resumo" aria-live="polite">${escapeHtml(frase)}</p>
                     </div>`;
@@ -7119,8 +7126,13 @@
 
             let className = baseClass;
             if (ehFds) className += ' fim-semana';
-            if (tipoFeriado === 'personalizado') className += ' feriado-personalizado';
-            else if (tipoFeriado) className += ' feriado';
+            // Com uma regra que inclui o recesso, a janela de 20/12 a 20/1 aparece só como recesso,
+            // como o cálculo a trata (o nome do feriado ou do recesso do tribunal fica na dica)
+            const ehRec = !!(regraContagem && regraContagem.recesso && _ehRecesso(data));
+            if (!ehRec) {
+                if (tipoFeriado === 'personalizado') className += ' feriado-personalizado';
+                else if (tipoFeriado) className += ' feriado';
+            }
 
             // A faixa atravessa a virada do mês (as casas vazias também são preenchidas);
             // só arredonda onde o prazo começa ou termina de verdade, ou na ponta da semana
@@ -7133,8 +7145,6 @@
                 className += ' faixa-ate-fim';
             }
 
-            // Recesso forense: só nas regras que o incluem (CPC, CLT, CPP...)
-            const ehRec = !!(regraContagem && regraContagem.recesso && _ehRecesso(data));
             if (ehRec) className += ' recesso';
             if (ehFim) className += ' dia-final';
             else if (ehInicio) className += ' dia-inicio';
@@ -7150,11 +7160,11 @@
             else if (dentro) {
                 const dia = todosOsDias.find(d => formatarDataCompleta(d.data) === dataStr);
                 if (dia && dia.contado) partes.push(`${dia.numero}º dia do prazo`);
-                else if (dia && dia.rec) partes.push('Recesso forense, prazo suspenso');
+                else if (dia && dia.rec) partes.push('Suspensão de prazos (20/12 a 20/1)');
                 else if (dia && dia.prorrogacao) partes.push('Prorrogação');
                 else if (ehFds && !tipoFeriado) partes.push('Fim de semana, não contado');
             }
-            if (ehRec && !partes.some(t => /Recesso/i.test(t))) partes.push('Recesso forense: prazo suspenso');
+            if (ehRec && !partes.some(t => /Suspensão de prazos/i.test(t))) partes.push('Suspensão de prazos (20/12 a 20/1)');
             if (ehHoje) partes.push('Hoje');
             const tooltip = partes.length ? partes.join(' · ') : null;
 
@@ -7332,7 +7342,7 @@
 
                 if (rec) {
                     // Suspenso pelo recesso: não conta, mesmo que seja dia útil (a lei prevalece no rótulo)
-                    motivo = 'Recesso forense';
+                    motivo = 'Suspensão de prazos';
                 } else if (usarDiasUteis) {
                     // Modo dias úteis: só conta se não for fim de semana nem feriado
                     if (!ehFds && !ehFer) {
@@ -7397,7 +7407,7 @@
                         data: new Date(dataAtual),
                         contado: util,           // o dia útil de destino é o novo último dia
                         prorrogacao: true,
-                        motivo: util ? 'Prorrogação' : rec ? 'Recesso forense' : (ehFds && ehFer ? `Final de Semana e ${nomeFeriado || 'Feriado'}` : ehFds ? 'Final de Semana' : (nomeFeriado || 'Feriado/Ponto Facultativo')),
+                        motivo: util ? 'Prorrogação' : rec ? 'Suspensão de prazos' : (ehFds && ehFer ? `Final de Semana e ${nomeFeriado || 'Feriado'}` : ehFds ? 'Final de Semana' : (nomeFeriado || 'Feriado/Ponto Facultativo')),
                         numero: util ? contador : null,
                         rec: rec || undefined
                     });
@@ -7534,7 +7544,7 @@
                 D.uteis ? '<span><i class="rg-wk"></i>Fim de semana</span>' : '',
                 nNac ? `<span><i class="rg-nac"></i>Feriado nacional (${nNac})</span>` : '',
                 nPer ? `<span><i class="rg-per"></i>Data do perfil (${nPer})</span>` : '',
-                nRec ? `<span><i class="rg-rec"></i>Recesso forense (${nRec})</span>` : '',
+                nRec ? `<span><i class="rg-rec"></i>Suspensão de prazos (${nRec})</span>` : '',
                 D.prorrogadoDe ? '<span><i class="rg-ext"></i>Prorrogação</span>' : '',
                 marcaFora ? '<span><i class="rg-fora"></i>Fora do conjunto</span>' : '',
                 '<span><i class="rg-fin"></i>Prazo final</span>'
@@ -7639,7 +7649,7 @@
             }
             if (D.prorrogadoDe) t += ` O prazo terminaria em ${dia(D.prorrogadoDe)}, dia não útil, e foi prorrogado para o próximo dia útil.`;
             const recs = D.dias.filter(d => d.kind === 'rec');
-            if (recs.length) t += ` A contagem ficou suspensa de ${dia(recs[0].data)} a ${dia(recs[recs.length - 1].data)}, no recesso forense (${RECESSO_REF}).`;
+            if (recs.length) t += ` A contagem ficou suspensa de ${dia(recs[0].data)} a ${dia(recs[recs.length - 1].data)}, na suspensão de prazos de fim de ano (${RECESSO_REF}).`;
             if (extra) t += ' ' + extra;
             return `<p class="res-nota"><sup>*</sup> ${t}</p>`;
         }
@@ -7694,7 +7704,7 @@
                     <span class="dx-badge" aria-hidden="true">${qtd}</span>
                     <div class="dx-corpo">
                         <div class="dx-data">${quando} <span>· ${qtd} ${qtd === 1 ? 'dia' : 'dias'}</span></div>
-                        <div class="dx-rotulo dx-rotulo-rec">Recesso forense</div>
+                        <div class="dx-rotulo dx-rotulo-rec">Suspensão de prazos</div>
                         <div class="dx-desc">Prazo suspenso (${escapeHtml(RECESSO_REF)})</div>
                     </div>
                 </div>`;
@@ -7740,7 +7750,7 @@
                         ${aba('contado', D.uteis ? 'Contados' : 'Corridos', nCont, 'rg-cnt')}
                         ${D.uteis ? aba('fds', 'Fim de semana', nFds, 'rg-wk') : ''}
                         ${aba('feriado', 'Feriados e suspensões', nFer, 'rg-fer')}
-                        ${nRec ? aba('recesso', 'Recesso', nRec, 'rg-rec') : ''}
+                        ${nRec ? aba('recesso', 'Suspensão', nRec, 'rg-rec') : ''}
                     </div>
                     <div class="dx-lista" data-filtro="todos">${html}</div>
                 </div>`;
@@ -10345,7 +10355,7 @@
                 else if (/^Dia \d+ - /.test(m)) { const x = m.replace(/^Dia \d+ - /, ''); nome = x === 'Final de Semana' ? null : x.replace(/^Final de Semana e /, ''); }
                 else if (!d.contado && m && m !== 'Final de Semana' && m !== 'Prorrogação') nome = m;
                 let kind = null;
-                if (d.rec) { kind = 'rec'; nome = 'Recesso forense'; }
+                if (d.rec) { kind = 'rec'; nome = 'Suspensão de prazos'; }
                 else if (pers.has(ds)) { kind = 'per'; nome = pers.get(ds) || nome || 'Data do perfil'; }
                 else if (nome) kind = 'nac';
                 let link = null;
@@ -10520,7 +10530,7 @@
                 D.uteis ? '<span><i style="background:#e2e8f0"></i>Fim de semana</span>' : '',
                 nNac ? `<span><i style="background:#fb7185"></i>Feriado nacional (${nNac})</span>` : '',
                 nPer ? `<span><i style="background:#c084fc"></i>Data do perfil (${nPer})</span>` : '',
-                nRec ? `<span><i style="background:repeating-linear-gradient(135deg,#f59e0b 0 2px,#fef3c7 2px 4px)"></i>Recesso forense (${nRec})</span>` : '',
+                nRec ? `<span><i style="background:repeating-linear-gradient(135deg,#f59e0b 0 2px,#fef3c7 2px 4px)"></i>Suspensão de prazos (${nRec})</span>` : '',
                 D.prorrogadoDe ? '<span><i style="background:repeating-linear-gradient(135deg,#f59e0b 0 2px,#fcd34d 2px 4px)"></i>Prorrogação</span>' : '',
                 '<span><i style="background:linear-gradient(135deg,#3b82f6,#16a34a)"></i>Prazo final</span>'].join('');
 
@@ -10540,7 +10550,7 @@
             else nota = 'O dia informado não conta: o dia 1 é o dia seguinte.';
             if (D.prorrogadoDe) nota += ` O prazo terminaria em ${dia(D.prorrogadoDe)}, dia não útil, e foi prorrogado para o próximo dia útil.`;
             const recsRel = D.dias.filter(d => d.kind === 'rec');
-            if (recsRel.length) nota += ` A contagem ficou suspensa de ${dia(recsRel[0].data)} a ${dia(recsRel[recsRel.length - 1].data)}, no recesso forense (${RECESSO_REF}).`;
+            if (recsRel.length) nota += ` A contagem ficou suspensa de ${dia(recsRel[0].data)} a ${dia(recsRel[recsRel.length - 1].data)}, na suspensão de prazos de fim de ano (${RECESSO_REF}).`;
 
             // Quadradinhos dos dias (resumido), como no export anterior, nas cores novas
             const sq = (cls, n, titulo) => `<span class="rel-q rel-q-${cls}" title="${esc(titulo || '')}">${n}</span>`;
@@ -10558,7 +10568,7 @@
                 quadros += sq(k + (d.fora ? ' rel-q-fo' : ''), d.data.getDate(), (d.nome || '') + (d.fora ? ' (fora do conjunto)' : ''));
             });
             const legQ = [['cnt', D.uteis ? 'Dia contado' : 'Dia corrido'], D.uteis ? ['fds', 'Fim de semana'] : null,
-                nNac ? ['nac', 'Feriado fixo/móvel'] : null, nPer ? ['per', 'Data do perfil'] : null, nRec ? ['rec', 'Recesso forense'] : null,
+                nNac ? ['nac', 'Feriado fixo/móvel'] : null, nPer ? ['per', 'Data do perfil'] : null, nRec ? ['rec', 'Suspensão de prazos'] : null,
                 D.prorrogadoDe ? ['ext', 'Prorrogação'] : null, r.ini !== 'inc' ? ['ini', 'Data informada'] : null,
                 D.publicacao ? ['pub', 'Publicação'] : null, D.dias.some(d => d.fora) ? ['cnt rel-q-fo', 'Fora do conjunto'] : null, ['fin', 'Prazo final']].filter(Boolean)
                 .map(([k, t]) => `<span><i class="rel-q rel-q-${k} rel-q-mini"></i>${t}</span>`).join('');
@@ -10593,7 +10603,7 @@
                         let j = i; while (j + 1 < N && classe(D.dias[j + 1], j + 1) === 'rec' && D.dias[j + 1].data.getMonth() === d.data.getMonth()) j++;
                         const qtd = j - i + 1;
                         const quando = qtd === 1 ? dm(d.data) : `${diaExt(d.data)} a ${dm(D.dias[j].data)}`;
-                        linha += `<div class="rel-it rel-rec"><span class="rel-b">${qtd}</span><div><div class="rel-t">${quando} <span>· ${qtd} ${qtd === 1 ? 'dia' : 'dias'}</span></div><div class="rel-r">Recesso forense</div><div class="rel-d">Prazo suspenso (${esc(RECESSO_REF)})</div></div></div>`;
+                        linha += `<div class="rel-it rel-rec"><span class="rel-b">${qtd}</span><div><div class="rel-t">${quando} <span>· ${qtd} ${qtd === 1 ? 'dia' : 'dias'}</span></div><div class="rel-r">Suspensão de prazos</div><div class="rel-d">Prazo suspenso (${esc(RECESSO_REF)})</div></div></div>`;
                         return;
                     }
                     if (c === 'fin') linha += it('fin', d.prorrogacao ? '→' : num, d.data, 'Prazo final', d.prorrogacao ? 'Primeiro dia útil após o vencimento.' : 'Último dia do prazo.');
