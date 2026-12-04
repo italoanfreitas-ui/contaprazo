@@ -6,10 +6,27 @@
       "id2": "PMVC",
       "arquivo": "PMVC-2026.json",
       "nome": "PMVC - Prefeitura Municipal de Vitória da Conquista",
-      "descricao": "Suspensões conforme Decretos Municipais nº 24.007/2025 (Calendário oficial de feriados) e nº 24.279/2026 (São João)",
-      "dataAtualizacao": "08-06-2026",
-      "ano": "2026",
+      "descricao": "Suspensões conforme Decretos Municipais nº 24.007/2025 (Calendário oficial de feriados), nº 24.279/2026 (São João) e nº 24.572/2026 (Calendário de 2027 e pontos facultativos de 21 a 23/12/2026)",
+      "dataAtualizacao": "04-12-2026",
+      "ano": "2025-2027",
       "links": [
+        {
+          "url": "https://dom.pmvc.ba.gov.br/diarios/previsualizar/7NQ0rpVE/56",
+          "rotulo": "Decreto Municipal nº 24.572/2026",
+          "assunto": "Calendário oficial de feriados de 2027",
+          "desde": "2027-01-01",
+          "ate": "2027-12-31"
+        },
+        {
+          "url": "https://dom.pmvc.ba.gov.br/diarios/previsualizar/7NQ0rpVE/56",
+          "rotulo": "Decreto Municipal nº 24.572/2026",
+          "assunto": "Pontos facultativos de 21 a 23/12/2026",
+          "datas": [
+            "2026-12-21",
+            "2026-12-22",
+            "2026-12-23"
+          ]
+        },
         {
           "url": "https://dom.pmvc.ba.gov.br/diarios/previsualizar/OV6M9ljG/54",
           "rotulo": "Decreto Municipal nº 24.007/2025",
@@ -30,9 +47,15 @@
       "esfera": "municipal",
       "cobertura": {
         "de": "2026-01-01",
-        "ate": "2026-12-31"
+        "ate": "2027-12-31"
       },
-      "totalDatas": 36
+      "ultimaAlteracao": {
+        "ato": "Decreto Municipal nº 24.572/2026",
+        "vigencia": "2026-12-04",
+        "resumo": "Somou o calendário de 2027 e incluiu os pontos facultativos de 21, 22 e 23/12/2026."
+      },
+      "totalDatas": 69,
+      "totalAlteracoes": 3
     },
     {
       "id": "tjsp-2025-2026",
