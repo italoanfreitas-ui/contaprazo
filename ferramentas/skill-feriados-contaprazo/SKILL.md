@@ -87,6 +87,7 @@ Só gere o arquivo depois que o usuário confirmar a tabela.
 - Nome no padrão do conjunto: `Nome do feriado – SIGLA`, com **travessão (–)**, não hífen. Ex.: `"02-07-2026 Independência da Bahia – TJBA"`. Siga o estilo das linhas que já existem no arquivo.
 - Em suspensões, use o padrão existente, ex.: `"Suspensão do expediente forense – Carnaval (TJBA)"` ou `"Recesso Forense – TJBA"`.
 - Inclua **todos** os dias do ato, inclusive os que coincidem com feriados nacionais e cada dia de um recesso (um item por dia).
+- **Recesso forense ≠ suspensão de prazos.** O recesso forense é o fechamento do fórum definido no ato do tribunal (em geral de 20/12 a 6/1): inclua esses dias, com o nome do ato (ex.: `"Recesso Forense – TJBA"`). Já a **suspensão de prazos de 20/12 a 20/1** (CPC, art. 220; CLT, art. 775-A; CPP, art. 798-A) vem da lei e o app a aplica sozinho nas regras de contagem que a preveem: **não** acrescente ao conjunto os dias de 7 a 20 de janeiro só por causa dela. Só inclua um dia fora do recesso se o próprio ato suspender o expediente ou os prazos naquele dia.
 - Ordem cronológica. Pode separar grupos (meses, recessos) com uma linha em branco, como nos arquivos atuais.
 - Não repita a mesma linha. A mesma data com nomes diferentes só se o ato disser coisas diferentes.
 - **Ao somar um ano novo, mantenha todas as datas dos anos anteriores.** Retire apenas as que o ato novo revoga, e registre cada retirada em `alteracoes`.
