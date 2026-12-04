@@ -5,9 +5,26 @@
     "sigla": "PMVC",
     "esfera": "municipal",
     "nome": "PMVC - Prefeitura Municipal de Vitória da Conquista",
-    "descricao": "Suspensões conforme Decretos Municipais nº 24.007/2025 (Calendário oficial de feriados) e nº 24.279/2026 (São João)",
-    "ano": "2026",
+    "descricao": "Suspensões conforme Decretos Municipais nº 24.007/2025 (Calendário oficial de feriados), nº 24.279/2026 (São João) e nº 24.572/2026 (Calendário de 2027 e pontos facultativos de 21 a 23/12/2026)",
+    "ano": "2025-2027",
     "links": [
+      {
+        "url": "https://dom.pmvc.ba.gov.br/diarios/previsualizar/7NQ0rpVE/56",
+        "rotulo": "Decreto Municipal nº 24.572/2026",
+        "desde": "2027-01-01",
+        "ate": "2027-12-31",
+        "assunto": "Calendário oficial de feriados de 2027"
+      },
+      {
+        "url": "https://dom.pmvc.ba.gov.br/diarios/previsualizar/7NQ0rpVE/56",
+        "rotulo": "Decreto Municipal nº 24.572/2026",
+        "datas": [
+          "2026-12-21",
+          "2026-12-22",
+          "2026-12-23"
+        ],
+        "assunto": "Pontos facultativos de 21 a 23/12/2026"
+      },
       {
         "url": "https://dom.pmvc.ba.gov.br/diarios/previsualizar/OV6M9ljG/54",
         "rotulo": "Decreto Municipal nº 24.007/2025",
@@ -23,7 +40,12 @@
         ],
         "assunto": "São João"
       }
-    ]
+    ],
+    "ultimaAlteracao": {
+      "ato": "Decreto Municipal nº 24.572/2026",
+      "vigencia": "2026-12-04",
+      "resumo": "Somou o calendário de 2027 e incluiu os pontos facultativos de 21, 22 e 23/12/2026."
+    }
   },
   "feriadosPersonalizados": [
     "22-12-2025 Ponto facultativo – recesso administrativo de final de ano",
@@ -57,12 +79,68 @@
     "02-11-2026 Finados – feriado nacional",
     "09-11-2026 Aniversário de Vitória da Conquista – feriado municipal",
     "20-11-2026 Dia Nacional de Zumbi e da Consciência Negra – feriado nacional",
+    "21-12-2026 Ponto facultativo",
+    "22-12-2026 Ponto facultativo",
+    "23-12-2026 Ponto facultativo",
     "24-12-2026 Ponto facultativo – véspera de Natal",
     "25-12-2026 Natal – feriado nacional",
     "28-12-2026 Ponto facultativo",
     "29-12-2026 Ponto facultativo",
     "30-12-2026 Ponto facultativo",
-    "31-12-2026 Ponto facultativo – véspera de Ano Novo"
+    "31-12-2026 Ponto facultativo – véspera de Ano Novo",
+
+    "01-01-2027 Confraternização Universal – feriado nacional",
+    "08-02-2027 Carnaval – ponto facultativo",
+    "09-02-2027 Carnaval – ponto facultativo",
+    "10-02-2027 Quarta-feira de Cinzas – ponto facultativo",
+    "26-03-2027 Paixão de Cristo – feriado nacional",
+    "21-04-2027 Tiradentes – feriado nacional",
+    "01-05-2027 Dia do Trabalho – feriado nacional",
+    "27-05-2027 Corpus Christi – feriado municipal",
+    "28-05-2027 Ponto facultativo",
+    "23-06-2027 Ponto facultativo",
+    "24-06-2027 São João – feriado municipal",
+    "25-06-2027 Ponto facultativo",
+    "02-07-2027 Independência da Bahia – feriado estadual",
+    "15-08-2027 Dia de Nossa Senhora das Vitórias – feriado municipal",
+    "07-09-2027 Independência do Brasil – feriado nacional",
+    "11-10-2027 Ponto facultativo",
+    "12-10-2027 Dia de Nossa Senhora Aparecida – feriado nacional",
+    "29-10-2027 Dia do Servidor Público – ponto facultativo",
+    "01-11-2027 Ponto facultativo",
+    "02-11-2027 Finados – feriado nacional",
+    "09-11-2027 Aniversário de Vitória da Conquista – feriado municipal",
+    "15-11-2027 Proclamação da República – feriado nacional",
+    "20-11-2027 Dia Nacional de Zumbi e da Consciência Negra – feriado nacional",
+    "24-12-2027 Ponto facultativo – véspera de Natal",
+    "25-12-2027 Natal – feriado nacional",
+    "27-12-2027 Ponto facultativo",
+    "28-12-2027 Ponto facultativo",
+    "29-12-2027 Ponto facultativo",
+    "30-12-2027 Ponto facultativo",
+    "31-12-2027 Ponto facultativo – véspera de Ano Novo"
   ],
-  "dataExportacao": "2025-12-18T01:06:53.009Z"
+  "alteracoes": [
+    {
+      "data": "21-12-2026",
+      "tipo": "incluida",
+      "nome": "Ponto facultativo",
+      "ato": "Decreto Municipal nº 24.572/2026",
+      "vigencia": "2026-12-04"
+    },
+    {
+      "data": "22-12-2026",
+      "tipo": "incluida",
+      "nome": "Ponto facultativo",
+      "ato": "Decreto Municipal nº 24.572/2026",
+      "vigencia": "2026-12-04"
+    },
+    {
+      "data": "23-12-2026",
+      "tipo": "incluida",
+      "nome": "Ponto facultativo",
+      "ato": "Decreto Municipal nº 24.572/2026",
+      "vigencia": "2026-12-04"
+    }
+  ]
 }
